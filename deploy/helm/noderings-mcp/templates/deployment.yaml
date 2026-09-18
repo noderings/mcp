@@ -1,0 +1,160 @@
+{{- include "noderings-mcp.requireOrganizationID" . -}}
+{{- include "noderings-mcp.requireHTTPSecrets" . -}}
+{{- include "noderings-mcp.requireSessionAffinity" . -}}
+{{- include "noderings-mcp.requireTLSSecure" . -}}
+{{- include "noderings-mcp.requireEgressBackend" . -}}
+{{- include "noderings-mcp.requireIngressFrom" . -}}
+{{- include "noderings-mcp.requireMetricsScrape" . -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "noderings-mcp.fullname" . }}
+  labels:
+    {{- include "noderings-mcp.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "noderings-mcp.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: {{ .Values.strategy.rollingUpdate.maxUnavailable | default 0 }}
+      maxSurge: {{ .Values.strategy.rollingUpdate.maxSurge | default 1 }}
+  template:
+    metadata:
+      labels:
+        {{- include "noderings-mcp.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "noderings-mcp.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds | default 30 }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: mcp-noderings
+          image: {{ include "noderings-mcp.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          args:
+            - -c
+            - /etc/noderings-mcp/config.yaml
+            - -t
+            - {{ .Values.config.transport | quote }}
+            - --address
+            - {{ .Values.config.http.address | quote }}
+            - --endpoint-path
+            - {{ .Values.config.http.endpointPath | quote }}
+          ports:
+            - name: mcp
+              containerPort: {{ .Values.mcp.port }}
+              protocol: TCP
+            - name: healthz
+              containerPort: {{ .Values.healthz.port }}
+              protocol: TCP
+            {{- if .Values.metrics.enabled }}
+            - name: metrics
+              containerPort: {{ .Values.metrics.port }}
+              protocol: TCP
+            {{- end }}
+          env:
+            {{- if .Values.secrets.backendTokenSecretName }}
+            - name: TOKEN_FILE
+              value: {{ .Values.secrets.backendTokenFileMountPath | quote }}
+            {{- end }}
+            {{- if .Values.secrets.callerTokenSecretName }}
+            - name: NRMCP_HTTP_SERVERAUTHTOKENFILE
+              value: {{ .Values.secrets.callerTokenFileMountPath | quote }}
+            {{- end }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/noderings-mcp
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.secrets.backendTokenSecretName }}
+            - name: backend-token
+              mountPath: {{ .Values.secrets.backendTokenFileMountPath | dir | quote }}
+              readOnly: true
+            {{- end }}
+            {{- if .Values.secrets.callerTokenSecretName }}
+            - name: caller-token
+              mountPath: {{ .Values.secrets.callerTokenFileMountPath | dir | quote }}
+              readOnly: true
+            {{- end }}
+          {{- if .Values.probes.liveness.enabled }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.probes.liveness.path }}
+              port: healthz
+            initialDelaySeconds: {{ .Values.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
+          {{- end }}
+          {{- if .Values.probes.readiness.enabled }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.probes.readiness.path }}
+              port: healthz
+            initialDelaySeconds: {{ .Values.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "noderings-mcp.fullname" . }}
+        - name: tmp
+          emptyDir: {}
+        {{- if .Values.secrets.backendTokenSecretName }}
+        - name: backend-token
+          secret:
+            secretName: {{ .Values.secrets.backendTokenSecretName }}
+            defaultMode: 288
+            items:
+              - key: {{ .Values.secrets.backendTokenSecretKey }}
+                path: {{ base .Values.secrets.backendTokenFileMountPath }}
+        {{- end }}
+        {{- if .Values.secrets.callerTokenSecretName }}
+        - name: caller-token
+          secret:
+            secretName: {{ .Values.secrets.callerTokenSecretName }}
+            defaultMode: 288
+            items:
+              - key: {{ .Values.secrets.callerTokenSecretKey }}
+                path: {{ base .Values.secrets.callerTokenFileMountPath }}
+        {{- end }}
+      topologySpreadConstraints:
+        - maxSkew: {{ .Values.topologySpreadConstraints.maxSkew }}
+          topologyKey: {{ .Values.topologySpreadConstraints.topologyKey }}
+          whenUnsatisfiable: {{ .Values.topologySpreadConstraints.whenUnsatisfiable }}
+          labelSelector:
+            matchLabels:
+              {{- include "noderings-mcp.selectorLabels" . | nindent 14 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

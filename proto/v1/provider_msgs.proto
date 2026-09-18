@@ -1,0 +1,2669 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "proto/v1/client.proto";
+import "proto/v1/common.proto";
+import "proto/v1/provider.proto";
+import "proto/v1/subscription.proto";
+import "proto/v1/subscription_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+message CreateDomainRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^(?:www\\.)?[^.]+\\.[a-zA-Z]{2,3}$"
+  ];
+  VerificationType verification_type = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message GetDomainRequest {}
+
+message VerifyDomainRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetDomainResponse {
+  Domain domain = 1;
+}
+
+message DeleteDomainRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message CreateAgentRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string agent_public_ip = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.ip = true
+  ];
+  AgentGatewayRegion gateway_region = 4 [(buf.validate.field).required = true];
+  // Optional on console create (not persisted until CLI register). Required on
+  // `nr cluster register`. Must match the organization driver after the first
+  // registered agent.
+  PlatformDriver hypervisor_driver = 5;
+}
+
+message GetAgentRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetAgentResponse {
+  Agent agent = 1;
+}
+
+message UpdateAgentRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  // Set when registering an existing (console-created) agent via CLI.
+  // Must match the organization driver after the first registered agent.
+  PlatformDriver hypervisor_driver = 4;
+}
+
+message UpdateAgentResponse {
+  Agent agent = 1;
+}
+
+message DeleteAgentRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListAgentsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  AgentGatewayRegion gateway_region = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  string search = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListAgentsResponse {
+  repeated GetAgentResponse agents = 1;
+  int32 total_count = 2;
+}
+
+message GeneratePeeringConfigRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GeneratePeeringConfigResponse {
+  string config = 1;
+}
+
+message CreatePlatformRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string endpoint_url = 2 [(buf.validate.field).string.uri = true];
+  // Deprecated: driver lives on the organization. Ignored if set; rejected on mismatch.
+  PlatformDriver driver = 3;
+  string agent_id = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  // VirtFusion/SolusVM only. Rejected when the org driver is Proxmox.
+  bool assign_customer_ipv6 = 6;
+}
+
+message AssignAgentRequest {
+  string platform_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+
+  string agent_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message UnassignAgentRequest {
+  string platform_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+
+  string agent_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetPlatformRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+message GetPlatformResponse {
+  Platform platform = 1;
+}
+
+message UpdatePlatformRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2;
+  string endpoint_url = 3;
+  // VirtFusion/SolusVM only. Unset means leave unchanged. True is rejected for Proxmox.
+  optional bool assign_customer_ipv6 = 4;
+}
+
+message UpdatePlatformResponse {
+  Platform platform = 1;
+}
+
+message DeletePlatformRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RestorePlatformRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListPlatformsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  ServiceStatus service_status = 3;
+  string search = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListPlatformsResponse {
+  repeated Platform platforms = 1;
+  int32 total_count = 2;
+}
+
+message CreateNodeRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string platform_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string region_id = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  int32 cpu_overallocate_percent = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 memory_overallocate_percent = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 storage_overallocate_percent = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 vmid_seed = 7 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).int32.gte = 100,
+    (buf.validate.field).int32.lte = 999999999
+  ];
+  bool maintenance_mode = 8 [(buf.validate.field).required = false];
+  string vm_storage_destination = 9 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string backup_storage_destination = 10 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  BackupStorageCompression backup_storage_compression = 11 [(buf.validate.field).required = false];
+
+  // Node provisioning settings (server-side defaults applied when omitted)
+  // Proxmox Linux bridge for VM primary NIC. Default: vmbr0.
+  string network_bridge = 12 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 64,
+    (buf.validate.field).string.pattern = "^[A-Za-z0-9_]+$"
+  ];
+  // Proxmox net device key for primary NIC (net0, net1, ...). Default: net0.
+  string network_name = 13 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 8,
+    (buf.validate.field).string.pattern = "^net[0-9]+$"
+  ];
+  // 802.1Q VLAN tag on primary NIC (Proxmox tag=); 0 = untagged.
+  int32 network_vlan_id = 14 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 4094
+  ];
+  // Proxmox NIC model for primary NIC. Default: virtio.
+  string network_model = 15 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32
+  ];
+
+  // Compute product for this node. Unspecified/omitted = shared (default).
+  NodeComputeType compute_type = 16 [(buf.validate.field).required = false];
+  // Raw topology paste (output of the documented lscpu/sysfs command block).
+  // Required when compute_type is dedicated; ignored otherwise.
+  string topology_paste = 17 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  // Optional node metadata (VirtFusion hypervisor_id / group_id live under metadata.virtfusion).
+  google.protobuf.Struct metadata = 18;
+}
+
+message GetNodeRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetNodeResponse {
+  Node node = 1;
+}
+
+message UpdateNodeRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string region_id = 2 [(buf.validate.field).required = false];
+  int32 cpu_overallocate_percent = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 memory_overallocate_percent = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 storage_overallocate_percent = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  int32 vmid_seed = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 100,
+    (buf.validate.field).int32.lte = 999999999
+  ];
+  bool maintenance_mode = 7 [(buf.validate.field).required = false];
+  string vm_storage_destination = 8 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string backup_storage_destination = 9 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  BackupStorageCompression backup_storage_compression = 10 [(buf.validate.field).required = false];
+
+  // Node provisioning settings (empty string / absent = leave unchanged)
+  string network_bridge = 11 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 64,
+    (buf.validate.field).string.pattern = "^[A-Za-z0-9_]+$"
+  ];
+  string network_name = 12 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 8,
+    (buf.validate.field).string.pattern = "^net[0-9]+$"
+  ];
+  // Omit to leave unchanged; 0 = untagged.
+  optional int32 network_vlan_id = 13 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 4094
+  ];
+  string network_model = 14 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32
+  ];
+
+  // Compute product change. Rejected while the node hosts any VMs.
+  NodeComputeType compute_type = 15 [(buf.validate.field).required = false];
+  // Topology re-paste for dedicated nodes. Rejected if it would orphan a
+  // currently allocated CPU. Empty = leave stored topology unchanged.
+  string topology_paste = 16 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  google.protobuf.Struct metadata = 17;
+}
+
+message UpdateNodeResponse {
+  Node node = 1;
+}
+
+// --- Dedicated CPU cores: node topology map (README-DEDICATED-CPU-CORES §6.3) ---
+
+// Occupancy status of one host logical CPU (affinity bit).
+enum NodeCPUStatus {
+  NODE_CPU_STATUS_UNSPECIFIED = 0;
+  NODE_CPU_STATUS_AVAILABLE = 1;
+  // Allocated to a NodeRings VM (vm_id/vm_hostname set).
+  NODE_CPU_STATUS_ALLOCATED_NR = 2;
+  // Pinned by a foreign (non-NodeRings) guest per exporter observation.
+  NODE_CPU_STATUS_PINNED_FOREIGN = 3;
+  // DB expectation and exporter observation disagree for this CPU.
+  NODE_CPU_STATUS_DRIFT = 4;
+}
+
+message NodeCPUMapCPU {
+  // Host logical CPU id (the affinity bit).
+  int32 cpu = 1;
+  // Physical core id (unique within a socket).
+  int32 core = 2;
+  int32 socket = 3;
+  int32 numa = 4;
+  // Full SMT sibling set including this CPU.
+  repeated int32 siblings = 5;
+  NodeCPUStatus cpu_status = 6;
+  // Set when cpu_status is ALLOCATED_NR.
+  string vm_id = 7;
+  string vm_hostname = 8;
+}
+
+message NodeCPUMapNUMA {
+  int32 id = 1;
+  repeated int32 sockets = 2;
+  int64 memory_mb = 3;
+  // Host reserve withheld from VMs on this NUMA node.
+  int64 memory_reserved_mb = 4;
+  // Memory attributed to NodeRings VMs placed on this NUMA node.
+  int64 memory_allocated_mb = 5;
+  int64 memory_free_mb = 6;
+  // Logical CPU (vCPU) counts on this NUMA node — sellable capacity units.
+  int32 total_cores = 7;
+  int32 free_cores = 8;
+  bool memory_estimated = 9;
+}
+
+message GetNodeCPUMapRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetNodeCPUMapResponse {
+  NodeComputeType compute_type = 1;
+  string model_name = 2;
+  int32 sockets = 3;
+  int32 threads_per_core = 4;
+  int32 physical_cores = 5;
+  int32 logical_cpus = 6;
+  bool smt_enabled = 7;
+  repeated NodeCPUMapNUMA numa_nodes = 8;
+  repeated NodeCPUMapCPU cpus = 9;
+  // RFC3339 time the stored topology was collected/pasted.
+  string topology_collected_at = 10;
+}
+
+message ValidateNodeTopologyRequest {
+  // Raw topology paste to validate without persisting.
+  string topology_paste = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  // Optional node to cross-check the paste against (edit flow). When set, the
+  // parsed totals are compared with the node's Proxmox-reported CPU inventory
+  string node_id = 2 [(buf.validate.field).required = false];
+}
+
+message ValidateNodeTopologyWarning {
+  string code = 1;
+  string message = 2;
+}
+
+message ValidateNodeTopologyResponse {
+  bool valid = 1;
+  // Parse/validation error when valid is false.
+  string error = 2;
+  string model_name = 3;
+  int32 sockets = 4;
+  int32 numa_nodes = 5;
+  int32 physical_cores = 6;
+  int32 threads_per_core = 7;
+  int32 logical_cpus = 8;
+  bool smt_enabled = 9;
+  // Per-NUMA memory in MB, indexed by NUMA node id order.
+  repeated NodeCPUMapNUMA numa_summary = 10;
+  repeated ValidateNodeTopologyWarning warnings = 11;
+}
+
+message DeleteNodeRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListNodesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  // Optional filter; UUID format validated in ListNodes when set.
+  string platform_id = 3;
+  ServiceStatus service_status = 4;
+  repeated string expand = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).repeated.items.string.in = "region"
+  ];
+  string search = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string region_id = 7;
+}
+
+message NodeWithExpandedRegion {
+  Node node = 1;
+  optional Region expanded_region = 2;
+}
+
+message ListNodesResponse {
+  repeated NodeWithExpandedRegion nodes = 1;
+  int32 total_count = 2;
+}
+
+message CreateRegionRequest {
+  string city_country_id = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string datacenter_id = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetRegionRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message DeleteRegionRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListRegionsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string search = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string platform_id = 4;
+}
+
+message ListRegionsResponse {
+  repeated Region regions = 1;
+  int32 total_count = 2;
+}
+
+// Country, City, Datacenter hierarchy messages
+message Country {
+  string name = 1;
+  repeated City cities = 2;
+}
+
+message City {
+  string id = 1;
+  string name = 2;
+}
+
+message DatacenterInfo {
+  string id = 1;
+  string name = 2;
+}
+
+message ListCountriesCitiesRequest {
+  string query = 1 [(buf.validate.field).required = false];
+  int32 page = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 255
+  ];
+  int32 page_size = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 255
+  ];
+}
+
+message ListCountriesCitiesResponse {
+  repeated Country countries = 1;
+  int32 total_count = 2;
+}
+
+message ListDatacentersRequest {
+  string query = 1 [(buf.validate.field).required = false];
+  int32 page = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 255
+  ];
+  int32 page_size = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 255
+  ];
+}
+
+message ListDatacentersResponse {
+  repeated DatacenterInfo datacenters = 1;
+  int32 total_count = 2;
+}
+
+message CreateCloudInitTemplateRequest {
+  reserved 3;
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  string vendor_data = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3
+  ];
+  string network_data = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3
+  ];
+  string storage = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message GetCloudInitTemplateRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetCloudInitTemplateResponse {
+  CloudInitTemplate cloud_init_template = 1;
+}
+
+message UpdateCloudInitTemplateRequest {
+  reserved 3;
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  string vendor_data = 4 [(buf.validate.field).required = false];
+  string network_data = 5 [(buf.validate.field).required = false];
+  string storage = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message UpdateCloudInitTemplateResponse {
+  CloudInitTemplate cloud_init_template = 1;
+}
+
+message DeleteCloudInitTemplateRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListCloudInitTemplatesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  optional bool filter_is_template = 3; // If not set, returns both template and non-template. If true, returns only templates. If false, returns only non-templates.
+}
+
+message ListCloudInitTemplatesResponse {
+  repeated CloudInitTemplate cloud_init_templates = 1;
+  int32 total_count = 2;
+}
+
+message CreateVMTemplateRequest {
+  reserved 6;
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  Distro distro = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  int32 template_id = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 999999999
+  ];
+  string node_id = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string cloud_init_template_id = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+
+}
+
+message GetVMTemplateRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetVMTemplateResponse {
+  VMTemplate vm_template = 1;
+}
+
+message UpdateVMTemplateRequest {
+  reserved 7;
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  Distro distro = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  int32 template_id = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 999999999
+  ];
+  string node_id = 5 [(buf.validate.field).required = false];
+  string cloud_init_template_id = 6 [(buf.validate.field).required = false];
+
+}
+
+message UpdateVMTemplateResponse {
+  VMTemplate vm_template = 1;
+}
+
+message DeleteVMTemplateRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListVMTemplatesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string search = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string node_id = 4;
+  optional string platform_id = 5;
+  optional string distro = 6;
+}
+
+message ListVMTemplatesResponse {
+  repeated VMTemplate vm_templates = 1;
+  int32 total_count = 2;
+  // Page count when pagination packs whole node groups (never splits a node across pages).
+  int32 total_pages = 3;
+}
+
+message CalculatePlanPricingRequest {
+  // Plan configuration to simulate
+  PlanPricingConfig plan_config = 1 [(buf.validate.field).required = true];
+
+  // Resource instances to calculate pricing for
+  repeated ResourceInstanceInput instances = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 100
+  ];
+
+  // Optional configuration
+  optional PricingCalculationConfig calc_config = 3;
+}
+
+// ListAssignableNodesForPlanRequest lists nodes eligible for plan↔node assignment.
+// Provide template_plan_id (create flow) OR plan_id (edit flow); region_id is required.
+message ListAssignableNodesForPlanRequest {
+  // Optional: set for create-from-template. Empty when plan_id is used.
+  string template_plan_id = 1 [
+    (buf.validate.field).string.uuid = true,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
+  ];
+  // Optional: set for edit existing plan. Empty when template_plan_id is used.
+  string plan_id = 2 [
+    (buf.validate.field).string.uuid = true,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE
+  ];
+  string region_id = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message AssignableNodeView {
+  string id = 1;
+  string name = 2;
+  string region_id = 3;
+  NodeComputeType compute_type = 4;
+  string cpu_model = 5;
+  string catalog_brand = 6;
+  string catalog_model = 7;
+}
+
+message ListAssignableNodesForPlanResponse {
+  repeated AssignableNodeView nodes = 1;
+}
+
+message PlanPricingConfig {
+  // Plan metadata
+  string plan_name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  string asset_category = 2;
+  string asset_type = 3;
+  string currency = 4 [(buf.validate.field).string.len = 3];
+
+  // Pricing models (at least one required)
+  repeated PlanPriceInput prices = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1
+  ];
+}
+
+message PlanPriceInput {
+  // Pricing model type
+  PricingModel pricing_model = 1 [(buf.validate.field).required = true];
+
+  ChargeTiming charge_timing = 2 [(buf.validate.field).required = true];
+  BillingPeriod billing_period = 3 [(buf.validate.field).required = true];
+  int32 billing_interval = 4 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 12
+  ];
+
+  // Fixed & usage-based pricing
+  optional string unit_amount = 5; // Decimal string with 6 decimal places precision
+  optional string unit_name = 6;
+  optional int32 unit_quantity = 7 [(buf.validate.field).int32.gte = 1];
+
+  // Usage-based specific
+  optional string metric_name = 8;
+  optional MetricAggregation metric_aggregation = 9;
+  optional int32 free_units = 10 [(buf.validate.field).int32.gte = 0];
+  optional string minimum_charge = 11; // Decimal string with 6 decimal places precision
+  optional string maximum_charge = 12; // Decimal string with 6 decimal places precision
+
+  // Package pricing
+  optional int32 package_size = 13 [(buf.validate.field).int32.gt = 0];
+  optional string package_price = 14; // Decimal string with 6 decimal places precision
+  optional string overage_price = 15; // Decimal string with 6 decimal places precision
+
+  // Tiered pricing
+  repeated PricingTierInput tiers = 16;
+
+  // Proration
+  optional bool prorate = 17;
+
+  // Product type (plan or addon)
+  optional ProductType product_type = 18;
+
+  // Addon code (required if product_type is PRODUCT_TYPE_ADDON)
+  optional string addon_code = 19 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 50
+  ];
+
+  // Pricing formula for percentage-based or complex pricing
+  // Example: {"type": "percentage", "value": 30.0, "base":
+  // "parent_plan.total_price"}
+  optional google.protobuf.Struct pricing_formula = 20;
+}
+
+message PricingTierInput {
+  int32 tier_order = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 1
+  ];
+
+  optional string tier_name = 2;
+
+  double start_inclusive = 3 [(buf.validate.field).double.gte = 0];
+  optional double end_exclusive = 4; // null = unlimited
+
+  string unit_amount = 5; // Decimal string with 6 decimal places precision
+
+  TierMode tier_type = 6 [(buf.validate.field).required = true];
+
+  optional bool flat_fee = 7;
+  optional string flat_fee_amount = 8; // Decimal string with 6 decimal places precision
+}
+
+message ResourceInstanceInput {
+  int32 quantity = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 1000
+  ];
+
+  double hours_used = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).double.gte = 0,
+    (buf.validate.field).double.lte = 10000
+  ];
+
+  optional string region = 3;
+
+  // Usage metrics (e.g., {"vCPU": 2, "RAM_GB": 4, "Egress_GB": 1200})
+  map<string, double> usage = 4;
+
+  // Add-ons
+  repeated AddonInput addons = 5;
+}
+
+message AddonInput {
+  string code = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 50
+  ];
+
+  // Usage for this addon (e.g., {"GB": 100}, {"count": 2})
+  map<string, double> usage = 2 [(buf.validate.field).required = true];
+}
+
+message PricingCalculationConfig {
+  // Maximum billable hours (default 730 for monthly cap)
+  optional double cap_hours = 1 [(buf.validate.field).double.gt = 0];
+
+  // Tax rate (e.g., 0.10 for 10%)
+  optional double tax_rate = 2 [
+    (buf.validate.field).double.gte = 0,
+    (buf.validate.field).double.lte = 1
+  ];
+
+  // Discounts
+  optional double discount_percent = 3 [
+    (buf.validate.field).double.gte = 0,
+    (buf.validate.field).double.lte = 1
+  ];
+  optional string coupon_value = 4 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision (e.g., "5.00" for $5.00)
+
+  // Overage rates (metric_name -> rate in minor currency units)
+  map<string, double> overage_rates = 5;
+}
+
+message CalculatePlanPricingResponse {
+  // Line items per instance
+  repeated PricingLineItem line_items = 1;
+
+  // Pooled allowances & usage
+  map<string, double> pooled_allowances = 2;
+  map<string, double> pooled_usage = 3;
+
+  // Costs breakdown
+  string subtotal = 4; // Decimal string with 6 decimal places precision
+  string overage_cost = 5; // Decimal string with 6 decimal places precision
+  string discounted = 6; // Decimal string with 6 decimal places precision
+  string tax = 7; // Decimal string with 6 decimal places precision
+  string total = 8; // Decimal string with 6 decimal places precision
+
+  string currency = 9;
+
+  // Applied discounts
+  optional double discount_percent = 10;
+  optional string coupon_value = 11; // Decimal string with 6 decimal places precision
+
+  // Debug information showing all inputs received by the price calculator
+  // This is useful for troubleshooting pricing calculations
+  optional google.protobuf.Struct debug = 12;
+}
+
+message PricingLineItem {
+  string instance_label = 1; // Human-readable label
+  int32 quantity = 2;
+  string base = 3; // Decimal string with 6 decimal places precision
+  string addons = 4; // Decimal string with 6 decimal places precision
+  string subtotal = 5; // Decimal string with 6 decimal places precision
+  string currency = 6;
+}
+
+// Provider self-serve onboarding checklist (provider orgs only).
+enum ProviderOnboardingStepCode {
+  reserved 3;
+  PROVIDER_ONBOARDING_STEP_CODE_UNSPECIFIED = 0;
+  PROVIDER_ONBOARDING_STEP_CODE_KYC = 1;
+  PROVIDER_ONBOARDING_STEP_CODE_DOMAIN = 2;
+  PROVIDER_ONBOARDING_STEP_CODE_REGION = 4;
+  PROVIDER_ONBOARDING_STEP_CODE_PLATFORM = 5;
+  PROVIDER_ONBOARDING_STEP_CODE_NODE = 6;
+  PROVIDER_ONBOARDING_STEP_CODE_NODE_METRICS = 7;
+  PROVIDER_ONBOARDING_STEP_CODE_CLOUD_INIT = 8;
+  PROVIDER_ONBOARDING_STEP_CODE_VM_TEMPLATE = 9;
+  PROVIDER_ONBOARDING_STEP_CODE_NETWORK = 10;
+  PROVIDER_ONBOARDING_STEP_CODE_NODE_NETWORK = 11;
+  PROVIDER_ONBOARDING_STEP_CODE_PREFLIGHT = 12;
+  PROVIDER_ONBOARDING_STEP_CODE_LIVE_VALIDATION = 13;
+  PROVIDER_ONBOARDING_STEP_CODE_AGENT = 14;
+  PROVIDER_ONBOARDING_STEP_CODE_PREFIX_IPV4 = 15;
+  PROVIDER_ONBOARDING_STEP_CODE_PREFIX_IPV6 = 16;
+  PROVIDER_ONBOARDING_STEP_CODE_PLAN = 17;
+  PROVIDER_ONBOARDING_STEP_CODE_ADDONS = 18;
+  PROVIDER_ONBOARDING_STEP_CODE_FIXED_PRICE_ADDONS = 19;
+}
+
+message ProviderOnboardingStep {
+  ProviderOnboardingStepCode code = 1;
+  string title = 2;
+  string description = 3;
+  bool completed = 4;
+  // Deep-link path in the provider console (e.g. "/organization/settings").
+  string action_path = 5;
+  // Optional guidance when incomplete (e.g. agent/Proxmox metrics hint).
+  string hint = 6;
+}
+
+message GetProviderOnboardingChecklistRequest {}
+
+message GetProviderOnboardingChecklistResponse {
+  // True when the org has completed every step at least once (persisted latch).
+  bool onboarded = 1;
+  // Ordered checklist; empty when onboarded is true.
+  repeated ProviderOnboardingStep steps = 2;
+  // First incomplete step code, or UNSPECIFIED when all done / already onboarded.
+  ProviderOnboardingStepCode next_step = 3;
+  // Short copy for the wizard banner ("You created a region. Next: create a platform.").
+  string progress_message = 4;
+  int32 completed_count = 5;
+  int32 total_count = 6;
+}
+
+message MoneyAmount {
+  string amount = 1; // Decimal string, e.g. "11.00"
+  string currency = 2; // ISO 4217 currency code
+}
+
+// IPAM Service Messages
+
+// Network management
+message CreateNetworkRequest {
+  repeated string dns_servers = 1; // e.g., ["8.8.8.8", "8.8.4.4"] (can be any IPs)
+  string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 500
+  ];
+  // First 3 octets for MAC allocation within this network (e.g. BC:24:11). Default: BC:24:11.
+  string mac_address_prefix = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 8,
+    (buf.validate.field).string.pattern = "^([0-9A-Fa-f]{2}:){2}[0-9A-Fa-f]{2}$"
+  ];
+}
+
+message CreateNetworkResponse {
+  Network network = 1;
+}
+
+message GetNetworkRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetNetworkResponse {
+  Network network = 1;
+}
+
+message UpdateNetworkRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string dns_servers = 2;
+  string name = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 500
+  ];
+  // First 3 octets for MAC allocation within this network. Empty = leave unchanged on update.
+  string mac_address_prefix = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 8,
+    (buf.validate.field).string.pattern = "^([0-9A-Fa-f]{2}:){2}[0-9A-Fa-f]{2}$"
+  ];
+}
+
+message UpdateNetworkResponse {
+  Network network = 1;
+}
+
+message DeleteNetworkRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListNetworksRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListNetworksResponse {
+  repeated Network networks = 1;
+  int32 total = 2;
+}
+
+// Node-Network assignment
+message AssignNetworkToNodeRequest {
+  string network_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string node_ids = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ]; // One or more node IDs to assign to this network
+}
+
+message UnassignNetworkFromNodeRequest {
+  string node_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetNodeNetworkRequest {
+  string node_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetNodeNetworkResponse {
+  Network network = 1; // null if node has no network assigned
+}
+
+message ListNetworkNodesRequest {
+  string network_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListNetworkNodesResponse {
+  repeated Node nodes = 1; // List of nodes assigned to this network
+}
+
+// Prefix management
+message CreatePrefixRequest {
+  string network_id = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ]; // Optional: network this prefix belongs to (for DNS servers)
+  string cidr = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ]; // e.g., "10.0.0.0/24"
+  string gateway = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 50
+  ]; // e.g., "10.0.0.1" (must be within CIDR)
+  repeated string reserved_ips = 4; // e.g., ["10.0.0.100", "10.0.0.200"] (must be within CIDR)
+  AllocationStrategy allocation_strategy = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).enum.defined_only = true
+  ]; // "sequential", "random", "first_available", "last_available"
+  string description = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 500
+  ];
+  int32 vm_assignment_prefix_length = 7; // Required when cidr is IPv6
+}
+
+message CreatePrefixResponse {
+  Prefix prefix = 1;
+}
+
+message GetPrefixRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetPrefixResponse {
+  Prefix prefix = 1;
+}
+
+message UpdatePrefixRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string network_id = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string gateway = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 50
+  ];
+  repeated string reserved_ips = 4;
+  AllocationStrategy allocation_strategy = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  string description = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 500
+  ];
+}
+
+message UpdatePrefixResponse {
+  Prefix prefix = 1;
+}
+
+message DeletePrefixRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListPrefixesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_network_id = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListPrefixesResponse {
+  repeated Prefix prefixes = 1;
+  int32 total = 2;
+}
+
+// IP Allocation
+message AllocateIPRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string virtual_machine_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string preferred_ip = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 50
+  ]; // Optional: preferred IP address (if available)
+}
+
+message AllocateIPResponse {
+  IPAllocation allocation = 1;
+  Prefix prefix = 2; // Includes gateway
+  Network network = 3; // Includes dns_servers for CloudInit generation
+}
+
+message ReleaseIPRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListAllocationsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  // Filter by prefix ID (required for filtering allocations)
+  string prefix_id = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListAllocationsResponse {
+  repeated IPAllocation allocations = 1;
+  int32 total = 2;
+}
+
+// IP Reservation
+message AddReservedIPRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string ip_address = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ]; // Must be within prefix CIDR
+}
+
+message RemoveReservedIPRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string ip_address = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ];
+}
+
+message ReserveAllPrefixIPsRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ClearAllPrefixReservedIPsRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message AddReservedPrefixRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string cidr = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ]; // Must match prefix vm_assignment_prefix_length exactly
+}
+
+message RemoveReservedPrefixRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string cidr = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ];
+}
+
+// Utility
+message GetPrefixUtilizationRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetPrefixUtilizationResponse {
+  // Assignable pool: structurally assignable hosts minus explicit reserved list and one
+  // in-prefix gateway slot when the gateway is not already listed as reserved. Out-of-prefix
+  // gateways are ignored.
+  int32 total_ips = 1;
+  int32 allocated_count = 2; // Active VM IP allocations
+  int32 reserved_count = 3; // Len(reserved list) only; informational, not added to utilization
+  int32 available_count = 4; // total_ips minus allocated_count
+  double utilization_percent = 5; // allocated_count / total_ips when total_ips > 0
+  int32 vm_assignment_prefix_length = 6; // IPv6 assignment length when applicable
+  string capacity_unit_label = 7; // e.g. "addresses", "/64 blocks"
+  bool capacity_is_open_ended = 8; // true when pool size does not fit int64
+}
+
+message ListAvailableIPsRequest {
+  string prefix_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  int32 limit = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 1000
+  ]; // Limit number of IPs returned (default: 100)
+}
+
+message ListAvailableIPsResponse {
+  repeated string available_ips = 1; // List of available IP addresses
+  int32 total_ips = 2; // Total IPs in prefix
+  int32 allocated_count = 3; // Number of allocated IPs
+  int32 reserved_count = 4; // Number of reserved IPs
+  int32 available_count = 5; // Number of available IPs
+}
+
+message ProviderDashboardNodeRollup {
+  string node_id = 1;
+  string node_name = 2;
+  string platform_id = 3;
+  string platform_name = 4;
+  string region_id = 5;
+  int32 vm_count = 9;
+  int64 sold_cpu_cores = 10;
+  int64 sold_memory_mb = 11;
+  int64 sold_storage_gb = 12;
+  int32 capacity_cpu_cores = 13;
+  int64 capacity_memory_mb = 14;
+  int32 node_cpu_core_allocated = 15;
+  int64 node_memory_allocated_mb = 16;
+  int32 cpu_overallocate_percent = 17;
+  int32 memory_overallocate_percent = 18;
+  int32 storage_overallocate_percent = 19;
+  // VirtFusion hypervisor_id or SolusVM compute_resource_id; used to join Prom series.
+  string hypervisor_id = 6;
+}
+
+message ListDashboardInfrastructureRequest {
+  optional string platform_id = 1;
+  optional string region_id = 2;
+  int32 page = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListDashboardInfrastructureResponse {
+  repeated ProviderDashboardNodeRollup by_node = 1;
+  int32 node_total_count = 2;
+}
+
+message GetDashboardSummaryRequest {}
+
+message DashboardSummaryTickets {
+  int32 open_last_7d = 1;
+  int32 escalated_last_7d = 2;
+  int32 sla_first_response_breaches = 3;
+  int32 sla_resolution_breaches = 4;
+  int32 total_in_window = 5;
+  int32 open_needing_provider_first_response_last_7d = 7;
+}
+
+message DashboardSummaryRegionBreakdown {
+  string region_id = 1;
+  string region_label = 2;
+  int32 active_vm_count = 3;
+  int32 active_customer_count = 4;
+  int32 node_count = 5;
+  int64 ip_addresses_free_total = 12;
+  int64 ip_addresses_taken_total = 13;
+  int64 ip_addresses_ipv4_free_total = 14;
+  int64 ip_addresses_ipv4_taken_total = 15;
+  int64 ip_addresses_ipv6_free_total = 16;
+  int64 ip_addresses_ipv6_taken_total = 17;
+}
+
+message DashboardSummaryPlanBreakdown {
+  string plan_id = 1;
+  string name = 2;
+  int32 active_subscription_count = 3;
+  string code = 4;
+  BillingType billing_type = 5;
+}
+
+message DashboardSummaryAddonBreakdown {
+  string addon_id = 1;
+  string name = 2;
+  int32 active_subscription_count = 3;
+  string code = 4;
+  BillingType billing_type = 5;
+}
+
+message GetDashboardSummaryResponse {
+  DashboardSummaryTickets tickets = 1;
+  repeated DashboardSummaryRegionBreakdown by_region = 2;
+  int32 active_vm_total = 3;
+  int32 active_customer_total = 4;
+  int32 node_total = 5;
+  repeated DashboardSummaryPlanBreakdown plan_breakdown = 6;
+  repeated DashboardSummaryAddonBreakdown addon_breakdown = 7;
+}
+
+message ProviderDashboardPlanSubscriptionStat {
+  string plan_id = 1;
+  string name = 2;
+  string code = 3;
+  BillingType billing_type = 4;
+  BillingPeriod billing_period = 5;
+  AssetType asset_type = 7;
+  int32 active_subscription_count = 9;
+  int32 distinct_customer_org_count = 10;
+  int32 vm_asset_count = 11;
+}
+
+message ProviderDashboardAddonCatalogRow {
+  string addon_id = 1;
+  string code = 2;
+  string name = 3;
+  AddonType addon_type = 4;
+  BillingType billing_type = 5;
+  PricingModel pricing_model = 6;
+  int32 distinct_vm_count = 7;
+  int32 distinct_customer_org_count = 8;
+  int32 active_subscription_count = 9;
+}
+
+message ProviderDashboardPlansTabStats {
+  int32 kpi_plan_count = 1;
+  int32 kpi_active_subscriptions_sum = 2;
+  int32 kpi_active_addon_subscriptions_sum = 3;
+  int32 kpi_vm_assets_sum = 4;
+}
+
+message ListDashboardPlanSubscriptionStatsRequest {
+  optional string plan_search = 1 [(buf.validate.field).string.max_len = 320];
+  optional string plan_billing_type_filter = 2 [(buf.validate.field).string.max_len = 64];
+  optional string plan_asset_filter = 3 [(buf.validate.field).string.max_len = 64];
+
+  int32 plans_page = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 plans_page_size = 5 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListDashboardPlanSubscriptionStatsResponse {
+  repeated ProviderDashboardPlanSubscriptionStat plans = 1;
+  int32 kpi_plan_count = 2;
+  int32 kpi_active_subscriptions_sum = 3;
+  int32 kpi_vm_assets_sum = 4;
+  int32 plans_filtered_total = 5;
+}
+
+message ListDashboardAddonCatalogStatsRequest {
+  optional string addon_search = 1 [(buf.validate.field).string.max_len = 320];
+  optional string addon_type_filter = 2 [(buf.validate.field).string.max_len = 64];
+  optional string addon_billing_type_filter = 5 [(buf.validate.field).string.max_len = 64];
+
+  int32 page = 3 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListDashboardAddonCatalogStatsResponse {
+  repeated ProviderDashboardAddonCatalogRow addon_catalog = 1;
+  int32 addon_catalog_filtered_total = 2;
+  int32 kpi_active_addon_subscriptions_sum = 3;
+}
+
+message ListDashboardVirtualMachinesRequest {
+  optional string platform_id = 1;
+  optional string region_id = 2;
+  optional string node_id = 3;
+  optional string customer_email_contains = 4 [(buf.validate.field).string.max_len = 320];
+  optional int32 vm_page = 5 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  optional int32 vm_page_size = 6 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  optional string vmtemplate_id = 7;
+}
+
+message DashboardVirtualMachineRow {
+  string id = 1;
+  string hostname = 2;
+  int32 cpu = 3;
+  int32 memory_mb = 4;
+  int32 storage_mb = 5;
+  Distro distro = 6;
+  string client_organization_id = 7;
+  string client_contact_email = 8;
+  string ipv4_address = 9;
+  string ipv6_address = 10;
+  // Allocated MAC address (provider-only visibility; never exposed on client VM APIs).
+  string mac_address = 11;
+}
+
+message ListDashboardVirtualMachinesResponse {
+  int32 dashboard_vm_count_total = 1;
+  repeated DashboardVirtualMachineRow virtual_machines = 2;
+  // Distinct VM template IDs with at least one provider-scoped dashboard VM (unfiltered facet for sidebar).
+  repeated string vmtemplate_ids_with_virtual_machines = 3;
+}
+
+// Shared request body for Start/Stop/Restart customer VM RPCs (same fields; operation is the RPC).
+// The server must verify the VM belongs to this provider and client org.
+message ProviderOperateCustomerVirtualMachineRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  string virtual_machine_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message DashboardAssetSalesDayBucket {
+  string day = 1;
+  // Total assets sold that day (today equals VM count; available for future multi-product rollups).
+  int32 count = 2;
+  int32 virtual_machine_count = 3;
+}
+
+message GetDashboardAssetSalesTimeseriesRequest {
+  optional int32 range_days = 1 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 366
+  ];
+}
+
+message GetDashboardAssetSalesTimeseriesResponse {
+  repeated DashboardAssetSalesDayBucket assets_sold_per_day = 1;
+}
+
+// Per UTC calendar day: distinct client orgs whose first-ever VM with this provider was created that day (UTC).
+message DashboardCustomerAcquisitionDayBucket {
+  string day = 1;
+  int32 new_customers = 2;
+}
+
+message GetDashboardCustomerAcquisitionTimeseriesRequest {
+  optional int32 range_days = 1 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 366
+  ];
+}
+
+message GetDashboardCustomerAcquisitionTimeseriesResponse {
+  repeated DashboardCustomerAcquisitionDayBucket buckets = 1;
+}
+
+// Billing dashboard tab: revenue from paid invoices attributed to this provider's catalog.
+message DashboardBillingProductSlice {
+  string product_key = 1;
+  string product_label = 2;
+  string amount = 3;
+}
+
+message DashboardBillingCommercialHealth {
+  int32 distinct_paying_tenant_count = 1;
+  int32 paid_invoice_count = 2;
+  string outstanding_open_amount = 3;
+  string outstanding_past_due_amount = 4;
+  int32 outstanding_open_invoice_count = 5;
+  int32 outstanding_past_due_invoice_count = 6;
+}
+
+message DashboardBillingCustomerRevenue {
+  string organization_id = 1;
+  string organization_name = 2;
+  string total_amount = 3;
+  // Primary owner contact email for the client org (billing dashboard display).
+  string contact_email = 4;
+}
+
+message DashboardBillingSalesDayBucket {
+  string day = 1;
+  repeated DashboardBillingProductSlice plan_slices = 2;
+  repeated DashboardBillingProductSlice addon_slices = 3;
+  // Prior window (same length, ending the day before current window): parallel day label and total sales.
+  string prior_period_day = 4;
+  string prior_period_total_amount = 5;
+  // Same plan revenue as plan_slices, grouped by catalog plan code (SKU) instead of tier/category family.
+  repeated DashboardBillingProductSlice plan_slices_by_plan_code = 6;
+}
+
+message GetDashboardBillingSalesRequest {
+  optional int32 range_days = 1 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 366
+  ];
+  optional bool include_prior_period = 2;
+  // Revenue-by-customer table (1-based page). Omit for defaults (page 1, page size 25).
+  optional int32 revenue_by_customer_page = 3 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  optional int32 revenue_by_customer_page_size = 4 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 200
+  ];
+  // Case-insensitive substring match on contact email, organization id, or organization name.
+  optional string revenue_by_customer_email_filter = 5 [(buf.validate.field).string.max_len = 256];
+}
+
+message GetDashboardBillingSalesResponse {
+  string currency = 1;
+  // Removed 2–3: plan/add-on window totals (derive from `days` plan_slices + addon_slices).
+  reserved 2, 3;
+  reserved "total_plan_sales_amount", "total_addon_sales_amount";
+  repeated DashboardBillingSalesDayBucket days = 4;
+  // Fixed = subscription + free plan lines + all add-ons; usage = usage-rated plan lines only.
+  string total_fixed_billing_sales_amount = 5;
+  string total_usage_billing_sales_amount = 6;
+  repeated DashboardBillingCustomerRevenue revenue_by_customer = 7;
+  DashboardBillingCommercialHealth commercial_health = 8;
+  // Rows matching email filter (for pagination).
+  int32 revenue_by_customer_total_count = 9;
+  // Distinct customer orgs with revenue in the window (before email filter).
+  int32 revenue_by_customer_window_total = 10;
+}
+
+message DashboardTicketStatisticsByStatus {
+  TicketStatus ticket_status = 1;
+  int32 count = 2;
+}
+
+message DashboardTicketStatisticsByCaseType {
+  CaseType case_type = 1;
+  int32 count = 2;
+}
+
+message DashboardTicketStatisticsByPriority {
+  TicketPriority priority = 1;
+  int32 count = 2;
+}
+
+message DashboardTicketStatisticsDayBucket {
+  string day = 1;
+  int32 count = 2;
+}
+
+message ListDashboardTicketStatisticsRequest {
+  google.protobuf.Timestamp from_time = 1;
+  google.protobuf.Timestamp to_time = 2;
+}
+
+message ListDashboardTicketStatisticsResponse {
+  int32 total_tickets = 1;
+  int32 open_tickets = 2;
+  int32 closed_tickets = 3;
+  repeated DashboardTicketStatisticsByStatus by_status = 4;
+  repeated DashboardTicketStatisticsByCaseType by_case_type = 5;
+  repeated DashboardTicketStatisticsByPriority by_priority = 6;
+  int64 average_first_response_time_seconds = 7;
+  int64 average_resolution_time_seconds = 8;
+  int32 sla_first_response_breached_tickets = 9;
+  int32 sla_resolution_breached_tickets = 10;
+  int32 sla_compliant_tickets = 11;
+  repeated DashboardTicketStatisticsDayBucket tickets_created_per_day = 12;
+  int32 awaiting_reply_tickets = 13;
+  int32 open_needing_provider_first_response = 14;
+}
+
+message ListDashboardIpamRequest {
+  optional string network_id = 1;
+  optional int32 allocated_sample_ips_page = 2 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  optional int32 allocated_sample_ips_page_size = 3 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 4096
+  ];
+}
+
+enum DashboardIpamAssignmentIpFamily {
+  DASHBOARD_IPAM_ASSIGNMENT_IP_FAMILY_UNSPECIFIED = 0;
+  DASHBOARD_IPAM_ASSIGNMENT_IP_FAMILY_IPV4 = 1;
+  DASHBOARD_IPAM_ASSIGNMENT_IP_FAMILY_IPV6 = 2;
+}
+
+message ListDashboardIpamAssignmentsRequest {
+  string network_id = 1 [(buf.validate.field).string.uuid = true];
+  optional string search = 2 [(buf.validate.field).string.max_len = 128];
+  optional string platform_id = 3;
+  optional int32 page = 4 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  optional int32 page_size = 5 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  DashboardIpamAssignmentIpFamily ip_family = 6;
+}
+
+message ListDashboardIpamAssignmentsResponse {
+  repeated DashboardIpamAssignmentRow assignments = 1;
+  int32 total_count = 2;
+}
+
+message DashboardIpamAssignmentRow {
+  string network_id = 1;
+  string node_id = 2;
+  string ip_address = 3;
+  string virtual_machine_id = 4;
+  string virtual_machine_hostname = 5;
+  string client_organization_id = 6;
+  string node_name = 7;
+  string platform_id = 8;
+}
+
+message DashboardIpamNodeRollup {
+  string node_id = 1;
+  string node_name = 2;
+  string platform_id = 3;
+  string platform_name = 4;
+}
+
+// usable_total: assignable pool (structural hosts minus reserved list and in-prefix gateway when
+// not duplicated in reserved). utilization_percent = active_allocations / usable_total.
+// reserved_count is len(reserved_ips) for display only.
+message DashboardIpamNetworkPrefixSummary {
+  string prefix_id = 1;
+  string cidr = 2;
+  bool is_ipv6 = 3;
+  int64 usable_total = 4;
+  bool capacity_is_open_ended = 5;
+  int64 active_allocations = 6;
+  int64 reserved_count = 7;
+  int64 available_estimate = 8;
+  double utilization_percent = 9;
+  repeated string reserved_ips = 10;
+  string gateway_ip = 11;
+  repeated string allocated_sample_ips = 12;
+  int32 vm_assignment_prefix_length = 13;
+  string capacity_unit_label = 14;
+  repeated string reserved_prefixes = 15;
+}
+
+message DashboardIpamNetworkRollup {
+  string network_id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string dns_servers = 4;
+  int32 node_count = 5;
+  int32 prefix_count = 6;
+  int64 active_allocations_total = 7;
+  repeated DashboardIpamNodeRollup nodes = 8;
+  repeated DashboardIpamNetworkPrefixSummary prefix_summaries = 9;
+  int32 dashboard_virtual_machine_count = 10;
+}
+
+message ListDashboardIpamResponse {
+  repeated DashboardIpamNetworkRollup networks = 1;
+  bool allocated_sample_ips_has_more = 3;
+}
+
+// --- Provider customers (client orgs that have ever had a VM sold by this provider) ---
+
+// Active: at least one non-deleted VM from this provider. Inactive: all VMs from this provider are soft-deleted (delete_time set).
+enum ProviderCustomerActivityFilter {
+  PROVIDER_CUSTOMER_ACTIVITY_FILTER_UNSPECIFIED = 0;
+  // All customers (any VM history with this provider, including when every VM is soft-deleted).
+  PROVIDER_CUSTOMER_ACTIVITY_FILTER_ALL = 1;
+  PROVIDER_CUSTOMER_ACTIVITY_FILTER_ACTIVE = 2;
+  PROVIDER_CUSTOMER_ACTIVITY_FILTER_INACTIVE = 3;
+}
+
+message ListProviderCustomersRequest {
+  // 0-based page (default 0).
+  optional int32 page = 1 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  // -1 = all matches (no server row cap; prefer paginated 1..100 for large data sets). Otherwise 1..100 per page (see ListVirtualMachinesRequest).
+  optional int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "list_provider_customers.page_size"
+      message: "page_size must be -1 (all results) or from 1 to 100"
+      expression: "this == -1 || (this >= 1 && this <= 100)"
+    }
+  ];
+  // Case-insensitive match on client organization name or any member email (owners/members via roles & groups).
+  optional string search = 3 [(buf.validate.field).string.max_len = 200];
+  // Default / UNSPECIFIED means ALL (same as PROVIDER_CUSTOMER_ACTIVITY_FILTER_ALL).
+  optional ProviderCustomerActivityFilter activity_filter = 4;
+}
+
+message ProviderCustomerRow {
+  string organization_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string email = 4;
+  reserved 5;
+  reserved "organization_enforce_mfa";
+  google.protobuf.Timestamp last_login_time = 6;
+  string organization_name = 7;
+  // Best-effort summary from organization metadata (billing/address keys).
+  string address_summary = 8;
+  // VM activity status for this provider relationship (at least one live VM vs none).
+  ProviderCustomerVmActivityStatus vm_activity_status = 9;
+  // Default payment method brand when known (visa, mastercard, amex, paypal, …).
+  string payment_method_brand = 10;
+  // Last 4 digits of the default card. Empty for non-card methods or if unknown.
+  string payment_method_last4 = 11;
+}
+
+message ListProviderCustomersResponse {
+  repeated ProviderCustomerRow customers = 1;
+  int32 total_count = 2;
+}
+
+message GetProviderCustomerStatsResponse {
+  int32 active_customers = 1;
+  int32 inactive_customers = 2;
+  int32 total_active_vms = 3;
+}
+
+message GetProviderCustomerRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message GetProviderCustomerResponse {
+  ProviderCustomerRow customer = 1;
+}
+
+// Billing KPIs for one client organization of the authenticated provider.
+// succeeded direct charges for this customer. Unpaid, cancelled, and
+// collections remain invoice balances. Amounts are decimal strings with 2 places.
+message GetProviderCustomerBillingResponse {
+  string currency = 1;
+  string paid_amount = 2;
+  // Sum of amount_due for open and past_due invoices.
+  string unpaid_due_amount = 3;
+  // Sum of invoice totals with status void.
+  string cancelled_amount = 4;
+  string refunded_amount = 5;
+  // Sum of invoice totals with status uncollectible.
+  string collections_amount = 6;
+  // Same as paid_amount (gross; not net of refunds).
+  string gross_revenue_amount = 7;
+}
+
+enum ProviderCustomerVmActivityStatus {
+  PROVIDER_CUSTOMER_VM_ACTIVITY_STATUS_UNSPECIFIED = 0;
+  PROVIDER_CUSTOMER_VM_ACTIVITY_STATUS_ACTIVE = 1;
+  PROVIDER_CUSTOMER_VM_ACTIVITY_STATUS_INACTIVE = 2;
+}
+
+enum ProviderCustomerAssetType {
+  PROVIDER_CUSTOMER_ASSET_TYPE_UNSPECIFIED = 0;
+  PROVIDER_CUSTOMER_ASSET_TYPE_ALL = 1;
+  PROVIDER_CUSTOMER_ASSET_TYPE_VIRTUAL_MACHINE = 2;
+  PROVIDER_CUSTOMER_ASSET_TYPE_DEDICATED_SERVER = 3;
+  PROVIDER_CUSTOMER_ASSET_TYPE_GAME_SERVER = 4;
+}
+
+message ListProviderCustomerAssetsRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  optional int32 page = 2 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10000
+  ];
+  // Same rules as ListProviderCustomers.page_size.
+  optional int32 page_size = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "list_provider_customer_assets.page_size"
+      message: "page_size must be -1 (all results) or from 1 to 100"
+      expression: "this == -1 || (this >= 1 && this <= 100)"
+    }
+  ];
+  optional string search = 4 [(buf.validate.field).string.max_len = 200];
+  optional ProviderCustomerAssetType asset_type = 5;
+  // When set (not UNSPECIFIED), only assets matching this activity status are returned.
+  optional ProviderCustomerVmActivityStatus activity_status = 6;
+  // When set to a non-empty UUID, only assets whose VM node is in this region are returned.
+  optional string region_id = 7;
+}
+
+message ProviderCustomerAssetRow {
+  string id = 1;
+  ProviderCustomerAssetType asset_type = 2;
+  string display_name = 3;
+  ProviderCustomerVmActivityStatus activity_status = 4;
+  google.protobuf.Timestamp created_at = 5;
+  // Set when the VM was deleted or terminated (soft-delete).
+  google.protobuf.Timestamp delete_time = 6;
+  // Human-readable size, e.g. "2 vCPU · 4096 MB RAM · 80 GB disk".
+  string spec = 7;
+  // Region label, e.g. "Frankfurt, DE".
+  string region = 8;
+  string ipv4 = 9;
+  string ipv6 = 10;
+  // OS/distro label from the VM template (e.g. ubuntu-22).
+  string os = 11;
+  string plan_name = 12;
+  // Plan code (e.g. DC-HF-32C-…) from the subscription plan.
+  string plan_code = 13;
+  // UUID of the node's region (same dimension as ListProviderCustomerAssetsRequest.region_id filter).
+  string region_id = 14;
+}
+
+message ListProviderCustomerAssetsResponse {
+  repeated ProviderCustomerAssetRow assets = 1;
+  int32 total_count = 2;
+}
+
+// --- Node placement policy (provider-configurable VM node selection) ---
+
+enum NodePlacementStrategy {
+  NODE_PLACEMENT_STRATEGY_UNSPECIFIED = 0;
+  NODE_PLACEMENT_STRATEGY_FIRST_STABLE = 1;
+  NODE_PLACEMENT_STRATEGY_ROUND_ROBIN = 2;
+  NODE_PLACEMENT_STRATEGY_LEAST_ASSIGNED_VMS = 3;
+  NODE_PLACEMENT_STRATEGY_RANDOM = 4;
+}
+
+message NodePlacementRegionOverride {
+  string region_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{"
+      "12}$"
+  ];
+  NodePlacementStrategy strategy = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message NodePlacementPolicy {
+  NodePlacementStrategy default_strategy = 1;
+  repeated NodePlacementRegionOverride region_overrides = 2;
+}
+
+message GetNodePlacementPolicyRequest {}
+
+message GetNodePlacementPolicyResponse {
+  NodePlacementPolicy policy = 1;
+}
+
+message UpdateNodePlacementPolicyRequest {
+  NodePlacementStrategy default_strategy = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  repeated NodePlacementRegionOverride region_overrides = 2;
+}
+
+message UpdateNodePlacementPolicyResponse {
+  NodePlacementPolicy policy = 1;
+}
+
+// Provider UI: list and respond to client reviews (no VM identifiers: anonymous to provider).
+message ProviderReviewListItem {
+  string id = 1;
+  int32 star_rating = 3;
+  string comment = 4;
+  string provider_reply = 5;
+  google.protobuf.Timestamp create_time = 6;
+  google.protobuf.Timestamp update_time = 7;
+  google.protobuf.Timestamp provider_replied_at = 8;
+}
+
+message ListProviderReviewsRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  // Multi-select star filter (e.g. [5,4]); empty means any stars.
+  repeated int32 star_ratings = 5;
+  // Case-insensitive substring match on review comment or provider reply; empty means no text filter.
+  string search = 6 [(buf.validate.field).string.max_len = 500];
+  // Inbox: 0 = awaiting provider reply / empty reply (default), 1 = replied only, 2 = all reviews.
+  int32 reply_filter = 7 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 2
+  }];
+}
+
+message ListProviderReviewsResponse {
+  repeated ProviderReviewListItem reviews = 1;
+  int32 total_count = 2; // total matching current filters
+  int32 provider_total_reviews = 3; // all reviews for this provider
+  double provider_average_star = 4; // all reviews for this provider
+  repeated ProviderReviewStarSummary provider_star_summary = 5;
+}
+
+message ProviderReviewStarSummary {
+  int32 star_rating = 1;
+  int32 review_count = 2;
+}
+
+// Create first public provider reply to a client review.
+message CreateProviderReviewReplyRequest {
+  string review_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
+  string reply_message = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 4000
+  ];
+}
+
+message CreateProviderReviewReplyResponse {
+  ProviderReviewListItem review = 1;
+}
+
+// Update existing provider reply text.
+message UpdateProviderReviewReplyRequest {
+  string review_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
+  string reply_message = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 4000
+  ];
+}
+
+message UpdateProviderReviewReplyResponse {
+  ProviderReviewListItem review = 1;
+}
+
+message DeleteProviderReviewReplyRequest {
+  string review_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
+}
+
+message DeleteProviderReviewReplyResponse {
+  ProviderReviewListItem review = 1;
+}
+
+// --- Marketplace preflight (provider dashboard) ---
+
+message PreflightCheckView {
+  string code = 1;
+  bool passed = 2;
+  string note = 3;
+  repeated PreflightCheckView sub_checks = 4;
+}
+
+message PreflightNodeView {
+  string id = 1;
+  string name = 2;
+  repeated PreflightCheckView checks = 3;
+}
+
+message PreflightPlatformView {
+  string id = 1;
+  string name = 2;
+  repeated PreflightCheckView checks = 3;
+  PreflightNodeView node = 4;
+}
+
+message PreflightAgentView {
+  string id = 1;
+  string name = 2;
+  repeated PreflightCheckView checks = 3;
+  PreflightPlatformView platform = 4;
+}
+
+message PreflightInfrastructureView {
+  bool passed = 1;
+  PreflightAgentView agent = 2;
+}
+
+message PlanPreflightView {
+  string plan_code = 1;
+  string plan_name = 2;
+  bool marketplace_ready = 3;
+  string summary_note = 4;
+  repeated PreflightCheckView plan_checks = 5;
+  repeated PreflightInfrastructureView infrastructure = 6;
+  string plan_id = 7 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  BillingType billing_type = 8;
+  repeated string summary_issues = 9;
+  repeated string region_labels = 10;
+}
+
+message ListPreflightChecksRequest {
+  optional string plan_code = 1;
+  optional string plan_id = 2 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  optional bool issues_only = 3;
+  optional int32 page = 4 [(buf.validate.field).int32.gte = 0];
+  optional int32 page_size = 5 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListPreflightChecksResponse {
+  repeated PlanPreflightView plans = 1;
+  int32 total_count = 2;
+  // Resolved from preflight.PLAN_MARKETPLACE_READY interval (seconds); for UI scheduling hints.
+  int32 marketplace_ready_check_interval_seconds = 3;
+  // Explicit presence: false when PLAN_MARKETPLACE_READY is disabled in config (interval may be omitted as 0).
+  bool marketplace_ready_check_enabled = 4;
+}
+
+// --- Plan live validation (provider dashboard) ---
+
+message LiveValidationCheckView {
+  string code = 1;
+  bool passed = 2;
+  string note = 3;
+}
+
+message PlanLiveValidationNodeView {
+  string node_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_name = 2;
+  string region_id = 3;
+  string region_name = 4;
+}
+
+message PlanLiveValidationView {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string plan_code = 2;
+  string node_id = 3 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  bool passed = 4;
+  string status = 5;
+  string phase = 6;
+  bool include_benchmarking = 7;
+  string summary_note = 8;
+  repeated LiveValidationCheckView checks = 9;
+  bool marketplace_live_validated = 10;
+  string node_name = 11;
+  string region_name = 12;
+  google.protobuf.Timestamp checked_at = 13;
+  optional google.protobuf.Timestamp started_at = 14;
+}
+
+message StartPlanLiveValidationRequest {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_id = 2 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  optional bool include_benchmarking = 3;
+}
+
+message StartPlanLiveValidationResponse {
+  string run_id = 1;
+  string status = 2;
+}
+
+message GetPlanLiveValidationRequest {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_id = 2 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+}
+
+message GetPlanLiveValidationResponse {
+  PlanLiveValidationView validation = 1;
+}
+
+message DeletePlanLiveValidationRequest {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_id = 2 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+}
+
+message ListEligibleNodesForPlanRequest {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+}
+
+message ListEligibleNodesForPlanResponse {
+  repeated PlanLiveValidationNodeView nodes = 1;
+}
+
+message ListPlanLiveValidationsRequest {
+  optional string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  optional string search = 2;
+  optional int32 page = 3 [(buf.validate.field).int32.gte = 0];
+  optional int32 page_size = 4 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListPlanLiveValidationsResponse {
+  repeated PlanLiveValidationView validations = 1;
+  int32 total_count = 2;
+}
+
+message PlanLiveValidationBenchmarkView {
+  string id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  google.protobuf.Timestamp create_time = 2;
+  bool passed = 3;
+  google.protobuf.Struct cpu = 4;
+  google.protobuf.Struct memory = 5;
+  google.protobuf.Struct storage = 6;
+  google.protobuf.Struct network = 7;
+  google.protobuf.Struct misc = 8;
+  string plan_id = 9 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_id = 10 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string plan_code = 11;
+  string node_name = 12;
+}
+
+message ListPlanLiveValidationBenchmarksRequest {
+  string plan_id = 1 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  string node_id = 2 [(buf.validate.field).string.pattern =
+    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+    "F]{12}$"];
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+
+message ListPlanLiveValidationBenchmarksResponse {
+  repeated PlanLiveValidationBenchmarkView benchmarks = 1;
+}
+
+// Provider network / SMTP outbound policy (provider organizations only).
+
+enum SmtpOutboundVmAction {
+  SMTP_OUTBOUND_VM_ACTION_UNSPECIFIED = 0;
+  SMTP_OUTBOUND_VM_ACTION_INHERIT = 1;
+  SMTP_OUTBOUND_VM_ACTION_ALLOW = 2;
+  SMTP_OUTBOUND_VM_ACTION_BLOCK = 3;
+}
+
+message SmtpOutboundProviderPolicy {
+  bool block_by_default = 1;
+}
+
+message GetSmtpOutboundProviderPolicyResponse {
+  SmtpOutboundProviderPolicy policy = 1;
+}
+
+message UpdateSmtpOutboundProviderPolicyRequest {
+  // Must accept false (allow-by-default). Proto3 required on bool rejects the
+  // zero value because there is no field presence without `optional`.
+  bool block_by_default = 1;
+}
+
+message VirtualMachineSmtpOutboundPolicyView {
+  string virtual_machine_id = 1;
+  string hostname = 2;
+  SmtpOutboundVmAction action = 3;
+  bool effective_blocked = 4;
+  // Client organization that owns the VM (grouping key for provider UI).
+  string client_organization_id = 5;
+  // First owner user of that client organization (when resolved).
+  string client_owner_user_id = 6;
+  // Contact email of that owner (when resolved).
+  string client_contact_email = 7;
+  // Primary active IPv4 / IPv6 from IPAM allocations (empty when none).
+  string ipv4 = 8;
+  string ipv6 = 9;
+}
+
+message ListVirtualMachineSmtpOutboundPoliciesRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  // Case-insensitive substring match on hostname, customer contact email, or exact virtual machine UUID.
+  string search = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListVirtualMachineSmtpOutboundPoliciesResponse {
+  repeated VirtualMachineSmtpOutboundPolicyView policies = 1;
+  int32 total_count = 2;
+}
+
+message UpdateVirtualMachineSmtpOutboundPolicyRequest {
+  string virtual_machine_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+  ];
+  SmtpOutboundVmAction action = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+}
+
+message ProviderTicketNotificationPolicy {
+  string id = 1;
+  bool enabled = 2;
+  string destination_email = 3 [(buf.validate.field).string.max_len = 254];
+  repeated string extra_emails = 4 [(buf.validate.field).repeated.max_items = 3];
+  bool notify_on_created = 5;
+  bool notify_on_client_replied = 6;
+  bool notify_on_escalated = 7;
+  bool notify_on_closed = 8;
+  bool include_message_body = 9;
+  bool include_client_contact = 10;
+  TicketPriority min_priority = 11;
+  // Resolved mailbox used when destination_email is empty (support_email fallback).
+  string effective_destination_email = 12;
+  // True when NodeRings can accept helpdesk replies (inbound secret configured).
+  bool inbound_replies_enabled = 13;
+}
+
+message GetProviderTicketNotificationPolicyResponse {
+  ProviderTicketNotificationPolicy policy = 1;
+}
+
+message UpdateProviderTicketNotificationPolicyRequest {
+  ProviderTicketNotificationPolicy policy = 1 [(buf.validate.field).required = true];
+}

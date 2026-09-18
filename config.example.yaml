@@ -1,0 +1,72 @@
+# Example configuration for mcp-noderings.
+# Secrets: prefer TOKEN / TOKEN_FILE and NRMCP_HTTP_SERVERAUTHTOKEN env vars over committing values.
+
+transport: stdio # stdio | streamable-http | sse
+
+http:
+  address: localhost:8000
+  endpointPath: /mcp
+  # required for every HTTP transport (≥32 characters each).
+  # File is one secret per line (current + previous for rotation, or one per client).
+  # Must not equal TOKEN / TOKEN_FILE.
+  # serverAuthTokenFile: /var/run/secrets/mcp-caller-token
+  allowedHosts: []
+  allowedOrigins: []
+
+backend:
+  grpcAddress: "127.0.0.1:10000"
+  # httpURL: "https://gateway.example"  # used only when grpcAddress is empty
+  # token / tokenFile also accepted via TOKEN / TOKEN_FILE
+  tokenFile: ""
+  # Required for non-loopback HTTP. Pin the SA to one tenant UUID.
+  organizationID: ""
+  tlsCAFile: ""
+  tlsServerName: ""
+  # Allowed for stdio / loopback HTTP only (e.g. local port-forward).
+  tlsInsecure: false
+  timeout: 30s
+
+log:
+  level: info
+  noColor: false
+
+timeouts:
+  read: 30s
+  write: 0s # 0 = no write deadline (Streamable HTTP GET / SSE)
+  idle: 120s
+  shutdown: 15s
+
+limits:
+  maxBodyBytes: 1048576
+  maxHeaderBytes: 1048576
+  maxConcurrentTools: 32
+  httpRequestsPerSecond: 32 # 0 = unlimited
+  httpBurst: 32
+
+session:
+  idleTimeout: 30m
+
+tools:
+  enabled:
+    - identity
+    - vms
+    - dns
+    - tickets
+    - catalog
+    # provider is off unless the SA is meant to list nodes/platforms/regions
+    # - provider
+  # empty enabled list registers no tools
+  disableWrite: true # false to register create_virtual_machine and other writes
+
+observability:
+  # healthzAddress: ":8081"  # GET /healthz (liveness), GET /readyz (readiness)
+  # metricsAddress: ":8082"  # GET /metrics
+  otel:
+    enabled: false
+    # endpoint: "http://otel-collector:4318"  # OTLP HTTP; no userinfo
+    # serviceName: noderings-mcp
+
+health:
+  # When true, /readyz calls MetadataService.HealthCheck (SERVING required).
+  # Default false so k8s liveness on /healthz does not depend on the backend.
+  backendCheck: false

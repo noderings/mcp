@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package proto.v1;
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+message Metadata {
+  string name = 1;
+  string version = 2;
+  string version_details = 3;
+  string build_date = 4;
+  string build_commit = 5;
+  string build_branch = 6;
+  string build_tag = 7;
+}
+
+enum ServingStatus {
+  UNKNOWN = 0;
+  SERVING = 1;
+  NOT_SERVING = 2;
+}
+
+message HealthCheckResponse {
+  ServingStatus status = 1;
+}
+
+// ComponentVersion describes a pinned installable platform component.
+message ComponentVersion {
+  // Component name: k3s | k3d | calico | liqo | liqoctl | helm
+  string name = 1;
+  // Exact version / tag to install (e.g. "v1.31.5+k3s1", "v3.30.2").
+  string version = 2;
+  // Optional minimum acceptable local version for skip-install checks.
+  string min_version = 3;
+  // Optional download URL override; CLI derives GitHub URLs when empty.
+  string download_url = 4;
+  // Optional SHA-256 hex digest of the download artifact.
+  string checksum_sha256 = 5;
+}
+
+// PlatformVersions is the install matrix for provider CLI tooling and cluster components.
+message PlatformVersions {
+  repeated ComponentVersion components = 1;
+  // Schema version for forward-compatible clients (currently "1").
+  string schema_version = 2;
+}

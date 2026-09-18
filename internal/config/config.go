@@ -1,0 +1,409 @@
+package config
+
+import (
+	"fmt"
+	"net"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/go-playground/validator/v10"
+	"github.com/go-viper/mapstructure/v2"
+	"github.com/google/uuid"
+	"github.com/knadh/koanf/parsers/yaml"
+	"github.com/knadh/koanf/providers/env"
+	"github.com/knadh/koanf/providers/file"
+	"github.com/knadh/koanf/providers/structs"
+	"github.com/knadh/koanf/v2"
+	"github.com/noderings/mcp/internal/auth"
+)
+
+const EnvPrefix = "NRMCP_"
+
+// Config is the MCP server configuration.
+type Config struct {
+	Transport string `config:"transport" validate:"required,oneof=stdio streamable-http sse"`
+
+	HTTP          HTTPConfig          `config:"http"`
+	Backend       BackendConfig       `config:"backend"`
+	Log           LogConfig           `config:"log"`
+	Timeouts      TimeoutsConfig      `config:"timeouts"`
+	Limits        LimitsConfig        `config:"limits"`
+	Session       SessionConfig       `config:"session"`
+	Tools         ToolsConfig         `config:"tools"`
+	Observability ObservabilityConfig `config:"observability"`
+	Health        HealthConfig        `config:"health"`
+}
+
+type HTTPConfig struct {
+	Address             string   `config:"address"`
+	EndpointPath        string   `config:"endpointPath"`
+	BasePath            string   `config:"basePath"`
+	TLSCertFile         string   `config:"tlsCertFile"`
+	TLSKeyFile          string   `config:"tlsKeyFile"`
+	AllowedHosts        []string `config:"allowedHosts"`
+	AllowedOrigins      []string `config:"allowedOrigins"`
+	ServerAuthToken     string   `config:"serverAuthToken" sensitive:"true"`
+	ServerAuthTokenFile string   `config:"serverAuthTokenFile"`
+}
+
+type BackendConfig struct {
+	GRPCAddress    string        `config:"grpcAddress"`
+	Token          string        `config:"token" sensitive:"true"`
+	TokenFile      string        `config:"tokenFile"`
+	OrganizationID string        `config:"organizationID"`
+	TLSCAFile      string        `config:"tlsCAFile"`
+	TLSServerName  string        `config:"tlsServerName"`
+	TLSInsecure    bool          `config:"tlsInsecure"`
+	Timeout        time.Duration `config:"timeout"`
+	HTTPURL        string        `config:"httpURL"` // gateway base URL; used only when grpcAddress is empty
+}
+
+type LogConfig struct {
+	Level   string `config:"level" validate:"oneof=trace debug info warn error"`
+	NoColor bool   `config:"noColor"`
+}
+
+type TimeoutsConfig struct {
+	Read     time.Duration `config:"read"`
+	Write    time.Duration `config:"write"`
+	Idle     time.Duration `config:"idle"`
+	Shutdown time.Duration `config:"shutdown"`
+}
+
+type LimitsConfig struct {
+	MaxBodyBytes          int64   `config:"maxBodyBytes"`
+	MaxHeaderBytes        int     `config:"maxHeaderBytes"`
+	MaxConcurrentTools    int     `config:"maxConcurrentTools"`
+	HTTPRequestsPerSecond float64 `config:"httpRequestsPerSecond"`
+	HTTPBurst             int     `config:"httpBurst"`
+}
+
+type SessionConfig struct {
+	IdleTimeout time.Duration `config:"idleTimeout"`
+}
+
+type ToolsConfig struct {
+	Enabled      []string `config:"enabled"`
+	DisableWrite bool     `config:"disableWrite"`
+}
+
+type ObservabilityConfig struct {
+	MetricsAddress string     `config:"metricsAddress"`
+	HealthzAddress string     `config:"healthzAddress"`
+	OTel           OTelConfig `config:"otel"`
+}
+
+// OTelConfig is opt-in OTLP HTTP tracing (Q8). Default off; Prometheus stays the metrics path.
+type OTelConfig struct {
+	Enabled     bool   `config:"enabled"`
+	Endpoint    string `config:"endpoint"`
+	ServiceName string `config:"serviceName"`
+}
+
+type HealthConfig struct {
+	// BackendCheck, when true, makes GET /readyz require MetadataService.HealthCheck = SERVING.
+	BackendCheck bool `config:"backendCheck"`
+}
+
+// Default returns safe defaults (stdio local).
+func Default() Config {
+	return Config{
+		Transport: "stdio",
+		HTTP: HTTPConfig{
+			Address:      "localhost:8000",
+			EndpointPath: "/mcp",
+		},
+		Backend: BackendConfig{
+			Timeout: 30 * time.Second,
+		},
+		Log: LogConfig{
+			Level: "info",
+		},
+		Timeouts: TimeoutsConfig{
+			Read:     30 * time.Second,
+			Write:    0, // no write deadline; Streamable HTTP GET / SSE must not be cut off
+			Idle:     120 * time.Second,
+			Shutdown: 15 * time.Second,
+		},
+		Limits: LimitsConfig{
+			MaxBodyBytes:          1 << 20, // 1 MiB
+			MaxHeaderBytes:        1 << 20,
+			MaxConcurrentTools:    32,
+			HTTPRequestsPerSecond: 32,
+			HTTPBurst:             32,
+		},
+		Session: SessionConfig{
+			IdleTimeout: 30 * time.Minute,
+		},
+		Tools: ToolsConfig{
+			Enabled: []string{
+				"identity", "vms", "dns", "tickets", "catalog",
+			},
+			DisableWrite: true,
+		},
+		Observability: ObservabilityConfig{},
+		Health:        HealthConfig{BackendCheck: false},
+	}
+}
+
+// Load merges defaults → YAML file → NRMCP_ env, then validates.
+func Load(path string) (*Config, error) {
+	k := koanf.New(".")
+
+	def := Default()
+	if err := k.Load(structs.Provider(def, "config"), nil); err != nil {
+		return nil, fmt.Errorf("load defaults: %w", err)
+	}
+
+	if path != "" {
+		if _, err := os.Stat(path); err == nil {
+			if err := k.Load(file.Provider(path), yaml.Parser()); err != nil {
+				return nil, fmt.Errorf("load config file %s: %w", path, err)
+			}
+		} else if !os.IsNotExist(err) {
+			return nil, fmt.Errorf("stat config file: %w", err)
+		}
+	}
+
+	canonical := make(map[string]string, len(k.Keys()))
+	for _, key := range k.Keys() {
+		canonical[strings.ToLower(key)] = key
+	}
+
+	err := k.Load(env.Provider(EnvPrefix, ".", func(s string) string {
+		s = strings.TrimPrefix(s, EnvPrefix)
+		s = strings.ToLower(s)
+		s = strings.ReplaceAll(s, "_", ".")
+		if key, ok := canonical[s]; ok {
+			return key
+		}
+		return s
+	}), nil)
+	if err != nil {
+		return nil, fmt.Errorf("load env: %w", err)
+	}
+
+	var cfg Config
+	if err := k.UnmarshalWithConf("", &cfg, koanf.UnmarshalConf{
+		Tag: "config",
+		DecoderConfig: &mapstructure.DecoderConfig{
+			TagName:          "config",
+			WeaklyTypedInput: true,
+			Result:           &cfg,
+			MatchName: func(mapKey, fieldName string) bool {
+				return strings.EqualFold(mapKey, fieldName)
+			},
+		},
+	}); err != nil {
+		return nil, fmt.Errorf("unmarshal config: %w", err)
+	}
+
+	// Convenience aliases common in Grafana-style deploys.
+	if v := os.Getenv("TOKEN"); v != "" && cfg.Backend.Token == "" {
+		cfg.Backend.Token = v
+	}
+	if v := os.Getenv("TOKEN_FILE"); v != "" && cfg.Backend.TokenFile == "" {
+		cfg.Backend.TokenFile = v
+	}
+
+	if err := cfg.Validate(); err != nil {
+		return nil, err
+	}
+	return &cfg, nil
+}
+
+// Validate checks cross-field rules.
+func (c *Config) Validate() error {
+	v := validator.New()
+	if err := v.Struct(c); err != nil {
+		return fmt.Errorf("config validation: %w", err)
+	}
+
+	if c.Backend.Token == "" && c.Backend.TokenFile == "" {
+		return fmt.Errorf("backend.token or backend.tokenFile (or TOKEN / TOKEN_FILE) is required")
+	}
+	if _, err := auth.NewTokenSource(c.Backend.Token, c.Backend.TokenFile).Get(); err != nil {
+		return fmt.Errorf("backend token: %w", err)
+	}
+	if err := rejectWorldAccessibleSecretFile(c.Backend.TokenFile); err != nil {
+		return err
+	}
+	if c.Backend.GRPCAddress == "" && strings.TrimSpace(c.Backend.HTTPURL) == "" {
+		return fmt.Errorf("backend.grpcAddress or backend.httpURL is required")
+	}
+	if c.Backend.HTTPURL != "" {
+		if err := validateBackendHTTPURL(c.Backend.HTTPURL); err != nil {
+			return err
+		}
+	}
+
+	if org := strings.TrimSpace(c.Backend.OrganizationID); org != "" {
+		if _, err := uuid.Parse(org); err != nil {
+			return fmt.Errorf("backend.organizationID must be a UUID")
+		}
+	}
+	if c.IsHTTPTransport() {
+		if c.HTTP.EndpointPath == "" {
+			return fmt.Errorf("http.endpointPath is required for HTTP transports")
+		}
+		if err := c.validateCallerSecrets(); err != nil {
+			return err
+		}
+		if !c.HTTP.IsLoopback() && strings.TrimSpace(c.Backend.OrganizationID) == "" {
+			return fmt.Errorf("backend.organizationID is required when binding non-loopback HTTP")
+		}
+		if c.Backend.TLSInsecure && !c.HTTP.IsLoopback() {
+			return fmt.Errorf("backend.tlsInsecure is not allowed when binding non-loopback HTTP")
+		}
+	}
+	if err := rejectWildcard("http.allowedHosts", c.HTTP.AllowedHosts); err != nil {
+		return err
+	}
+	if err := rejectWildcard("http.allowedOrigins", c.HTTP.AllowedOrigins); err != nil {
+		return err
+	}
+	if err := c.Observability.OTel.validate(); err != nil {
+		return err
+	}
+	if c.Limits.HTTPRequestsPerSecond < 0 {
+		return fmt.Errorf("limits.httpRequestsPerSecond must be >= 0")
+	}
+	if c.Limits.HTTPBurst < 0 {
+		return fmt.Errorf("limits.httpBurst must be >= 0")
+	}
+	return nil
+}
+
+func (c *Config) validateCallerSecrets() error {
+	if c.HTTP.ServerAuthToken == "" && c.HTTP.ServerAuthTokenFile == "" {
+		return fmt.Errorf("http.serverAuthToken or http.serverAuthTokenFile is required for HTTP transports")
+	}
+	ts := auth.NewTokenSource(c.HTTP.ServerAuthToken, c.HTTP.ServerAuthTokenFile)
+	toks, err := ts.List()
+	if err != nil {
+		return fmt.Errorf("http.serverAuthTokenFile: %w", err)
+	}
+	if len(toks) == 0 {
+		return fmt.Errorf("http.serverAuthToken or http.serverAuthTokenFile must contain at least one secret")
+	}
+	for _, tok := range toks {
+		if !auth.CallerTokenLongEnough(tok) {
+			return fmt.Errorf("each HTTP caller secret must be at least %d characters", auth.MinCallerTokenLen)
+		}
+	}
+	sa, err := auth.NewTokenSource(c.Backend.Token, c.Backend.TokenFile).Get()
+	if err != nil {
+		return fmt.Errorf("backend token: %w", err)
+	}
+	if sa != "" && auth.MatchSecret(sa, toks, 0) {
+		return fmt.Errorf("http caller secret must not equal the backend service-account token")
+	}
+	if err := rejectWorldAccessibleSecretFile(c.HTTP.ServerAuthTokenFile); err != nil {
+		return err
+	}
+	return nil
+}
+
+func rejectWorldAccessibleSecretFile(path string) error {
+	path = strings.TrimSpace(path)
+	if path == "" {
+		return nil
+	}
+	fi, err := os.Stat(path)
+	if err != nil {
+		return nil // missing file is handled by TokenSource
+	}
+	if fi.Mode().Perm()&0o007 != 0 {
+		return fmt.Errorf("token file %s must not be world-accessible (mode %04o)", filepath.Base(path), fi.Mode().Perm())
+	}
+	return nil
+}
+
+func (o OTelConfig) validate() error {
+	if !o.Enabled {
+		return nil
+	}
+	return validateOTelEndpoint(o.Endpoint)
+}
+
+func validateOTelEndpoint(raw string) error {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return fmt.Errorf("observability.otel.endpoint is required when otel.enabled is true")
+	}
+	if strings.Contains(raw, "://") {
+		u, err := url.Parse(raw)
+		if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") {
+			return fmt.Errorf("observability.otel.endpoint must be an http(s) URL or host:port")
+		}
+		if u.User != nil {
+			return fmt.Errorf("observability.otel.endpoint must not contain userinfo")
+		}
+		return nil
+	}
+	host, port, err := net.SplitHostPort(raw)
+	if err != nil || host == "" || port == "" {
+		return fmt.Errorf("observability.otel.endpoint must be an http(s) URL or host:port")
+	}
+	return nil
+}
+
+func validateBackendHTTPURL(raw string) error {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") {
+		return fmt.Errorf("backend.httpURL must be an http(s) URL")
+	}
+	if u.User != nil {
+		return fmt.Errorf("backend.httpURL must not contain userinfo")
+	}
+	return nil
+}
+
+func rejectWildcard(name string, values []string) error {
+	for _, v := range values {
+		if strings.TrimSpace(v) == "*" {
+			return fmt.Errorf("%s must not contain * (DNS rebinding / CORS)", name)
+		}
+	}
+	return nil
+}
+
+func (c *Config) IsHTTPTransport() bool {
+	return c.Transport == "streamable-http" || c.Transport == "sse"
+}
+
+func (h HTTPConfig) IsLoopback() bool {
+	host, _, err := net.SplitHostPort(h.Address)
+	if err != nil {
+		// bare host or :port
+		host = h.Address
+		if strings.HasPrefix(host, ":") {
+			return false
+		}
+	}
+	// Empty host after SplitHostPort (e.g. ":8000") means all interfaces.
+	if host == "" {
+		return false
+	}
+	if host == "localhost" || host == "127.0.0.1" || host == "::1" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+// CategoryEnabled reports whether a tool category is enabled.
+func (c *Config) CategoryEnabled(cat string) bool {
+	if len(c.Tools.Enabled) == 0 {
+		return false
+	}
+	for _, e := range c.Tools.Enabled {
+		if e == cat || e == "all" {
+			return true
+		}
+	}
+	return false
+}

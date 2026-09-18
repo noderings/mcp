@@ -1,0 +1,359 @@
+package backend
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"testing"
+	"time"
+
+	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+func TestDialRequiresAddressOrHTTPURL(t *testing.T) {
+	_, err := Dial(context.Background(), DialOptions{TokenSource: staticToken("sa")})
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "httpURL")
+}
+
+func TestDialPrefersGRPCWhenAddressSet(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		t.Fatal("HTTP gateway must not be used when grpc address is set")
+	}))
+	t.Cleanup(ts.Close)
+
+	c, err := Dial(context.Background(), DialOptions{
+		Address:     "127.0.0.1:1",
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	_, ok := c.(*grpcClient)
+	require.True(t, ok)
+}
+
+func TestDialHTTPIdentityAndList(t *testing.T) {
+	var gotAuth, gotOrg, gotCookie string
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		gotOrg = r.Header.Get("x-organization-id")
+		gotCookie = r.Header.Get("Cookie")
+		require.Equal(t, http.MethodGet, r.Method)
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/v1/organization":
+			_, _ = io.WriteString(w, `{"organization":{"id":"org-1","name":"acme"}}`)
+		case "/v1/organizations":
+			_, _ = io.WriteString(w, `{"organizations":[{"id":"org-1","name":"acme"}]}`)
+		default:
+			t.Fatalf("unexpected path %s", r.URL.Path)
+		}
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:        ts.URL,
+		TokenSource:    staticToken("sa-jwt"),
+		OrganizationID: "org-1",
+		Timeout:        time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	ident, err := c.GetIdentity(context.Background())
+	require.NoError(t, err)
+	require.True(t, ident.IsService)
+	require.Equal(t, "org-1", ident.OrgID)
+	require.Equal(t, "acme", ident.Name)
+	require.Equal(t, "Bearer sa-jwt", gotAuth)
+	require.Equal(t, "org-1", gotOrg)
+	require.Empty(t, gotCookie)
+
+	orgs, err := c.ListOrganizations(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, []OrganizationSummary{{ID: "org-1", Name: "acme"}}, orgs)
+}
+
+func TestHTTPGetIdentityUnpinnedDoesNotPickFirstOfMany(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/organizations", r.URL.Path)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"organizations":[{"id":"org-a","name":"alpha"},{"id":"org-b","name":"beta"}]}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	ident, err := c.GetIdentity(context.Background())
+	require.NoError(t, err)
+	require.True(t, ident.IsService)
+	require.Empty(t, ident.OrgID)
+	require.Empty(t, ident.Name)
+}
+
+func TestHTTPClientMapsForbidden(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+		_, _ = io.WriteString(w, `{"message":"no"}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	_, err = c.ListOrganizations(context.Background())
+	require.Error(t, err)
+	st, ok := status.FromError(err)
+	require.True(t, ok)
+	require.Equal(t, codes.PermissionDenied, st.Code())
+	te := toolerr.Map(err)
+	require.Equal(t, toolerr.CodeForbidden, te.Code)
+}
+
+func TestHTTPClientDoesNotUseCallerAuthorization(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "Bearer sa-jwt", r.Header.Get("Authorization"))
+		w.WriteHeader(http.StatusOK)
+		_, _ = io.WriteString(w, `{"organizations":[]}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	ctx := context.WithValue(context.Background(), struct{ k string }{"authorization"}, "Bearer user-stolen")
+	_, err = c.ListOrganizations(ctx)
+	require.NoError(t, err)
+}
+
+func TestParseGatewayURLRejectsUserinfo(t *testing.T) {
+	_, err := parseGatewayURL("https://sa:secret@gateway.example")
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "userinfo")
+}
+
+func TestMapHTTPStatus(t *testing.T) {
+	require.NoError(t, mapHTTPStatus(200))
+	st, _ := status.FromError(mapHTTPStatus(401))
+	require.Equal(t, codes.Unauthenticated, st.Code())
+	st, _ = status.FromError(mapHTTPStatus(404))
+	require.Equal(t, codes.NotFound, st.Code())
+}
+
+func TestHTTPClientHealthCheckServing(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/healthz", r.URL.Path)
+		_ = json.NewEncoder(w).Encode(map[string]any{"status": "SERVING"})
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	require.NoError(t, c.HealthCheck(context.Background()))
+}
+
+func TestHTTPGetOrganizationUnpinnedOmitsToolOrgHeader(t *testing.T) {
+	const toolOrg = "11111111-1111-1111-1111-111111111111"
+	var gotOrg string
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/organization", r.URL.Path)
+		gotOrg = r.Header.Get("x-organization-id")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"organization":{"id":"`+toolOrg+`","name":"other"}}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	_, err = c.GetOrganization(context.Background(), toolOrg)
+	require.NoError(t, err)
+	require.Empty(t, gotOrg)
+	require.NotEqual(t, toolOrg, gotOrg)
+}
+
+func TestHTTPGetOrganizationPinnedUsesPinNotToolID(t *testing.T) {
+	const pin = "11111111-1111-4111-8111-111111111111"
+	const other = "11111111-1111-1111-1111-111111111111"
+	var gotOrg string
+	var hit bool
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hit = true
+		gotOrg = r.Header.Get("x-organization-id")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"organization":{"id":"`+pin+`","name":"pinned"}}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:        ts.URL,
+		TokenSource:    staticToken("sa-jwt"),
+		OrganizationID: pin,
+		Timeout:        time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	_, err = c.GetOrganization(context.Background(), other)
+	require.Error(t, err)
+	require.False(t, hit)
+	require.Empty(t, gotOrg)
+
+	got, err := c.GetOrganization(context.Background(), pin)
+	require.NoError(t, err)
+	require.Equal(t, pin, got.ID)
+	require.Equal(t, pin, gotOrg)
+}
+
+func TestHTTPListOrganizationsPaginates(t *testing.T) {
+	var pages []string
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/organizations", r.URL.Path)
+		require.Equal(t, "100", r.URL.Query().Get("pageSize"))
+		page := r.URL.Query().Get("page")
+		pages = append(pages, page)
+		w.Header().Set("Content-Type", "application/json")
+		if page == "" || page == "0" {
+			orgs := make([]map[string]string, 100)
+			for i := range orgs {
+				orgs[i] = map[string]string{"id": fmt.Sprintf("org-%03d", i), "name": "n"}
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"organizations": orgs,
+				"totalCount":    101,
+			})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"organizations": []map[string]string{{"id": "org-100", "name": "n"}},
+			"totalCount":    101,
+		})
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	orgs, err := c.ListOrganizations(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, []string{"0", "1"}, pages)
+	require.Len(t, orgs, 101)
+	require.Equal(t, "org-000", orgs[0].ID)
+	require.Equal(t, "org-100", orgs[100].ID)
+}
+
+func TestHTTPListVirtualMachinesPaginates(t *testing.T) {
+	var pages []string
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/virtual-machines", r.URL.Path)
+		require.Equal(t, "100", r.URL.Query().Get("pageSize"))
+		page := r.URL.Query().Get("page")
+		pages = append(pages, page)
+		w.Header().Set("Content-Type", "application/json")
+		if page == "" || page == "0" {
+			vms := make([]map[string]string, 100)
+			for i := range vms {
+				vms[i] = map[string]string{"id": fmt.Sprintf("vm-%03d", i), "hostname": "h"}
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"virtualMachines": vms,
+				"totalCount":      101,
+			})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"virtualMachines": []map[string]string{{"id": "vm-100", "hostname": "h"}},
+			"totalCount":      101,
+		})
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	vms, err := c.ListVirtualMachines(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, []string{"0", "1"}, pages)
+	require.Len(t, vms, 101)
+	require.Equal(t, "vm-000", vms[0].ID)
+	require.Equal(t, "vm-100", vms[100].ID)
+}
+
+func TestCollectPaged(t *testing.T) {
+	t.Run("stops on short page", func(t *testing.T) {
+		got, err := collectPaged(2, func(page int32) ([]int, int32, error) {
+			switch page {
+			case 0:
+				return []int{1, 2}, 3, nil
+			case 1:
+				return []int{3}, 3, nil
+			default:
+				t.Fatalf("unexpected page %d", page)
+				return nil, 0, nil
+			}
+		})
+		require.NoError(t, err)
+		require.Equal(t, []int{1, 2, 3}, got)
+	})
+
+	t.Run("stops when total reached", func(t *testing.T) {
+		got, err := collectPaged(2, func(page int32) ([]int, int32, error) {
+			return []int{int(page*2 + 1), int(page*2 + 2)}, 2, nil
+		})
+		require.NoError(t, err)
+		require.Equal(t, []int{1, 2}, got)
+	})
+
+	t.Run("errors at page cap", func(t *testing.T) {
+		_, err := collectPaged(1, func(page int32) ([]int, int32, error) {
+			return []int{int(page)}, 0, nil
+		})
+		require.Error(t, err)
+		require.Contains(t, err.Error(), strconv.Itoa(int(maxListPages)))
+	})
+}

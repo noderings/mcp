@@ -1,0 +1,26 @@
+---
+description: Tests and completion verification for the MCP server
+globs: "**/*.{go,yml,yaml}"
+alwaysApply: false
+---
+
+# Testing and verification
+
+Every change ships tests. Do not weaken or delete tests to make a change pass. Cover: unit, input validation, unknown JSON keys, authn/authz, transports, structured output, error paths, concurrency cancel vs cap, HTTP sessions/TTL, pagination, integration against a test backend, security regressions.
+
+After implementation, actually run what you claim:
+
+1. `gofmt` / `goimports`
+2. compile
+3. `go test` on touched packages (`make test`)
+4. live IT only with `NRMCP_IT=1` + `TOKEN_FILE` (`make test-it`); skip in PR by default
+5. `-race` where appropriate (`make test-race`)
+6. `go vet` / golangci
+7. `make vuln` (`govulncheck` version pinned in the Makefile — not `@latest`)
+8. inspect Docker image (non-root, no secrets)
+9. `make helm-template` (uses `values-ci.yaml`) and `make helm-kubeconform`
+10. transports; authn fail-closed on every HTTP bind (incl. loopback); unauthorized rejected
+11. logs have no credentials; stdio stdout is MCP-only; HTTP logs JSON
+12. review `git diff` with a security pass
+
+Do not claim a test passed unless you ran it. Do not claim a security property exists unless it is implemented and verified.

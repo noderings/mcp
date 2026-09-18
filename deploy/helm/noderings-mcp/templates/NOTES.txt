@@ -1,0 +1,23 @@
+# Placeholder: create Kubernetes Secrets out-of-band (or via Vault agent inject).
+# Do not commit real token values.
+#
+# Example:
+#   kubectl create secret generic noderings-mcp-sa-token --from-file=token=./sa.jwt
+#   kubectl create secret generic noderings-mcp-caller-token --from-literal=token=...
+#
+# Then set in values.yaml:
+#   secrets.backendTokenSecretName: noderings-mcp-sa-token
+#   secrets.callerTokenSecretName: noderings-mcp-caller-token
+#
+# Helm fails unless organizationID, backendTokenSecretName,
+# callerTokenSecretName, networkPolicy.ingressFrom, egressBackend selectors,
+# and metricsScrapeFrom are set. tlsInsecure is refused in-cluster.
+# Service DNS and Ingress hosts are injected into config.http.allowedHosts.
+# Ingress (optional): also requires TLS and networkPolicy.enabled.
+# Caller Secret may list one token per line (rotation / per-client).
+# Multi-replica / HPA requires sessionAffinity.enabled (in-process sessions).
+# PDB is rendered when replicaCount >= 2 or autoscaling.maxReplicas >= 2.
+{{- if .Values.ingress.enabled }}
+#
+# Ingress is enabled. Callers must send Authorization: Bearer <caller-token>.
+{{- end }}

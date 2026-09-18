@@ -1,0 +1,244 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "proto/v1/common.proto";
+import "proto/v1/subscription_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service SubscriptionService {
+  rpc ListSubscriptions(ListSubscriptionsRequest) returns (ListSubscriptionsResponse) {
+    option (google.api.http) = {get: "/v1/subscriptions"};
+  }
+  rpc GetSubscriptionStatus(google.protobuf.Empty) returns (GetSubscriptionStatusResponse) {
+    option (google.api.http) = {get: "/v1/subscriptions:status"};
+  }
+  rpc Cancel(google.protobuf.Empty) returns (CancelResponse) {
+    option (google.api.http) = {post: "/v1/subscriptions:cancel"};
+  }
+  rpc RetryPayment(RetryPaymentRequest) returns (RetryPaymentResponse) {
+    option (google.api.http) = {
+      post: "/v1/subscriptions:retry-payment"
+      body: "*"
+    };
+  }
+  // CancelRenewal: fixed-price plans stop renewing at current_period_end (VM stays; no
+  // refund). Usage-based plans terminate immediately (same path as deleting the VM).
+  rpc CancelRenewal(CancelRenewalRequest) returns (CancelResponse) {
+    option (google.api.http) = {
+      post: "/v1/subscriptions:cancel-renewal"
+      body: "*"
+    };
+  }
+  // UndoCancelRenewal clears cancel_at_period_end so the asset subscription renews again.
+  rpc UndoCancelRenewal(UndoCancelRenewalRequest) returns (CancelResponse) {
+    option (google.api.http) = {
+      post: "/v1/subscriptions:undo-cancel-renewal"
+      body: "*"
+    };
+  }
+}
+
+service PlanService {
+  rpc ListPlans(ListPlansRequest) returns (ListPlansResponse) {
+    option (google.api.http) = {get: "/v1/plans"};
+  }
+  rpc Subscribe(SubscribeRequest) returns (SubscribeResponse) {
+    option (google.api.http) = {post: "/v1/plans/{plan_id}:subscribe"};
+  }
+}
+
+service UsageReportService {
+  // Record a single usage event (from Prometheus or other monitoring systems)
+  rpc RecordUsage(RecordUsageRequest) returns (RecordUsageResponse) {
+    option (google.api.http) = {
+      post: "/v1/usage/record"
+      body: "*"
+    };
+  }
+
+  // Batch record multiple usage events (for bulk ingestion)
+  rpc BatchRecordUsage(BatchRecordUsageRequest) returns (BatchRecordUsageResponse) {
+    option (google.api.http) = {
+      post: "/v1/usage/record:batch"
+      body: "*"
+    };
+  }
+
+  // List usage records with filters
+  rpc ListUsageRecords(ListUsageRecordsRequest) returns (ListUsageRecordsResponse) {
+    option (google.api.http) = {get: "/v1/usage/records"};
+  }
+
+  // Get a specific usage record by ID
+  rpc GetUsageRecord(GetUsageRecordRequest) returns (GetUsageRecordResponse) {
+    option (google.api.http) = {get: "/v1/usage/records/{id}"};
+  }
+
+  // Get aggregated usage report for a billing period
+  rpc GetUsageReport(GetUsageReportRequest) returns (GetUsageReportResponse) {
+    option (google.api.http) = {get: "/v1/usage/report"};
+  }
+}
+
+service MetricService {
+  // List all available metrics
+  rpc ListMetrics(ListMetricsRequest) returns (ListMetricsResponse) {
+    option (google.api.http) = {get: "/v1/metrics"};
+  }
+
+  // Get a specific metric by ID or code
+  rpc GetMetric(GetMetricRequest) returns (GetMetricResponse) {
+    option (google.api.http) = {get: "/v1/metrics/{id}"};
+  }
+}
+
+service AddonService {
+  // Create an addon from a template addon
+  rpc CreateAddon(CreateAddonRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/addons"
+      body: "*"
+    };
+  }
+
+  // Update an addon (allows changing price and currency)
+  rpc UpdateAddon(UpdateAddonRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      patch: "/v1/addons/{id}"
+      body: "*"
+    };
+  }
+
+  // List available addons
+  rpc ListAddons(ListAddonsRequest) returns (ListAddonsResponse) {
+    option (google.api.http) = {get: "/v1/addons"};
+  }
+
+  // Get a specific addon with its prices
+  rpc GetAddon(GetAddonRequest) returns (GetAddonResponse) {
+    option (google.api.http) = {get: "/v1/addons/{id}"};
+  }
+
+  // Add an addon to a subscription
+  rpc AddAddonToSubscription(AddAddonToSubscriptionRequest) returns (AddAddonToSubscriptionResponse) {
+    option (google.api.http) = {
+      post: "/v1/subscriptions/{subscription_id}/addons"
+      body: "*"
+    };
+  }
+
+  // List addon subscriptions for a subscription
+  rpc ListAddonSubscriptions(ListAddonSubscriptionsRequest) returns (ListAddonSubscriptionsResponse) {
+    option (google.api.http) = {get: "/v1/subscriptions/{subscription_id}/addons"};
+  }
+
+  // Remove an addon from a subscription.
+  // cancel_immediately=false keeps the add-on (and IP/backup) until the parent
+  // subscription period ends; the renewal task then deprovisions it.
+  rpc RemoveAddon(RemoveAddonRequest) returns (RemoveAddonResponse) {
+    option (google.api.http) = {delete: "/v1/addon-subscriptions/{addon_subscription_id}"};
+  }
+
+  // UndoCancelAddon clears cancel_at_period_end so the add-on renews with the VM.
+  rpc UndoCancelAddon(UndoCancelAddonRequest) returns (RemoveAddonResponse) {
+    option (google.api.http) = {
+      post: "/v1/addon-subscriptions/{addon_subscription_id}:undo-cancel"
+      body: "*"
+    };
+  }
+
+  // Delete an addon (soft delete)
+  rpc DeleteAddon(DeleteAddonRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/addons/{id}"};
+  }
+}
+
+service InvoiceService {
+  // ListInvoices lists invoices for a subscription or organization
+  rpc ListInvoices(ListInvoicesRequest) returns (ListInvoicesResponse) {
+    option (google.api.http) = {get: "/v1/invoices"};
+  }
+
+  // GetInvoice retrieves a single invoice with line items
+  rpc GetInvoice(GetInvoiceRequest) returns (GetInvoiceResponse) {
+    option (google.api.http) = {get: "/v1/invoices/{invoice_id}"};
+  }
+
+  // PayInvoice charges the organization's default card for an open or past-due
+  // invoice and returns the updated invoice. Idempotent when the invoice is
+  // already paid.
+  rpc PayInvoice(PayInvoiceRequest) returns (PayInvoiceResponse) {
+    option (google.api.http) = {
+      post: "/v1/invoices/{invoice_id}:pay"
+      body: "*"
+    };
+  }
+}
+
+service PaymentService {
+  // ListPayments lists payments for an invoice or organization
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsResponse) {
+    option (google.api.http) = {get: "/v1/payments"};
+  }
+
+  // GetPayment retrieves a single payment with refunds
+  rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse) {
+    option (google.api.http) = {get: "/v1/payments/{payment_id}"};
+  }
+}
+
+service RefundService {
+  // ListRefunds lists refunds for a payment, invoice, or organization
+  rpc ListRefunds(ListRefundsRequest) returns (ListRefundsResponse) {
+    option (google.api.http) = {get: "/v1/refunds"};
+  }
+
+  // GetRefund retrieves a single refund with payment and invoice details
+  rpc GetRefund(GetRefundRequest) returns (GetRefundResponse) {
+    option (google.api.http) = {get: "/v1/refunds/{refund_id}"};
+  }
+}
+
+service CreditService {
+  rpc GetCreditBalance(google.protobuf.Empty) returns (GetCreditBalanceResponse) {
+    option (google.api.http) = {get: "/v1/credits/balance"};
+  }
+  rpc PurchaseCredits(PurchaseCreditsRequest) returns (PurchaseCreditsResponse) {
+    option (google.api.http) = {
+      post: "/v1/credits:purchase"
+      body: "*"
+    };
+  }
+  rpc ListCreditLedgerEntries(ListCreditLedgerEntriesRequest) returns (ListCreditLedgerEntriesResponse) {
+    option (google.api.http) = {get: "/v1/credits/ledger"};
+  }
+}
+
+service ExchangeRateService {
+  // Convert an amount from USD to a target currency
+  rpc ConvertCurrency(ConvertCurrencyRequest) returns (ConvertCurrencyResponse) {
+    option (google.api.http) = {
+      post: "/v1/exchange-rate/convert"
+      body: "*"
+    };
+  }
+
+  // Get the current exchange rate for a specific currency (from USD)
+  rpc GetExchangeRate(GetExchangeRateRequest) returns (GetExchangeRateResponse) {
+    option (google.api.http) = {get: "/v1/exchange-rate/rate/{currency_code}"};
+  }
+
+  // List all supported currency codes
+  rpc ListSupportedCurrencies(google.protobuf.Empty) returns (ListSupportedCurrenciesResponse) {
+    option (google.api.http) = {get: "/v1/exchange-rate/currencies"};
+  }
+
+  // Get all exchange rates at once (returns map of currency codes to rates)
+  rpc GetAllExchangeRates(google.protobuf.Empty) returns (GetAllExchangeRatesResponse) {
+    option (google.api.http) = {get: "/v1/exchange-rate/rates"};
+  }
+}

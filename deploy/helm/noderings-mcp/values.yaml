@@ -1,0 +1,208 @@
+replicaCount: 1
+
+# Set production: true to require image.digest (sha256:…).
+production: false
+
+image:
+  repository: ghcr.io/noderings/mcp
+  tag: "0.1.0"
+  digest: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+# MCP HTTP listener
+mcp:
+  port: 8000
+  endpointPath: /mcp
+
+healthz:
+  port: 8081
+
+metrics:
+  port: 8082
+  enabled: true
+
+# ClusterIP exposes MCP only. Probes use the pod IP; scrape metrics from the pod.
+service:
+  type: ClusterIP
+  mcpPort: 8000
+  healthzPort: 8081
+  metricsPort: 8082
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+terminationGracePeriodSeconds: 30
+
+# replicaCount=1: maxUnavailable 0 so rollouts surge instead of going dark.
+strategy:
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+
+# Optional public Ingress. Disabled by default. Enabling it requires
+# secrets.callerTokenSecretName — MCP must not be exposed without caller auth.
+ingress:
+  enabled: false
+  ingressClassName: traefik-public
+  annotations: {}
+    # cert-manager.io/cluster-issuer: letsencrypt-production-cluster-issuer
+    # traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    # traefik.ingress.kubernetes.io/router.tls: "true"
+  hosts: []
+    # - host: mcp.example.com
+    #   paths:
+    #     - path: /mcp
+    #       pathType: Prefix
+  tls: []
+    # - hosts:
+    #     - mcp.example.com
+    #   secretName: noderings-mcp-tls
+
+# SessionBinder and mcp-go keep sessions in-process. replicaCount>1 or
+# autoscaling.maxReplicas>1 fails helm unless this is enabled.
+sessionAffinity:
+  enabled: false
+  timeoutSeconds: 1800 # ClientIP; match session.idleTimeout (30m)
+  ingressAnnotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: mcp-affinity
+
+# Off by default. Enabling with maxReplicas>1 requires sessionAffinity.enabled.
+# Matches api HPA (autoscaling/v1, CPU target).
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+
+# Rendered when replicaCount >= 2 or autoscaling.maxReplicas >= 2.
+podDisruptionBudget:
+  minAvailable: 1
+
+# Same hostname skew as api / frontend.
+topologySpreadConstraints:
+  maxSkew: 1
+  topologyKey: kubernetes.io/hostname
+  whenUnsatisfiable: DoNotSchedule
+
+# Non-secret config rendered into ConfigMap
+config:
+  transport: streamable-http
+  http:
+    address: ":8000"
+    endpointPath: /mcp
+    # Extra hosts (localhost for port-forward). The chart always injects
+    # Service DNS and Ingress hosts into the ConfigMap — do not add "*".
+    allowedHosts:
+      - localhost
+      - 127.0.0.1
+      - localhost:8000
+      - 127.0.0.1:8000
+    allowedOrigins: []
+  backend:
+    grpcAddress: "api.example:10000"
+    # Required UUID. Pin the SA to one tenant. Helm fails if empty.
+    organizationID: ""
+    # Helm fails if true (in-cluster bind is non-loopback).
+    tlsInsecure: false
+    timeout: 30s
+  log:
+    level: info
+    noColor: true
+  tools:
+    enabled:
+      - identity
+      - vms
+      - dns
+      - tickets
+      - catalog
+      # provider is off: enable only if the SA may list nodes/platforms/regions
+    disableWrite: true
+  observability:
+    healthzAddress: ":8081"
+    metricsAddress: ":8082"
+    otel:
+      enabled: false
+
+# Secret refs — create Secrets out-of-band / Vault; do not put values here.
+# Helm fails closed if these names are empty (ClusterIP bind is non-loopback).
+secrets:
+  # existing Secret with key "token" for Noderings SA JWT
+  backendTokenSecretName: ""
+  backendTokenSecretKey: token
+  # existing Secret with key "token" for MCP HTTP caller secrets
+  # (one ≥32-char secret per line; current+previous for rotation or one per client).
+  # Must not equal the backend SA JWT.
+  callerTokenSecretName: ""
+  callerTokenSecretKey: token
+  # optional mount path for TOKEN_FILE
+  backendTokenFileMountPath: /var/run/secrets/noderings/token
+  callerTokenFileMountPath: /var/run/secrets/mcp/caller-token
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  capabilities:
+    drop:
+      - ALL
+
+probes:
+  liveness:
+    enabled: true
+    path: /healthz
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  readiness:
+    enabled: true
+    path: /readyz
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+networkPolicy:
+  enabled: true
+  # Required. Do not leave empty — empty used to mean every pod in the
+  # namespace. List ingress-controller and/or ClusterIP client peers.
+  ingressFrom: []
+  # Required when metrics.enabled. Prometheus scrapes the pod IP; the
+  # Service does not publish :8082.
+  metricsScrapeFrom: []
+  # Egress: DNS + backend gRPC. Helm fails if both selectors are empty
+  # (empty {} is "all destinations" in NetworkPolicy). Set matchLabels.
+  egressBackend:
+    enabled: true
+    namespaceSelector: {}
+    podSelector: {}
+    ports:
+      - protocol: TCP
+        port: 10000
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

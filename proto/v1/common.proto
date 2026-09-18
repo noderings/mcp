@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+// Status of the object
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_ACTIVE = 1;
+  STATUS_INACTIVE = 2;
+  STATUS_BANNED = 3;
+  STATUS_SOFT_DELETED = 4;
+}
+
+enum ServiceStatus {
+  SERVICE_STATUS_UNSPECIFIED = 0;
+  SERVICE_STATUS_ONLINE = 1;
+  SERVICE_STATUS_OFFLINE = 2;
+  SERVICE_STATUS_MAINTENANCE = 3;
+}
+
+// Object details
+message Timestamps {
+  google.protobuf.Timestamp create_time = 1;
+  google.protobuf.Timestamp update_time = 2;
+}
+
+message SuccessResponse {
+  bool success = 1;
+}
+
+// Distribution enum for VM templates
+enum Distro {
+  DISTRO_UNSPECIFIED = 0;
+  // Ubuntu distributions
+  DISTRO_UBUNTU_22_04 = 2;
+  DISTRO_UBUNTU_24_04 = 3;
+  DISTRO_UBUNTU_26_04 = 4;
+  // Fedora distributions
+  DISTRO_FEDORA_43 = 14;
+  DISTRO_FEDORA_44 = 15;
+  // Debian distributions
+  DISTRO_DEBIAN_12 = 21;
+  DISTRO_DEBIAN_13 = 22;
+  // CentOS distributions
+  DISTRO_CENTOS_9 = 32;
+  DISTRO_CENTOS_10 = 33;
+  // Rocky Linux distributions
+  DISTRO_ROCKY_9 = 41;
+  DISTRO_ROCKY_10 = 42;
+  // AlmaLinux distributions
+  DISTRO_ALMALINUX_9 = 51;
+  DISTRO_ALMALINUX_10 = 52;
+}

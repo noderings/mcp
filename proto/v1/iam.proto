@@ -1,0 +1,288 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "proto/v1/common.proto";
+import "proto/v1/provider.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+enum OrganizationType {
+  ORGANIZATION_TYPE_UNSPECIFIED = 0;
+  ORGANIZATION_TYPE_PROVIDER = 1;
+  ORGANIZATION_TYPE_CLIENT = 2;
+}
+
+// Organization object for providers and clients
+message Organization {
+  // Fields
+  string id = 1;
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  OrganizationType type = 4;
+  bool enforce_mfa = 5 [(buf.validate.field).required = false];
+  bool enforce_verified_domain = 6 [(buf.validate.field).required = false];
+  bool enforce_sso = 7 [(buf.validate.field).required = false];
+  int64 asn = 8 [(buf.validate.field).required = false];
+
+  // Relations
+  string owner = 9 [(buf.validate.field).required = false];
+  repeated string domains = 10 [(buf.validate.field).required = false];
+  repeated string groups = 12 [(buf.validate.field).required = false];
+  repeated string organization_roles = 13 [(buf.validate.field).required = false];
+  repeated string subscriptions = 14 [(buf.validate.field).required = false];
+
+  // Metadata
+  google.protobuf.Struct metadata = 15;
+  Status status = 16;
+  Timestamps timestamps = 17;
+
+  // Provider marketplace logo (data URL or https URL); only used for provider organizations
+  string provider_logo_url = 18 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  // DDoS mitigation partner slug (e.g. "none"). Provider organizations only.
+  string ddos_provider = 19 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 64
+  ];
+  // Public storefront / company website (http or https). Provider organizations only.
+  string provider_website_url = 20 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 2048
+  ];
+
+  // Provider marketplace / admin verification (first-class fields; not part of metadata).
+  bool is_verified = 21 [(buf.validate.field).required = false];
+  bool review_requested = 22 [(buf.validate.field).required = false];
+  // True after the provider has completed the self-serve onboarding checklist once.
+  bool onboarded = 23 [(buf.validate.field).required = false];
+  // Derived from registered agents (not stored on the organization). UNSPECIFIED
+  // until an agent is registered with a hypervisor driver; immutable after that.
+  PlatformDriver hypervisor_driver = 24 [(buf.validate.field).required = false];
+}
+
+message User {
+  reserved 3;
+  // Fields
+  string id = 1;
+  string email = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 4,
+    (buf.validate.field).string.max_len = 256
+  ];
+
+  string first_name = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ];
+  string last_name = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 50
+  ];
+  bool is_verified = 6;
+  bool allow_org_invites = 7 [(buf.validate.field).required = false];
+
+  // Relations
+  string organization = 8 [(buf.validate.field).required = true];
+  repeated string user_roles = 9 [(buf.validate.field).required = false];
+  repeated string group_ids = 10 [(buf.validate.field).required = false];
+  repeated string subscription_ids = 11 [(buf.validate.field).required = false];
+
+  // Metadata
+  google.protobuf.Struct metadata = 12;
+  Status status = 13;
+  Timestamps timestamps = 14;
+}
+
+message UserSummary {
+  // Fields
+  string id = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+}
+
+message Group {
+  // Fields
+  string id = 1;
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  // Relations
+  repeated string group_roles = 4 [(buf.validate.field).required = false];
+  repeated string user_emails = 5 [(buf.validate.field).required = false];
+
+  // Metadata
+  google.protobuf.Struct metadata = 6;
+  Status status = 7;
+  Timestamps timestamps = 8;
+}
+
+message Role {
+  // Fields
+  string id = 1;
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  bool is_builtin = 4;
+
+  // Relations
+  string organization_id = 5 [(buf.validate.field).required = false];
+  repeated string permissions = 6 [(buf.validate.field).required = false];
+  repeated string group_ids = 7 [(buf.validate.field).required = false];
+  repeated UserSummary users = 8 [(buf.validate.field).required = false];
+
+  // Metadata
+  google.protobuf.Struct metadata = 9;
+  Status status = 10;
+  Timestamps timestamps = 11;
+}
+
+enum Action {
+  ACTION_UNSPECIFIED = 0;
+  ACTION_CREATE = 1;
+  ACTION_READ = 2;
+  ACTION_UPDATE = 3;
+  ACTION_DELETE = 4;
+}
+
+message APIResouce {
+  // Fields
+  string id = 1;
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string endpoint = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  Action action = 5;
+
+  // Metadata
+  google.protobuf.Struct metadata = 6;
+  Status status = 7;
+  Timestamps timestamps = 8;
+}
+
+message Permission {
+  string id = 1;
+  string method_name = 2;
+  string http_method = 3;
+  string service_name = 4;
+  string scope = 5;
+}
+
+enum InviteStatus {
+  INVITE_STATUS_UNSPECIFIED = 0;
+  INVITE_STATUS_SENT = 1;
+  INVITE_STATUS_ACCEPTED = 2;
+  INVITE_STATUS_DECLINED = 3;
+  INVITE_STATUS_EXPIRED = 4;
+}
+
+message Invite {
+  // Fields
+  string id = 1;
+  string invitee_email = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 4,
+    (buf.validate.field).string.max_len = 256
+  ];
+  InviteStatus invite_status = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  google.protobuf.Timestamp joined_time = 5;
+
+  // Relations
+  string inviter = 6;
+  string organization = 7;
+  string group = 8;
+  string role = 9;
+
+  // Display fields
+  string inviter_email = 10 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 256
+  ];
+  string organization_name = 11 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  // Metadata
+  google.protobuf.Struct metadata = 12;
+  Status status = 13;
+  Timestamps timestamps = 14;
+}
+
+message Secret {
+  // Fields
+  string id = 1;
+  string key = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 255
+  ];
+
+  // Relations
+  string user = 4;
+  string organization = 5;
+
+  // Metadata
+  google.protobuf.Struct metadata = 6;
+  Status status = 7;
+  Timestamps timestamps = 8;
+}
+
+message EnvironmentVariable {
+  // Fields
+  string id = 1;
+  string key = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string value = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32767
+  ];
+
+  // Relations
+  string user = 5;
+  string organization = 6;
+
+  // Metadata
+  google.protobuf.Struct metadata = 7;
+  Status status = 8;
+  Timestamps timestamps = 9;
+}

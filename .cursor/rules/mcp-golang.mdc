@@ -1,0 +1,26 @@
+---
+description: Go MCP implementation, config, logging, and SDK usage
+globs: "**/*.go"
+alwaysApply: false
+---
+
+# Go MCP server
+
+Use `github.com/mark3labs/mcp-go` (`NewMCPServer`, `ServeStdio`, `NewSSEServer`, `NewStreamableHTTPServer`, `WithRecovery`). Prefer stdlib unless a dependency has clear value. `gofmt`, `go vet`, wrap errors, DI (no config globals). Do not add `WithTaskSupport` / `AddTaskTool` unless a concrete long-running job needs it.
+
+- MCP sessions via the SDK. Caller binding is process-local `httpx.SessionBinder` (idle TTL ~30m, reap + `Close`). Multi-replica HTTP needs sticky sessions (Q6).
+- Telemetry: `WithHooks` + `WithToolHandlerMiddleware` (tool, duration, status, request id, hashed session id, sanitized error class). Tool lines at **info**. HTTP JSON to stdout; stdio console writer to stderr.
+- Schemas from Go structs (`json`/`jsonschema`); `DisallowUnknownFields` on tool args. No raw schema strings.
+- Backend lists: `collectPaged` (page size 100, max 50 pages, fail closed at the cap). gRPC when `grpcAddress` is set; else HTTP gateway on proto paths.
+
+**stdio:** stdout is protocol only. Never `fmt.Println` or logger-to-stdout. Never log tokens, Authorization, cookies, secrets, JWTs, or `TOKEN=`. Use `observability.Redact`.
+
+```go
+// ❌ BAD
+fmt.Println("started")
+
+// ✅ GOOD
+log.Info().Str("tool", name).Str("request_id", rid).Str("status", st).Dur("took", d).Msg("tool call")
+```
+
+Config: one koanf stack (defaults → YAML `-c` → `NRMCP_` env → flags). Validate; clear errors. Secrets never committed. Host/Origin allowlists; no `*`. CORS default off. `timeouts.write` default 0 so SSE/GET streams are not cut off.

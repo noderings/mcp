@@ -1,0 +1,198 @@
+package service
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/google/uuid"
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+func validCreateVM(t *testing.T) backend.CreateVirtualMachineParams {
+	t.Helper()
+	return backend.CreateVirtualMachineParams{
+		Hostname:       "web-1",
+		PlanID:         uuid.NewString(),
+		RegionID:       uuid.NewString(),
+		Distro:         "DISTRO_UBUNTU_24_04",
+		SSHKeyIDs:      []string{uuid.NewString()},
+		IdempotencyKey: uuid.NewString(),
+	}
+}
+
+func withCatalog(fake *backend.Fake, in backend.CreateVirtualMachineParams) *backend.Fake {
+	fake.Plans = []backend.PlanSummary{{ID: in.PlanID, Name: "plan"}}
+	fake.Regions = []backend.RegionSummary{{ID: in.RegionID, Name: "eu"}}
+	return fake
+}
+
+func TestCreateVirtualMachine(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	fake := withCatalog(&backend.Fake{}, in)
+	svc := New(fake)
+
+	out, err := svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.True(t, out.Success)
+	require.NotNil(t, fake.LastCreateVM)
+	require.Equal(t, "web-1", fake.LastCreateVM.Hostname)
+	require.Equal(t, "DISTRO_UBUNTU_24_04", fake.LastCreateVM.Distro)
+	require.Len(t, fake.LastCreateVM.SSHKeyIDs, 1)
+
+	got, err := svc.GetVirtualMachine(ctx, in.IdempotencyKey)
+	require.NoError(t, err)
+	require.Equal(t, "web-1", got.Name)
+}
+
+func TestCreateVirtualMachineUnlistedPlanOrRegion(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	fake := &backend.Fake{
+		Plans:   []backend.PlanSummary{{ID: in.PlanID, Name: "plan"}},
+		Regions: []backend.RegionSummary{{ID: uuid.NewString(), Name: "other"}},
+	}
+	te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+	require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+	require.NotContains(t, te.Message, "backend")
+
+	fake.Regions = []backend.RegionSummary{{ID: in.RegionID, Name: "eu"}}
+	fake.Plans = nil
+	_ = requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+	require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+}
+
+func TestCreateVirtualMachineValidation(t *testing.T) {
+	ctx := testCtx()
+	svc := New(&backend.Fake{Err: status.Error(codes.Internal, "backend must not run")})
+
+	cases := []struct {
+		name string
+		mut  func(*backend.CreateVirtualMachineParams)
+	}{
+		{"empty_hostname", func(p *backend.CreateVirtualMachineParams) { p.Hostname = "  " }},
+		{"bad_plan", func(p *backend.CreateVirtualMachineParams) { p.PlanID = "not-a-uuid" }},
+		{"bad_region", func(p *backend.CreateVirtualMachineParams) { p.RegionID = "" }},
+		{"unspecified_distro", func(p *backend.CreateVirtualMachineParams) { p.Distro = "DISTRO_UNSPECIFIED" }},
+		{"unknown_distro", func(p *backend.CreateVirtualMachineParams) { p.Distro = "UBUNTU" }},
+		{"no_ssh_keys", func(p *backend.CreateVirtualMachineParams) { p.SSHKeyIDs = nil }},
+		{"bad_ssh_key", func(p *backend.CreateVirtualMachineParams) { p.SSHKeyIDs = []string{"not-a-uuid"} }},
+		{"bad_idempotency", func(p *backend.CreateVirtualMachineParams) { p.IdempotencyKey = "abc" }},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			in := validCreateVM(t)
+			tc.mut(&in)
+			te := requireToolErr(t, errOnly(svc.CreateVirtualMachine(ctx, in)), toolerr.CodeInvalid)
+			require.NotContains(t, te.Message, "backend must not run")
+			require.NotContains(t, te.Message, "password")
+		})
+	}
+}
+
+func TestUpdateVirtualMachinePower(t *testing.T) {
+	ctx := testCtx()
+	id := uuid.NewString()
+	fake := &backend.Fake{VMs: []backend.VMSummary{{ID: id, Name: "web", Status: "STOPPED"}}}
+	svc := New(fake)
+
+	got, err := svc.UpdateVirtualMachinePower(ctx, id, "START")
+	require.NoError(t, err)
+	require.Equal(t, "start", got.Status)
+
+	_ = requireToolErr(t, errOnly(svc.UpdateVirtualMachinePower(ctx, id, "restart")), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(svc.UpdateVirtualMachinePower(ctx, "not-a-uuid", "start")), toolerr.CodeInvalid)
+	unknown := uuid.NewString()
+	_ = requireToolErr(t, errOnly(svc.UpdateVirtualMachinePower(ctx, unknown, "start")), toolerr.CodeNotFound)
+	require.Equal(t, 1, fake.UpdatePowerCalls)
+}
+
+func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
+	ctx := testCtx()
+	fake := &backend.Fake{Err: status.Error(codes.Internal, "backend must not run")}
+	blocked := New(fake)
+
+	_ = requireToolErr(t, errOnly(blocked.CreateSnapshot(ctx, "bad", "desc")), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateTicket(ctx, "short", strings.Repeat("x", 20))), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateTicket(ctx, strings.Repeat("t", 20), "short")), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: "bad", Name: "www", Type: "A", Content: "1.2.3.4",
+	})), toolerr.CodeInvalid)
+
+	vmID := uuid.NewString()
+	zone := uuid.NewString()
+	fake.Err = nil
+	fake.VMs = []backend.VMSummary{{ID: vmID, Name: "web"}}
+	fake.Zones = []backend.DNSZoneSummary{{ID: zone, Name: "example.com"}}
+	svc := New(fake)
+	snap, err := svc.CreateSnapshot(ctx, vmID, " nightly ")
+	require.NoError(t, err)
+	require.True(t, snap.Success)
+
+	unlisted := uuid.NewString()
+	_ = requireToolErr(t, errOnly(svc.CreateSnapshot(ctx, unlisted, "x")), toolerr.CodeNotFound)
+	require.Equal(t, 1, fake.CreateSnapshotCalls)
+
+	rec, err := svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID:  zone,
+		Name:    "www",
+		Type:    "aaaa",
+		Content: "2001:db8::1",
+		TTL:     300,
+	})
+	require.NoError(t, err)
+	require.Equal(t, "AAAA", rec.Type)
+	require.Equal(t, "www", rec.Name)
+
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: uuid.NewString(), Name: "www", Type: "FOO", Content: "1.2.3.4",
+	})), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: uuid.NewString(), Name: "www", Type: "A", Content: "",
+	})), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: uuid.NewString(), Name: "www", Type: "A", Content: "1.2.3.4", TTL: -1,
+	})), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: uuid.NewString(), Name: "www", Type: "A", Content: "not-an-ip",
+	})), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: uuid.NewString(), Name: "www", Type: "NS", Content: "ns1.example.com",
+	})), toolerr.CodeInvalid)
+
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: unlisted, Name: "www", Type: "A", Content: "1.2.3.4", TTL: 300,
+	})), toolerr.CodeNotFound)
+	require.Equal(t, 1, fake.CreateDNSRecordCalls)
+
+	first, err := svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: zone, Name: "www", Type: "A", Content: "1.2.3.4", TTL: 300,
+	})
+	require.NoError(t, err)
+	require.Equal(t, "1.2.3.4", first.Content)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: zone, Name: "www", Type: "A", Content: "9.9.9.9",
+	})), toolerr.CodeInvalid)
+	over, err := svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
+		ZoneID: zone, Name: "www", Type: "A", Content: "9.9.9.9", AllowOverwrite: true,
+	})
+	require.NoError(t, err)
+	require.Equal(t, "9.9.9.9", over.Content)
+
+	ticket, err := svc.CreateTicket(ctx, "Need help with VM", "The instance will not boot after snapshot restore.")
+	require.NoError(t, err)
+	require.Equal(t, "ticket-1", ticket.ID)
+	require.Equal(t, "Need help with VM", ticket.Subject)
+}
+
+func TestWriteBackendErrorMapping(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	svc := New(withCatalog(&backend.Fake{Err: status.Error(codes.PermissionDenied, "raw secret")}, in))
+	te := requireToolErr(t, errOnly(svc.CreateVirtualMachine(ctx, in)), toolerr.CodeForbidden)
+	require.NotContains(t, te.Message, "raw secret")
+}

@@ -1,0 +1,25 @@
+---
+description: MCP tool naming, typed I/O, errors, and discovery
+globs: "**/*.go"
+alwaysApply: false
+---
+
+# MCP tools
+
+Names: stable Noderings `snake_case` (`list_virtual_machines`, `get_virtual_machine`, `create_virtual_machine`). Descriptive, deterministic, one operation. No punctuation that harms tokenization; no overloaded/ambiguous tools.
+
+Every tool: description, MCP annotations (`readOnlyHint` / `destructiveHint` / `idempotentHint`), typed input, validation, authorization, `outputSchema`, predictable errors, tests. Prefer compact list/summary over full API dumps. Register by category (`--enabled-tools` / `tools.enabled`); write tools off by default (`--disable-write` / `tools.disableWrite`). Decode args with `DisallowUnknownFields`. Page every `List*` through `collectPaged`.
+
+`get_identity` is the process SA: pinned org via `GetOrganization`; unpinned only if exactly one org is visible. Do not take the first list row.
+
+Structured results for: success, empty, validation, authentication, authorization, backend failure, not-found. Never a vague `"Not found"` string. Actionable hints without leaking backend internals.
+
+```go
+// ❌ BAD
+return mcp.NewToolResultText("Not found"), nil
+
+// ✅ GOOD
+return toolerr.Result(toolerr.New(toolerr.CodeNotFound, "virtual machine not found", "")), nil
+```
+
+**Progressive discovery:** do not add `search_tools`. Categories already group tools. No generic `call_api`.

@@ -1,0 +1,68 @@
+# Reference https://github.com/github/gitignore/blob/main/Go.gitignore
+
+# Binaries
+bin/
+/mcp-noderings
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Coverage
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+
+# Dependency / local module cache (buf.yaml excludes .gomodcache)
+vendor/
+.gomodcache/
+.cache/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Local config and secrets (keep config.example.yaml)
+/config.yaml
+config.local.yaml
+*.local.yaml
+.env
+.env.*
+*.jwt
+*.pem
+*.key
+*.token
+token.json
+**/*secret*
+**/*credential*
+
+# proto-sync sed backups
+*.bak
+
+# Helm packaged chart deps
+**/charts/*.tgz
+
+# Logs and temp
+*.log
+tmp/
+temp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local Cursor artifacts (commit .cursor/rules)
+.cursor/plans/
+.agents/

@@ -1,0 +1,90 @@
+# Service-account permission matrix
+
+The MCP process uses **one Noderings service-account JWT** (`TOKEN` /
+`TOKEN_FILE`). There is no second permission matrix in this adapter: the
+backend still authorizes every RPC. Grant the SA only the methods below for the
+tool categories you enable. Writes are off unless `tools.disableWrite` is
+false.
+
+HTTP-gateway paths match proto `google.api.http` annotations.
+
+## identity
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `get_identity` | `OrganizationService.GetOrganization` (pinned org) or `ListOrganizations` | `GET /v1/organization` or `GET /v1/organizations` |
+| `list_organizations` | `OrganizationService.ListOrganizations` | `GET /v1/organizations` |
+| `get_organization` | `OrganizationService.GetOrganization` | `GET /v1/organization` |
+
+## vms (read)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `list_virtual_machines` | `VirtualMachineService.ListVirtualMachines` | `GET /v1/virtual-machines` |
+| `get_virtual_machine` | `VirtualMachineService.GetVirtualMachine` | `GET /v1/virtual-machines/{id}` |
+| `list_snapshots` | `SnapshotService.ListSnapshots` | `GET /v1/virtual-machines/{id}/snapshots` |
+| `list_backups` | `BackupService.ListBackups` | `GET /v1/virtual-machines/{id}/backups` |
+| `list_firewall_rulesets` | `FirewallService.ListFirewallRuleSets` | `GET /v1/firewall/rulesets` |
+| `get_firewall_ruleset` | `FirewallService.GetFirewallRuleSet` | `GET /v1/firewall/rulesets/{id}` |
+
+## vms (writes)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `create_virtual_machine` | `VirtualMachineService.CreateVirtualMachine` | `POST /v1/virtual-machines` |
+| `update_virtual_machine_power` | `StartVirtualMachine` / `StopVirtualMachine` / `RestartVirtualMachine` | `POST /v1/virtual-machines/{id}:start\|stop\|restart` |
+| `create_snapshot` | `SnapshotService.CreateSnapshot` | `POST /v1/virtual-machines/{id}/snapshots` |
+
+## dns (read)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `list_dns_zones` | `DnsZoneService.ListDnsZones` | `GET /v1/dns/zones` |
+| `get_dns_zone` | `DnsZoneService.GetDnsZone` | `GET /v1/dns/zones/{id}` |
+| `list_dns_records` | `DnsRecordService.ListDnsRecords` | `GET /v1/dns/zones/{id}/records` |
+
+## dns (writes)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `upsert_dns_record` | `DnsRecordService.UpsertDnsRecord` | `PUT /v1/dns/zones/{id}/records` |
+
+## tickets (read)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `list_tickets` | `TicketService.ListTickets` | `GET /v1/tickets` |
+| `get_ticket` | `TicketService.GetTicket` | `GET /v1/tickets/{id}` |
+
+## tickets (writes)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `create_ticket` | `TicketService.CreateTicket` | `POST /v1/tickets` |
+
+## catalog
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `list_plans` | `PlanService.ListPlans` | `GET /v1/plans` |
+| `list_marketplace_offerings` | `MarketplaceService.SearchMarketplace` | `POST /v1/marketplace/search` |
+
+## provider
+
+**Off by default.** These are provider-admin APIs. Do not add `provider` (or
+`all`) to `tools.enabled` unless the SA is already supposed to call
+`NodeService` / `PlatformService` / `RegionService`. Enabling the category
+does not grant those RPCs — the backend still 403s — but it exposes the
+tools to the model.
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `list_nodes` | `NodeService.ListNodes` | `GET /v1/nodes` |
+| `get_node` | `NodeService.GetNode` | `GET /v1/node/{id}` |
+| `list_platforms` | `PlatformService.ListPlatforms` | `GET /v1/platforms` |
+| `list_regions` | `RegionService.ListRegions` | `GET /v1/regions` |
+
+## Optional readiness
+
+When `health.backendCheck` is true, `/readyz` calls
+`MetadataService.HealthCheck` (`GET /v1/healthz`).

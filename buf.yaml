@@ -1,0 +1,27 @@
+version: v2
+modules:
+  - path: .
+    excludes:
+      - .gomodcache
+breaking:
+  use:
+    - FILE
+lint:
+  use:
+    - STANDARD
+  except:
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_REQUEST_STANDARD_NAME
+    - RPC_RESPONSE_STANDARD_NAME
+  # Legacy enum names in metadata health check; renaming would churn wire JSON and all generated clients.
+  ignore_only:
+    ENUM_VALUE_PREFIX:
+      - proto/v1/metadata_msgs.proto
+      # FirewallRuleSet* is RULE_SET in the expected prefix; values keep RULESET (same as other firewall enums).
+      - proto/v1/client_msgs.proto
+    ENUM_ZERO_VALUE_SUFFIX:
+      - proto/v1/metadata_msgs.proto
+deps:
+  - buf.build/grpc-ecosystem/grpc-gateway
+  - buf.build/bufbuild/protovalidate
+  - buf.build/googleapis/googleapis

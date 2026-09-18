@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "proto/v1/metadata_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service MetadataService {
+  rpc GetVersion(google.protobuf.Empty) returns (Metadata) {
+    option (google.api.http) = {get: "/v1/version"};
+  }
+  rpc HealthCheck(google.protobuf.Empty) returns (HealthCheckResponse) {
+    option (google.api.http) = {get: "/v1/healthz"};
+  }
+  // GetPlatformVersions returns pinned versions for k3s, k3d, calico, liqo, liqoctl, and helm.
+  rpc GetPlatformVersions(google.protobuf.Empty) returns (PlatformVersions) {
+    option (google.api.http) = {get: "/v1/platform-versions"};
+  }
+}

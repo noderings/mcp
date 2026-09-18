@@ -1,0 +1,1374 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+import "proto/v1/common.proto";
+import "proto/v1/iam.proto";
+import "proto/v1/provider.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+message CreateOrganizationRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  OrganizationType type = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string provider_logo_url = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  int64 asn = 5 [(buf.validate.field).required = false];
+  // DDoS partner slug (e.g. none, in-house, gcore, akamai, voxility). Provider orgs only.
+  optional string ddos_provider = 6 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 64
+  ];
+  // Ignored. Hypervisor driver is chosen when the first agent is registered, not
+  // at organization create. Must be unspecified for client organizations.
+  PlatformDriver hypervisor_driver = 7 [(buf.validate.field).required = false];
+  // Required for provider organizations (http/https; scheme optional in input: server normalizes).
+  optional string provider_website_url = 10 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 2048
+  ];
+}
+
+message GetOrganizationRequest {}
+
+message GetOrganizationResponse {
+  Organization organization = 1;
+}
+
+message UpdateOrganizationRequest {
+  string name = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  bool enforce_mfa = 3 [(buf.validate.field).required = false];
+  bool enforce_verified_domain = 4 [(buf.validate.field).required = false];
+  bool enforce_sso = 5 [(buf.validate.field).required = false];
+  int64 asn = 6 [(buf.validate.field).required = false];
+  optional string provider_logo_url = 7 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  optional string ddos_provider = 8 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 64
+  ];
+  optional string provider_website_url = 10 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 2048
+  ];
+  optional string address = 11 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 500
+  ];
+  optional string tax_id = 12 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string account_holder_name = 13 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string support_email = 14 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string support_phone = 15 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32
+  ];
+  optional string address_line1 = 16 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string address_line2 = 17 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string address_city = 18 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 128
+  ];
+  optional string address_region = 19 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 128
+  ];
+  optional string address_postcode = 20 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32
+  ];
+  // ISO 3166-1 alpha-2 (e.g. US, DE).
+  optional string address_country = 21 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 2
+  ];
+  optional string vat_id = 22 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 64
+  ];
+  optional string billing_email = 23 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  // JSON array of up to 4 objects: [{"platform":"x","url":"https://..."}, ...].
+  // platform must be one of: x, linkedin, instagram, facebook (Facebook/Meta).
+  optional string social_accounts_json = 24 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 4096
+  ];
+}
+
+message UpdateOrganizationResponse {
+  Organization organization = 1;
+}
+
+message ListOrganizationsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListOrganizationsResponse {
+  repeated Organization organizations = 1;
+  int32 total_count = 2;
+}
+
+message GetActiveSessionsResponse {
+  repeated SessionInfo sessions = 1;
+}
+
+message SessionInfo {
+  string id = 1;
+  string real_ip = 2;
+  string request_ip = 3;
+  string browser = 4;
+  string last_login = 5;
+  string os = 6;
+  string device_type = 7;
+  string country = 8;
+  bool is_current_session = 9;
+}
+
+message GetUserRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string email = 2 [(buf.validate.field).required = false];
+  string first_name = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string last_name = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  bool allow_org_invites = 5 [(buf.validate.field).required = false];
+  repeated string user_roles = 6 [(buf.validate.field).required = false];
+  repeated string group_ids = 7 [(buf.validate.field).required = false];
+}
+
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message DeleteUserRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListUsersRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_email = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  Status filter_status = 4;
+  string search = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListUsersResponse {
+  repeated User users = 1;
+  int32 total_count = 2;
+}
+
+message RegisterUserRequest {
+  reserved 4;
+  string first_name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string last_name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string email = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.email = true
+  ];
+
+  // Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled).
+  string turnstile_token = 5 [(buf.validate.field).string.max_len = 2048];
+}
+
+message EnrollMfaTotpRequest {}
+
+message EnrollMfaTotpResponse {
+  string otpauth_url = 1 [(buf.validate.field).required = true];
+  // Base32 TOTP secret for manual entry / backup. Shown once during enrollment.
+  string secret = 2 [(buf.validate.field).required = true];
+}
+
+message VerifyMfaEnrollmentRequest {
+  string code = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 6,
+    (buf.validate.field).string.max_len = 12
+  ];
+}
+
+message VerifyMfaEnrollmentResponse {
+  repeated string backup_codes = 1;
+}
+
+message GetMfaStatusRequest {}
+
+message GetMfaStatusResponse {
+  bool enabled = 1;
+  string factor_label = 2;
+  int32 backup_codes_remaining = 3;
+}
+
+message DisableMfaRequest {
+  reserved 1;
+  // Current TOTP or an unused recovery code.
+  string code = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 6,
+    (buf.validate.field).string.max_len = 32
+  ];
+}
+
+message RegenerateMfaBackupCodesRequest {
+  string code = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 6,
+    (buf.validate.field).string.max_len = 12
+  ];
+}
+
+message RegenerateMfaBackupCodesResponse {
+  repeated string backup_codes = 1;
+}
+
+message ExchangeSSOCodeRequest {
+  string code = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 16,
+    (buf.validate.field).string.max_len = 128
+  ];
+}
+
+message CompleteSSOLinkRequest {
+  reserved 2;
+  string ticket = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 16,
+    (buf.validate.field).string.max_len = 128
+  ];
+
+}
+
+message LinkedIdentity {
+  string provider = 1 [(buf.validate.field).required = true];
+  string email = 2 [(buf.validate.field).required = true];
+  google.protobuf.Timestamp create_time = 3;
+}
+
+message ListLinkedIdentitiesResponse {
+  reserved 2;
+  repeated LinkedIdentity identities = 1;
+
+}
+
+message UnlinkIdentityRequest {
+  string provider = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 32
+  ];
+}
+
+message LogoutRequest {
+  bool invalidate_all = 1 [(buf.validate.field).required = false];
+}
+
+message VerifyEmailRequest {
+  string user_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string code = 2 [(buf.validate.field).required = true];
+}
+
+message ResendVerificationEmailRequest {
+  string email = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.email = true
+  ];
+  // Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled).
+  string turnstile_token = 2 [(buf.validate.field).string.max_len = 2048];
+}
+
+message CreateGroupRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  repeated string group_roles = 3 [(buf.validate.field).required = false];
+}
+
+message CreateGroupResponse {
+  Group group = 1;
+}
+
+message GetGroupRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetGroupResponse {
+  Group group = 1;
+}
+
+message UpdateGroupRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  repeated string group_roles = 4 [(buf.validate.field).required = false];
+}
+
+message UpdateGroupResponse {
+  Group group = 1;
+}
+
+message DeleteGroupRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListGroupsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_name = 3 [(buf.validate.field).string.max_len = 255];
+  Status filter_status = 4;
+  string search = 5 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListGroupsResponse {
+  repeated Group groups = 1;
+  int32 total_count = 2;
+}
+
+message AddUserToGroupRequest {
+  string group_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string user_ids = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RemoveUserFromGroupRequest {
+  string group_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string user_ids = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message AddServiceAccountToGroupRequest {
+  string group_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string service_account_ids = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RemoveServiceAccountFromGroupRequest {
+  string group_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  repeated string service_account_ids = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message CreateRoleRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  repeated string permissions = 3 [(buf.validate.field).required = false];
+  repeated string group_ids = 4 [(buf.validate.field).required = false];
+}
+
+message UpdateRoleRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  repeated string permissions = 4 [(buf.validate.field).required = false];
+  repeated string group_ids = 5 [(buf.validate.field).required = false];
+}
+
+message UpdateRoleResponse {
+  Role role = 1;
+}
+
+message DeleteRoleRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RestoreRoleRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RestoreRoleResponse {
+  Role role = 1;
+}
+
+message HardDeleteRoleRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message BatchDeleteRolesRequest {
+  repeated string ids = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListRolesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_name = 3 [(buf.validate.field).string.max_len = 255];
+  string search = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListRolesResponse {
+  repeated Role roles = 1;
+  int32 total_count = 2;
+}
+
+message SearchRolesRequest {
+  string query = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+}
+
+message SearchRolesResponse {
+  repeated Role roles = 1;
+}
+
+message ReplaceRoleForGroupRequest {
+  string role_id = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$|^$"
+  ];
+  string group_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ReplaceRoleForUserRequest {
+  string role_id = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$|^$"
+  ];
+  string user_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ReplaceRoleForServiceAccountRequest {
+  string role_id = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$|^$"
+  ];
+  string service_account_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListPermissionsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_name = 3 [(buf.validate.field).string.max_len = 255];
+}
+
+message ListPermissionsResponse {
+  repeated Permission permissions = 1;
+  int32 total_count = 2;
+}
+
+message ListEffectivePermissionsRequest {
+  repeated string user_ids = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message EffectivePermissions {
+  repeated Permission permissions = 1;
+  int32 total_count = 2;
+}
+
+message ListEffectivePermissionsResponse {
+  map<string, EffectivePermissions> effective_permissions = 1;
+  int32 total_count = 2;
+}
+
+message AssignPermissionToRoleRequest {
+  repeated string permission_ids = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string role_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message RemovePermissionFromRoleRequest {
+  repeated string permission_ids = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.items.string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string role_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message CreateInviteRequest {
+  repeated string invitee_emails = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 10,
+    (buf.validate.field).repeated.items.string.min_len = 4,
+    (buf.validate.field).repeated.items.string.max_len = 256
+  ];
+  oneof relation {
+    string group_id = 2 [(buf.validate.field).required = false];
+    string role_id = 3 [(buf.validate.field).required = false];
+  }
+}
+
+message DeleteInviteRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListInvitesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_email = 3 [
+    (buf.validate.field).string.email = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string search = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message ListInvitesResponse {
+  repeated Invite invites = 1;
+  int32 total_count = 2;
+}
+
+message ListMyInvitesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListMyInvitesResponse {
+  repeated Invite invites = 1;
+  int32 total_count = 2;
+}
+
+message AcceptInviteRequest {
+  string invite_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message DeclineInviteRequest {
+  string invite_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ResendInviteRequest {
+  string invite_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message UpdateInviteRequest {
+  string invite_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  oneof relation {
+    string role_id = 2 [(buf.validate.field).required = false];
+    string group_id = 3 [(buf.validate.field).required = false];
+  }
+}
+
+message CreateSecretRequest {
+  string key = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string value = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message CreateSecretResponse {
+  Secret secret = 1;
+}
+
+message GetSecretRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetSecretResponse {
+  Secret secret = 1;
+}
+
+message UpdateSecretRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string value = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message DeleteSecretRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListSecretsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListSecretsResponse {
+  repeated Secret secrets = 1;
+  int32 total_count = 2;
+}
+
+message CreateEnvironmentVariableRequest {
+  string key = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string value = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 32767
+  ];
+}
+
+message GetEnvironmentVariableRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetEnvironmentVariableResponse {
+  EnvironmentVariable environment_variable = 1;
+}
+
+message UpdateEnvironmentVariableRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string value = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 32767
+  ];
+}
+
+message DeleteEnvironmentVariableRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListEnvironmentVariablesRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string filter_key = 3 [(buf.validate.field).string.max_len = 255];
+}
+
+message ListEnvironmentVariablesResponse {
+  repeated EnvironmentVariable environment_variables = 1;
+  int32 total_count = 2;
+}
+
+// SSH Key messages
+message SSHKey {
+  string id = 1;
+  string public_key = 2;
+  string key_type = 3; // rsa, ed25519, ecdsa, dsa, etc.
+  string name = 4;
+  string fingerprint = 5;
+  string organization_id = 6;
+  optional Timestamps timestamps = 7;
+}
+
+message CreateSSHKeyRequest {
+  string public_key = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 8192
+  ];
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+}
+
+message CreateSSHKeyResponse {
+  SSHKey ssh_key = 1;
+}
+
+message GetSSHKeyRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GetSSHKeyResponse {
+  SSHKey ssh_key = 1;
+}
+
+message DeleteSSHKeyRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListSSHKeysRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListSSHKeysResponse {
+  repeated SSHKey ssh_keys = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+// Service Account messages
+message CreateServiceAccountRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  string description = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 1000
+  ];
+  repeated string allowed_ips = 3 [(buf.validate.field).required = false];
+}
+
+message ServiceAccountResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  bool is_active = 4;
+  repeated string allowed_ips = 5;
+  string organization_id = 6;
+  string created_by_user_id = 7;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+  google.protobuf.Timestamp last_used_at = 11;
+  int32 active_token_count = 12;
+  repeated string group_ids = 13 [(buf.validate.field).required = false];
+  repeated string role_ids = 14 [(buf.validate.field).required = false];
+}
+
+message GetServiceAccountRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListServiceAccountsRequest {
+  bool include_inactive = 1 [(buf.validate.field).required = false];
+  int32 page = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListServiceAccountsResponse {
+  repeated ServiceAccountResponse service_accounts = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message UpdateServiceAccountRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  optional string name = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional string description = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 1000
+  ];
+  optional bool is_active = 4 [(buf.validate.field).required = false];
+  repeated string allowed_ips = 5 [(buf.validate.field).required = false];
+}
+
+message DeleteServiceAccountRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message GenerateServiceAccountTokenRequest {
+  string service_account_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 255
+  ];
+  optional int32 expires_in_days = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 365
+  ];
+}
+
+message GenerateServiceAccountTokenResponse {
+  string token = 1;
+  string token_id = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  google.protobuf.Timestamp created_at = 4;
+  string warning = 5;
+}
+
+message ListServiceAccountTokensRequest {
+  string service_account_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  bool include_inactive = 2 [(buf.validate.field).required = false];
+  int32 page = 3 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListServiceAccountTokensResponse {
+  repeated ServiceAccountTokenInfo tokens = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ServiceAccountTokenInfo {
+  string token_id = 1;
+  string name = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  google.protobuf.Timestamp last_used_at = 5;
+  string status = 6;
+  string created_by_user_id = 7;
+  optional int32 expires_in_days = 8 [(buf.validate.field).required = false];
+}
+
+message RevokeServiceAccountTokenRequest {
+  string token_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+// OAuth2 messages
+message AuthorizeRequest {
+  string client_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  string response_type = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.in = "code"
+  ];
+  string redirect_uri = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uri = true
+  ];
+  string scope = 4;
+  string state = 5; // CSRF protection
+  string code_challenge = 6; // PKCE challenge
+  string code_challenge_method = 7 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.in = "S256"
+  ]; // Only S256, not plain
+}
+
+message AuthorizeResponse {
+  string authorization_url = 1;
+  string code = 2; // Returned if user already authorized
+  string state = 3;
+}
+
+message TokenRequest {
+  reserved 5;
+  string grant_type = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  string code = 2; // Required for authorization_code grant
+  string redirect_uri = 3; // Required for authorization_code grant
+  string client_id = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+ // Optional for public clients
+  string code_verifier = 6; // Required for PKCE
+  string refresh_token = 7; // Required for refresh_token grant
+}
+
+message TokenResponse {
+  string access_token = 1;
+  string token_type = 2; // "Bearer"
+  int64 expires_in = 3; // Seconds until expiry
+  string refresh_token = 4;
+  string scope = 5;
+}
+
+message RefreshTokenRequest {
+  reserved 3;
+  string refresh_token = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  string client_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+ // Optional for public clients
+}
+
+message RevokeTokenRequest {
+  string token = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  string token_type_hint = 2; // "access_token" or "refresh_token"
+  string client_id = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+}
+
+message CreateOAuth2ClientRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  string description = 2;
+  repeated string redirect_uris = 3;
+  repeated string scopes = 4;
+  string client_type = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+  bool requires_pkce = 6;
+}
+
+message CreateOAuth2ClientResponse {
+  reserved 2;
+  string client_id = 1;
+ // Only for confidential clients
+  string name = 3;
+  repeated string redirect_uris = 4;
+  repeated string scopes = 5;
+}
+
+message ListOAuth2ClientsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+}
+
+message ListOAuth2ClientsResponse {
+  repeated OAuth2Client clients = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message OAuth2Client {
+  string client_id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string redirect_uris = 4;
+  repeated string scopes = 5;
+  string client_type = 6;
+  bool requires_pkce = 7;
+  bool is_active = 8;
+}
+
+message DeleteOAuth2ClientRequest {
+  string client_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1
+  ];
+}

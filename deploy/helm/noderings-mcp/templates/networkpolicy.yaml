@@ -1,0 +1,55 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "noderings-mcp.fullname" . }}
+  labels:
+    {{- include "noderings-mcp.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "noderings-mcp.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # kubelet probes hit the pod IP; do not publish healthz on the Service.
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.healthz.port }}
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.mcp.port }}
+      from:
+        {{- toYaml .Values.networkPolicy.ingressFrom | nindent 8 }}
+    {{- if .Values.metrics.enabled }}
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.metrics.port }}
+      from:
+        {{- toYaml .Values.networkPolicy.metricsScrapeFrom | nindent 8 }}
+    {{- end }}
+  egress:
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    {{- if .Values.networkPolicy.egressBackend.enabled }}
+    {{- $ns := .Values.networkPolicy.egressBackend.namespaceSelector | default dict }}
+    {{- $pod := .Values.networkPolicy.egressBackend.podSelector | default dict }}
+    - ports:
+        {{- toYaml .Values.networkPolicy.egressBackend.ports | nindent 8 }}
+      to:
+        - {{- if include "noderings-mcp.matchLabelsMapSet" $ns }}
+          namespaceSelector:
+            matchLabels:
+              {{- toYaml $ns | nindent 14 }}
+          {{- end }}
+          {{- if include "noderings-mcp.matchLabelsMapSet" $pod }}
+          podSelector:
+            matchLabels:
+              {{- toYaml $pod | nindent 14 }}
+          {{- end }}
+    {{- end }}
+{{- end }}

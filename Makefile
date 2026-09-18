@@ -1,0 +1,81 @@
+# mcp-noderings
+.PHONY: all build test test-race test-it lint vuln fmt generate proto-sync helm-template helm-kubeconform run-stdio run-streamable-http run-sse clean
+
+BACKEND_DIR ?= ../backend
+GO ?= go
+BUF ?= buf
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.1.0)
+LDFLAGS ?= -s -w -X main.version=$(VERSION)
+GOVULNCHECK_VERSION ?= v1.1.4
+KUBECONFORM_VERSION ?= v0.6.7
+
+all: fmt test build
+
+build:
+	$(GO) build -ldflags="$(LDFLAGS)" -o bin/mcp-noderings ./cmd/mcp-noderings
+
+test:
+	$(GO) test ./...
+
+test-race:
+	$(GO) test -race ./...
+
+# Optional live gRPC tests. Skipped in CI unless NRMCP_IT=1.
+# Requires TOKEN_FILE and NRMCP_BACKEND_GRPCADDRESS (see docs/mcp/configuration.md).
+test-it:
+	NRMCP_IT=1 $(GO) test ./internal/service -run TestLiveIdentityAndListOrganizations -count=1
+
+lint:
+	golangci-lint run ./...
+
+vuln:
+	$(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
+
+fmt:
+	gofmt -w $$(find . -name '*.go' -not -path './gen/*')
+	$(GO) run golang.org/x/tools/cmd/goimports@latest -w $$(find . -name '*.go' -not -path './gen/*')
+
+proto-sync:
+	@./scripts/proto-sync.sh "$(BACKEND_DIR)"
+
+generate:
+	@./scripts/generate.sh
+
+HELM_CI_VALUES := ./deploy/helm/noderings-mcp/values-ci.yaml
+HELM_CHART := ./deploy/helm/noderings-mcp
+
+helm-template:
+	helm template noderings-mcp $(HELM_CHART) -f $(HELM_CI_VALUES) >/dev/null
+	helm template noderings-mcp $(HELM_CHART) -f $(HELM_CI_VALUES) --set replicaCount=2 --set sessionAffinity.enabled=true >/dev/null
+	helm template noderings-mcp $(HELM_CHART) -f $(HELM_CI_VALUES) \
+		--set ingress.enabled=true \
+		--set networkPolicy.ingressFrom[0].namespaceSelector.matchLabels.name=ingress \
+		--set ingress.hosts[0].host=mcp.example.com \
+		--set ingress.hosts[0].paths[0].path=/mcp \
+		--set ingress.hosts[0].paths[0].pathType=Prefix \
+		--set ingress.tls[0].hosts[0]=mcp.example.com \
+		--set ingress.tls[0].secretName=noderings-mcp-tls >/dev/null
+	@if [ -f ../helm-charts/apps/noderings-mcp/Chart.yaml ]; then \
+		helm template noderings-mcp ../helm-charts/apps/noderings-mcp -f $(HELM_CI_VALUES) >/dev/null; \
+		helm template noderings-mcp ../helm-charts/apps/noderings-mcp \
+			-f ../helm-charts/apps/noderings-mcp/values-production.yaml \
+			-f $(HELM_CI_VALUES) \
+			--set image.digest=sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 >/dev/null; \
+	fi
+
+helm-kubeconform: helm-template
+	helm template noderings-mcp $(HELM_CHART) -f $(HELM_CI_VALUES) | \
+		$(GO) run github.com/yannh/kubeconform/cmd/kubeconform@$(KUBECONFORM_VERSION) -strict -ignore-missing-schemas
+
+run-stdio:
+	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/mcp-noderings -t stdio
+
+# HTTP run targets require NRMCP_HTTP_SERVERAUTHTOKEN (or --server-auth-token), including loopback.
+run-streamable-http:
+	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/mcp-noderings -t streamable-http --address localhost:8000 --endpoint-path /mcp
+
+run-sse:
+	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/mcp-noderings -t sse --address localhost:8000 --endpoint-path /mcp
+
+clean:
+	rm -rf bin/

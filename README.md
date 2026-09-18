@@ -1,0 +1,132 @@
+# mcp-noderings
+
+Model Context Protocol server for [Noderings](https://noderings.com). Curated
+tools talk to the Noderings **gRPC** API using a service-account token. Write
+tools are **off by default** (`tools.disableWrite: true`). It does **not** import
+the backend Go module and does **not** use the frontend OpenAPI TypeScript
+pipeline.
+
+## Quick start (stdio)
+
+```bash
+export TOKEN_FILE=/path/to/sa.jwt   # chmod 0600; do not export TOKEN in a shared shell
+export NRMCP_BACKEND_GRPCADDRESS=127.0.0.1:10000
+# or, if gRPC is unreachable: NRMCP_BACKEND_HTTPURL=https://gateway.example
+go run ./cmd/mcp-noderings -t stdio
+```
+
+stdio is process trust: whoever can run the binary uses the SA. Prefer
+`TOKEN_FILE` over `TOKEN` so the JWT is not in the environment. Logs go to
+**stderr**; stdout is MCP JSON-RPC only.
+
+## HTTP (streamable)
+
+```bash
+export TOKEN_FILE=/path/to/sa.jwt
+export NRMCP_HTTP_SERVERAUTHTOKEN=caller-secret-token-32-bytes-min!!   # required for HTTP (incl. loopback); ≥32 chars
+go run ./cmd/mcp-noderings -c config.example.yaml \
+  -t streamable-http --address localhost:8000 --endpoint-path /mcp
+```
+
+Caller `Authorization: Bearer` is validated and **stripped**; outbound gRPC uses
+only the process-owned SA token (`TOKEN` / `TOKEN_FILE`).
+
+## SSE (compat)
+
+Prefer **streamable-http**. SSE is for old clients only. Same auth and
+Host/Origin rules. The GET stream lives at `--endpoint-path` (default `/mcp`);
+message POSTs go to `/mcp/message?sessionId=…` (mcp-go transport requirement —
+proxies may log that query). Sessions are still bound to the caller
+fingerprint. Streamable HTTP uses `Mcp-Session-Id` only. Writes are off unless
+you pass `--disable-write=false`.
+
+```bash
+export TOKEN_FILE=/path/to/sa.jwt
+export NRMCP_HTTP_SERVERAUTHTOKEN=caller-secret-token-32-bytes-min!!
+go run ./cmd/mcp-noderings -t sse --address localhost:8000 --endpoint-path /mcp
+```
+
+`make run-stdio`, `make run-streamable-http`, and `make run-sse` wrap the same
+commands.
+
+## Client config
+
+Cursor (`~/.cursor/mcp.json`) stdio:
+
+```json
+{
+  "mcpServers": {
+    "noderings": {
+      "command": "mcp-noderings",
+      "args": ["-t", "stdio"],
+      "env": {
+        "TOKEN_FILE": "/path/to/sa.jwt",
+        "NRMCP_BACKEND_GRPCADDRESS": "127.0.0.1:10000"
+      }
+    }
+  }
+}
+```
+
+Streamable HTTP (remote / Kubernetes): URL `https://mcp.example.com/mcp` with
+`Authorization: Bearer <caller-token>`. The caller token is **not** the
+Noderings SA JWT.
+
+Claude Desktop uses the same stdio `command` / `args` / `env` shape under
+`mcpServers`.
+
+`docker run` still needs `TOKEN`/`TOKEN_FILE`, a backend address, and (because
+CMD binds `:8000`) a caller token. Health is `GET /healthz` on `:8081`.
+
+## Generate protobuf clients
+
+```bash
+make proto-sync BACKEND_DIR=../backend
+make generate
+```
+
+Stubs land in `gen/proto/v1` (committed). `make proto-sync && make generate` has
+been run; the gRPC client in `internal/backend` calls the generated services
+directly. Re-run when backend RPCs used by tools change.
+
+## Build / test
+
+```bash
+make test
+make build
+```
+
+## Deploy
+
+See `Dockerfile` and `deploy/helm/noderings-mcp`. The production copy lives in
+[`helm-charts/apps/noderings-mcp`](../helm-charts/apps/noderings-mcp) (Q4).
+
+Helm **fails closed** until you set `config.backend.organizationID`,
+`secrets.backendTokenSecretName`, `secrets.callerTokenSecretName`,
+`networkPolicy.ingressFrom`, `egressBackend` selectors, and
+`metricsScrapeFrom` (ClusterIP binds `:8000`, which is non-loopback).
+`tlsInsecure` is refused in-cluster. Service DNS and Ingress hosts
+are injected into `config.http.allowedHosts`. Render with the CI overlay:
+
+```bash
+make helm-template
+```
+
+In-cluster default transport is `streamable-http` with probes on the separate
+healthz port. Optional Ingress also requires TLS and `networkPolicy.enabled`.
+`networkPolicy.ingressFrom` is required even for ClusterIP (no
+`podSelector: {}`). Multi-replica or HPA requires `sessionAffinity.enabled`
+(in-process sessions). PDB is rendered when `replicaCount >= 2` or HPA
+`maxReplicas >= 2` and uses `IfHealthyBudget`.
+Production overlay `values-production.yaml` requires `image.digest` (`sha256:…`)
+before render.
+
+## Docs
+
+- [Architecture](docs/mcp/architecture.md)
+- [Configuration](docs/mcp/configuration.md)
+- [SA permission matrix](docs/mcp/permissions.md)
+- [Generate](docs/mcp/generate.md)
+- [Threat model](docs/mcp/threat-model.md)
+- [Phase J security review](docs/mcp/security-review.md)
+- Full plan: [`.cursor/plans/noderings-mcp-server.md`](.cursor/plans/noderings-mcp-server.md)

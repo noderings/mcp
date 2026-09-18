@@ -1,0 +1,528 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "google/api/visibility.proto";
+import "google/protobuf/empty.proto";
+import "proto/v1/client.proto";
+import "proto/v1/client_msgs.proto";
+import "proto/v1/common.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service VirtualMachineService {
+  rpc CreateVirtualMachine(CreateVirtualMachineRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines"
+      body: "*"
+    };
+  }
+  rpc GetVirtualMachine(GetVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {get: "/v1/virtual-machines/{id}"};
+  }
+  rpc DeleteVirtualMachine(DeleteVirtualMachineRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/virtual-machines/{id}"};
+  }
+  rpc ListVirtualMachines(ListVirtualMachinesRequest) returns (ListVirtualMachinesResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines"};
+  }
+  rpc StartVirtualMachine(UpdateVMOperationStatusRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:start"
+      body: "*"
+    };
+  }
+  rpc RestartVirtualMachine(UpdateVMOperationStatusRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:restart"
+      body: "*"
+    };
+  }
+  rpc StopVirtualMachine(UpdateVMOperationStatusRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:stop"
+      body: "*"
+    };
+  }
+  rpc ReinstallVirtualMachine(ReinstallVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:reinstall"
+      body: "*"
+    };
+  }
+  rpc UpdateVirtualMachine(UpdateVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      patch: "/v1/virtual-machines/{id}"
+      body: "*"
+    };
+  }
+  rpc AttachVMFirewall(AttachVMFirewallRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:attach-firewall"
+      body: "*"
+    };
+  }
+  rpc DetachVMFirewall(DetachVMFirewallRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{id}:detach-firewall"
+      body: "*"
+    };
+  }
+  // ListVMTags returns all unique tags from virtual machines belonging to the organization
+  rpc ListVMTags(google.protobuf.Empty) returns (ListVMTagsResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/tags"};
+  }
+  // EnableBackup enables backup addon for a virtual machine
+  rpc EnableBackup(EnableBackupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}:enable-backup"
+      body: "*"
+    };
+  }
+  // DisableBackup disables backup addon for a virtual machine
+  rpc DisableBackup(DisableBackupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}:disable-backup"
+      body: "*"
+    };
+  }
+  // EnableAdditionalIP allocates an extra IPv4 from the VM primary prefix and subscribes to ADDITIONAL-IP billing.
+  rpc EnableAdditionalIP(EnableAdditionalIPRequest) returns (EnableAdditionalIPResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}:enable-additional-ip"
+      body: "*"
+    };
+  }
+  // DisableAdditionalIP releases one additional IPv4 and updates ADDITIONAL-IP addon quantity.
+  rpc DisableAdditionalIP(DisableAdditionalIPRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}:disable-additional-ip"
+      body: "*"
+    };
+  }
+
+}
+
+service TicketService {
+  rpc CreateTicket(CreateTicketRequest) returns (CreateTicketResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets"
+      body: "*"
+    };
+  }
+  rpc GetTicket(GetTicketRequest) returns (GetTicketResponse) {
+    option (google.api.http) = {get: "/v1/tickets/{id}"};
+  }
+  rpc DeleteTicket(DeleteTicketRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/tickets/{id}"};
+  }
+  rpc ListTickets(ListTicketsRequest) returns (ListTicketsResponse) {
+    option (google.api.http) = {get: "/v1/tickets"};
+  }
+  rpc SearchTickets(SearchTicketsRequest) returns (SearchTicketsResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets:search"
+      body: "*"
+    };
+  }
+  rpc AddReplyToTicket(AddReplyToTicketRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets/{ticket_id}:add-reply"
+      body: "*"
+    };
+  }
+  rpc SetTicketPriority(SetTicketPriorityRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets/{ticket_id}:set-priority"
+      body: "*"
+    };
+  }
+  rpc SetTicketStatus(SetTicketStatusRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets/{ticket_id}:set-status"
+      body: "*"
+    };
+  }
+  rpc AddInternalComment(AddInternalCommentRequest) returns (AddInternalCommentResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets/{ticket_id}:internal-comment"
+      body: "*"
+    };
+  }
+  rpc ListInternalComments(ListInternalCommentsRequest) returns (ListInternalCommentsResponse) {
+    option (google.api.http) = {get: "/v1/tickets/{ticket_id}/internal-comments"};
+  }
+  rpc CreateTicketAttachmentUpload(CreateTicketAttachmentUploadRequest) returns (CreateTicketAttachmentUploadResponse) {
+    option (google.api.http) = {
+      post: "/v1/tickets/{ticket_id}/attachments:upload"
+      body: "*"
+    };
+  }
+  rpc ConfirmTicketAttachmentUpload(ConfirmTicketAttachmentUploadRequest) returns (TicketAttachment) {
+    option (google.api.http) = {
+      post: "/v1/tickets/attachments:confirm-upload"
+      body: "*"
+    };
+  }
+  rpc UploadTicketAttachmentContent(UploadTicketAttachmentContentRequest) returns (TicketAttachment) {
+    option (google.api.http) = {
+      post: "/v1/tickets/attachments:upload-content"
+      body: "*"
+    };
+  }
+  rpc DownloadTicketAttachment(DownloadTicketAttachmentRequest) returns (DownloadTicketAttachmentResponse) {
+    option (google.api.http) = {get: "/v1/tickets/attachments/{attachment_id}:download"};
+  }
+  rpc ListTicketAttachments(ListTicketAttachmentsRequest) returns (ListTicketAttachmentsResponse) {
+    option (google.api.http) = {get: "/v1/tickets/{ticket_id}/attachments"};
+  }
+  rpc DeleteTicketAttachment(DeleteTicketAttachmentRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/tickets/attachments/{attachment_id}"};
+  }
+  rpc CreateTicketTemplate(CreateTicketTemplateRequest) returns (TicketTemplate) {
+    option (google.api.http) = {
+      post: "/v1/ticket-templates"
+      body: "*"
+    };
+  }
+  rpc UpdateTicketTemplate(UpdateTicketTemplateRequest) returns (TicketTemplate) {
+    option (google.api.http) = {
+      patch: "/v1/ticket-templates/{id}"
+      body: "*"
+    };
+  }
+  rpc GetTicketTemplate(GetTicketTemplateRequest) returns (TicketTemplate) {
+    option (google.api.http) = {get: "/v1/ticket-templates/{id}"};
+  }
+  rpc ListTicketTemplates(ListTicketTemplatesRequest) returns (ListTicketTemplatesResponse) {
+    option (google.api.http) = {get: "/v1/ticket-templates"};
+  }
+  rpc DeleteTicketTemplate(DeleteTicketTemplateRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/ticket-templates/{id}"};
+  }
+}
+
+service MarketplaceService {
+  rpc ListProviders(ListProvidersRequest) returns (ListProvidersResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/providers"};
+  }
+  rpc ListMarketplaceProviderDirectory(ListMarketplaceProviderDirectoryRequest) returns (ListMarketplaceProviderDirectoryResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/provider-directory"};
+  }
+  rpc GetProvider(GetProviderRequest) returns (GetProviderResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/providers/{provider_id}"};
+  }
+  rpc ListAvailableRegions(google.protobuf.Empty) returns (ListAvailableRegionsResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/regions"};
+  }
+  rpc ListAvailablePlans(ListAvailablePlansRequest) returns (ListAvailablePlansResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/plans"};
+  }
+  rpc GetMarketplacePlan(GetMarketplacePlanRequest) returns (GetMarketplacePlanResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/plans/{plan_id}"};
+  }
+  rpc ListAvailableAddons(ListAvailableAddonsRequest) returns (ListAvailableAddonsResponse) {
+    option (google.api.http) = {get: "/v1/marketplace/addons"};
+  }
+  rpc SearchMarketplace(SearchMarketplaceRequest) returns (SearchMarketplaceResponse) {
+    option (google.api.http) = {
+      post: "/v1/marketplace/search"
+      body: "*"
+    };
+  }
+}
+
+service FirewallService {
+  rpc CreateFirewallAddressGroup(CreateFirewallAddressGroupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/firewall/address-groups"
+      body: "*"
+    };
+  }
+  rpc GetFirewallAddressGroup(GetFirewallAddressGroupRequest) returns (FirewallAddressGroup) {
+    option (google.api.http) = {get: "/v1/firewall/address-groups/{id}"};
+  }
+  rpc ListFirewallAddressGroups(ListFirewallAddressGroupsRequest) returns (ListFirewallAddressGroupsResponse) {
+    option (google.api.http) = {get: "/v1/firewall/address-groups"};
+  }
+  rpc UpdateFirewallAddressGroup(UpdateFirewallAddressGroupRequest) returns (FirewallAddressGroup) {
+    option (google.api.http) = {
+      patch: "/v1/firewall/address-groups/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteFirewallAddressGroup(DeleteFirewallAddressGroupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/firewall/address-groups/{id}"};
+  }
+  rpc CreateFirewallRuleSet(CreateFirewallRuleSetRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/firewall/rulesets"
+      body: "*"
+    };
+  }
+  rpc CreateFirewallRule(CreateFirewallRuleRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/firewall/rulesets/{ruleset_id}/rules"
+      body: "*"
+    };
+  }
+  rpc GetFirewallRule(GetFirewallRuleRequest) returns (FirewallRuleResource) {
+    option (google.api.http) = {get: "/v1/firewall/rules/{id}"};
+  }
+  rpc ListFirewallRules(ListFirewallRulesRequest) returns (ListFirewallRulesResponse) {
+    option (google.api.http) = {get: "/v1/firewall/rulesets/{ruleset_id}/rules"};
+  }
+  rpc UpdateFirewallRule(UpdateFirewallRuleRequest) returns (FirewallRuleResource) {
+    option (google.api.http) = {
+      patch: "/v1/firewall/rules/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteFirewallRule(DeleteFirewallRuleRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/firewall/rules/{id}"};
+  }
+  rpc MoveFirewallRule(MoveFirewallRuleRequest) returns (FirewallRuleResource) {
+    option (google.api.http) = {
+      post: "/v1/firewall/rules/{id}/move"
+      body: "*"
+    };
+  }
+  rpc GetFirewallRuleSet(GetFirewallRuleSetRequest) returns (FirewallRuleSet) {
+    option (google.api.http) = {get: "/v1/firewall/rulesets/{id}"};
+  }
+  rpc ListFirewallRuleSets(ListFirewallRuleSetsRequest) returns (ListFirewallRuleSetsResponse) {
+    option (google.api.http) = {get: "/v1/firewall/rulesets"};
+  }
+  rpc UpdateFirewallRuleSet(UpdateFirewallRuleSetRequest) returns (FirewallRuleSet) {
+    option (google.api.http) = {
+      patch: "/v1/firewall/rulesets/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteFirewallRuleSet(DeleteFirewallRuleSetRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/firewall/rulesets/{id}"};
+  }
+}
+
+// BackupService provides backup management APIs
+service BackupService {
+  rpc ListBackups(ListBackupsRequest) returns (ListBackupsResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/{vm_id}/backups"};
+  }
+  rpc GetBackup(GetBackupRequest) returns (GetBackupResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/{vm_id}/backups/{backup_id}"};
+  }
+  rpc DeleteBackup(DeleteBackupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/virtual-machines/{vm_id}/backups/{backup_id}"};
+  }
+  rpc RestoreBackup(RestoreBackupRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}/backups/{backup_id}/restore"
+      body: "*"
+    };
+  }
+}
+
+// SnapshotService provides snapshot management APIs
+service SnapshotService {
+  rpc ListSnapshots(ListSnapshotsRequest) returns (ListSnapshotsResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/{vm_id}/snapshots"};
+  }
+  rpc GetSnapshot(GetSnapshotRequest) returns (GetSnapshotResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/{vm_id}/snapshots/{snapshot_id}"};
+  }
+  rpc CreateSnapshot(CreateSnapshotRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}/snapshots"
+      body: "*"
+    };
+  }
+  rpc DeleteSnapshot(DeleteSnapshotRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/virtual-machines/{vm_id}/snapshots/{snapshot_id}"};
+  }
+  rpc RestoreSnapshot(RestoreSnapshotRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/virtual-machines/{vm_id}/snapshots/{snapshot_id}/restore"
+      body: "*"
+    };
+  }
+}
+
+// ClientDashboardService aggregates read-only data for the client organization home (Summary + Billing tabs).
+service ClientDashboardService {
+  rpc GetClientDashboardSummary(google.protobuf.Empty) returns (GetClientDashboardSummaryResponse) {
+    option (google.api.http) = {get: "/v1/client/dashboard/summary"};
+  }
+  rpc GetClientDashboardBilling(google.protobuf.Empty) returns (GetClientDashboardBillingResponse) {
+    option (google.api.http) = {get: "/v1/client/dashboard/billing"};
+  }
+}
+
+service ClientProviderReviewService {
+  rpc ListClientProviderReviewAssets(ListClientProviderReviewAssetsRequest) returns (ListClientProviderReviewAssetsResponse) {
+    option (google.api.http) = {get: "/v1/client/provider-review-assets"};
+  }
+  rpc GetClientReviewForVirtualMachine(GetClientReviewForVirtualMachineRequest) returns (GetClientReviewForVirtualMachineResponse) {
+    option (google.api.http) = {get: "/v1/provider-reviews/virtual-machines/{virtual_machine_id}"};
+  }
+  rpc CreateClientReview(CreateClientReviewRequest) returns (CreateClientReviewResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider-reviews"
+      body: "*"
+    };
+  }
+  rpc UpdateClientReview(UpdateClientReviewRequest) returns (UpdateClientReviewResponse) {
+    option (google.api.http) = {
+      patch: "/v1/provider-reviews/{review_id}"
+      body: "*"
+    };
+  }
+  rpc DeleteClientReview(DeleteClientReviewRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/provider-reviews/{review_id}"};
+  }
+}
+
+service CloudInitUserDataService {
+  rpc CreateCloudInitUserData(CreateCloudInitUserDataRequest) returns (CloudInitUserData) {
+    option (google.api.http) = {
+      post: "/v1/cloudinituserdata"
+      body: "*"
+    };
+  }
+  rpc GetCloudInitUserData(GetCloudInitUserDataRequest) returns (CloudInitUserData) {
+    option (google.api.http) = {get: "/v1/cloudinituserdata/{id}"};
+  }
+  rpc UpdateCloudInitUserData(UpdateCloudInitUserDataRequest) returns (CloudInitUserData) {
+    option (google.api.http) = {
+      patch: "/v1/cloudinituserdata/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteCloudInitUserData(DeleteCloudInitUserDataRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/cloudinituserdata/{id}"};
+  }
+  rpc ListCloudInitUserData(ListCloudInitUserDataRequest) returns (ListCloudInitUserDataResponse) {
+    option (google.api.http) = {get: "/v1/cloudinituserdata"};
+  }
+}
+
+service InstantAppService {
+  rpc ListInstantApps(ListInstantAppsRequest) returns (ListInstantAppsResponse) {
+    option (google.api.http) = {get: "/v1/instantapps"};
+  }
+  rpc GetInstantApp(GetInstantAppRequest) returns (InstantApp) {
+    option (google.api.http) = {
+      get: "/v1/instantapps/{id}"
+      additional_bindings: {get: "/v1/instantapps/slug/{slug}"}
+    };
+  }
+}
+
+service DnsZoneService {
+  rpc CreateDnsZone(CreateDnsZoneRequest) returns (CreateDnsZoneResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones"
+      body: "*"
+    };
+  }
+  rpc GetDnsZone(GetDnsZoneRequest) returns (GetDnsZoneResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones/{id}"};
+  }
+  rpc ListDnsZones(ListDnsZonesRequest) returns (ListDnsZonesResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones"};
+  }
+  rpc DeleteDnsZone(DeleteDnsZoneRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/dns/zones/{id}"};
+  }
+  rpc CheckDnsZoneDelegation(CheckDnsZoneDelegationRequest) returns (GetDnsZoneResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{id}/check-delegation"
+      body: "*"
+    };
+  }
+  rpc ExportDnsZone(ExportDnsZoneRequest) returns (ExportDnsZoneResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones/{id}/export"};
+  }
+  rpc ImportDnsZone(ImportDnsZoneRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{id}/import"
+      body: "*"
+    };
+  }
+  rpc ScanDnsZoneRecords(ScanDnsZoneRecordsRequest) returns (ScanDnsZoneRecordsResponse) {
+    option (google.api.http) = {
+      get: "/v1/dns/scan"
+      additional_bindings: {get: "/v1/dns/zones/{zone_id}/scan"}
+    };
+  }
+  rpc ImportDnsRecords(ImportDnsRecordsRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/records:import"
+      body: "*"
+    };
+  }
+}
+
+service DnsRecordService {
+  rpc ListDnsRecords(ListDnsRecordsRequest) returns (ListDnsRecordsResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones/{zone_id}/records"};
+  }
+  rpc UpsertDnsRecord(UpsertDnsRecordRequest) returns (DnsRecord) {
+    option (google.api.http) = {
+      put: "/v1/dns/zones/{zone_id}/records"
+      body: "*"
+    };
+  }
+  rpc DeleteDnsRecord(DeleteDnsRecordRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/dns/zones/{zone_id}/records"};
+  }
+  rpc ListDnsGeoRecords(ListDnsGeoRecordsRequest) returns (ListDnsGeoRecordsResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones/{zone_id}/geo-records"};
+  }
+  rpc UpsertDnsGeoRecord(UpsertDnsGeoRecordRequest) returns (DnsGeoRecord) {
+    option (google.api.http) = {
+      put: "/v1/dns/zones/{zone_id}/geo-records"
+      body: "*"
+    };
+  }
+  rpc GetDnsGeoRecord(GetDnsGeoRecordRequest) returns (DnsGeoRecord) {
+    option (google.api.http) = {get: "/v1/dns/zones/{zone_id}/geo-records:get"};
+  }
+  rpc DeleteDnsGeoRecord(DeleteDnsGeoRecordRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/dns/zones/{zone_id}/geo-records"};
+  }
+  rpc ListDnsGeoLocations(ListDnsGeoLocationsRequest) returns (ListDnsGeoLocationsResponse) {
+    option (google.api.http) = {get: "/v1/dns/geo-locations"};
+  }
+  rpc CheckDnsGeoRecord(CheckDnsGeoRecordRequest) returns (CheckDnsGeoRecordResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/geo-records:check"
+      body: "*"
+    };
+  }
+}
+
+service DnssecService {
+  rpc GetDnssec(GetDnssecRequest) returns (DnssecInfo) {
+    option (google.api.http) = {get: "/v1/dns/zones/{zone_id}/dnssec"};
+  }
+  rpc EnableDnssec(EnableDnssecRequest) returns (DnssecInfo) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/dnssec/enable"
+      body: "*"
+    };
+  }
+  rpc DisableDnssec(DisableDnssecRequest) returns (DnssecInfo) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/dnssec/disable"
+      body: "*"
+    };
+  }
+  rpc CheckDnssecDs(CheckDnssecDsRequest) returns (DnssecInfo) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/dnssec/check-ds"
+      body: "*"
+    };
+  }
+}

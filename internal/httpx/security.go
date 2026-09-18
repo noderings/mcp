@@ -1,0 +1,267 @@
+package httpx
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"io"
+	"net"
+	"net/http"
+	"strings"
+	"sync/atomic"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/observability"
+	"github.com/rs/zerolog"
+	"golang.org/x/time/rate"
+)
+
+// OAuthProtectedResourcePath is RFC 9728. Returns 404 until Noderings mints
+// RFC 8707 tokens with aud bound to this MCP resource (Q2-B).
+const OAuthProtectedResourcePath = "/.well-known/oauth-protected-resource"
+
+// SecurityOptions configure Host/Origin and caller auth for the MCP HTTP listener.
+type SecurityOptions struct {
+	AllowedHosts   []string
+	AllowedOrigins []string
+	CallerToken    *auth.TokenSource
+	// RejectTokens is the process SA (or other secrets that must never be
+	// accepted as an HTTP caller). Compared after a caller match.
+	RejectTokens      *auth.TokenSource
+	RequireAuth       bool
+	MaxBodyBytes      int64
+	MinTokenLen       int
+	Sessions          *SessionBinder
+	Logger            zerolog.Logger
+	RequestsPerSecond float64
+	Burst             int
+}
+
+// Wrap applies fail-closed auth, Host/Origin checks, and body size limits.
+func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
+	if opts.MaxBodyBytes <= 0 {
+		opts.MaxBodyBytes = 1 << 20
+	}
+	var lim *rate.Limiter
+	if opts.RequestsPerSecond > 0 {
+		burst := opts.Burst
+		if burst < 1 {
+			burst = int(opts.RequestsPerSecond)
+			if burst < 1 {
+				burst = 1
+			}
+		}
+		lim = rate.NewLimiter(rate.Limit(opts.RequestsPerSecond), burst)
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !hostAllowed(r.Host, opts.AllowedHosts, r) {
+			opts.Logger.Warn().Str("host", r.Host).Msg("rejected host")
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		if origin := r.Header.Get("Origin"); origin != "" {
+			if !originAllowed(origin, opts.AllowedOrigins) {
+				opts.Logger.Warn().Str("origin", origin).Msg("rejected origin")
+				http.Error(w, "forbidden", http.StatusForbidden)
+				return
+			}
+		}
+		if lim != nil && !lim.Allow() {
+			w.Header().Set("Retry-After", "1")
+			http.Error(w, "too many requests", http.StatusTooManyRequests)
+			return
+		}
+
+		// Clients probe this before they have a caller token. Do not advertise
+		// OAuth (no 401 / WWW-Authenticate) until Q2-B (Noderings MCP-audience tokens).
+		if r.URL.Path == OAuthProtectedResourcePath {
+			http.NotFound(w, r)
+			return
+		}
+
+		ctx := r.Context()
+		fp := ""
+		if opts.RequireAuth {
+			tok, ok := auth.ParseBearer(r.Header.Get("Authorization"))
+			if !ok {
+				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				return
+			}
+			var matched bool
+			var err error
+			fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
+			if err != nil || !matched {
+				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				return
+			}
+			if opts.RejectTokens != nil {
+				_, rejected, err := opts.RejectTokens.Match(tok, 0)
+				if err != nil || rejected {
+					http.Error(w, "unauthorized", http.StatusUnauthorized)
+					return
+				}
+			}
+			if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
+				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				return
+			}
+			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: fp, Source: "http-bearer"})
+		} else {
+			// RequireAuth false is test-only. Production HTTP always sets RequireAuth.
+			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: "loopback", Source: "http-bearer"})
+		}
+
+		reqID := sanitizeRequestID(r.Header.Get("X-Request-ID"))
+		if reqID == "" {
+			reqID = uuid.NewString()
+		}
+		w.Header().Set("X-Request-ID", reqID)
+		ctx = observability.WithRequestMeta(ctx, observability.RequestMeta{
+			RequestID: reqID,
+			SessionID: sessionIDFromRequest(r),
+		})
+
+		// Never forward inbound Authorization into handlers that might dial backend.
+		r2 := r.Clone(ctx)
+		r2.Header.Del("Authorization")
+		if opts.MaxBodyBytes > 0 && r2.Body != nil {
+			limited := http.MaxBytesReader(w, r2.Body, opts.MaxBodyBytes)
+			buf, err := io.ReadAll(limited)
+			if err != nil {
+				var maxErr *http.MaxBytesError
+				if errors.As(err, &maxErr) {
+					http.Error(w, "request too large", http.StatusRequestEntityTooLarge)
+					return
+				}
+				opts.Logger.Warn().Err(err).Msg("read body")
+				http.Error(w, "bad request", http.StatusBadRequest)
+				return
+			}
+			r2.Body = io.NopCloser(bytes.NewReader(buf))
+		}
+		cap := &sessionCapture{ResponseWriter: w, binder: opts.Sessions, fp: fp}
+		next.ServeHTTP(cap, r2)
+		if fp != "" {
+			opts.Sessions.BindIssued(issuedSessionID(w, cap), fp)
+		}
+	})
+}
+
+func hostAllowed(host string, allowlist []string, r *http.Request) bool {
+	// Use the connection Host only. Do not trust X-Forwarded-Host / Forwarded
+	// (no trusted-proxy list). TLS terminates at Ingress; Helm injects Service
+	// DNS and Ingress hosts into allowedHosts.
+	_ = r
+	host = strings.TrimSpace(host)
+	if host == "" {
+		return false
+	}
+	// Strip port for comparison flexibility.
+	h, _, err := net.SplitHostPort(host)
+	if err != nil {
+		h = host
+	}
+	if len(allowlist) == 0 {
+		// Default: allow request host matching server address variants is handled by caller.
+		// Empty allowlist with no defaults: reject non-empty unknown — but mcp-go may need
+		// at least the listen host. Treat empty as allow loopback hosts only.
+		return h == "localhost" || h == "127.0.0.1" || h == "::1"
+	}
+	for _, a := range allowlist {
+		if strings.TrimSpace(a) == "*" {
+			continue
+		}
+		ah, _, err := net.SplitHostPort(a)
+		if err != nil {
+			ah = a
+		}
+		if strings.EqualFold(host, a) || strings.EqualFold(h, ah) || strings.EqualFold(h, a) {
+			return true
+		}
+	}
+	return false
+}
+
+func sanitizeRequestID(raw string) string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" || len(raw) > 128 {
+		return ""
+	}
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		if c < 0x21 || c > 0x7e {
+			return ""
+		}
+	}
+	return raw
+}
+
+func originAllowed(origin string, allowlist []string) bool {
+	if len(allowlist) == 0 {
+		return false // reject any Origin by default
+	}
+	for _, a := range allowlist {
+		if strings.TrimSpace(a) == "*" {
+			continue
+		}
+		if strings.EqualFold(a, origin) {
+			return true
+		}
+	}
+	return false
+}
+
+const readyCheckTimeout = 3 * time.Second
+
+// Healthz is process liveness. It does not consult the readiness flag so
+// Kubernetes does not kill the pod while it is draining (ready=false).
+func Healthz(_ *atomic.Bool) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
+	})
+}
+
+// Readyz is readiness: process flag plus optional backend check.
+func Readyz(ready *atomic.Bool, check func(context.Context) error) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if ready != nil && !ready.Load() {
+			http.Error(w, "not ready", http.StatusServiceUnavailable)
+			return
+		}
+		if check != nil {
+			ctx, cancel := context.WithTimeout(r.Context(), readyCheckTimeout)
+			defer cancel()
+			if err := check(ctx); err != nil {
+				http.Error(w, "not ready", http.StatusServiceUnavailable)
+				return
+			}
+		}
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
+	})
+}
+
+// DefaultAllowedHosts builds host allowlist from listen address.
+func DefaultAllowedHosts(addr string) []string {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return []string{"localhost", "127.0.0.1", "[::1]"}
+	}
+	if host == "" || host == "0.0.0.0" || host == "::" {
+		if port == "" {
+			return []string{"localhost", "127.0.0.1", "[::1]"}
+		}
+		return []string{
+			"localhost:" + port,
+			"127.0.0.1:" + port,
+			"[::1]:" + port,
+			"localhost",
+			"127.0.0.1",
+			"::1",
+		}
+	}
+	return []string{addr, host, net.JoinHostPort(host, port)}
+}

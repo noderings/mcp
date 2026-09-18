@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/roadmap.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service RoadmapService {
+  rpc ListRoadmapProductCategories(ListRoadmapProductCategoriesRequest) returns (ListRoadmapProductCategoriesResponse) {
+    option (google.api.http) = {get: "/v1/roadmap/products"};
+  }
+  rpc ListRoadmapFeatureRequests(ListRoadmapFeatureRequestsRequest) returns (ListRoadmapFeatureRequestsResponse) {
+    option (google.api.http) = {get: "/v1/roadmap/requests"};
+  }
+  rpc GetRoadmapFeatureRequest(GetRoadmapFeatureRequestRequest) returns (GetRoadmapFeatureRequestResponse) {
+    option (google.api.http) = {get: "/v1/roadmap/requests/{slug}"};
+  }
+  rpc ListRoadmapFeatureRequestComments(ListRoadmapFeatureRequestCommentsRequest) returns (ListRoadmapFeatureRequestCommentsResponse) {
+    option (google.api.http) = {get: "/v1/roadmap/requests/{slug}/comments"};
+  }
+  rpc GetRoadmapStats(GetRoadmapStatsRequest) returns (GetRoadmapStatsResponse) {
+    option (google.api.http) = {get: "/v1/roadmap/stats"};
+  }
+  rpc SubmitRoadmapFeatureRequest(SubmitRoadmapFeatureRequestRequest) returns (SubmitRoadmapFeatureRequestResponse) {
+    option (google.api.http) = {
+      post: "/v1/roadmap/submit"
+      body: "*"
+    };
+  }
+  rpc VoteRoadmapFeatureRequest(VoteRoadmapFeatureRequestRequest) returns (VoteRoadmapFeatureRequestResponse) {
+    option (google.api.http) = {
+      post: "/v1/roadmap/requests/{slug}/vote"
+      body: "*"
+    };
+  }
+  rpc RemoveRoadmapFeatureRequestVote(RemoveRoadmapFeatureRequestVoteRequest) returns (VoteRoadmapFeatureRequestResponse) {
+    option (google.api.http) = {delete: "/v1/roadmap/requests/{slug}/vote"};
+  }
+  rpc CreateRoadmapFeatureRequestComment(CreateRoadmapFeatureRequestCommentRequest) returns (CreateRoadmapFeatureRequestCommentResponse) {
+    option (google.api.http) = {
+      post: "/v1/roadmap/requests/{slug}/comments"
+      body: "*"
+    };
+  }
+  rpc UpdateRoadmapFeatureRequestComment(UpdateRoadmapFeatureRequestCommentRequest) returns (UpdateRoadmapFeatureRequestCommentResponse) {
+    option (google.api.http) = {
+      patch: "/v1/roadmap/comments/{comment_id}"
+      body: "*"
+    };
+  }
+  rpc DeleteRoadmapFeatureRequestComment(DeleteRoadmapFeatureRequestCommentRequest) returns (DeleteRoadmapFeatureRequestCommentResponse) {
+    option (google.api.http) = {delete: "/v1/roadmap/comments/{comment_id}"};
+  }
+}

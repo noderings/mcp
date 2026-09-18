@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "proto/v1/common.proto";
+import "proto/v1/notification_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service NotificationTemplateService {
+  rpc CreateNotificationTemplate(CreateNotificationTemplateRequest) returns (CreateNotificationTemplateResponse);
+  rpc GetNotificationTemplate(GetNotificationTemplateRequest) returns (GetNotificationTemplateResponse);
+  rpc UpdateNotificationTemplate(UpdateNotificationTemplateRequest) returns (UpdateNotificationTemplateResponse);
+  rpc DeleteNotificationTemplate(DeleteNotificationTemplateRequest) returns (SuccessResponse);
+  rpc ListNotificationTemplates(ListNotificationTemplatesRequest) returns (ListNotificationTemplatesResponse);
+  rpc PreviewNotificationTemplate(PreviewNotificationTemplateRequest) returns (PreviewNotificationTemplateResponse);
+}
+
+service NotificationSettingService {
+  rpc CreateNotificationSetting(CreateNotificationSettingRequest) returns (CreateNotificationSettingResponse);
+  rpc GetNotificationSetting(GetNotificationSettingRequest) returns (GetNotificationSettingResponse);
+  rpc UpdateNotificationSetting(UpdateNotificationSettingRequest) returns (UpdateNotificationSettingResponse);
+  rpc DeleteNotificationSetting(DeleteNotificationSettingRequest) returns (SuccessResponse);
+  rpc ListNotificationSettings(ListNotificationSettingsRequest) returns (ListNotificationSettingsResponse);
+}

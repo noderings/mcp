@@ -1,0 +1,202 @@
+package mcpserver
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"sync"
+	"time"
+
+	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/mark3labs/mcp-go/server"
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"github.com/noderings/mcp/internal/observability"
+	"github.com/rs/zerolog"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/trace"
+)
+
+// Options configure the MCP protocol server.
+type Options struct {
+	Name    string
+	Version string
+	Logger  zerolog.Logger
+	Metrics *observability.Metrics
+	// Tracer records tool spans. Nil uses a no-op tracer; Prometheus metrics still apply.
+	Tracer trace.Tracer
+	// StdioIdentity injects process-local identity when HTTP auth did not.
+	StdioIdentity bool
+	// MaxConcurrentTools caps overlapping tool handlers (0 = unlimited).
+	MaxConcurrentTools int
+}
+
+// NewServer builds an mcp-go server with recovery and tool metrics hooks.
+func NewServer(opts Options) *server.MCPServer {
+	if opts.Name == "" {
+		opts.Name = "noderings-mcp"
+	}
+	if opts.Version == "" {
+		opts.Version = "0.1.0"
+	}
+
+	var mu sync.Mutex
+	toolStart := make(map[string]time.Time)
+
+	hooks := &server.Hooks{}
+	hooks.AddBeforeCallTool(func(ctx context.Context, id any, message *mcp.CallToolRequest) {
+		if message == nil {
+			return
+		}
+		key := fmt.Sprintf("%v:%s", id, message.Params.Name)
+		mu.Lock()
+		toolStart[key] = time.Now()
+		mu.Unlock()
+	})
+	hooks.AddAfterCallTool(func(ctx context.Context, id any, message *mcp.CallToolRequest, result any) {
+		name := "unknown"
+		if message != nil {
+			name = message.Params.Name
+		}
+		status := "ok"
+		if res, ok := result.(*mcp.CallToolResult); ok && res != nil && res.IsError {
+			status = "error"
+		}
+		key := fmt.Sprintf("%v:%s", id, name)
+		mu.Lock()
+		start, ok := toolStart[key]
+		if ok {
+			delete(toolStart, key)
+		}
+		mu.Unlock()
+		dur := time.Duration(0)
+		if ok {
+			dur = time.Since(start)
+		}
+		if opts.Metrics != nil {
+			opts.Metrics.IncToolCall(name, status)
+			opts.Metrics.ObserveToolDuration(name, status, dur)
+		}
+		ev := opts.Logger.Info().
+			Str("tool", name).
+			Str("status", status).
+			Dur("took", dur)
+		if res, ok := result.(*mcp.CallToolResult); ok {
+			if code := toolResultErrorCode(res); code != "" {
+				ev = ev.Str("error_class", code)
+			}
+		}
+		meta := observability.RequestMetaFrom(ctx)
+		if meta.RequestID != "" {
+			ev = ev.Str("request_id", meta.RequestID)
+		}
+		if sid := observability.HashID(meta.SessionID); sid != "" {
+			ev = ev.Str("session_id", sid)
+		}
+		ev.Msg("tool call")
+	})
+	hooks.AddOnError(func(ctx context.Context, id any, method mcp.MCPMethod, message any, err error) {
+		ev := opts.Logger.Error().Str("method", string(method))
+		if err != nil {
+			ev = ev.Str("error", observability.Redact(err.Error()))
+		}
+		ev.Msg("mcp error")
+	})
+
+	// mcp-go applies middlewares in reverse append order (first appended is
+	// outermost). We need: tracing → concurrency → stdio inject → require identity → handler.
+	serverOpts := []server.ServerOption{
+		server.WithRecovery(),
+		server.WithHooks(hooks),
+		server.WithToolCapabilities(true),
+	}
+	if opts.Tracer != nil {
+		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(tracingMiddleware(opts.Tracer)))
+	}
+	if opts.MaxConcurrentTools > 0 {
+		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(concurrencyLimitMiddleware(opts.MaxConcurrentTools)))
+	}
+	if opts.StdioIdentity {
+		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(stdioIdentityMiddleware))
+	}
+	serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(requireIdentityMiddleware))
+
+	return server.NewMCPServer(opts.Name, opts.Version, serverOpts...)
+}
+
+func tracingMiddleware(tr trace.Tracer) server.ToolHandlerMiddleware {
+	return func(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+		return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+			name := req.Params.Name
+			if name == "" {
+				name = "unknown"
+			}
+			ctx, span := tr.Start(ctx, name)
+			defer span.End()
+
+			res, err := next(ctx, req)
+			status := "ok"
+			errCode := ""
+			if err != nil {
+				status = "error"
+				errCode = string(toolerr.Map(err).Code)
+			} else if code := toolResultErrorCode(res); code != "" {
+				status = "error"
+				errCode = code
+			}
+			span.SetAttributes(observability.ToolSpanAttrs(name, status, errCode, observability.RequestMetaFrom(ctx))...)
+			if status == "error" {
+				// Status description is the sanitized class only — never the raw error.
+				span.SetStatus(codes.Error, errCode)
+			}
+			return res, err
+		}
+	}
+}
+
+func toolResultErrorCode(res *mcp.CallToolResult) string {
+	if res == nil || !res.IsError || len(res.Content) == 0 {
+		return ""
+	}
+	text := mcp.GetTextFromContent(res.Content[0])
+	var te toolerr.Error
+	if json.Unmarshal([]byte(text), &te) != nil || te.Code == "" {
+		return ""
+	}
+	return string(te.Code)
+}
+
+func concurrencyLimitMiddleware(limit int) server.ToolHandlerMiddleware {
+	sem := make(chan struct{}, limit)
+	return func(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+		return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+			select {
+			case sem <- struct{}{}:
+				defer func() { <-sem }()
+				return next(ctx, req)
+			case <-ctx.Done():
+				return toolerr.Result(toolerr.New(toolerr.CodeBackend, "request cancelled", "")), nil
+			default:
+				return toolerr.Result(toolerr.New(toolerr.CodeBackend, "too many concurrent tools", "retry later")), nil
+			}
+		}
+	}
+}
+
+func stdioIdentityMiddleware(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		if _, err := auth.FromContext(ctx); err != nil {
+			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: "stdio", Source: "stdio"})
+		}
+		return next(ctx, req)
+	}
+}
+
+func requireIdentityMiddleware(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		if _, err := auth.FromContext(ctx); err != nil {
+			return toolerr.Result(toolerr.New(toolerr.CodeUnauthenticated, "authentication required", "")), nil
+		}
+		return next(ctx, req)
+	}
+}
