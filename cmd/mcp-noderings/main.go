@@ -32,6 +32,7 @@ var (
 	endpointPath    string
 	disableWrite    bool
 	enabledTools    []string
+	orgType         string
 	serverAuthToken string
 	version         = "0.1.0"
 )
@@ -54,6 +55,8 @@ func newRoot() *cobra.Command {
 	root.Flags().StringVar(&endpointPath, "endpoint-path", "", "MCP HTTP endpoint path (default /mcp)")
 	root.Flags().BoolVar(&disableWrite, "disable-write", true, "do not register mutating tools")
 	root.Flags().StringSliceVar(&enabledTools, "enabled-tools", nil, "tool categories (comma-separated)")
+	root.Flags().StringVar(&orgType, "org-type", config.OrgTypeAuto,
+		"organization type whose tools to register: auto (detect from token) | client | provider")
 	root.Flags().StringVar(&serverAuthToken, "server-auth-token", "", "HTTP caller bearer token")
 	return root
 }
@@ -73,6 +76,9 @@ func applyFlagOverrides(cmd *cobra.Command, cfg *config.Config) {
 	}
 	if cmd.Flags().Changed("enabled-tools") {
 		cfg.Tools.Enabled = enabledTools
+	}
+	if cmd.Flags().Changed("org-type") {
+		cfg.Tools.OrgType = orgType
 	}
 	if cmd.Flags().Changed("server-auth-token") {
 		cfg.HTTP.ServerAuthToken = serverAuthToken
@@ -129,6 +135,11 @@ func run(cmd *cobra.Command, _ []string) error {
 		}()
 	}
 
+	org, err := resolveOrgType(ctx, client, cfg.Tools.OrgType, log, orgDetectBackoff)
+	if err != nil {
+		return err
+	}
+
 	svc := service.NewWithOrganization(client, cfg.Backend.OrganizationID)
 	mcpOpts := mcpserver.Options{
 		Name:               "noderings-mcp",
@@ -142,7 +153,7 @@ func run(cmd *cobra.Command, _ []string) error {
 		mcpOpts.Tracer = observability.ToolTracer(tp)
 	}
 	mcpSrv := mcpserver.NewServer(mcpOpts)
-	tools.Register(mcpSrv, svc, cfg)
+	tools.Register(mcpSrv, svc, cfg, org)
 
 	var ready atomic.Bool
 	ready.Store(true)

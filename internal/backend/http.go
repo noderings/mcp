@@ -200,7 +200,7 @@ func (c *httpClient) GetIdentity(ctx context.Context) (*Identity, error) {
 		if err != nil {
 			return nil, err
 		}
-		return &Identity{IsService: true, OrgID: org.ID, Name: org.Name}, nil
+		return &Identity{IsService: true, OrgID: org.ID, Name: org.Name, OrgType: org.Type}, nil
 	}
 	orgs, err := c.ListOrganizations(ctx)
 	if err != nil {

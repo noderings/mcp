@@ -3,7 +3,7 @@
 Environment prefix: **`NRMCP_`** (underscore → dotted keys). Also accepts Grafana-style
 `TOKEN` / `TOKEN_FILE` for the Noderings service-account JWT.
 
-Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `--endpoint-path`, `--disable-write`, `--enabled-tools`, `--server-auth-token`).
+Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `--endpoint-path`, `--disable-write`, `--enabled-tools`, `--org-type`, `--server-auth-token`).
 
 | Setting | Source | Default | Required | Secret |
 |---------|--------|---------|----------|--------|
@@ -22,6 +22,7 @@ Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `
 | `log.level` | yaml/env | `info` | no | no |
 | `tools.enabled` | yaml/env/flag `--enabled-tools` | identity,vms,dns,tickets,catalog | no | no |
 | `tools.disableWrite` | yaml/env/flag `--disable-write` | `true` | no | no |
+| `tools.orgType` | yaml/env/flag `--org-type` | `auto` (`auto` \| `client` \| `provider`) | no | no |
 | `limits.maxConcurrentTools` | yaml/env | `32` | no | no |
 | `limits.httpRequestsPerSecond` / `httpBurst` | yaml/env | `32` / `32` (0 = unlimited) | no | no |
 | `session.idleTimeout` | yaml/env | `30m` | no | no |
@@ -44,6 +45,23 @@ for enabled categories. VM create accepts SSH key UUIDs only (no password /
 user_data). `upsert_dns_record` maps to backend `UpsertDnsRecord` and refuses
 overwrite unless `allow_overwrite` is true. An empty `tools.enabled` list
 registers no categories.
+
+**Organization type.** Tools are filtered to the organization type of the service
+account, because the backend refuses client-scoped RPCs for provider orgs and
+provider-scoped RPCs for client orgs (see [permissions.md](permissions.md)).
+With `tools.orgType: auto` the type is read once at startup via `get_identity`
+(pinned `backend.organizationID` via `GetOrganization`, otherwise the single
+visible organization), retrying transient backend errors a few times.
+
+- Detection fails or is ambiguous: the server still starts, logs a warning, and
+  registers only tools that work for every organization (identity, tickets,
+  `list_plans`). Set `backend.organizationID` or `tools.orgType` to fix it.
+- `tools.orgType: client|provider` with a successful detection that disagrees:
+  startup fails with a clear error. If detection is unavailable the configured
+  value is used.
+- The filter is applied at startup for the whole process. It is not a
+  security boundary; the backend authorizes every call. `--enabled-tools`
+  and `--disable-write` still apply on top of it.
 
 When `observability.healthzAddress` is set, the process serves **`GET /healthz`** (liveness) and **`GET /readyz`** (readiness). `/healthz` is process-local and stays up during drain. `/readyz` consults the readiness flag; on SIGTERM the flag is cleared before the MCP listener shuts down. If `health.backendCheck` is true, `/readyz` also requires Noderings `MetadataService.HealthCheck` = `SERVING`. Helm liveness uses `/healthz`; readiness uses `/readyz`.
 

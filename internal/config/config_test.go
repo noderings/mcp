@@ -336,3 +336,21 @@ func TestCategoryEnabled(t *testing.T) {
 	require.False(t, cfg.CategoryEnabled("provider"))
 	require.False(t, cfg.CategoryEnabled("vms"))
 }
+
+func TestToolsOrgTypeDefaultAndValidation(t *testing.T) {
+	cfg := Default()
+	cfg.Backend.Token = "sa"
+	cfg.Backend.GRPCAddress = "127.0.0.1:9000"
+	require.Equal(t, OrgTypeAuto, cfg.Tools.OrgType)
+	require.NoError(t, cfg.Validate())
+
+	for _, ok := range []string{OrgTypeAuto, OrgTypeClient, OrgTypeProvider, ""} {
+		cfg.Tools.OrgType = ok
+		require.NoError(t, cfg.Validate(), ok)
+	}
+
+	cfg.Tools.OrgType = "tenant"
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "OrgType")
+}

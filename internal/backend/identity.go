@@ -6,6 +6,7 @@ func identityFromOrganizations(orgID string, orgs []OrganizationSummary) (*Ident
 		for i := range orgs {
 			if orgs[i].ID == orgID {
 				id.Name = orgs[i].Name
+				id.OrgType = orgs[i].Type
 				return id, nil
 			}
 		}
@@ -14,6 +15,7 @@ func identityFromOrganizations(orgID string, orgs []OrganizationSummary) (*Ident
 	if len(orgs) == 1 {
 		id.OrgID = orgs[0].ID
 		id.Name = orgs[0].Name
+		id.OrgType = orgs[0].Type
 	}
 	return id, nil
 }

@@ -46,17 +46,21 @@ type Client interface {
 }
 
 type Identity struct {
-	UserID    string `json:"user_id"`
-	Email     string `json:"email,omitempty"`
-	Name      string `json:"name,omitempty"`
-	OrgID     string `json:"organization_id,omitempty"`
-	IsService bool   `json:"is_service_account"`
+	UserID string `json:"user_id"`
+	Email  string `json:"email,omitempty"`
+	Name   string `json:"name,omitempty"`
+	OrgID  string `json:"organization_id,omitempty"`
+	// OrgType is "client" or "provider"; empty when it cannot be determined.
+	OrgType   OrgType `json:"organization_type,omitempty"`
+	IsService bool    `json:"is_service_account"`
 }
 
 type OrganizationSummary struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
 	Slug string `json:"slug,omitempty"`
+	// Type is "client" or "provider"; empty when the backend did not report one.
+	Type OrgType `json:"type,omitempty"`
 }
 
 type VMSummary struct {
