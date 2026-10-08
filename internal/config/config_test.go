@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/noderings/mcp/internal/backend"
 	"github.com/stretchr/testify/require"
 )
 
@@ -353,4 +354,14 @@ func TestToolsOrgTypeDefaultAndValidation(t *testing.T) {
 	err := cfg.Validate()
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "OrgType")
+}
+
+func TestOrgTypeConstantsMatchBackend(t *testing.T) {
+	require.Equal(t, string(backend.OrgTypeClient), OrgTypeClient)
+	require.Equal(t, string(backend.OrgTypeProvider), OrgTypeProvider)
+	for _, v := range []string{OrgTypeClient, OrgTypeProvider} {
+		got, err := backend.ParseOrgType(v)
+		require.NoError(t, err, v)
+		require.Equal(t, v, string(got))
+	}
 }

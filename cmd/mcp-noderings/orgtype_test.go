@@ -88,6 +88,14 @@ func TestDetectOrgTypeStopsWhenContextCancelled(t *testing.T) {
 	require.Zero(t, src.calls)
 }
 
+func TestResolveOrgTypeReturnsContextErrorOnShutdown(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	src := &scriptedIdentity{results: []identityResult{identityOf(backend.OrgTypeClient)}}
+	_, err := resolveOrgType(ctx, src, config.OrgTypeProvider, zerolog.Nop(), 0)
+	require.ErrorIs(t, err, context.Canceled)
+}
+
 func TestIsTransient(t *testing.T) {
 	require.True(t, isTransient(status.Error(codes.Unavailable, "x")))
 	require.True(t, isTransient(status.Error(codes.DeadlineExceeded, "x")))

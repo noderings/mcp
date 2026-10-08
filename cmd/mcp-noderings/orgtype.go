@@ -89,6 +89,9 @@ func resolveOrgType(ctx context.Context, c identityReader, configured string, lo
 	}
 
 	detected, err := detectOrgType(ctx, c, backoff)
+	if ctxErr := ctx.Err(); ctxErr != nil {
+		return backend.OrgTypeUnknown, ctxErr
+	}
 	switch {
 	case err != nil:
 		ev := log.Warn().Str("error", observability.Redact(err.Error()))

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -135,10 +136,18 @@ func run(cmd *cobra.Command, _ []string) error {
 		}()
 	}
 
+	var ready atomic.Bool
+	healthCancel := startAuxServers(ctx, cfg, &ready, log, client)
+	defer healthCancel()
+
 	org, err := resolveOrgType(ctx, client, cfg.Tools.OrgType, log, orgDetectBackoff)
+	if errors.Is(err, context.Canceled) {
+		return nil
+	}
 	if err != nil {
 		return err
 	}
+	metrics.SetOrgType(org.String())
 
 	svc := service.NewWithOrganization(client, cfg.Backend.OrganizationID)
 	mcpOpts := mcpserver.Options{
@@ -155,10 +164,7 @@ func run(cmd *cobra.Command, _ []string) error {
 	mcpSrv := mcpserver.NewServer(mcpOpts)
 	tools.Register(mcpSrv, svc, cfg, org)
 
-	var ready atomic.Bool
 	ready.Store(true)
-	healthCancel := startAuxServers(ctx, cfg, &ready, log, client)
-	defer healthCancel()
 
 	log.Info().
 		Str("transport", cfg.Transport).

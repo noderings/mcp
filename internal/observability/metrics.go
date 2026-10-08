@@ -13,6 +13,7 @@ import (
 type Metrics struct {
 	ToolCalls    *prometheus.CounterVec
 	ToolDuration *prometheus.HistogramVec
+	OrgType      *prometheus.GaugeVec
 }
 
 // NewMetrics registers tool-call counters and duration histograms.
@@ -30,7 +31,20 @@ func NewMetrics(reg prometheus.Registerer) *Metrics {
 			Name: "noderings_mcp_tool_duration_seconds",
 			Help: "MCP tool handler duration in seconds by tool name and status.",
 		}, []string{"tool", "status"}),
+		OrgType: factory.NewGaugeVec(prometheus.GaugeOpts{
+			Name: "noderings_mcp_org_type",
+			Help: "Organization type the tool set was built for (1 = active). An unknown type means only organization-agnostic tools are registered; restart once the backend is reachable.",
+		}, []string{"type"}),
 	}
+}
+
+// SetOrgType records the organization type the tool set was registered for.
+func (m *Metrics) SetOrgType(orgType string) {
+	if m == nil || m.OrgType == nil {
+		return
+	}
+	m.OrgType.Reset()
+	m.OrgType.WithLabelValues(orgType).Set(1)
 }
 
 // IncToolCall increments the tool call counter.
