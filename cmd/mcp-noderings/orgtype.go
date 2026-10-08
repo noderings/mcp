@@ -14,10 +14,15 @@ import (
 )
 
 const (
-	orgDetectAttempts       = 3
-	orgDetectAttemptTimeout = 10 * time.Second
-	orgDetectBackoff        = time.Second
+	orgDetectAttempts = 3
+	orgDetectBackoff  = time.Second
 )
+
+// orgDetectBudget caps total detection time so a slow backend cannot hold back
+// the MCP handshake (stdio clients typically give up after 30s). Each call is
+// additionally bounded by the client's backend.timeout. A variable only so
+// tests can shorten it.
+var orgDetectBudget = 12 * time.Second
 
 // identityReader is the slice of backend.Client needed to learn the org type.
 type identityReader interface {
@@ -30,14 +35,18 @@ type identityReader interface {
 // the backend answered but the type is ambiguous (for example several visible
 // organizations and no backend.organizationID pin).
 func detectOrgType(ctx context.Context, c identityReader, backoff time.Duration) (backend.OrgType, error) {
+	budget, cancelBudget := context.WithTimeout(ctx, orgDetectBudget)
+	defer cancelBudget()
+
 	var lastErr error
 	for attempt := 1; attempt <= orgDetectAttempts; attempt++ {
 		if err := ctx.Err(); err != nil {
 			return backend.OrgTypeUnknown, err
 		}
-		attemptCtx, cancel := context.WithTimeout(ctx, orgDetectAttemptTimeout)
-		id, err := c.GetIdentity(attemptCtx)
-		cancel()
+		if budget.Err() != nil {
+			break
+		}
+		id, err := c.GetIdentity(budget)
 		if err == nil {
 			if id == nil {
 				return backend.OrgTypeUnknown, nil
@@ -50,9 +59,11 @@ func detectOrgType(ctx context.Context, c identityReader, backoff time.Duration)
 		}
 		timer := time.NewTimer(backoff * time.Duration(attempt))
 		select {
-		case <-ctx.Done():
+		case <-budget.Done():
 			timer.Stop()
-			return backend.OrgTypeUnknown, ctx.Err()
+			if err := ctx.Err(); err != nil {
+				return backend.OrgTypeUnknown, err
+			}
 		case <-timer.C:
 		}
 	}

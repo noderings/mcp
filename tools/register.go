@@ -36,9 +36,16 @@ var groups = []group{
 //
 // When org is unknown only AudienceAny groups are registered, so a failed
 // organization lookup never widens the tool surface.
-func Register(s *server.MCPServer, svc *service.Service, cfg *config.Config, org backend.OrgType) {
+//
+// It returns the enabled groups that were skipped because their audience does
+// not match org, formatted as "category(audience)", so callers can log them.
+func Register(s *server.MCPServer, svc *service.Service, cfg *config.Config, org backend.OrgType) (skipped []string) {
 	for _, g := range groups {
-		if !cfg.CategoryEnabled(g.category) || !g.audience.Allows(org) {
+		if !cfg.CategoryEnabled(g.category) {
+			continue
+		}
+		if !g.audience.Allows(org) {
+			skipped = append(skipped, g.category+"("+g.audience.String()+")")
 			continue
 		}
 		g.read(s, svc)
@@ -46,4 +53,5 @@ func Register(s *server.MCPServer, svc *service.Service, cfg *config.Config, org
 			g.write(s, svc)
 		}
 	}
+	return skipped
 }

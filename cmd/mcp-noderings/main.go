@@ -162,7 +162,16 @@ func run(cmd *cobra.Command, _ []string) error {
 		mcpOpts.Tracer = observability.ToolTracer(tp)
 	}
 	mcpSrv := mcpserver.NewServer(mcpOpts)
-	tools.Register(mcpSrv, svc, cfg, org)
+	if skipped := tools.Register(mcpSrv, svc, cfg, org); len(skipped) > 0 {
+		level := zerolog.InfoLevel
+		if !org.Known() {
+			level = zerolog.WarnLevel
+		}
+		log.WithLevel(level).
+			Str("org_type", org.String()).
+			Strs("skipped_groups", skipped).
+			Msg("enabled tool groups not registered for this organization type")
+	}
 
 	ready.Store(true)
 

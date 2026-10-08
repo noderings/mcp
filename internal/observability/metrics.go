@@ -38,13 +38,29 @@ func NewMetrics(reg prometheus.Registerer) *Metrics {
 	}
 }
 
+// orgTypeLabels is the closed set of noderings_mcp_org_type label values.
+var orgTypeLabels = []string{"client", "provider", "unknown"}
+
 // SetOrgType records the organization type the tool set was registered for.
+// Every label is always exported (1 for the active type, 0 otherwise) so a
+// scrape never observes a missing series; unrecognised values map to "unknown".
 func (m *Metrics) SetOrgType(orgType string) {
 	if m == nil || m.OrgType == nil {
 		return
 	}
-	m.OrgType.Reset()
-	m.OrgType.WithLabelValues(orgType).Set(1)
+	active := "unknown"
+	for _, l := range orgTypeLabels {
+		if l == orgType {
+			active = l
+		}
+	}
+	for _, l := range orgTypeLabels {
+		v := 0.0
+		if l == active {
+			v = 1
+		}
+		m.OrgType.WithLabelValues(l).Set(v)
+	}
 }
 
 // IncToolCall increments the tool call counter.

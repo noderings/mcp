@@ -149,6 +149,24 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 	})
 }
 
+func TestRegisterReportsSkippedGroups(t *testing.T) {
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"all"}
+	newServer := func() *server.MCPServer {
+		return server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
+	}
+	svc := service.New(&backend.Fake{})
+
+	require.ElementsMatch(t,
+		[]string{"vms(client)", "dns(client)", "catalog(client)", "provider(provider)"},
+		tools.Register(newServer(), svc, &cfg, backend.OrgTypeUnknown))
+	require.Equal(t, []string{"provider(provider)"},
+		tools.Register(newServer(), svc, &cfg, backend.OrgTypeClient))
+
+	cfg.Tools.Enabled = []string{"identity"}
+	require.Empty(t, tools.Register(newServer(), svc, &cfg, backend.OrgTypeUnknown))
+}
+
 func TestAudienceAllows(t *testing.T) {
 	cases := []struct {
 		audience tools.Audience

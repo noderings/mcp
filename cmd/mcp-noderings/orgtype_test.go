@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"testing"
+	"time"
 
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
@@ -86,6 +87,39 @@ func TestDetectOrgTypeStopsWhenContextCancelled(t *testing.T) {
 	_, err := detectOrgType(ctx, src, 0)
 	require.ErrorIs(t, err, context.Canceled)
 	require.Zero(t, src.calls)
+}
+
+// blockingIdentity blocks until the context passed to GetIdentity is done.
+type blockingIdentity struct{ calls int }
+
+func (b *blockingIdentity) GetIdentity(ctx context.Context) (*backend.Identity, error) {
+	b.calls++
+	<-ctx.Done()
+	return nil, status.FromContextError(ctx.Err()).Err()
+}
+
+func TestResolveOrgTypeStopsWithinBudgetAndFailsSafe(t *testing.T) {
+	prev := orgDetectBudget
+	orgDetectBudget = 50 * time.Millisecond
+	t.Cleanup(func() { orgDetectBudget = prev })
+
+	src := &blockingIdentity{}
+	start := time.Now()
+	got, err := resolveOrgType(context.Background(), src, config.OrgTypeAuto, zerolog.Nop(), 0)
+	require.NoError(t, err)
+	require.Equal(t, backend.OrgTypeUnknown, got)
+	require.Equal(t, 1, src.calls, "budget exhausted: no further attempts")
+	require.Less(t, time.Since(start), 2*time.Second)
+}
+
+func TestResolveOrgTypeBudgetExhaustedUsesPinnedType(t *testing.T) {
+	prev := orgDetectBudget
+	orgDetectBudget = 50 * time.Millisecond
+	t.Cleanup(func() { orgDetectBudget = prev })
+
+	got, err := resolveOrgType(context.Background(), &blockingIdentity{}, config.OrgTypeProvider, zerolog.Nop(), 0)
+	require.NoError(t, err)
+	require.Equal(t, backend.OrgTypeProvider, got)
 }
 
 func TestResolveOrgTypeReturnsContextErrorOnShutdown(t *testing.T) {

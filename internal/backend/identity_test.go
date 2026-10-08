@@ -47,13 +47,13 @@ func TestMapOrganizationType(t *testing.T) {
 
 func TestParseOrgType(t *testing.T) {
 	for in, want := range map[string]OrgType{
-		"client": OrgTypeClient, " Provider ": OrgTypeProvider, "PROVIDER": OrgTypeProvider,
+		"client": OrgTypeClient, "provider": OrgTypeProvider,
 	} {
 		got, err := ParseOrgType(in)
 		require.NoError(t, err, in)
 		require.Equal(t, want, got, in)
 	}
-	for _, in := range []string{"", "auto", "tenant"} {
+	for _, in := range []string{"", "auto", "tenant", "PROVIDER", " client "} {
 		_, err := ParseOrgType(in)
 		require.Error(t, err, in)
 	}

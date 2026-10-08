@@ -2,7 +2,6 @@ package backend
 
 import (
 	"fmt"
-	"strings"
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
 )
@@ -33,9 +32,10 @@ func (t OrgType) Known() bool {
 	return t == OrgTypeClient || t == OrgTypeProvider
 }
 
-// ParseOrgType parses a concrete organization type (case-insensitive).
+// ParseOrgType parses a concrete organization type. It is exact-match, like the
+// tools.orgType config validation, so both reject the same inputs.
 func ParseOrgType(s string) (OrgType, error) {
-	switch t := OrgType(strings.ToLower(strings.TrimSpace(s))); t {
+	switch t := OrgType(s); t {
 	case OrgTypeClient, OrgTypeProvider:
 		return t, nil
 	default:

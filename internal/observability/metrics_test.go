@@ -43,7 +43,16 @@ func TestSetOrgTypeKeepsSingleActiveLabel(t *testing.T) {
 	Handler(reg).ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/metrics", nil))
 	text := rr.Body.String()
 	require.Contains(t, text, `noderings_mcp_org_type{type="client"} 1`)
-	require.NotContains(t, text, `type="unknown"`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="provider"} 0`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="unknown"} 0`)
+
+	m.SetOrgType("tenant")
+	rr = httptest.NewRecorder()
+	Handler(reg).ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	text = rr.Body.String()
+	require.Contains(t, text, `noderings_mcp_org_type{type="unknown"} 1`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="client"} 0`)
+	require.NotContains(t, text, `type="tenant"`)
 
 	var nilMetrics *Metrics
 	require.NotPanics(t, func() { nilMetrics.SetOrgType("client") })
