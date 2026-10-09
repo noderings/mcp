@@ -10,8 +10,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # ARC runner image defaults to CGO_ENABLED=0; -race requires cgo.
+      CGO_ENABLED: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Install CGO toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential
       - uses: actions/setup-go@v5
         with:
           go-version: "1.25"
@@ -51,6 +58,10 @@ jobs:
           go-version: "1.25"
           cache: true
       - uses: azure/setup-helm@v4
+      - name: Install make
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make
       - name: helm template
         run: make helm-template
       - name: kubeconform

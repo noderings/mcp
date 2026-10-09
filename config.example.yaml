@@ -57,6 +57,13 @@ tools:
     # - provider
   # empty enabled list registers no tools
   disableWrite: true # false to register create_virtual_machine and other writes
+  # Which organization's tools to register:
+  #   auto     - detect from the service-account token at startup (default)
+  #   client   - VMs, DNS, marketplace (plus identity, tickets, plans)
+  #   provider - nodes, platforms, regions (plus identity, tickets, plans)
+  # An explicit value must match the detected type or startup fails. If detection
+  # fails under "auto", only tools that work for every organization are registered.
+  orgType: auto
 
 observability:
   # healthzAddress: ":8081"  # GET /healthz (liveness), GET /readyz (readiness)

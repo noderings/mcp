@@ -198,7 +198,7 @@ func (c *grpcClient) GetIdentity(ctx context.Context) (*Identity, error) {
 		if err != nil {
 			return nil, err
 		}
-		return &Identity{IsService: true, OrgID: org.ID, Name: org.Name}, nil
+		return &Identity{IsService: true, OrgID: org.ID, Name: org.Name, OrgType: org.Type}, nil
 	}
 	orgs, err := c.ListOrganizations(ctx)
 	if err != nil {
@@ -697,6 +697,7 @@ func mapOrganization(o *protov1.Organization) OrganizationSummary {
 	return OrganizationSummary{
 		ID:   o.GetId(),
 		Name: o.GetName(),
+		Type: orgTypeFromProto(o.GetType()),
 	}
 }
 

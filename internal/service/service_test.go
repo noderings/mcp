@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/google/uuid"
@@ -57,6 +58,34 @@ func TestUUIDValidationInvalid(t *testing.T) {
 			})
 		}
 	}
+}
+
+func TestListMarketplaceOfferingsQueryValidation(t *testing.T) {
+	// The backend requires a 1-500 char query; reject locally so the caller gets an
+	// actionable error and the backend is never reached.
+	svc := New(&backend.Fake{Err: status.Error(codes.Internal, "backend must not run")})
+	ctx := testCtx()
+
+	for _, tc := range []struct {
+		name  string
+		query string
+	}{
+		{"empty", ""},
+		{"whitespace", "  \t\n "},
+		{"too_long", strings.Repeat("a", maxMarketplaceQueryLen+1)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := svc.ListMarketplaceOfferings(ctx, tc.query)
+			te := requireToolErr(t, err, toolerr.CodeInvalid)
+			require.NotContains(t, te.Message, "backend must not run")
+		})
+	}
+
+	t.Run("max_length_is_accepted_and_trimmed", func(t *testing.T) {
+		ok := New(&backend.Fake{})
+		_, err := ok.ListMarketplaceOfferings(ctx, "  "+strings.Repeat("a", maxMarketplaceQueryLen)+"  ")
+		require.NoError(t, err)
+	})
 }
 
 func TestGetOrganizationRequiresMembership(t *testing.T) {
@@ -157,7 +186,7 @@ func TestEmptyLists(t *testing.T) {
 	require.NoError(t, err)
 	require.Empty(t, plans)
 
-	offerings, err := empty.ListMarketplaceOfferings(ctx, "")
+	offerings, err := empty.ListMarketplaceOfferings(ctx, "vps")
 	require.NoError(t, err)
 	require.Empty(t, offerings)
 

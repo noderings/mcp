@@ -135,6 +135,10 @@ config:
       - catalog
       # provider is off: enable only if the SA may list nodes/platforms/regions
     disableWrite: true
+    # auto detects client vs provider from the SA token at startup (needs
+    # backend.organizationID, which this chart requires). Pin to client or
+    # provider to fail fast if the token belongs to the other org type.
+    orgType: auto
   observability:
     healthzAddress: ":8081"
     metricsAddress: ":8082"

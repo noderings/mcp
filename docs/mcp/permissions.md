@@ -8,6 +8,26 @@ false.
 
 HTTP-gateway paths match proto `google.api.http` annotations.
 
+## Organization type (tool audience)
+
+The backend refuses client-scoped RPCs for provider organizations (except
+`TicketService`) and provider-scoped RPCs for client organizations. The MCP
+server mirrors that so the model is only offered tools that can work. At startup
+it detects the SA's organization type (see `tools.orgType` in
+[configuration.md](configuration.md)) and registers a category's tools only
+when its audience matches:
+
+| Category / tools | Client org | Provider org | Unknown org |
+|------------------|:----------:|:------------:|:-----------:|
+| `identity`, `tickets`, `list_plans` | yes | yes | yes |
+| `vms`, `dns`, `list_marketplace_offerings` | yes | no | no |
+| `provider` | no | yes | no |
+
+"Unknown" means detection failed or several organizations are visible without
+`backend.organizationID`; the server then registers only the organization-agnostic
+tools rather than guessing. This is a usability filter, not a security control:
+the backend still authorizes every call.
+
 ## identity
 
 | Tool | gRPC | HTTP |
@@ -69,9 +89,16 @@ HTTP-gateway paths match proto `google.api.http` annotations.
 | `list_plans` | `PlanService.ListPlans` | `GET /v1/plans` |
 | `list_marketplace_offerings` | `MarketplaceService.SearchMarketplace` | `POST /v1/marketplace/search` |
 
+`SearchMarketplace` is a public (anonymous) backend endpoint that normally requires a
+Cloudflare Turnstile token. The backend authenticates active **service-account** tokens on
+this one method so the MCP server is not treated as anonymous; the SA then needs a role with
+`read` on `MarketplaceService.SearchMarketplace`, and its organization must be a client
+org. Without the role the tool returns `forbidden`. The tool requires a non-empty `query`
+(max 500 characters), matching the backend contract.
+
 ## provider
 
-**Off by default.** These are provider-admin APIs. Do not add `provider` (or
+**Off by default, and registered only for provider organizations.** These are provider-admin APIs. Do not add `provider` (or
 `all`) to `tools.enabled` unless the SA is already supposed to call
 `NodeService` / `PlatformService` / `RegionService`. Enabling the category
 does not grant those RPCs — the backend still 403s — but it exposes the

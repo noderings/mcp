@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/noderings/mcp/internal/backend"
 	"github.com/stretchr/testify/require"
 )
 
@@ -335,4 +336,32 @@ func TestCategoryEnabled(t *testing.T) {
 	require.False(t, cfg.CategoryEnabled("identity"))
 	require.False(t, cfg.CategoryEnabled("provider"))
 	require.False(t, cfg.CategoryEnabled("vms"))
+}
+
+func TestToolsOrgTypeDefaultAndValidation(t *testing.T) {
+	cfg := Default()
+	cfg.Backend.Token = "sa"
+	cfg.Backend.GRPCAddress = "127.0.0.1:9000"
+	require.Equal(t, OrgTypeAuto, cfg.Tools.OrgType)
+	require.NoError(t, cfg.Validate())
+
+	for _, ok := range []string{OrgTypeAuto, OrgTypeClient, OrgTypeProvider, ""} {
+		cfg.Tools.OrgType = ok
+		require.NoError(t, cfg.Validate(), ok)
+	}
+
+	cfg.Tools.OrgType = "tenant"
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "OrgType")
+}
+
+func TestOrgTypeConstantsMatchBackend(t *testing.T) {
+	require.Equal(t, string(backend.OrgTypeClient), OrgTypeClient)
+	require.Equal(t, string(backend.OrgTypeProvider), OrgTypeProvider)
+	for _, v := range []string{OrgTypeClient, OrgTypeProvider} {
+		got, err := backend.ParseOrgType(v)
+		require.NoError(t, err, v)
+		require.Equal(t, v, string(got))
+	}
 }

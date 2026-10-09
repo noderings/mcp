@@ -17,7 +17,7 @@ transport → MCP protocol adapter → tool layer → application/service → No
 
 Transports share one tool/business layer. Transport has no business logic. Tool handlers consume authenticated `context.Context` only — they do not implement auth. Business logic must be testable without an MCP transport.
 
-Transports: **stdio** (local default), **streamable-http** (primary remote/k8s and Docker `CMD`), **SSE** (compat). HTTP always requires a caller token (loopback included). Flags: `-t/--transport`, `--address`, `--endpoint-path` (`/mcp`), `--disable-write`, `--enabled-tools`, `--server-auth-token`. Flags override YAML/env only when set.
+Transports: **stdio** (local default), **streamable-http** (primary remote/k8s and Docker `CMD`), **SSE** (compat). HTTP always requires a caller token (loopback included). Flags: `-t/--transport`, `--address`, `--endpoint-path` (`/mcp`), `--disable-write`, `--enabled-tools`, `--org-type` (`auto|client|provider`; tools are filtered by the SA's organization type, see `tools/register.go` groups), `--server-auth-token`. Flags override YAML/env only when set.
 
 **API types:** Buf protos (`make proto-sync` then `make generate` → `gen/proto/v1`). Do **not** use frontend `api:fetch-spec` / `api:update` or hand-copied API models.
 

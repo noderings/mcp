@@ -32,3 +32,28 @@ func TestMetricsHandlerExposesHistogram(t *testing.T) {
 	require.NotContains(t, text, "Bearer")
 	require.NotContains(t, strings.ToLower(text), "authorization")
 }
+
+func TestSetOrgTypeKeepsSingleActiveLabel(t *testing.T) {
+	reg := prometheus.NewRegistry()
+	m := NewMetrics(reg)
+	m.SetOrgType("unknown")
+	m.SetOrgType("client")
+
+	rr := httptest.NewRecorder()
+	Handler(reg).ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	text := rr.Body.String()
+	require.Contains(t, text, `noderings_mcp_org_type{type="client"} 1`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="provider"} 0`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="unknown"} 0`)
+
+	m.SetOrgType("tenant")
+	rr = httptest.NewRecorder()
+	Handler(reg).ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	text = rr.Body.String()
+	require.Contains(t, text, `noderings_mcp_org_type{type="unknown"} 1`)
+	require.Contains(t, text, `noderings_mcp_org_type{type="client"} 0`)
+	require.NotContains(t, text, `type="tenant"`)
+
+	var nilMetrics *Metrics
+	require.NotPanics(t, func() { nilMetrics.SetOrgType("client") })
+}

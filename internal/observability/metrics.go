@@ -13,6 +13,7 @@ import (
 type Metrics struct {
 	ToolCalls    *prometheus.CounterVec
 	ToolDuration *prometheus.HistogramVec
+	OrgType      *prometheus.GaugeVec
 }
 
 // NewMetrics registers tool-call counters and duration histograms.
@@ -30,6 +31,35 @@ func NewMetrics(reg prometheus.Registerer) *Metrics {
 			Name: "noderings_mcp_tool_duration_seconds",
 			Help: "MCP tool handler duration in seconds by tool name and status.",
 		}, []string{"tool", "status"}),
+		OrgType: factory.NewGaugeVec(prometheus.GaugeOpts{
+			Name: "noderings_mcp_org_type",
+			Help: "Organization type the tool set was built for (1 = active). An unknown type means only organization-agnostic tools are registered; restart once the backend is reachable.",
+		}, []string{"type"}),
+	}
+}
+
+// orgTypeLabels is the closed set of noderings_mcp_org_type label values.
+var orgTypeLabels = []string{"client", "provider", "unknown"}
+
+// SetOrgType records the organization type the tool set was registered for.
+// Every label is always exported (1 for the active type, 0 otherwise) so a
+// scrape never observes a missing series; unrecognised values map to "unknown".
+func (m *Metrics) SetOrgType(orgType string) {
+	if m == nil || m.OrgType == nil {
+		return
+	}
+	active := "unknown"
+	for _, l := range orgTypeLabels {
+		if l == orgType {
+			active = l
+		}
+	}
+	for _, l := range orgTypeLabels {
+		v := 0.0
+		if l == active {
+			v = 1
+		}
+		m.OrgType.WithLabelValues(l).Set(v)
 	}
 }
 

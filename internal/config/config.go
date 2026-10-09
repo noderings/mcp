@@ -85,9 +85,20 @@ type SessionConfig struct {
 	IdleTimeout time.Duration `config:"idleTimeout"`
 }
 
+// Organization type selectors for ToolsConfig.OrgType.
+const (
+	OrgTypeAuto     = "auto"
+	OrgTypeClient   = "client"
+	OrgTypeProvider = "provider"
+)
+
 type ToolsConfig struct {
 	Enabled      []string `config:"enabled"`
 	DisableWrite bool     `config:"disableWrite"`
+	// OrgType selects which organization's tools are registered. "auto" (default)
+	// detects it from the service-account token at startup. "client" or "provider"
+	// pins it and must match the detected type when detection succeeds.
+	OrgType string `config:"orgType" validate:"omitempty,oneof=auto client provider"`
 }
 
 type ObservabilityConfig struct {
@@ -143,6 +154,7 @@ func Default() Config {
 				"identity", "vms", "dns", "tickets", "catalog",
 			},
 			DisableWrite: true,
+			OrgType:      OrgTypeAuto,
 		},
 		Observability: ObservabilityConfig{},
 		Health:        HealthConfig{BackendCheck: false},

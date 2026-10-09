@@ -280,7 +280,7 @@ func newInProcessClientOpts(t *testing.T, fake *backend.Fake, enabled []string, 
 	cfg.Tools.Enabled = enabled
 
 	srv := mcpserver.NewServer(opts)
-	tools.Register(srv, service.New(fake), &cfg)
+	tools.Register(srv, service.New(fake), &cfg, backend.OrgTypeClient)
 
 	c, err := client.NewInProcessClient(srv)
 	require.NoError(t, err)
@@ -450,7 +450,10 @@ func TestToolCallLogsHashSessionID(t *testing.T) {
 	})
 
 	res, err := c.CallTool(ctx, mcp.CallToolRequest{
-		Params: mcp.CallToolParams{Name: "list_marketplace_offerings"},
+		Params: mcp.CallToolParams{
+			Name:      "list_marketplace_offerings",
+			Arguments: map[string]any{"query": "vps"},
+		},
 	})
 	require.NoError(t, err)
 	require.False(t, res.IsError)

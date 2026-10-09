@@ -49,6 +49,15 @@ go run ./cmd/mcp-noderings -t sse --address localhost:8000 --endpoint-path /mcp
 `make run-stdio`, `make run-streamable-http`, and `make run-sse` wrap the same
 commands.
 
+## Client vs provider tools
+
+Only tools relevant to the service account's organization are registered: client
+orgs get VMs, DNS and marketplace search; provider orgs get nodes, platforms and
+regions; both get identity, tickets and plans. The type is detected at startup
+(`--org-type auto`, the default) or pinned with `--org-type client|provider`.
+See [configuration](docs/mcp/configuration.md) and
+[permissions](docs/mcp/permissions.md).
+
 ## Client config
 
 Cursor (`~/.cursor/mcp.json`) stdio:

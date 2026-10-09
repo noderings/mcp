@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 	"github.com/noderings/mcp/internal/backend"
@@ -221,8 +222,28 @@ func (s *Service) ListMarketplaceOfferings(ctx context.Context, query string) ([
 	if err := s.authorize(ctx); err != nil {
 		return nil, err
 	}
-	out, err := s.client.ListMarketplaceOfferings(s.withTimeout(ctx), strings.TrimSpace(query))
+	query, err := validateMarketplaceQuery(query)
+	if err != nil {
+		return nil, err
+	}
+	out, err := s.client.ListMarketplaceOfferings(s.withTimeout(ctx), query)
 	return out, mapErr(err)
+}
+
+// maxMarketplaceQueryLen mirrors the backend SearchMarketplaceRequest.query max_len.
+const maxMarketplaceQueryLen = 500
+
+// validateMarketplaceQuery enforces the backend contract locally so callers get an
+// actionable error instead of an opaque backend "invalid argument".
+func validateMarketplaceQuery(query string) (string, error) {
+	query = strings.TrimSpace(query)
+	if query == "" {
+		return "", toolerr.New(toolerr.CodeInvalid, "query is required", "describe what to search for, e.g. \"vps in germany with 2 vcpu\"")
+	}
+	if utf8.RuneCountInString(query) > maxMarketplaceQueryLen {
+		return "", toolerr.New(toolerr.CodeInvalid, fmt.Sprintf("query must be at most %d characters", maxMarketplaceQueryLen), "shorten the query")
+	}
+	return query, nil
 }
 
 func (s *Service) ListNodes(ctx context.Context) ([]backend.NodeSummary, error) {

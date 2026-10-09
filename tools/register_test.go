@@ -23,7 +23,7 @@ func TestRegisterCategories(t *testing.T) {
 	cfg.Tools.Enabled = []string{"identity", "vms"}
 	s := server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
 	require.NotPanics(t, func() {
-		tools.Register(s, service.New(&backend.Fake{}), &cfg)
+		tools.Register(s, service.New(&backend.Fake{}), &cfg, backend.OrgTypeClient)
 	})
 }
 
@@ -59,7 +59,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 		require.ElementsMatch(t, identity, names)
 	})
 
-	t.Run("all_includes_provider", func(t *testing.T) {
+	t.Run("all_for_client_org", func(t *testing.T) {
 		names := listRegisteredTools(t, []string{"all"})
 		for _, name := range identity {
 			require.Contains(t, names, name)
@@ -68,12 +68,124 @@ func TestListToolsEnabledCategories(t *testing.T) {
 			require.Contains(t, names, name)
 		}
 		for _, name := range provider {
-			require.Contains(t, names, name)
+			require.NotContains(t, names, name)
 		}
 		for _, name := range writes {
 			require.NotContains(t, names, name)
 		}
 	})
+}
+
+// audienceTools is the expected tool set per organization type when every
+// category is enabled and writes are off.
+var (
+	anyOrgTools = []string{
+		"get_identity", "list_organizations", "get_organization",
+		"list_tickets", "get_ticket",
+		"list_plans",
+	}
+	clientOnlyTools = []string{
+		"list_virtual_machines", "get_virtual_machine",
+		"list_snapshots", "list_backups",
+		"list_firewall_rulesets", "get_firewall_ruleset",
+		"list_dns_zones", "get_dns_zone", "list_dns_records",
+		"list_marketplace_offerings",
+	}
+	providerOnlyTools = []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
+)
+
+func TestRegisterFiltersByOrgType(t *testing.T) {
+	all := []string{"all"}
+
+	t.Run("client", func(t *testing.T) {
+		names := listRegisteredToolsFor(t, all, backend.OrgTypeClient)
+		want := append(append([]string{}, anyOrgTools...), clientOnlyTools...)
+		require.ElementsMatch(t, want, names)
+	})
+
+	t.Run("provider", func(t *testing.T) {
+		names := listRegisteredToolsFor(t, all, backend.OrgTypeProvider)
+		want := append(append([]string{}, anyOrgTools...), providerOnlyTools...)
+		require.ElementsMatch(t, want, names)
+		require.NotContains(t, names, "list_marketplace_offerings")
+	})
+
+	t.Run("unknown_registers_only_org_agnostic_tools", func(t *testing.T) {
+		names := listRegisteredToolsFor(t, all, backend.OrgTypeUnknown)
+		require.ElementsMatch(t, anyOrgTools, names)
+	})
+
+	t.Run("category_gating_still_applies", func(t *testing.T) {
+		names := listRegisteredToolsFor(t, []string{"catalog"}, backend.OrgTypeClient)
+		require.ElementsMatch(t, []string{"list_plans", "list_marketplace_offerings"}, names)
+
+		names = listRegisteredToolsFor(t, []string{"catalog"}, backend.OrgTypeProvider)
+		require.ElementsMatch(t, []string{"list_plans"}, names)
+	})
+
+	t.Run("provider_category_is_hidden_from_client_org", func(t *testing.T) {
+		names := listRegisteredToolsFor(t, []string{"provider"}, backend.OrgTypeClient)
+		require.Empty(t, names)
+	})
+
+	t.Run("writes_follow_audience", func(t *testing.T) {
+		cfg := config.Default()
+		cfg.Tools.Enabled = all
+		cfg.Tools.DisableWrite = false
+
+		provider := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeProvider))
+		require.Contains(t, provider, "create_ticket")
+		require.NotContains(t, provider, "create_virtual_machine")
+		require.NotContains(t, provider, "upsert_dns_record")
+
+		unknown := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeUnknown))
+		require.Contains(t, unknown, "create_ticket")
+		require.NotContains(t, unknown, "create_virtual_machine")
+
+		client := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeClient))
+		require.Contains(t, client, "create_virtual_machine")
+		require.Contains(t, client, "upsert_dns_record")
+		require.Contains(t, client, "create_ticket")
+	})
+}
+
+func TestRegisterReportsSkippedGroups(t *testing.T) {
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"all"}
+	newServer := func() *server.MCPServer {
+		return server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
+	}
+	svc := service.New(&backend.Fake{})
+
+	require.ElementsMatch(t,
+		[]string{"vms(client)", "dns(client)", "catalog(client)", "provider(provider)"},
+		tools.Register(newServer(), svc, &cfg, backend.OrgTypeUnknown))
+	require.Equal(t, []string{"provider(provider)"},
+		tools.Register(newServer(), svc, &cfg, backend.OrgTypeClient))
+
+	cfg.Tools.Enabled = []string{"identity"}
+	require.Empty(t, tools.Register(newServer(), svc, &cfg, backend.OrgTypeUnknown))
+}
+
+func TestAudienceAllows(t *testing.T) {
+	cases := []struct {
+		audience tools.Audience
+		org      backend.OrgType
+		want     bool
+	}{
+		{tools.AudienceAny, backend.OrgTypeClient, true},
+		{tools.AudienceAny, backend.OrgTypeProvider, true},
+		{tools.AudienceAny, backend.OrgTypeUnknown, true},
+		{tools.AudienceClient, backend.OrgTypeClient, true},
+		{tools.AudienceClient, backend.OrgTypeProvider, false},
+		{tools.AudienceClient, backend.OrgTypeUnknown, false},
+		{tools.AudienceProvider, backend.OrgTypeProvider, true},
+		{tools.AudienceProvider, backend.OrgTypeClient, false},
+		{tools.AudienceProvider, backend.OrgTypeUnknown, false},
+	}
+	for _, tc := range cases {
+		require.Equal(t, tc.want, tc.audience.Allows(tc.org), "%s vs %s", tc.audience, tc.org)
+	}
 }
 
 func TestWriteToolsGatedByDisableWrite(t *testing.T) {
@@ -127,7 +239,7 @@ func TestCallWriteTools(t *testing.T) {
 	s := mcpserver.NewServer(mcpserver.Options{
 		Name: "t", Version: "0.0.1", Logger: zerolog.Nop(), StdioIdentity: true,
 	})
-	tools.Register(s, service.New(fake), &cfg)
+	tools.Register(s, service.New(fake), &cfg, backend.OrgTypeClient)
 
 	c, err := client.NewInProcessClient(s)
 	require.NoError(t, err)
@@ -225,7 +337,7 @@ func TestCallWriteToolWhenDisabled(t *testing.T) {
 	cfg := config.Default()
 	cfg.Tools.Enabled = []string{"vms"}
 	s := server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
-	tools.Register(s, service.New(&backend.Fake{}), &cfg)
+	tools.Register(s, service.New(&backend.Fake{}), &cfg, backend.OrgTypeClient)
 
 	c, err := client.NewInProcessClient(s)
 	require.NoError(t, err)
@@ -260,7 +372,7 @@ func TestCallWriteToolRejectsUnknownFields(t *testing.T) {
 	tools.Register(s, service.New(&backend.Fake{
 		Plans:   []backend.PlanSummary{{ID: "11111111-1111-1111-1111-111111111111", Name: "plan"}},
 		Regions: []backend.RegionSummary{{ID: "22222222-2222-2222-2222-222222222222", Name: "eu"}},
-	}), &cfg)
+	}), &cfg, backend.OrgTypeClient)
 
 	c, err := client.NewInProcessClient(s)
 	require.NoError(t, err)
@@ -299,7 +411,11 @@ func TestToolAnnotations(t *testing.T) {
 	cfg := config.Default()
 	cfg.Tools.Enabled = []string{"all"}
 	cfg.Tools.DisableWrite = false
-	listed := listRegisteredMCPTools(t, &cfg)
+	// Client and provider sets overlap on org-agnostic tools; together they cover every tool.
+	listed := append(
+		listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeClient),
+		listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeProvider)...,
+	)
 
 	writes := map[string]struct {
 		destructive bool
@@ -331,17 +447,29 @@ func TestToolAnnotations(t *testing.T) {
 	}
 }
 
+// listRegisteredTools lists tools for a client organization.
 func listRegisteredTools(t *testing.T, enabled []string) []string {
+	t.Helper()
+	return listRegisteredToolsFor(t, enabled, backend.OrgTypeClient)
+}
+
+func listRegisteredToolsFor(t *testing.T, enabled []string, org backend.OrgType) []string {
 	t.Helper()
 	cfg := config.Default()
 	cfg.Tools.Enabled = enabled
-	return toolNames(listRegisteredMCPTools(t, &cfg))
+	return toolNames(listRegisteredMCPToolsFor(t, &cfg, org))
 }
 
+// listRegisteredMCPTools lists tools for a client organization.
 func listRegisteredMCPTools(t *testing.T, cfg *config.Config) []mcp.Tool {
 	t.Helper()
+	return listRegisteredMCPToolsFor(t, cfg, backend.OrgTypeClient)
+}
+
+func listRegisteredMCPToolsFor(t *testing.T, cfg *config.Config, org backend.OrgType) []mcp.Tool {
+	t.Helper()
 	s := server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
-	tools.Register(s, service.New(&backend.Fake{}), cfg)
+	tools.Register(s, service.New(&backend.Fake{}), cfg, org)
 
 	c, err := client.NewInProcessClient(s)
 	require.NoError(t, err)
