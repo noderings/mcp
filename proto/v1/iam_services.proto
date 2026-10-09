@@ -4,6 +4,7 @@ package proto.v1;
 
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "proto/v1/client.proto";
 import "proto/v1/common.proto";
 import "proto/v1/iam_msgs.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
@@ -436,5 +437,64 @@ service OAuth2Service {
   // DeleteClient deletes an OAuth2 client
   rpc DeleteClient(DeleteOAuth2ClientRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {delete: "/v1/oauth2/clients/{client_id}"};
+  }
+}
+
+// EnforcementService is NodeRings platform-only: seize any VM, purchase-block,
+// and ban users/organizations. Callers must be TypePlatform; handlers enforce that.
+service EnforcementService {
+  rpc SuspendPlatformVirtualMachine(SuspendPlatformVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/platform/virtual-machines/{virtual_machine_id}:suspend"
+      body: "*"
+    };
+  }
+  rpc UnblockPlatformVirtualMachine(UnblockPlatformVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/platform/virtual-machines/{virtual_machine_id}:unblock"
+      body: "*"
+    };
+  }
+  rpc DeletePlatformVirtualMachine(DeletePlatformVirtualMachineRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/virtual-machines/{virtual_machine_id}:delete"
+      body: "*"
+    };
+  }
+  rpc BlockOrganizationPurchases(BlockOrganizationPurchasesRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/organizations/{organization_id}:block-purchases"
+      body: "*"
+    };
+  }
+  rpc UnblockOrganizationPurchases(UnblockOrganizationPurchasesRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/organizations/{organization_id}:unblock-purchases"
+      body: "*"
+    };
+  }
+  rpc BanUser(BanUserRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/users/{user_id}:ban"
+      body: "*"
+    };
+  }
+  rpc UnbanUser(UnbanUserRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/users/{user_id}:unban"
+      body: "*"
+    };
+  }
+  rpc BanOrganization(BanOrganizationRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/organizations/{organization_id}:ban"
+      body: "*"
+    };
+  }
+  rpc UnbanOrganization(UnbanOrganizationRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/platform/organizations/{organization_id}:unban"
+      body: "*"
+    };
   }
 }

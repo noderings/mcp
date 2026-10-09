@@ -25,8 +25,13 @@ func validCreateVM(t *testing.T) backend.CreateVirtualMachineParams {
 }
 
 func withCatalog(fake *backend.Fake, in backend.CreateVirtualMachineParams) *backend.Fake {
-	fake.Plans = []backend.PlanSummary{{ID: in.PlanID, Name: "plan"}}
-	fake.Regions = []backend.RegionSummary{{ID: in.RegionID, Name: "eu"}}
+	fake.MarketplacePlans = []backend.MarketplacePlanSummary{{
+		ID:      in.PlanID,
+		Regions: []backend.PlanRegionSummary{{RegionID: in.RegionID, City: "Frankfurt", Country: "Germany"}},
+	}}
+	for _, id := range in.SSHKeyIDs {
+		fake.SSHKeys = append(fake.SSHKeys, backend.SSHKeySummary{ID: id, Name: "key"})
+	}
 	return fake
 }
 
@@ -49,21 +54,34 @@ func TestCreateVirtualMachine(t *testing.T) {
 	require.Equal(t, "web-1", got.Name)
 }
 
-func TestCreateVirtualMachineUnlistedPlanOrRegion(t *testing.T) {
+func TestCreateVirtualMachineUnlistedPlanRegionOrKey(t *testing.T) {
 	ctx := testCtx()
-	in := validCreateVM(t)
-	fake := &backend.Fake{
-		Plans:   []backend.PlanSummary{{ID: in.PlanID, Name: "plan"}},
-		Regions: []backend.RegionSummary{{ID: uuid.NewString(), Name: "other"}},
-	}
-	te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
-	require.Equal(t, 0, fake.CreateVirtualMachineCalls)
-	require.NotContains(t, te.Message, "backend")
 
-	fake.Regions = []backend.RegionSummary{{ID: in.RegionID, Name: "eu"}}
-	fake.Plans = nil
-	_ = requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
-	require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+	t.Run("region_not_offered_by_plan", func(t *testing.T) {
+		in := validCreateVM(t)
+		fake := withCatalog(&backend.Fake{}, in)
+		fake.MarketplacePlans[0].Regions = []backend.PlanRegionSummary{{RegionID: uuid.NewString()}}
+		te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+		require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+		require.NotContains(t, te.Message, "backend")
+	})
+
+	t.Run("unknown_plan", func(t *testing.T) {
+		in := validCreateVM(t)
+		fake := withCatalog(&backend.Fake{}, in)
+		fake.MarketplacePlans = nil
+		_ = requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+		require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+	})
+
+	t.Run("ssh_key_not_in_organization", func(t *testing.T) {
+		in := validCreateVM(t)
+		fake := withCatalog(&backend.Fake{}, in)
+		fake.SSHKeys = []backend.SSHKeySummary{{ID: uuid.NewString(), Name: "someone-else"}}
+		te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+		require.Contains(t, te.Hint, "list_ssh_keys")
+		require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+	})
 }
 
 func TestCreateVirtualMachineValidation(t *testing.T) {

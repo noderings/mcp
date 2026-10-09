@@ -33,6 +33,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 		"list_virtual_machines", "get_virtual_machine",
 		"list_snapshots", "list_backups",
 		"list_firewall_rulesets", "get_firewall_ruleset",
+		"list_ssh_keys",
 	}
 	provider := []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
 	writes := []string{
@@ -82,14 +83,15 @@ var (
 	anyOrgTools = []string{
 		"get_identity", "list_organizations", "get_organization",
 		"list_tickets", "get_ticket",
-		"list_plans",
+		"list_plans", "list_distros",
 	}
 	clientOnlyTools = []string{
 		"list_virtual_machines", "get_virtual_machine",
 		"list_snapshots", "list_backups",
 		"list_firewall_rulesets", "get_firewall_ruleset",
 		"list_dns_zones", "get_dns_zone", "list_dns_records",
-		"list_marketplace_offerings",
+		"list_ssh_keys",
+		"list_marketplace_offerings", "get_marketplace_plan",
 	}
 	providerOnlyTools = []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
 )
@@ -108,6 +110,8 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 		want := append(append([]string{}, anyOrgTools...), providerOnlyTools...)
 		require.ElementsMatch(t, want, names)
 		require.NotContains(t, names, "list_marketplace_offerings")
+		require.NotContains(t, names, "get_marketplace_plan")
+		require.NotContains(t, names, "list_ssh_keys")
 	})
 
 	t.Run("unknown_registers_only_org_agnostic_tools", func(t *testing.T) {
@@ -117,10 +121,10 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 
 	t.Run("category_gating_still_applies", func(t *testing.T) {
 		names := listRegisteredToolsFor(t, []string{"catalog"}, backend.OrgTypeClient)
-		require.ElementsMatch(t, []string{"list_plans", "list_marketplace_offerings"}, names)
+		require.ElementsMatch(t, []string{"list_plans", "list_distros", "list_marketplace_offerings", "get_marketplace_plan"}, names)
 
 		names = listRegisteredToolsFor(t, []string{"catalog"}, backend.OrgTypeProvider)
-		require.ElementsMatch(t, []string{"list_plans"}, names)
+		require.ElementsMatch(t, []string{"list_plans", "list_distros"}, names)
 	})
 
 	t.Run("provider_category_is_hidden_from_client_org", func(t *testing.T) {
@@ -258,8 +262,11 @@ func TestCallWriteTools(t *testing.T) {
 	keyID := "33333333-3333-3333-3333-333333333333"
 	idem := "44444444-4444-4444-4444-444444444444"
 	zoneID := "55555555-5555-5555-5555-555555555555"
-	fake.Plans = []backend.PlanSummary{{ID: planID, Name: "plan"}}
-	fake.Regions = []backend.RegionSummary{{ID: regionID, Name: "eu"}}
+	fake.MarketplacePlans = []backend.MarketplacePlanSummary{{
+		ID: planID, Code: "SC-GC-1C-1G-20",
+		Regions: []backend.PlanRegionSummary{{RegionID: regionID, City: "Frankfurt", Country: "Germany"}},
+	}}
+	fake.SSHKeys = []backend.SSHKeySummary{{ID: keyID, Name: "laptop"}}
 	fake.Zones = []backend.DNSZoneSummary{{ID: zoneID, Name: "example.com"}}
 
 	res, err := c.CallTool(ctx, mcp.CallToolRequest{

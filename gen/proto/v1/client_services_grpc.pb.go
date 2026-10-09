@@ -1654,6 +1654,9 @@ const (
 	MarketplaceService_GetMarketplacePlan_FullMethodName               = "/proto.v1.MarketplaceService/GetMarketplacePlan"
 	MarketplaceService_ListAvailableAddons_FullMethodName              = "/proto.v1.MarketplaceService/ListAvailableAddons"
 	MarketplaceService_SearchMarketplace_FullMethodName                = "/proto.v1.MarketplaceService/SearchMarketplace"
+	MarketplaceService_GetPublicStorefront_FullMethodName              = "/proto.v1.MarketplaceService/GetPublicStorefront"
+	MarketplaceService_GetPublicStorefrontByID_FullMethodName          = "/proto.v1.MarketplaceService/GetPublicStorefrontByID"
+	MarketplaceService_ListPublicStorefronts_FullMethodName            = "/proto.v1.MarketplaceService/ListPublicStorefronts"
 )
 
 // MarketplaceServiceClient is the client API for MarketplaceService service.
@@ -1668,6 +1671,9 @@ type MarketplaceServiceClient interface {
 	GetMarketplacePlan(ctx context.Context, in *GetMarketplacePlanRequest, opts ...grpc.CallOption) (*GetMarketplacePlanResponse, error)
 	ListAvailableAddons(ctx context.Context, in *ListAvailableAddonsRequest, opts ...grpc.CallOption) (*ListAvailableAddonsResponse, error)
 	SearchMarketplace(ctx context.Context, in *SearchMarketplaceRequest, opts ...grpc.CallOption) (*SearchMarketplaceResponse, error)
+	GetPublicStorefront(ctx context.Context, in *GetPublicStorefrontRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error)
+	GetPublicStorefrontByID(ctx context.Context, in *GetPublicStorefrontByIDRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error)
+	ListPublicStorefronts(ctx context.Context, in *ListPublicStorefrontsRequest, opts ...grpc.CallOption) (*ListPublicStorefrontsResponse, error)
 }
 
 type marketplaceServiceClient struct {
@@ -1758,6 +1764,36 @@ func (c *marketplaceServiceClient) SearchMarketplace(ctx context.Context, in *Se
 	return out, nil
 }
 
+func (c *marketplaceServiceClient) GetPublicStorefront(ctx context.Context, in *GetPublicStorefrontRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPublicStorefrontResponse)
+	err := c.cc.Invoke(ctx, MarketplaceService_GetPublicStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *marketplaceServiceClient) GetPublicStorefrontByID(ctx context.Context, in *GetPublicStorefrontByIDRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPublicStorefrontResponse)
+	err := c.cc.Invoke(ctx, MarketplaceService_GetPublicStorefrontByID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *marketplaceServiceClient) ListPublicStorefronts(ctx context.Context, in *ListPublicStorefrontsRequest, opts ...grpc.CallOption) (*ListPublicStorefrontsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPublicStorefrontsResponse)
+	err := c.cc.Invoke(ctx, MarketplaceService_ListPublicStorefronts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MarketplaceServiceServer is the server API for MarketplaceService service.
 // All implementations must embed UnimplementedMarketplaceServiceServer
 // for forward compatibility.
@@ -1770,6 +1806,9 @@ type MarketplaceServiceServer interface {
 	GetMarketplacePlan(context.Context, *GetMarketplacePlanRequest) (*GetMarketplacePlanResponse, error)
 	ListAvailableAddons(context.Context, *ListAvailableAddonsRequest) (*ListAvailableAddonsResponse, error)
 	SearchMarketplace(context.Context, *SearchMarketplaceRequest) (*SearchMarketplaceResponse, error)
+	GetPublicStorefront(context.Context, *GetPublicStorefrontRequest) (*GetPublicStorefrontResponse, error)
+	GetPublicStorefrontByID(context.Context, *GetPublicStorefrontByIDRequest) (*GetPublicStorefrontResponse, error)
+	ListPublicStorefronts(context.Context, *ListPublicStorefrontsRequest) (*ListPublicStorefrontsResponse, error)
 	mustEmbedUnimplementedMarketplaceServiceServer()
 }
 
@@ -1803,6 +1842,15 @@ func (UnimplementedMarketplaceServiceServer) ListAvailableAddons(context.Context
 }
 func (UnimplementedMarketplaceServiceServer) SearchMarketplace(context.Context, *SearchMarketplaceRequest) (*SearchMarketplaceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchMarketplace not implemented")
+}
+func (UnimplementedMarketplaceServiceServer) GetPublicStorefront(context.Context, *GetPublicStorefrontRequest) (*GetPublicStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPublicStorefront not implemented")
+}
+func (UnimplementedMarketplaceServiceServer) GetPublicStorefrontByID(context.Context, *GetPublicStorefrontByIDRequest) (*GetPublicStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPublicStorefrontByID not implemented")
+}
+func (UnimplementedMarketplaceServiceServer) ListPublicStorefronts(context.Context, *ListPublicStorefrontsRequest) (*ListPublicStorefrontsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPublicStorefronts not implemented")
 }
 func (UnimplementedMarketplaceServiceServer) mustEmbedUnimplementedMarketplaceServiceServer() {}
 func (UnimplementedMarketplaceServiceServer) testEmbeddedByValue()                            {}
@@ -1969,6 +2017,60 @@ func _MarketplaceService_SearchMarketplace_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MarketplaceService_GetPublicStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPublicStorefrontRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketplaceServiceServer).GetPublicStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketplaceService_GetPublicStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketplaceServiceServer).GetPublicStorefront(ctx, req.(*GetPublicStorefrontRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MarketplaceService_GetPublicStorefrontByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPublicStorefrontByIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketplaceServiceServer).GetPublicStorefrontByID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketplaceService_GetPublicStorefrontByID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketplaceServiceServer).GetPublicStorefrontByID(ctx, req.(*GetPublicStorefrontByIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MarketplaceService_ListPublicStorefronts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPublicStorefrontsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketplaceServiceServer).ListPublicStorefronts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketplaceService_ListPublicStorefronts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketplaceServiceServer).ListPublicStorefronts(ctx, req.(*ListPublicStorefrontsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MarketplaceService_ServiceDesc is the grpc.ServiceDesc for MarketplaceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2007,6 +2109,18 @@ var MarketplaceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchMarketplace",
 			Handler:    _MarketplaceService_SearchMarketplace_Handler,
+		},
+		{
+			MethodName: "GetPublicStorefront",
+			Handler:    _MarketplaceService_GetPublicStorefront_Handler,
+		},
+		{
+			MethodName: "GetPublicStorefrontByID",
+			Handler:    _MarketplaceService_GetPublicStorefrontByID_Handler,
+		},
+		{
+			MethodName: "ListPublicStorefronts",
+			Handler:    _MarketplaceService_ListPublicStorefronts_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

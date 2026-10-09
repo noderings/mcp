@@ -53,6 +53,7 @@ type grpcClient struct {
 	nodes       protov1.NodeServiceClient
 	platforms   protov1.PlatformServiceClient
 	regions     protov1.RegionServiceClient
+	sshKeys     protov1.SSHKeyServiceClient
 	metadata    protov1.MetadataServiceClient
 }
 
@@ -109,6 +110,7 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 	c.nodes = protov1.NewNodeServiceClient(conn)
 	c.platforms = protov1.NewPlatformServiceClient(conn)
 	c.regions = protov1.NewRegionServiceClient(conn)
+	c.sshKeys = protov1.NewSSHKeyServiceClient(conn)
 	c.metadata = protov1.NewMetadataServiceClient(conn)
 
 	_ = ctx
@@ -598,15 +600,7 @@ func (c *grpcClient) ListMarketplaceOfferings(ctx context.Context, query string)
 		}
 		out := make([]MarketplaceOfferingSummary, 0, len(resp.GetResults()))
 		for _, r := range resp.GetResults() {
-			name := r.GetPlanCode()
-			if name == "" {
-				name = r.GetOrganizationName()
-			}
-			out = append(out, MarketplaceOfferingSummary{
-				ID:       r.GetPlanId(),
-				Name:     name,
-				Provider: r.GetOrganizationName(),
-			})
+			out = append(out, mapMarketplaceResult(r))
 		}
 		return out, resp.GetTotalCount(), nil
 	})

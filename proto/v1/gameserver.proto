@@ -1,0 +1,264 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/common.proto";
+import "proto/v1/gameserver_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service GameServerService {
+  rpc ListGameServers(ListGameServersRequest) returns (ListGameServersResponse) {
+    option (google.api.http) = {get: "/v1/game-servers"};
+  }
+  rpc GetGameServer(GetGameServerRequest) returns (GameServer) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}"};
+  }
+  rpc CreateGameServer(CreateGameServerRequest) returns (GameServer) {
+    option (google.api.http) = {
+      post: "/v1/game-servers"
+      body: "*"
+    };
+  }
+  rpc DeleteGameServer(DeleteGameServerRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}"};
+  }
+  rpc PowerGameServer(PowerGameServerRequest) returns (GameServer) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}:power"
+      body: "*"
+    };
+  }
+  rpc GetGameServerResources(GetGameServerResourcesRequest) returns (GameServerResources) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/resources"};
+  }
+  rpc ListFiles(ListFilesRequest) returns (ListFilesResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/files"};
+  }
+  rpc CreateFolder(CreateFolderRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:folder"
+      body: "*"
+    };
+  }
+  rpc WriteFile(WriteFileRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      put: "/v1/game-servers/{id}/files"
+      body: "*"
+    };
+  }
+  rpc ReadFile(ReadFileRequest) returns (ReadFileResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/files/content"};
+  }
+  rpc CopyFile(CopyFileRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:copy"
+      body: "*"
+    };
+  }
+  rpc DeleteFiles(DeleteFilesRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:delete"
+      body: "*"
+    };
+  }
+  rpc RenameFile(RenameFileRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:rename"
+      body: "*"
+    };
+  }
+  rpc UploadFile(UploadFileRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:upload"
+      body: "*"
+    };
+  }
+  rpc DownloadFile(DownloadFileRequest) returns (DownloadFileResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/files/download"};
+  }
+  rpc ArchiveFiles(ArchiveFilesRequest) returns (ArchiveFilesResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/files:archive"
+      body: "*"
+    };
+  }
+  rpc ListDatabases(ListDatabasesRequest) returns (ListDatabasesResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/databases"};
+  }
+  rpc CreateDatabase(CreateDatabaseRequest) returns (GameServerDatabase) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/databases"
+      body: "*"
+    };
+  }
+  rpc RotateDatabaseRemoved(RotateDatabaseRemovedRequest) returns (GameServerDatabase) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/databases/{database_id}:rotate"
+      body: "*"
+    };
+  }
+  rpc DeleteDatabase(DeleteDatabaseRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}/databases/{database_id}"};
+  }
+  rpc ListSchedules(ListSchedulesRequest) returns (ListSchedulesResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/schedules"};
+  }
+  rpc CreateSchedule(CreateScheduleRequest) returns (GameServerSchedule) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/schedules"
+      body: "*"
+    };
+  }
+  rpc CreateScheduleTask(CreateScheduleTaskRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/schedules/{schedule_id}/tasks"
+      body: "*"
+    };
+  }
+  rpc DeleteScheduleTask(DeleteScheduleTaskRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}/schedules/{schedule_id}/tasks/{task_id}"};
+  }
+  rpc ExecuteSchedule(ExecuteScheduleRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/schedules/{schedule_id}:execute"
+      body: "*"
+    };
+  }
+  rpc DeleteSchedule(DeleteScheduleRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}/schedules/{schedule_id}"};
+  }
+  rpc UpdateSchedule(UpdateScheduleRequest) returns (GameServerSchedule) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/schedules/{schedule_id}"
+      body: "*"
+    };
+  }
+  rpc UpdateScheduleTask(UpdateScheduleTaskRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/schedules/{schedule_id}/tasks/{task_id}"
+      body: "*"
+    };
+  }
+  rpc GetStartup(GetStartupRequest) returns (GetStartupResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/startup"};
+  }
+  rpc UpdateStartupVariable(UpdateStartupVariableRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      put: "/v1/game-servers/{id}/startup"
+      body: "*"
+    };
+  }
+  rpc UpdateDockerImage(UpdateDockerImageRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      put: "/v1/game-servers/{id}/docker-image"
+      body: "*"
+    };
+  }
+  rpc ListAllocations(ListGameServerAllocationsRequest) returns (ListGameServerAllocationsResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/allocations"};
+  }
+  rpc CreateAllocation(CreateAllocationRequest) returns (GameServerAllocation) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/allocations"
+      body: "*"
+    };
+  }
+  rpc UpdateAllocation(UpdateAllocationRequest) returns (GameServerAllocation) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/allocations/{allocation_id}"
+      body: "*"
+    };
+  }
+  rpc SetPrimaryAllocation(SetPrimaryAllocationRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/allocations/{allocation_id}:primary"
+      body: "*"
+    };
+  }
+  rpc DeleteAllocation(DeleteAllocationRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}/allocations/{allocation_id}"};
+  }
+  rpc ListBackups(ListGameServerBackupsRequest) returns (ListGameServerBackupsResponse) {
+    option (google.api.http) = {get: "/v1/game-servers/{id}/backups"};
+  }
+  rpc CreateBackup(CreateBackupRequest) returns (GameServerBackup) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/backups"
+      body: "*"
+    };
+  }
+  rpc RestoreBackup(BackupActionRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/backups/{backup_uuid}:restore"
+      body: "*"
+    };
+  }
+  rpc LockBackup(BackupActionRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}/backups/{backup_uuid}:lock"
+      body: "*"
+    };
+  }
+  rpc DeleteBackup(BackupActionRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/game-servers/{id}/backups/{backup_uuid}"};
+  }
+  rpc ReinstallGameServer(ReinstallGameServerRequest) returns (GameServer) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}:reinstall"
+      body: "*"
+    };
+  }
+  rpc ChangeGameServerGame(ChangeGameServerGameRequest) returns (GameServer) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}:changeGame"
+      body: "*"
+    };
+  }
+  rpc RenameGameServer(RenameGameServerRequest) returns (GameServer) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}:rename"
+      body: "*"
+    };
+  }
+  rpc OpenConsole(OpenConsoleRequest) returns (OpenConsoleResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-servers/{id}:console"
+      body: "*"
+    };
+  }
+  rpc ListOrderGames(ListOrderGamesRequest) returns (ListOrderGamesResponse) {
+    option (google.api.http) = {get: "/v1/game-servers:order-games"};
+  }
+}
+
+service GameServerTemplateService {
+  rpc ListGameServerTemplates(ListGameServerTemplatesRequest) returns (ListGameServerTemplatesResponse) {
+    option (google.api.http) = {get: "/v1/game-server-templates"};
+  }
+  rpc UpdateGameServerTemplate(UpdateGameServerTemplateRequest) returns (GameServerTemplate) {
+    option (google.api.http) = {
+      patch: "/v1/game-server-templates/{id}"
+      body: "*"
+    };
+  }
+  rpc DuplicateGameServerTemplate(DuplicateGameServerTemplateRequest) returns (GameServerTemplate) {
+    option (google.api.http) = {
+      post: "/v1/game-server-templates/{id}:duplicate"
+      body: "*"
+    };
+  }
+  rpc ImportGameServerTemplate(ImportGameServerTemplateRequest) returns (GameServerTemplate) {
+    option (google.api.http) = {
+      post: "/v1/game-server-templates:import"
+      body: "*"
+    };
+  }
+  rpc SetGameNestOrdering(SetGameNestOrderingRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/game-server-templates:nest-ordering"
+      body: "*"
+    };
+  }
+}

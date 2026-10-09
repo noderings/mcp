@@ -149,8 +149,16 @@ func TestUnaryAuthInterceptorDoesNotForwardCallerAuthorization(t *testing.T) {
 }
 
 type stubMetadata struct {
-	status protov1.ServingStatus
-	err    error
+	status  protov1.ServingStatus
+	err     error
+	distros []*protov1.DistroCatalogEntry
+}
+
+func (s stubMetadata) ListDistros(context.Context, *emptypb.Empty, ...grpc.CallOption) (*protov1.ListDistrosResponse, error) {
+	if s.err != nil {
+		return nil, s.err
+	}
+	return &protov1.ListDistrosResponse{Distros: s.distros}, nil
 }
 
 func (s stubMetadata) GetVersion(context.Context, *emptypb.Empty, ...grpc.CallOption) (*protov1.Metadata, error) {

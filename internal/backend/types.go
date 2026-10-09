@@ -27,6 +27,12 @@ type Client interface {
 
 	ListPlans(ctx context.Context) ([]PlanSummary, error)
 	ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error)
+	GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error)
+
+	// ListDistros returns the guest OS catalog (MetadataService).
+	ListDistros(ctx context.Context) ([]DistroSummary, error)
+	// ListSSHKeys returns the organization's SSH keys without key material.
+	ListSSHKeys(ctx context.Context) ([]SSHKeySummary, error)
 
 	ListNodes(ctx context.Context) ([]NodeSummary, error)
 	GetNode(ctx context.Context, id string) (*NodeSummary, error)
@@ -116,10 +122,54 @@ type PlanSummary struct {
 	Name string `json:"name"`
 }
 
+// MarketplaceOfferingSummary is one marketplace search hit. ID is the plan_id
+// and RegionID the region_id to pass to create_virtual_machine.
 type MarketplaceOfferingSummary struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Provider string `json:"provider,omitempty"`
+	RegionID string `json:"region_id,omitempty"`
+	Region   string `json:"region,omitempty"`
+	VCPUs    int32  `json:"vcpus,omitempty"`
+	RAMGB    int32  `json:"ram_gb,omitempty"`
+	DiskGB   int32  `json:"disk_gb,omitempty"`
+}
+
+// PlanRegionSummary is a region in which a marketplace plan can be deployed.
+type PlanRegionSummary struct {
+	RegionID string `json:"region_id"`
+	City     string `json:"city,omitempty"`
+	Country  string `json:"country,omitempty"`
+}
+
+// MarketplacePlanSummary is a marketplace plan with the regions it supports.
+type MarketplacePlanSummary struct {
+	ID       string              `json:"id"`
+	Code     string              `json:"code,omitempty"`
+	Provider string              `json:"provider,omitempty"`
+	VCPUs    int32               `json:"vcpus,omitempty"`
+	RAMGB    int32               `json:"ram_gb,omitempty"`
+	DiskGB   int32               `json:"disk_gb,omitempty"`
+	Regions  []PlanRegionSummary `json:"regions"`
+}
+
+// DistroSummary is one guest OS catalog entry. Distro is the enum name to pass
+// as create_virtual_machine.distro.
+type DistroSummary struct {
+	Distro    string `json:"distro"`
+	Family    string `json:"family,omitempty"`
+	Name      string `json:"name,omitempty"`
+	Version   string `json:"version,omitempty"`
+	Label     string `json:"label"`
+	IsDefault bool   `json:"is_default,omitempty"`
+}
+
+// SSHKeySummary identifies an SSH key by UUID. The public key is deliberately omitted.
+type SSHKeySummary struct {
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	KeyType     string `json:"key_type,omitempty"`
+	Fingerprint string `json:"fingerprint,omitempty"`
 }
 
 type NodeSummary struct {

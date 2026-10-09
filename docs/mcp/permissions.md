@@ -19,8 +19,8 @@ when its audience matches:
 
 | Category / tools | Client org | Provider org | Unknown org |
 |------------------|:----------:|:------------:|:-----------:|
-| `identity`, `tickets`, `list_plans` | yes | yes | yes |
-| `vms`, `dns`, `list_marketplace_offerings` | yes | no | no |
+| `identity`, `tickets`, `list_plans`, `list_distros` | yes | yes | yes |
+| `vms`, `dns`, `list_marketplace_offerings`, `get_marketplace_plan` | yes | no | no |
 | `provider` | no | yes | no |
 
 "Unknown" means detection failed or several organizations are visible without
@@ -46,6 +46,9 @@ the backend still authorizes every call.
 | `list_backups` | `BackupService.ListBackups` | `GET /v1/virtual-machines/{id}/backups` |
 | `list_firewall_rulesets` | `FirewallService.ListFirewallRuleSets` | `GET /v1/firewall/rulesets` |
 | `get_firewall_ruleset` | `FirewallService.GetFirewallRuleSet` | `GET /v1/firewall/rulesets/{id}` |
+| `list_ssh_keys` | `SSHKeyService.ListSSHKeys` | `GET /v1/ssh-keys` |
+
+`list_ssh_keys` returns UUID, name, key type and fingerprint only; the public key is never returned.
 
 ## vms (writes)
 
@@ -87,7 +90,9 @@ the backend still authorizes every call.
 | Tool | gRPC | HTTP |
 |------|------|------|
 | `list_plans` | `PlanService.ListPlans` | `GET /v1/plans` |
+| `list_distros` | `MetadataService.ListDistros` | `GET /v1/distros` |
 | `list_marketplace_offerings` | `MarketplaceService.SearchMarketplace` | `POST /v1/marketplace/search` |
+| `get_marketplace_plan` | `MarketplaceService.GetMarketplacePlan` | `GET /v1/marketplace/plans/{plan_id}` |
 
 `SearchMarketplace` is a public (anonymous) backend endpoint that normally requires a
 Cloudflare Turnstile token. The backend authenticates active **service-account** tokens on
@@ -95,6 +100,17 @@ this one method so the MCP server is not treated as anonymous; the SA then needs
 `read` on `MarketplaceService.SearchMarketplace`, and its organization must be a client
 org. Without the role the tool returns `forbidden`. The tool requires a non-empty `query`
 (max 500 characters), matching the backend contract.
+
+### Inputs for `create_virtual_machine`
+
+| Input | Where to get it |
+|-------|-----------------|
+| `plan_id`, `region_id` | `list_marketplace_offerings` (`id`, `region_id`) or `get_marketplace_plan` (`regions[].region_id`). `list_plans` returns Noderings subscription plans, not VM plans. |
+| `distro` | `list_distros` (`distro`) |
+| `ssh_key_ids` | `list_ssh_keys` (`id`) |
+
+Before calling the backend, `create_virtual_machine` checks that the region is offered by the
+plan (`GetMarketplacePlan`) and that every SSH key belongs to the organization (`ListSSHKeys`).
 
 ## provider
 

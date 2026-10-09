@@ -173,6 +173,10 @@ message CreatePlatformRequest {
   ];
   // VirtFusion/SolusVM only. Rejected when the org driver is Proxmox.
   bool assign_customer_ipv6 = 6;
+  // When true, this platform is Pterodactyl. A hypervisor driver is not required.
+  bool pterodactyl = 7;
+  // Panel base URL. Required when pterodactyl is true. A bare IP is stored as http://ip.
+  string panel_url = 8;
 }
 
 message AssignAgentRequest {
@@ -227,6 +231,8 @@ message UpdatePlatformRequest {
       "F]{12}$"
   ];
   string name = 2;
+  // Immutable after create. Empty or equal to the stored URL is ignored;
+  // any other value is rejected.
   string endpoint_url = 3;
   // VirtFusion/SolusVM only. Unset means leave unchanged. True is rejected for Proxmox.
   optional bool assign_customer_ipv6 = 4;
@@ -280,7 +286,7 @@ message ListPlatformsResponse {
 message CreateNodeRequest {
   string name = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 255
   ];
   string platform_id = 2 [
@@ -368,6 +374,9 @@ message CreateNodeRequest {
   ];
   // Optional node metadata (VirtFusion hypervisor_id / group_id live under metadata.virtfusion).
   google.protobuf.Struct metadata = 18;
+  string wings_node_name = 19 [(buf.validate.field).required = false];
+  int32 pterodactyl_location_id = 20 [(buf.validate.field).required = false];
+  int32 panel_node_id = 21 [(buf.validate.field).required = false];
 }
 
 message GetNodeRequest {
@@ -455,6 +464,9 @@ message UpdateNodeRequest {
     (buf.validate.field).string.max_len = 524288
   ];
   google.protobuf.Struct metadata = 17;
+  string wings_node_name = 18 [(buf.validate.field).required = false];
+  int32 pterodactyl_location_id = 19 [(buf.validate.field).required = false];
+  int32 panel_node_id = 20 [(buf.validate.field).required = false];
 }
 
 message UpdateNodeResponse {
@@ -1675,6 +1687,7 @@ message DashboardSummaryTickets {
   int32 open_last_7d = 1;
   int32 escalated_last_7d = 2;
   int32 sla_first_response_breaches = 3;
+  // Deprecated: ticket SLA is first-response only. Always 0; kept for wire compatibility.
   int32 sla_resolution_breaches = 4;
   int32 total_in_window = 5;
   int32 open_needing_provider_first_response_last_7d = 7;
@@ -1824,6 +1837,10 @@ message DashboardVirtualMachineRow {
   string ipv6_address = 10;
   // Allocated MAC address (provider-only visibility; never exposed on client VM APIs).
   string mac_address = 11;
+  bool compliance_held = 12;
+  ComplianceReason compliance_reason = 13;
+  string compliance_message = 14;
+  ComplianceActor compliance_actor = 15;
 }
 
 message ListDashboardVirtualMachinesResponse {
@@ -1841,6 +1858,52 @@ message ProviderOperateCustomerVirtualMachineRequest {
     (buf.validate.field).string.uuid = true
   ];
   string virtual_machine_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message SuspendProviderCustomerVirtualMachineRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  string virtual_machine_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  ComplianceReason reason = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 4 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnblockProviderCustomerVirtualMachineRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  string virtual_machine_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message BlockProviderCustomerPurchasesRequest {
+  string client_organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  ComplianceReason reason = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 3 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnblockProviderCustomerPurchasesRequest {
+  string client_organization_id = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.uuid = true
   ];
@@ -1987,6 +2050,7 @@ message ListDashboardTicketStatisticsResponse {
   int64 average_first_response_time_seconds = 7;
   int64 average_resolution_time_seconds = 8;
   int32 sla_first_response_breached_tickets = 9;
+  // Deprecated: ticket SLA is first-response only. Always 0; kept for wire compatibility.
   int32 sla_resolution_breached_tickets = 10;
   int32 sla_compliant_tickets = 11;
   repeated DashboardTicketStatisticsDayBucket tickets_created_per_day = 12;
@@ -2138,6 +2202,8 @@ message ProviderCustomerRow {
   string payment_method_brand = 10;
   // Last 4 digits of the default card. Empty for non-card methods or if unknown.
   string payment_method_last4 = 11;
+  bool purchases_blocked = 12;
+  ComplianceActor purchases_blocked_actor = 13;
 }
 
 message ListProviderCustomersResponse {
@@ -2240,6 +2306,10 @@ message ProviderCustomerAssetRow {
   string plan_code = 13;
   // UUID of the node's region (same dimension as ListProviderCustomerAssetsRequest.region_id filter).
   string region_id = 14;
+  bool compliance_held = 15;
+  ComplianceReason compliance_reason = 16;
+  string compliance_message = 17;
+  ComplianceActor compliance_actor = 18;
 }
 
 message ListProviderCustomerAssetsResponse {

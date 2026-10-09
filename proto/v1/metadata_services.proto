@@ -19,4 +19,8 @@ service MetadataService {
   rpc GetPlatformVersions(google.protobuf.Empty) returns (PlatformVersions) {
     option (google.api.http) = {get: "/v1/platform-versions"};
   }
+  // ListDistros returns the guest OS catalog used by the virtual machine image picker.
+  rpc ListDistros(google.protobuf.Empty) returns (ListDistrosResponse) {
+    option (google.api.http) = {get: "/v1/distros"};
+  }
 }

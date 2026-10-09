@@ -5331,6 +5331,10 @@ const (
 	ProviderCustomerService_StartProviderCustomerVirtualMachine_FullMethodName   = "/proto.v1.ProviderCustomerService/StartProviderCustomerVirtualMachine"
 	ProviderCustomerService_StopProviderCustomerVirtualMachine_FullMethodName    = "/proto.v1.ProviderCustomerService/StopProviderCustomerVirtualMachine"
 	ProviderCustomerService_RestartProviderCustomerVirtualMachine_FullMethodName = "/proto.v1.ProviderCustomerService/RestartProviderCustomerVirtualMachine"
+	ProviderCustomerService_SuspendProviderCustomerVirtualMachine_FullMethodName = "/proto.v1.ProviderCustomerService/SuspendProviderCustomerVirtualMachine"
+	ProviderCustomerService_UnblockProviderCustomerVirtualMachine_FullMethodName = "/proto.v1.ProviderCustomerService/UnblockProviderCustomerVirtualMachine"
+	ProviderCustomerService_BlockProviderCustomerPurchases_FullMethodName        = "/proto.v1.ProviderCustomerService/BlockProviderCustomerPurchases"
+	ProviderCustomerService_UnblockProviderCustomerPurchases_FullMethodName      = "/proto.v1.ProviderCustomerService/UnblockProviderCustomerPurchases"
 )
 
 // ProviderCustomerServiceClient is the client API for ProviderCustomerService service.
@@ -5348,6 +5352,10 @@ type ProviderCustomerServiceClient interface {
 	StartProviderCustomerVirtualMachine(ctx context.Context, in *ProviderOperateCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
 	StopProviderCustomerVirtualMachine(ctx context.Context, in *ProviderOperateCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
 	RestartProviderCustomerVirtualMachine(ctx context.Context, in *ProviderOperateCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
+	SuspendProviderCustomerVirtualMachine(ctx context.Context, in *SuspendProviderCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
+	UnblockProviderCustomerVirtualMachine(ctx context.Context, in *UnblockProviderCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
+	BlockProviderCustomerPurchases(ctx context.Context, in *BlockProviderCustomerPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	UnblockProviderCustomerPurchases(ctx context.Context, in *UnblockProviderCustomerPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type providerCustomerServiceClient struct {
@@ -5438,6 +5446,46 @@ func (c *providerCustomerServiceClient) RestartProviderCustomerVirtualMachine(ct
 	return out, nil
 }
 
+func (c *providerCustomerServiceClient) SuspendProviderCustomerVirtualMachine(ctx context.Context, in *SuspendProviderCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualMachine)
+	err := c.cc.Invoke(ctx, ProviderCustomerService_SuspendProviderCustomerVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerCustomerServiceClient) UnblockProviderCustomerVirtualMachine(ctx context.Context, in *UnblockProviderCustomerVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualMachine)
+	err := c.cc.Invoke(ctx, ProviderCustomerService_UnblockProviderCustomerVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerCustomerServiceClient) BlockProviderCustomerPurchases(ctx context.Context, in *BlockProviderCustomerPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, ProviderCustomerService_BlockProviderCustomerPurchases_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerCustomerServiceClient) UnblockProviderCustomerPurchases(ctx context.Context, in *UnblockProviderCustomerPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, ProviderCustomerService_UnblockProviderCustomerPurchases_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProviderCustomerServiceServer is the server API for ProviderCustomerService service.
 // All implementations must embed UnimplementedProviderCustomerServiceServer
 // for forward compatibility.
@@ -5453,6 +5501,10 @@ type ProviderCustomerServiceServer interface {
 	StartProviderCustomerVirtualMachine(context.Context, *ProviderOperateCustomerVirtualMachineRequest) (*VirtualMachine, error)
 	StopProviderCustomerVirtualMachine(context.Context, *ProviderOperateCustomerVirtualMachineRequest) (*VirtualMachine, error)
 	RestartProviderCustomerVirtualMachine(context.Context, *ProviderOperateCustomerVirtualMachineRequest) (*VirtualMachine, error)
+	SuspendProviderCustomerVirtualMachine(context.Context, *SuspendProviderCustomerVirtualMachineRequest) (*VirtualMachine, error)
+	UnblockProviderCustomerVirtualMachine(context.Context, *UnblockProviderCustomerVirtualMachineRequest) (*VirtualMachine, error)
+	BlockProviderCustomerPurchases(context.Context, *BlockProviderCustomerPurchasesRequest) (*SuccessResponse, error)
+	UnblockProviderCustomerPurchases(context.Context, *UnblockProviderCustomerPurchasesRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedProviderCustomerServiceServer()
 }
 
@@ -5486,6 +5538,18 @@ func (UnimplementedProviderCustomerServiceServer) StopProviderCustomerVirtualMac
 }
 func (UnimplementedProviderCustomerServiceServer) RestartProviderCustomerVirtualMachine(context.Context, *ProviderOperateCustomerVirtualMachineRequest) (*VirtualMachine, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestartProviderCustomerVirtualMachine not implemented")
+}
+func (UnimplementedProviderCustomerServiceServer) SuspendProviderCustomerVirtualMachine(context.Context, *SuspendProviderCustomerVirtualMachineRequest) (*VirtualMachine, error) {
+	return nil, status.Error(codes.Unimplemented, "method SuspendProviderCustomerVirtualMachine not implemented")
+}
+func (UnimplementedProviderCustomerServiceServer) UnblockProviderCustomerVirtualMachine(context.Context, *UnblockProviderCustomerVirtualMachineRequest) (*VirtualMachine, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnblockProviderCustomerVirtualMachine not implemented")
+}
+func (UnimplementedProviderCustomerServiceServer) BlockProviderCustomerPurchases(context.Context, *BlockProviderCustomerPurchasesRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BlockProviderCustomerPurchases not implemented")
+}
+func (UnimplementedProviderCustomerServiceServer) UnblockProviderCustomerPurchases(context.Context, *UnblockProviderCustomerPurchasesRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnblockProviderCustomerPurchases not implemented")
 }
 func (UnimplementedProviderCustomerServiceServer) mustEmbedUnimplementedProviderCustomerServiceServer() {
 }
@@ -5653,6 +5717,78 @@ func _ProviderCustomerService_RestartProviderCustomerVirtualMachine_Handler(srv 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProviderCustomerService_SuspendProviderCustomerVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SuspendProviderCustomerVirtualMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderCustomerServiceServer).SuspendProviderCustomerVirtualMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderCustomerService_SuspendProviderCustomerVirtualMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderCustomerServiceServer).SuspendProviderCustomerVirtualMachine(ctx, req.(*SuspendProviderCustomerVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderCustomerService_UnblockProviderCustomerVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnblockProviderCustomerVirtualMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderCustomerServiceServer).UnblockProviderCustomerVirtualMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderCustomerService_UnblockProviderCustomerVirtualMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderCustomerServiceServer).UnblockProviderCustomerVirtualMachine(ctx, req.(*UnblockProviderCustomerVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderCustomerService_BlockProviderCustomerPurchases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BlockProviderCustomerPurchasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderCustomerServiceServer).BlockProviderCustomerPurchases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderCustomerService_BlockProviderCustomerPurchases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderCustomerServiceServer).BlockProviderCustomerPurchases(ctx, req.(*BlockProviderCustomerPurchasesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderCustomerService_UnblockProviderCustomerPurchases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnblockProviderCustomerPurchasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderCustomerServiceServer).UnblockProviderCustomerPurchases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderCustomerService_UnblockProviderCustomerPurchases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderCustomerServiceServer).UnblockProviderCustomerPurchases(ctx, req.(*UnblockProviderCustomerPurchasesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ProviderCustomerService_ServiceDesc is the grpc.ServiceDesc for ProviderCustomerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -5691,6 +5827,22 @@ var ProviderCustomerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RestartProviderCustomerVirtualMachine",
 			Handler:    _ProviderCustomerService_RestartProviderCustomerVirtualMachine_Handler,
+		},
+		{
+			MethodName: "SuspendProviderCustomerVirtualMachine",
+			Handler:    _ProviderCustomerService_SuspendProviderCustomerVirtualMachine_Handler,
+		},
+		{
+			MethodName: "UnblockProviderCustomerVirtualMachine",
+			Handler:    _ProviderCustomerService_UnblockProviderCustomerVirtualMachine_Handler,
+		},
+		{
+			MethodName: "BlockProviderCustomerPurchases",
+			Handler:    _ProviderCustomerService_BlockProviderCustomerPurchases_Handler,
+		},
+		{
+			MethodName: "UnblockProviderCustomerPurchases",
+			Handler:    _ProviderCustomerService_UnblockProviderCustomerPurchases_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -6889,6 +7041,305 @@ var ProviderTicketNotificationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendProviderTicketNotificationTest",
 			Handler:    _ProviderTicketNotificationService_SendProviderTicketNotificationTest_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "proto/v1/provider_services.proto",
+}
+
+const (
+	ProviderStorefrontService_GetMyStorefront_FullMethodName     = "/proto.v1.ProviderStorefrontService/GetMyStorefront"
+	ProviderStorefrontService_UpdateMyStorefront_FullMethodName  = "/proto.v1.ProviderStorefrontService/UpdateMyStorefront"
+	ProviderStorefrontService_SubmitMyStorefront_FullMethodName  = "/proto.v1.ProviderStorefrontService/SubmitMyStorefront"
+	ProviderStorefrontService_OptInStorefront_FullMethodName     = "/proto.v1.ProviderStorefrontService/OptInStorefront"
+	ProviderStorefrontService_OptOutStorefront_FullMethodName    = "/proto.v1.ProviderStorefrontService/OptOutStorefront"
+	ProviderStorefrontService_PreviewMyStorefront_FullMethodName = "/proto.v1.ProviderStorefrontService/PreviewMyStorefront"
+)
+
+// ProviderStorefrontServiceClient is the client API for ProviderStorefrontService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// ProviderStorefrontService is the provider-org editor for the optional public shop.
+// There is no publish RPC: NodeRings approves a pending_review revision in the database.
+type ProviderStorefrontServiceClient interface {
+	GetMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error)
+	UpdateMyStorefront(ctx context.Context, in *UpdateMyStorefrontRequest, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error)
+	SubmitMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error)
+	OptInStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error)
+	OptOutStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error)
+	PreviewMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PreviewMyStorefrontResponse, error)
+}
+
+type providerStorefrontServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewProviderStorefrontServiceClient(cc grpc.ClientConnInterface) ProviderStorefrontServiceClient {
+	return &providerStorefrontServiceClient{cc}
+}
+
+func (c *providerStorefrontServiceClient) GetMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_GetMyStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerStorefrontServiceClient) UpdateMyStorefront(ctx context.Context, in *UpdateMyStorefrontRequest, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_UpdateMyStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerStorefrontServiceClient) SubmitMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_SubmitMyStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerStorefrontServiceClient) OptInStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_OptInStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerStorefrontServiceClient) OptOutStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_OptOutStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *providerStorefrontServiceClient) PreviewMyStorefront(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PreviewMyStorefrontResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewMyStorefrontResponse)
+	err := c.cc.Invoke(ctx, ProviderStorefrontService_PreviewMyStorefront_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ProviderStorefrontServiceServer is the server API for ProviderStorefrontService service.
+// All implementations must embed UnimplementedProviderStorefrontServiceServer
+// for forward compatibility.
+//
+// ProviderStorefrontService is the provider-org editor for the optional public shop.
+// There is no publish RPC: NodeRings approves a pending_review revision in the database.
+type ProviderStorefrontServiceServer interface {
+	GetMyStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error)
+	UpdateMyStorefront(context.Context, *UpdateMyStorefrontRequest) (*GetMyStorefrontResponse, error)
+	SubmitMyStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error)
+	OptInStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error)
+	OptOutStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error)
+	PreviewMyStorefront(context.Context, *emptypb.Empty) (*PreviewMyStorefrontResponse, error)
+	mustEmbedUnimplementedProviderStorefrontServiceServer()
+}
+
+// UnimplementedProviderStorefrontServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedProviderStorefrontServiceServer struct{}
+
+func (UnimplementedProviderStorefrontServiceServer) GetMyStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) UpdateMyStorefront(context.Context, *UpdateMyStorefrontRequest) (*GetMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMyStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) SubmitMyStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMyStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) OptInStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method OptInStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) OptOutStorefront(context.Context, *emptypb.Empty) (*GetMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method OptOutStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) PreviewMyStorefront(context.Context, *emptypb.Empty) (*PreviewMyStorefrontResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewMyStorefront not implemented")
+}
+func (UnimplementedProviderStorefrontServiceServer) mustEmbedUnimplementedProviderStorefrontServiceServer() {
+}
+func (UnimplementedProviderStorefrontServiceServer) testEmbeddedByValue() {}
+
+// UnsafeProviderStorefrontServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ProviderStorefrontServiceServer will
+// result in compilation errors.
+type UnsafeProviderStorefrontServiceServer interface {
+	mustEmbedUnimplementedProviderStorefrontServiceServer()
+}
+
+func RegisterProviderStorefrontServiceServer(s grpc.ServiceRegistrar, srv ProviderStorefrontServiceServer) {
+	// If the following call panics, it indicates UnimplementedProviderStorefrontServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&ProviderStorefrontService_ServiceDesc, srv)
+}
+
+func _ProviderStorefrontService_GetMyStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).GetMyStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_GetMyStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).GetMyStorefront(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderStorefrontService_UpdateMyStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateMyStorefrontRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).UpdateMyStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_UpdateMyStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).UpdateMyStorefront(ctx, req.(*UpdateMyStorefrontRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderStorefrontService_SubmitMyStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).SubmitMyStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_SubmitMyStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).SubmitMyStorefront(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderStorefrontService_OptInStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).OptInStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_OptInStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).OptInStorefront(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderStorefrontService_OptOutStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).OptOutStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_OptOutStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).OptOutStorefront(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProviderStorefrontService_PreviewMyStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProviderStorefrontServiceServer).PreviewMyStorefront(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProviderStorefrontService_PreviewMyStorefront_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProviderStorefrontServiceServer).PreviewMyStorefront(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// ProviderStorefrontService_ServiceDesc is the grpc.ServiceDesc for ProviderStorefrontService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var ProviderStorefrontService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "proto.v1.ProviderStorefrontService",
+	HandlerType: (*ProviderStorefrontServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetMyStorefront",
+			Handler:    _ProviderStorefrontService_GetMyStorefront_Handler,
+		},
+		{
+			MethodName: "UpdateMyStorefront",
+			Handler:    _ProviderStorefrontService_UpdateMyStorefront_Handler,
+		},
+		{
+			MethodName: "SubmitMyStorefront",
+			Handler:    _ProviderStorefrontService_SubmitMyStorefront_Handler,
+		},
+		{
+			MethodName: "OptInStorefront",
+			Handler:    _ProviderStorefrontService_OptInStorefront_Handler,
+		},
+		{
+			MethodName: "OptOutStorefront",
+			Handler:    _ProviderStorefrontService_OptOutStorefront_Handler,
+		},
+		{
+			MethodName: "PreviewMyStorefront",
+			Handler:    _ProviderStorefrontService_PreviewMyStorefront_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

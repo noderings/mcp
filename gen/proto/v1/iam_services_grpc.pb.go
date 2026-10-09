@@ -4009,3 +4009,415 @@ var OAuth2Service_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/iam_services.proto",
 }
+
+const (
+	EnforcementService_SuspendPlatformVirtualMachine_FullMethodName = "/proto.v1.EnforcementService/SuspendPlatformVirtualMachine"
+	EnforcementService_UnblockPlatformVirtualMachine_FullMethodName = "/proto.v1.EnforcementService/UnblockPlatformVirtualMachine"
+	EnforcementService_DeletePlatformVirtualMachine_FullMethodName  = "/proto.v1.EnforcementService/DeletePlatformVirtualMachine"
+	EnforcementService_BlockOrganizationPurchases_FullMethodName    = "/proto.v1.EnforcementService/BlockOrganizationPurchases"
+	EnforcementService_UnblockOrganizationPurchases_FullMethodName  = "/proto.v1.EnforcementService/UnblockOrganizationPurchases"
+	EnforcementService_BanUser_FullMethodName                       = "/proto.v1.EnforcementService/BanUser"
+	EnforcementService_UnbanUser_FullMethodName                     = "/proto.v1.EnforcementService/UnbanUser"
+	EnforcementService_BanOrganization_FullMethodName               = "/proto.v1.EnforcementService/BanOrganization"
+	EnforcementService_UnbanOrganization_FullMethodName             = "/proto.v1.EnforcementService/UnbanOrganization"
+)
+
+// EnforcementServiceClient is the client API for EnforcementService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// EnforcementService is NodeRings platform-only: seize any VM, purchase-block,
+// and ban users/organizations. Callers must be TypePlatform; handlers enforce that.
+type EnforcementServiceClient interface {
+	SuspendPlatformVirtualMachine(ctx context.Context, in *SuspendPlatformVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
+	UnblockPlatformVirtualMachine(ctx context.Context, in *UnblockPlatformVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
+	DeletePlatformVirtualMachine(ctx context.Context, in *DeletePlatformVirtualMachineRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	BlockOrganizationPurchases(ctx context.Context, in *BlockOrganizationPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	UnblockOrganizationPurchases(ctx context.Context, in *UnblockOrganizationPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	BanUser(ctx context.Context, in *BanUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	UnbanUser(ctx context.Context, in *UnbanUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	BanOrganization(ctx context.Context, in *BanOrganizationRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	UnbanOrganization(ctx context.Context, in *UnbanOrganizationRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+}
+
+type enforcementServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewEnforcementServiceClient(cc grpc.ClientConnInterface) EnforcementServiceClient {
+	return &enforcementServiceClient{cc}
+}
+
+func (c *enforcementServiceClient) SuspendPlatformVirtualMachine(ctx context.Context, in *SuspendPlatformVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualMachine)
+	err := c.cc.Invoke(ctx, EnforcementService_SuspendPlatformVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) UnblockPlatformVirtualMachine(ctx context.Context, in *UnblockPlatformVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualMachine)
+	err := c.cc.Invoke(ctx, EnforcementService_UnblockPlatformVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) DeletePlatformVirtualMachine(ctx context.Context, in *DeletePlatformVirtualMachineRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_DeletePlatformVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) BlockOrganizationPurchases(ctx context.Context, in *BlockOrganizationPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_BlockOrganizationPurchases_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) UnblockOrganizationPurchases(ctx context.Context, in *UnblockOrganizationPurchasesRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_UnblockOrganizationPurchases_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) BanUser(ctx context.Context, in *BanUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_BanUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) UnbanUser(ctx context.Context, in *UnbanUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_UnbanUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) BanOrganization(ctx context.Context, in *BanOrganizationRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_BanOrganization_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *enforcementServiceClient) UnbanOrganization(ctx context.Context, in *UnbanOrganizationRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, EnforcementService_UnbanOrganization_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// EnforcementServiceServer is the server API for EnforcementService service.
+// All implementations must embed UnimplementedEnforcementServiceServer
+// for forward compatibility.
+//
+// EnforcementService is NodeRings platform-only: seize any VM, purchase-block,
+// and ban users/organizations. Callers must be TypePlatform; handlers enforce that.
+type EnforcementServiceServer interface {
+	SuspendPlatformVirtualMachine(context.Context, *SuspendPlatformVirtualMachineRequest) (*VirtualMachine, error)
+	UnblockPlatformVirtualMachine(context.Context, *UnblockPlatformVirtualMachineRequest) (*VirtualMachine, error)
+	DeletePlatformVirtualMachine(context.Context, *DeletePlatformVirtualMachineRequest) (*SuccessResponse, error)
+	BlockOrganizationPurchases(context.Context, *BlockOrganizationPurchasesRequest) (*SuccessResponse, error)
+	UnblockOrganizationPurchases(context.Context, *UnblockOrganizationPurchasesRequest) (*SuccessResponse, error)
+	BanUser(context.Context, *BanUserRequest) (*SuccessResponse, error)
+	UnbanUser(context.Context, *UnbanUserRequest) (*SuccessResponse, error)
+	BanOrganization(context.Context, *BanOrganizationRequest) (*SuccessResponse, error)
+	UnbanOrganization(context.Context, *UnbanOrganizationRequest) (*SuccessResponse, error)
+	mustEmbedUnimplementedEnforcementServiceServer()
+}
+
+// UnimplementedEnforcementServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedEnforcementServiceServer struct{}
+
+func (UnimplementedEnforcementServiceServer) SuspendPlatformVirtualMachine(context.Context, *SuspendPlatformVirtualMachineRequest) (*VirtualMachine, error) {
+	return nil, status.Error(codes.Unimplemented, "method SuspendPlatformVirtualMachine not implemented")
+}
+func (UnimplementedEnforcementServiceServer) UnblockPlatformVirtualMachine(context.Context, *UnblockPlatformVirtualMachineRequest) (*VirtualMachine, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnblockPlatformVirtualMachine not implemented")
+}
+func (UnimplementedEnforcementServiceServer) DeletePlatformVirtualMachine(context.Context, *DeletePlatformVirtualMachineRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletePlatformVirtualMachine not implemented")
+}
+func (UnimplementedEnforcementServiceServer) BlockOrganizationPurchases(context.Context, *BlockOrganizationPurchasesRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BlockOrganizationPurchases not implemented")
+}
+func (UnimplementedEnforcementServiceServer) UnblockOrganizationPurchases(context.Context, *UnblockOrganizationPurchasesRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnblockOrganizationPurchases not implemented")
+}
+func (UnimplementedEnforcementServiceServer) BanUser(context.Context, *BanUserRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BanUser not implemented")
+}
+func (UnimplementedEnforcementServiceServer) UnbanUser(context.Context, *UnbanUserRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbanUser not implemented")
+}
+func (UnimplementedEnforcementServiceServer) BanOrganization(context.Context, *BanOrganizationRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BanOrganization not implemented")
+}
+func (UnimplementedEnforcementServiceServer) UnbanOrganization(context.Context, *UnbanOrganizationRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbanOrganization not implemented")
+}
+func (UnimplementedEnforcementServiceServer) mustEmbedUnimplementedEnforcementServiceServer() {}
+func (UnimplementedEnforcementServiceServer) testEmbeddedByValue()                            {}
+
+// UnsafeEnforcementServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to EnforcementServiceServer will
+// result in compilation errors.
+type UnsafeEnforcementServiceServer interface {
+	mustEmbedUnimplementedEnforcementServiceServer()
+}
+
+func RegisterEnforcementServiceServer(s grpc.ServiceRegistrar, srv EnforcementServiceServer) {
+	// If the following call panics, it indicates UnimplementedEnforcementServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&EnforcementService_ServiceDesc, srv)
+}
+
+func _EnforcementService_SuspendPlatformVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SuspendPlatformVirtualMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).SuspendPlatformVirtualMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_SuspendPlatformVirtualMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).SuspendPlatformVirtualMachine(ctx, req.(*SuspendPlatformVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_UnblockPlatformVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnblockPlatformVirtualMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).UnblockPlatformVirtualMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_UnblockPlatformVirtualMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).UnblockPlatformVirtualMachine(ctx, req.(*UnblockPlatformVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_DeletePlatformVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePlatformVirtualMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).DeletePlatformVirtualMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_DeletePlatformVirtualMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).DeletePlatformVirtualMachine(ctx, req.(*DeletePlatformVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_BlockOrganizationPurchases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BlockOrganizationPurchasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).BlockOrganizationPurchases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_BlockOrganizationPurchases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).BlockOrganizationPurchases(ctx, req.(*BlockOrganizationPurchasesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_UnblockOrganizationPurchases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnblockOrganizationPurchasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).UnblockOrganizationPurchases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_UnblockOrganizationPurchases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).UnblockOrganizationPurchases(ctx, req.(*UnblockOrganizationPurchasesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_BanUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BanUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).BanUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_BanUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).BanUser(ctx, req.(*BanUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_UnbanUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbanUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).UnbanUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_UnbanUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).UnbanUser(ctx, req.(*UnbanUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_BanOrganization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BanOrganizationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).BanOrganization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_BanOrganization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).BanOrganization(ctx, req.(*BanOrganizationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EnforcementService_UnbanOrganization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnbanOrganizationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EnforcementServiceServer).UnbanOrganization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EnforcementService_UnbanOrganization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EnforcementServiceServer).UnbanOrganization(ctx, req.(*UnbanOrganizationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// EnforcementService_ServiceDesc is the grpc.ServiceDesc for EnforcementService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var EnforcementService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "proto.v1.EnforcementService",
+	HandlerType: (*EnforcementServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SuspendPlatformVirtualMachine",
+			Handler:    _EnforcementService_SuspendPlatformVirtualMachine_Handler,
+		},
+		{
+			MethodName: "UnblockPlatformVirtualMachine",
+			Handler:    _EnforcementService_UnblockPlatformVirtualMachine_Handler,
+		},
+		{
+			MethodName: "DeletePlatformVirtualMachine",
+			Handler:    _EnforcementService_DeletePlatformVirtualMachine_Handler,
+		},
+		{
+			MethodName: "BlockOrganizationPurchases",
+			Handler:    _EnforcementService_BlockOrganizationPurchases_Handler,
+		},
+		{
+			MethodName: "UnblockOrganizationPurchases",
+			Handler:    _EnforcementService_UnblockOrganizationPurchases_Handler,
+		},
+		{
+			MethodName: "BanUser",
+			Handler:    _EnforcementService_BanUser_Handler,
+		},
+		{
+			MethodName: "UnbanUser",
+			Handler:    _EnforcementService_UnbanUser_Handler,
+		},
+		{
+			MethodName: "BanOrganization",
+			Handler:    _EnforcementService_BanOrganization_Handler,
+		},
+		{
+			MethodName: "UnbanOrganization",
+			Handler:    _EnforcementService_UnbanOrganization_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "proto/v1/iam_services.proto",
+}

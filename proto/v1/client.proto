@@ -135,6 +135,29 @@ message VirtualMachine {
   PlatformDriver platform_driver = 39 [(google.api.field_behavior) = OUTPUT_ONLY];
   // Features that hypervisor supports (same strings as marketplace ProviderInfo).
   repeated string capabilities = 40 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // True when the VM is seized for fraud, abuse, copyright, or related reasons.
+  bool compliance_held = 41 [(google.api.field_behavior) = OUTPUT_ONLY];
+  ComplianceReason compliance_reason = 42 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string compliance_message = 43 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.Timestamp compliance_held_at = 44 [(google.api.field_behavior) = OUTPUT_ONLY];
+  ComplianceActor compliance_actor = 45 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// Why a VM or purchase was seized/blocked.
+enum ComplianceReason {
+  COMPLIANCE_REASON_UNSPECIFIED = 0;
+  COMPLIANCE_REASON_FRAUD = 1;
+  COMPLIANCE_REASON_ABUSE = 2;
+  COMPLIANCE_REASON_COPYRIGHT = 3;
+  COMPLIANCE_REASON_OTHER = 4;
+}
+
+// Who placed a compliance hold or purchase block.
+enum ComplianceActor {
+  COMPLIANCE_ACTOR_UNSPECIFIED = 0;
+  COMPLIANCE_ACTOR_PROVIDER = 1;
+  COMPLIANCE_ACTOR_PLATFORM = 2;
 }
 
 // VirtualMachineBandwidthQuota summarizes plan bandwidth allowance and metered usage for graphs/billing UX.

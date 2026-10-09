@@ -230,6 +230,36 @@ func (s *Service) ListMarketplaceOfferings(ctx context.Context, query string) ([
 	return out, mapErr(err)
 }
 
+// GetMarketplacePlan returns a marketplace plan and the regions it supports.
+func (s *Service) GetMarketplacePlan(ctx context.Context, planID string) (*backend.MarketplacePlanSummary, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	if err := validateUUID("plan_id", planID); err != nil {
+		return nil, err
+	}
+	out, err := s.client.GetMarketplacePlan(s.withTimeout(ctx), strings.TrimSpace(planID))
+	return out, mapErr(err)
+}
+
+// ListDistros returns the guest OS catalog; Distro is the create_virtual_machine value.
+func (s *Service) ListDistros(ctx context.Context) ([]backend.DistroSummary, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	out, err := s.client.ListDistros(s.withTimeout(ctx))
+	return out, mapErr(err)
+}
+
+// ListSSHKeys returns the organization's SSH keys (UUID, name, fingerprint; never key material).
+func (s *Service) ListSSHKeys(ctx context.Context) ([]backend.SSHKeySummary, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	out, err := s.client.ListSSHKeys(s.withTimeout(ctx))
+	return out, mapErr(err)
+}
+
 // maxMarketplaceQueryLen mirrors the backend SearchMarketplaceRequest.query max_len.
 const maxMarketplaceQueryLen = 500
 

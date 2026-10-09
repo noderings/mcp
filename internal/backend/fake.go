@@ -13,6 +13,10 @@ type Fake struct {
 	VMs                       []VMSummary
 	Plans                     []PlanSummary
 	Regions                   []RegionSummary
+	Offerings                 []MarketplaceOfferingSummary
+	MarketplacePlans          []MarketplacePlanSummary
+	Distros                   []DistroSummary
+	SSHKeys                   []SSHKeySummary
 	Zones                     []DNSZoneSummary
 	Firewalls                 []FirewallRuleSetSummary
 	Tickets                   []TicketSummary
@@ -177,7 +181,33 @@ func (f *Fake) ListPlans(ctx context.Context) ([]PlanSummary, error) {
 	return f.Plans, nil
 }
 func (f *Fake) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {
-	return nil, f.fail()
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.Offerings, nil
+}
+func (f *Fake) GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, p := range f.MarketplacePlans {
+		if p.ID == planID {
+			return &p, nil
+		}
+	}
+	return nil, errNotFound("marketplace_plan")
+}
+func (f *Fake) ListDistros(ctx context.Context) ([]DistroSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.Distros, nil
+}
+func (f *Fake) ListSSHKeys(ctx context.Context) ([]SSHKeySummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.SSHKeys, nil
 }
 func (f *Fake) ListNodes(ctx context.Context) ([]NodeSummary, error) {
 	if err := f.fail(); err != nil {

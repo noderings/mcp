@@ -541,15 +541,7 @@ func (c *httpClient) ListMarketplaceOfferings(ctx context.Context, query string)
 		}
 		out := make([]MarketplaceOfferingSummary, 0, len(resp.GetResults()))
 		for _, r := range resp.GetResults() {
-			name := r.GetPlanCode()
-			if name == "" {
-				name = r.GetOrganizationName()
-			}
-			out = append(out, MarketplaceOfferingSummary{
-				ID:       r.GetPlanId(),
-				Name:     name,
-				Provider: r.GetOrganizationName(),
-			})
+			out = append(out, mapMarketplaceResult(r))
 		}
 		return out, resp.GetTotalCount(), nil
 	})

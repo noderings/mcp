@@ -38,6 +38,12 @@ func RegisterVMs(s *server.MCPServer, svc *service.Service) {
 		},
 		readOnlyOpts()).Register(s)
 
+	noderingsmcp.MustTool("list_ssh_keys", "List SSH keys of the organization (UUID, name, fingerprint). Use the id values as create_virtual_machine.ssh_key_ids.",
+		func(ctx context.Context, _ emptyArgs) ([]backend.SSHKeySummary, error) {
+			return svc.ListSSHKeys(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
 	noderingsmcp.MustTool("list_firewall_rulesets", "List firewall rule sets.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.FirewallRuleSetSummary, error) {
 			return svc.ListFirewallRuleSets(ctx)
@@ -53,10 +59,10 @@ func RegisterVMs(s *server.MCPServer, svc *service.Service) {
 
 type createVMArgs struct {
 	Hostname       string   `json:"hostname" jsonschema:"required,description=Virtual machine hostname"`
-	PlanID         string   `json:"plan_id" jsonschema:"required,description=Plan UUID"`
-	RegionID       string   `json:"region_id" jsonschema:"required,description=Region UUID"`
-	Distro         string   `json:"distro" jsonschema:"required,description=Distro enum name such as DISTRO_UBUNTU_24_04"`
-	SSHKeyIDs      []string `json:"ssh_key_ids" jsonschema:"required,description=SSH public key UUIDs; passwords are not accepted"`
+	PlanID         string   `json:"plan_id" jsonschema:"required,description=Marketplace plan UUID from list_marketplace_offerings"`
+	RegionID       string   `json:"region_id" jsonschema:"required,description=Region UUID from list_marketplace_offerings or get_marketplace_plan"`
+	Distro         string   `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, e.g. DISTRO_UBUNTU_24_04"`
+	SSHKeyIDs      []string `json:"ssh_key_ids" jsonschema:"required,description=SSH key UUIDs from list_ssh_keys; passwords are not accepted"`
 	IdempotencyKey string   `json:"idempotency_key" jsonschema:"required,description=Client-generated UUID for idempotent create"`
 }
 

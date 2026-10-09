@@ -127,6 +127,7 @@ message Platform {
   // VirtFusion/SolusVM: guests on this platform are offered panel-assigned IPv6.
   // Ignored for Proxmox (IPv6 is prefix-derived). Default false.
   bool assign_customer_ipv6 = 13;
+  PlatformKind kind = 14;
 }
 
 enum NodeStatus {
@@ -158,6 +159,14 @@ enum PlatformDriver {
   PLATFORM_DRIVER_PROXMOX = 1;
   PLATFORM_DRIVER_VIRTFUSION = 2;
   PLATFORM_DRIVER_SOLUSVM = 3;
+  // Game-server platform. Not a value of the organization hypervisor driver.
+  PLATFORM_DRIVER_PTERODACTYL = 4;
+}
+
+enum PlatformKind {
+  PLATFORM_KIND_UNSPECIFIED = 0;
+  PLATFORM_KIND_HYPERVISOR = 1;
+  PLATFORM_KIND_PTERODACTYL = 2;
 }
 
 // Proxmox vzdump --compress (must not be UNSPECIFIED on create/update node).
@@ -326,6 +335,10 @@ message Node {
   // True when the host CPU model matches a cpu_catalog row with is_supported.
   // False when the model is missing, unmatched, or matched but not supported.
   bool cpu_catalog_supported = 26 [(buf.validate.field).required = false];
+  // Wings node name on a Pterodactyl platform. Empty on a hypervisor node.
+  string wings_node_name = 27 [(buf.validate.field).required = false];
+  int32 pterodactyl_location_id = 28 [(buf.validate.field).required = false];
+  int32 panel_node_id = 29 [(buf.validate.field).required = false];
 }
 
 message CityCountry {

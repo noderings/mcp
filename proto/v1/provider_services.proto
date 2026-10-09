@@ -5,6 +5,7 @@ package proto.v1;
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "proto/v1/client.proto";
+import "proto/v1/client_msgs.proto";
 import "proto/v1/common.proto";
 import "proto/v1/provider.proto";
 import "proto/v1/provider_msgs.proto";
@@ -450,6 +451,30 @@ service ProviderCustomerService {
       body: "*"
     };
   }
+  rpc SuspendProviderCustomerVirtualMachine(SuspendProviderCustomerVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:suspend"
+      body: "*"
+    };
+  }
+  rpc UnblockProviderCustomerVirtualMachine(UnblockProviderCustomerVirtualMachineRequest) returns (VirtualMachine) {
+    option (google.api.http) = {
+      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:unblock"
+      body: "*"
+    };
+  }
+  rpc BlockProviderCustomerPurchases(BlockProviderCustomerPurchasesRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider/customers/{client_organization_id}:block-purchases"
+      body: "*"
+    };
+  }
+  rpc UnblockProviderCustomerPurchases(UnblockProviderCustomerPurchasesRequest) returns (SuccessResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider/customers/{client_organization_id}:unblock-purchases"
+      body: "*"
+    };
+  }
 }
 
 service PreflightService {
@@ -542,5 +567,40 @@ service ProviderTicketNotificationService {
       post: "/v1/provider/ticket-notification-policy:send-test"
       body: "*"
     };
+  }
+}
+
+// ProviderStorefrontService is the provider-org editor for the optional public shop.
+// There is no publish RPC: NodeRings approves a pending_review revision in the database.
+service ProviderStorefrontService {
+  rpc GetMyStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
+    option (google.api.http) = {get: "/v1/provider/storefront"};
+  }
+  rpc UpdateMyStorefront(UpdateMyStorefrontRequest) returns (GetMyStorefrontResponse) {
+    option (google.api.http) = {
+      patch: "/v1/provider/storefront"
+      body: "*"
+    };
+  }
+  rpc SubmitMyStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider/storefront/submit"
+      body: "*"
+    };
+  }
+  rpc OptInStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider/storefront/opt-in"
+      body: "*"
+    };
+  }
+  rpc OptOutStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
+    option (google.api.http) = {
+      post: "/v1/provider/storefront/opt-out"
+      body: "*"
+    };
+  }
+  rpc PreviewMyStorefront(google.protobuf.Empty) returns (PreviewMyStorefrontResponse) {
+    option (google.api.http) = {get: "/v1/provider/storefront/preview"};
   }
 }

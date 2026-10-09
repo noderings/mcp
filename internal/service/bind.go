@@ -100,24 +100,32 @@ func (s *Service) requireNode(ctx context.Context, id string) error {
 	return nil
 }
 
-func (s *Service) requirePlan(ctx context.Context, id string) error {
-	plans, err := s.client.ListPlans(s.withTimeout(ctx))
+// requirePlanRegion checks that planID is a marketplace plan deployable in
+// regionID. Clients cannot list provider regions or provider plans, so the
+// marketplace plan lookup is the authoritative source for both IDs.
+func (s *Service) requirePlanRegion(ctx context.Context, planID, regionID string) error {
+	plan, err := s.client.GetMarketplacePlan(s.withTimeout(ctx), strings.TrimSpace(planID))
 	if err != nil {
 		return mapErr(err)
 	}
-	if !listed(plans, id, func(p backend.PlanSummary) string { return p.ID }) {
-		return errNotFound()
+	if !listed(plan.Regions, regionID, func(r backend.PlanRegionSummary) string { return r.RegionID }) {
+		return toolerr.New(toolerr.CodeNotFound, "region not available for this plan",
+			"use get_marketplace_plan to list the regions this plan supports")
 	}
 	return nil
 }
 
-func (s *Service) requireRegion(ctx context.Context, id string) error {
-	regions, err := s.client.ListRegions(s.withTimeout(ctx))
+// requireSSHKeys checks that every key UUID belongs to the caller's organization.
+func (s *Service) requireSSHKeys(ctx context.Context, ids []string) error {
+	keys, err := s.client.ListSSHKeys(s.withTimeout(ctx))
 	if err != nil {
 		return mapErr(err)
 	}
-	if !listed(regions, id, func(r backend.RegionSummary) string { return r.ID }) {
-		return errNotFound()
+	for _, id := range ids {
+		if !listed(keys, id, func(k backend.SSHKeySummary) string { return k.ID }) {
+			return toolerr.New(toolerr.CodeNotFound, "ssh key not found",
+				"use list_ssh_keys to find the UUIDs of your SSH keys")
+		}
 	}
 	return nil
 }

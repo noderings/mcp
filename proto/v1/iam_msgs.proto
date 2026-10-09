@@ -4,6 +4,7 @@ package proto.v1;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
+import "proto/v1/client.proto";
 import "proto/v1/common.proto";
 import "proto/v1/iam.proto";
 import "proto/v1/provider.proto";
@@ -1370,5 +1371,90 @@ message DeleteOAuth2ClientRequest {
   string client_id = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.min_len = 1
+  ];
+}
+
+message SuspendPlatformVirtualMachineRequest {
+  string virtual_machine_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  ComplianceReason reason = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 3 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnblockPlatformVirtualMachineRequest {
+  string virtual_machine_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message DeletePlatformVirtualMachineRequest {
+  string virtual_machine_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message BlockOrganizationPurchasesRequest {
+  string organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  optional string provider_organization_id = 2 [(buf.validate.field).string.uuid = true];
+  ComplianceReason reason = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 4 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnblockOrganizationPurchasesRequest {
+  string organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  optional string provider_organization_id = 2 [(buf.validate.field).string.uuid = true];
+}
+
+message BanUserRequest {
+  string user_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  ComplianceReason reason = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 3 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnbanUserRequest {
+  string user_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message BanOrganizationRequest {
+  string organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+  ComplianceReason reason = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum.defined_only = true
+  ];
+  optional string message = 3 [(buf.validate.field).string.max_len = 1024];
+}
+
+message UnbanOrganizationRequest {
+  string organization_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
   ];
 }

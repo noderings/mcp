@@ -7761,11 +7761,487 @@ func (x *DeleteOAuth2ClientRequest) GetClientId() string {
 	return ""
 }
 
+type SuspendPlatformVirtualMachineRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	VirtualMachineId string                 `protobuf:"bytes,1,opt,name=virtual_machine_id,json=virtualMachineId,proto3" json:"virtual_machine_id,omitempty"`
+	Reason           ComplianceReason       `protobuf:"varint,2,opt,name=reason,proto3,enum=proto.v1.ComplianceReason" json:"reason,omitempty"`
+	Message          *string                `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SuspendPlatformVirtualMachineRequest) Reset() {
+	*x = SuspendPlatformVirtualMachineRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuspendPlatformVirtualMachineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuspendPlatformVirtualMachineRequest) ProtoMessage() {}
+
+func (x *SuspendPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuspendPlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
+func (*SuspendPlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{134}
+}
+
+func (x *SuspendPlatformVirtualMachineRequest) GetVirtualMachineId() string {
+	if x != nil {
+		return x.VirtualMachineId
+	}
+	return ""
+}
+
+func (x *SuspendPlatformVirtualMachineRequest) GetReason() ComplianceReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ComplianceReason_COMPLIANCE_REASON_UNSPECIFIED
+}
+
+func (x *SuspendPlatformVirtualMachineRequest) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type UnblockPlatformVirtualMachineRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	VirtualMachineId string                 `protobuf:"bytes,1,opt,name=virtual_machine_id,json=virtualMachineId,proto3" json:"virtual_machine_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UnblockPlatformVirtualMachineRequest) Reset() {
+	*x = UnblockPlatformVirtualMachineRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnblockPlatformVirtualMachineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnblockPlatformVirtualMachineRequest) ProtoMessage() {}
+
+func (x *UnblockPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnblockPlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
+func (*UnblockPlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{135}
+}
+
+func (x *UnblockPlatformVirtualMachineRequest) GetVirtualMachineId() string {
+	if x != nil {
+		return x.VirtualMachineId
+	}
+	return ""
+}
+
+type DeletePlatformVirtualMachineRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	VirtualMachineId string                 `protobuf:"bytes,1,opt,name=virtual_machine_id,json=virtualMachineId,proto3" json:"virtual_machine_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DeletePlatformVirtualMachineRequest) Reset() {
+	*x = DeletePlatformVirtualMachineRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[136]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeletePlatformVirtualMachineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeletePlatformVirtualMachineRequest) ProtoMessage() {}
+
+func (x *DeletePlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[136]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeletePlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
+func (*DeletePlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{136}
+}
+
+func (x *DeletePlatformVirtualMachineRequest) GetVirtualMachineId() string {
+	if x != nil {
+		return x.VirtualMachineId
+	}
+	return ""
+}
+
+type BlockOrganizationPurchasesRequest struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId         string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ProviderOrganizationId *string                `protobuf:"bytes,2,opt,name=provider_organization_id,json=providerOrganizationId,proto3,oneof" json:"provider_organization_id,omitempty"`
+	Reason                 ComplianceReason       `protobuf:"varint,3,opt,name=reason,proto3,enum=proto.v1.ComplianceReason" json:"reason,omitempty"`
+	Message                *string                `protobuf:"bytes,4,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *BlockOrganizationPurchasesRequest) Reset() {
+	*x = BlockOrganizationPurchasesRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BlockOrganizationPurchasesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BlockOrganizationPurchasesRequest) ProtoMessage() {}
+
+func (x *BlockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BlockOrganizationPurchasesRequest.ProtoReflect.Descriptor instead.
+func (*BlockOrganizationPurchasesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{137}
+}
+
+func (x *BlockOrganizationPurchasesRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *BlockOrganizationPurchasesRequest) GetProviderOrganizationId() string {
+	if x != nil && x.ProviderOrganizationId != nil {
+		return *x.ProviderOrganizationId
+	}
+	return ""
+}
+
+func (x *BlockOrganizationPurchasesRequest) GetReason() ComplianceReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ComplianceReason_COMPLIANCE_REASON_UNSPECIFIED
+}
+
+func (x *BlockOrganizationPurchasesRequest) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type UnblockOrganizationPurchasesRequest struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId         string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ProviderOrganizationId *string                `protobuf:"bytes,2,opt,name=provider_organization_id,json=providerOrganizationId,proto3,oneof" json:"provider_organization_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *UnblockOrganizationPurchasesRequest) Reset() {
+	*x = UnblockOrganizationPurchasesRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[138]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnblockOrganizationPurchasesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnblockOrganizationPurchasesRequest) ProtoMessage() {}
+
+func (x *UnblockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[138]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnblockOrganizationPurchasesRequest.ProtoReflect.Descriptor instead.
+func (*UnblockOrganizationPurchasesRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{138}
+}
+
+func (x *UnblockOrganizationPurchasesRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *UnblockOrganizationPurchasesRequest) GetProviderOrganizationId() string {
+	if x != nil && x.ProviderOrganizationId != nil {
+		return *x.ProviderOrganizationId
+	}
+	return ""
+}
+
+type BanUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Reason        ComplianceReason       `protobuf:"varint,2,opt,name=reason,proto3,enum=proto.v1.ComplianceReason" json:"reason,omitempty"`
+	Message       *string                `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BanUserRequest) Reset() {
+	*x = BanUserRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BanUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BanUserRequest) ProtoMessage() {}
+
+func (x *BanUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BanUserRequest.ProtoReflect.Descriptor instead.
+func (*BanUserRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{139}
+}
+
+func (x *BanUserRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *BanUserRequest) GetReason() ComplianceReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ComplianceReason_COMPLIANCE_REASON_UNSPECIFIED
+}
+
+func (x *BanUserRequest) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type UnbanUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnbanUserRequest) Reset() {
+	*x = UnbanUserRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnbanUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnbanUserRequest) ProtoMessage() {}
+
+func (x *UnbanUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnbanUserRequest.ProtoReflect.Descriptor instead.
+func (*UnbanUserRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{140}
+}
+
+func (x *UnbanUserRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type BanOrganizationRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Reason         ComplianceReason       `protobuf:"varint,2,opt,name=reason,proto3,enum=proto.v1.ComplianceReason" json:"reason,omitempty"`
+	Message        *string                `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BanOrganizationRequest) Reset() {
+	*x = BanOrganizationRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[141]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BanOrganizationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BanOrganizationRequest) ProtoMessage() {}
+
+func (x *BanOrganizationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[141]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BanOrganizationRequest.ProtoReflect.Descriptor instead.
+func (*BanOrganizationRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{141}
+}
+
+func (x *BanOrganizationRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *BanOrganizationRequest) GetReason() ComplianceReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ComplianceReason_COMPLIANCE_REASON_UNSPECIFIED
+}
+
+func (x *BanOrganizationRequest) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type UnbanOrganizationRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UnbanOrganizationRequest) Reset() {
+	*x = UnbanOrganizationRequest{}
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[142]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnbanOrganizationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnbanOrganizationRequest) ProtoMessage() {}
+
+func (x *UnbanOrganizationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[142]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnbanOrganizationRequest.ProtoReflect.Descriptor instead.
+func (*UnbanOrganizationRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{142}
+}
+
+func (x *UnbanOrganizationRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
 var File_proto_v1_iam_msgs_proto protoreflect.FileDescriptor
 
 const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\n" +
-	"\x17proto/v1/iam_msgs.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/common.proto\x1a\x12proto/v1/iam.proto\x1a\x17proto/v1/provider.proto\"\x8d\x04\n" +
+	"\x17proto/v1/iam_msgs.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/client.proto\x1a\x15proto/v1/common.proto\x1a\x12proto/v1/iam.proto\x1a\x17proto/v1/provider.proto\"\x8d\x04\n" +
 	"\x19CreateOrganizationRequest\x12!\n" +
 	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12-\n" +
@@ -8396,7 +8872,45 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\tis_active\x18\b \x01(\bR\bisActive\"D\n" +
 	"\x19DeleteOAuth2ClientRequest\x12'\n" +
 	"\tclient_id\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\bclientIdB\x8c\x01\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\bclientId\"\xd7\x01\n" +
+	"$SuspendPlatformVirtualMachineRequest\x129\n" +
+	"\x12virtual_machine_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x10virtualMachineId\x12?\n" +
+	"\x06reason\x18\x02 \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06reason\x12'\n" +
+	"\amessage\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bH\x00R\amessage\x88\x01\x01B\n" +
+	"\n" +
+	"\b_message\"a\n" +
+	"$UnblockPlatformVirtualMachineRequest\x129\n" +
+	"\x12virtual_machine_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x10virtualMachineId\"`\n" +
+	"#DeletePlatformVirtualMachineRequest\x129\n" +
+	"\x12virtual_machine_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x10virtualMachineId\"\xb5\x02\n" +
+	"!BlockOrganizationPurchasesRequest\x124\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationId\x12G\n" +
+	"\x18provider_organization_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x16providerOrganizationId\x88\x01\x01\x12?\n" +
+	"\x06reason\x18\x03 \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06reason\x12'\n" +
+	"\amessage\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bH\x01R\amessage\x88\x01\x01B\x1b\n" +
+	"\x19_provider_organization_idB\n" +
+	"\n" +
+	"\b_message\"\xc1\x01\n" +
+	"#UnblockOrganizationPurchasesRequest\x124\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationId\x12G\n" +
+	"\x18provider_organization_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x16providerOrganizationId\x88\x01\x01B\x1b\n" +
+	"\x19_provider_organization_id\"\xac\x01\n" +
+	"\x0eBanUserRequest\x12$\n" +
+	"\auser_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x06userId\x12?\n" +
+	"\x06reason\x18\x02 \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06reason\x12'\n" +
+	"\amessage\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bH\x00R\amessage\x88\x01\x01B\n" +
+	"\n" +
+	"\b_message\"8\n" +
+	"\x10UnbanUserRequest\x12$\n" +
+	"\auser_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x06userId\"\xc4\x01\n" +
+	"\x16BanOrganizationRequest\x124\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationId\x12?\n" +
+	"\x06reason\x18\x02 \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06reason\x12'\n" +
+	"\amessage\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bH\x00R\amessage\x88\x01\x01B\n" +
+	"\n" +
+	"\b_message\"P\n" +
+	"\x18UnbanOrganizationRequest\x124\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationIdB\x8c\x01\n" +
 	"\fcom.proto.v1B\fIamMsgsProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var (
@@ -8411,7 +8925,7 @@ func file_proto_v1_iam_msgs_proto_rawDescGZIP() []byte {
 	return file_proto_v1_iam_msgs_proto_rawDescData
 }
 
-var file_proto_v1_iam_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 135)
+var file_proto_v1_iam_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 144)
 var file_proto_v1_iam_msgs_proto_goTypes = []any{
 	(*CreateOrganizationRequest)(nil),            // 0: proto.v1.CreateOrganizationRequest
 	(*GetOrganizationRequest)(nil),               // 1: proto.v1.GetOrganizationRequest
@@ -8547,74 +9061,88 @@ var file_proto_v1_iam_msgs_proto_goTypes = []any{
 	(*ListOAuth2ClientsResponse)(nil),            // 131: proto.v1.ListOAuth2ClientsResponse
 	(*OAuth2Client)(nil),                         // 132: proto.v1.OAuth2Client
 	(*DeleteOAuth2ClientRequest)(nil),            // 133: proto.v1.DeleteOAuth2ClientRequest
-	nil,                                          // 134: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
-	(OrganizationType)(0),                        // 135: proto.v1.OrganizationType
-	(PlatformDriver)(0),                          // 136: proto.v1.PlatformDriver
-	(*Organization)(nil),                         // 137: proto.v1.Organization
-	(*User)(nil),                                 // 138: proto.v1.User
-	(Status)(0),                                  // 139: proto.v1.Status
-	(*timestamppb.Timestamp)(nil),                // 140: google.protobuf.Timestamp
-	(*Group)(nil),                                // 141: proto.v1.Group
-	(*Role)(nil),                                 // 142: proto.v1.Role
-	(*Permission)(nil),                           // 143: proto.v1.Permission
-	(*Invite)(nil),                               // 144: proto.v1.Invite
-	(*Secret)(nil),                               // 145: proto.v1.Secret
-	(*EnvironmentVariable)(nil),                  // 146: proto.v1.EnvironmentVariable
-	(*Timestamps)(nil),                           // 147: proto.v1.Timestamps
+	(*SuspendPlatformVirtualMachineRequest)(nil), // 134: proto.v1.SuspendPlatformVirtualMachineRequest
+	(*UnblockPlatformVirtualMachineRequest)(nil), // 135: proto.v1.UnblockPlatformVirtualMachineRequest
+	(*DeletePlatformVirtualMachineRequest)(nil),  // 136: proto.v1.DeletePlatformVirtualMachineRequest
+	(*BlockOrganizationPurchasesRequest)(nil),    // 137: proto.v1.BlockOrganizationPurchasesRequest
+	(*UnblockOrganizationPurchasesRequest)(nil),  // 138: proto.v1.UnblockOrganizationPurchasesRequest
+	(*BanUserRequest)(nil),                       // 139: proto.v1.BanUserRequest
+	(*UnbanUserRequest)(nil),                     // 140: proto.v1.UnbanUserRequest
+	(*BanOrganizationRequest)(nil),               // 141: proto.v1.BanOrganizationRequest
+	(*UnbanOrganizationRequest)(nil),             // 142: proto.v1.UnbanOrganizationRequest
+	nil,                                          // 143: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
+	(OrganizationType)(0),                        // 144: proto.v1.OrganizationType
+	(PlatformDriver)(0),                          // 145: proto.v1.PlatformDriver
+	(*Organization)(nil),                         // 146: proto.v1.Organization
+	(*User)(nil),                                 // 147: proto.v1.User
+	(Status)(0),                                  // 148: proto.v1.Status
+	(*timestamppb.Timestamp)(nil),                // 149: google.protobuf.Timestamp
+	(*Group)(nil),                                // 150: proto.v1.Group
+	(*Role)(nil),                                 // 151: proto.v1.Role
+	(*Permission)(nil),                           // 152: proto.v1.Permission
+	(*Invite)(nil),                               // 153: proto.v1.Invite
+	(*Secret)(nil),                               // 154: proto.v1.Secret
+	(*EnvironmentVariable)(nil),                  // 155: proto.v1.EnvironmentVariable
+	(*Timestamps)(nil),                           // 156: proto.v1.Timestamps
+	(ComplianceReason)(0),                        // 157: proto.v1.ComplianceReason
 }
 var file_proto_v1_iam_msgs_proto_depIdxs = []int32{
-	135, // 0: proto.v1.CreateOrganizationRequest.type:type_name -> proto.v1.OrganizationType
-	136, // 1: proto.v1.CreateOrganizationRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
-	137, // 2: proto.v1.GetOrganizationResponse.organization:type_name -> proto.v1.Organization
-	137, // 3: proto.v1.UpdateOrganizationResponse.organization:type_name -> proto.v1.Organization
-	137, // 4: proto.v1.ListOrganizationsResponse.organizations:type_name -> proto.v1.Organization
+	144, // 0: proto.v1.CreateOrganizationRequest.type:type_name -> proto.v1.OrganizationType
+	145, // 1: proto.v1.CreateOrganizationRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
+	146, // 2: proto.v1.GetOrganizationResponse.organization:type_name -> proto.v1.Organization
+	146, // 3: proto.v1.UpdateOrganizationResponse.organization:type_name -> proto.v1.Organization
+	146, // 4: proto.v1.ListOrganizationsResponse.organizations:type_name -> proto.v1.Organization
 	8,   // 5: proto.v1.GetActiveSessionsResponse.sessions:type_name -> proto.v1.SessionInfo
-	138, // 6: proto.v1.GetUserResponse.user:type_name -> proto.v1.User
-	138, // 7: proto.v1.UpdateUserResponse.user:type_name -> proto.v1.User
-	139, // 8: proto.v1.ListUsersRequest.filter_status:type_name -> proto.v1.Status
-	138, // 9: proto.v1.ListUsersResponse.users:type_name -> proto.v1.User
-	140, // 10: proto.v1.LinkedIdentity.create_time:type_name -> google.protobuf.Timestamp
+	147, // 6: proto.v1.GetUserResponse.user:type_name -> proto.v1.User
+	147, // 7: proto.v1.UpdateUserResponse.user:type_name -> proto.v1.User
+	148, // 8: proto.v1.ListUsersRequest.filter_status:type_name -> proto.v1.Status
+	147, // 9: proto.v1.ListUsersResponse.users:type_name -> proto.v1.User
+	149, // 10: proto.v1.LinkedIdentity.create_time:type_name -> google.protobuf.Timestamp
 	31,  // 11: proto.v1.ListLinkedIdentitiesResponse.identities:type_name -> proto.v1.LinkedIdentity
-	141, // 12: proto.v1.CreateGroupResponse.group:type_name -> proto.v1.Group
-	141, // 13: proto.v1.GetGroupResponse.group:type_name -> proto.v1.Group
-	141, // 14: proto.v1.UpdateGroupResponse.group:type_name -> proto.v1.Group
-	139, // 15: proto.v1.ListGroupsRequest.filter_status:type_name -> proto.v1.Status
-	141, // 16: proto.v1.ListGroupsResponse.groups:type_name -> proto.v1.Group
-	142, // 17: proto.v1.UpdateRoleResponse.role:type_name -> proto.v1.Role
-	142, // 18: proto.v1.RestoreRoleResponse.role:type_name -> proto.v1.Role
-	142, // 19: proto.v1.ListRolesResponse.roles:type_name -> proto.v1.Role
-	142, // 20: proto.v1.SearchRolesResponse.roles:type_name -> proto.v1.Role
-	143, // 21: proto.v1.ListPermissionsResponse.permissions:type_name -> proto.v1.Permission
-	143, // 22: proto.v1.EffectivePermissions.permissions:type_name -> proto.v1.Permission
-	134, // 23: proto.v1.ListEffectivePermissionsResponse.effective_permissions:type_name -> proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
-	144, // 24: proto.v1.ListInvitesResponse.invites:type_name -> proto.v1.Invite
-	144, // 25: proto.v1.ListMyInvitesResponse.invites:type_name -> proto.v1.Invite
-	145, // 26: proto.v1.CreateSecretResponse.secret:type_name -> proto.v1.Secret
-	145, // 27: proto.v1.GetSecretResponse.secret:type_name -> proto.v1.Secret
-	145, // 28: proto.v1.ListSecretsResponse.secrets:type_name -> proto.v1.Secret
-	146, // 29: proto.v1.GetEnvironmentVariableResponse.environment_variable:type_name -> proto.v1.EnvironmentVariable
-	146, // 30: proto.v1.ListEnvironmentVariablesResponse.environment_variables:type_name -> proto.v1.EnvironmentVariable
-	147, // 31: proto.v1.SSHKey.timestamps:type_name -> proto.v1.Timestamps
+	150, // 12: proto.v1.CreateGroupResponse.group:type_name -> proto.v1.Group
+	150, // 13: proto.v1.GetGroupResponse.group:type_name -> proto.v1.Group
+	150, // 14: proto.v1.UpdateGroupResponse.group:type_name -> proto.v1.Group
+	148, // 15: proto.v1.ListGroupsRequest.filter_status:type_name -> proto.v1.Status
+	150, // 16: proto.v1.ListGroupsResponse.groups:type_name -> proto.v1.Group
+	151, // 17: proto.v1.UpdateRoleResponse.role:type_name -> proto.v1.Role
+	151, // 18: proto.v1.RestoreRoleResponse.role:type_name -> proto.v1.Role
+	151, // 19: proto.v1.ListRolesResponse.roles:type_name -> proto.v1.Role
+	151, // 20: proto.v1.SearchRolesResponse.roles:type_name -> proto.v1.Role
+	152, // 21: proto.v1.ListPermissionsResponse.permissions:type_name -> proto.v1.Permission
+	152, // 22: proto.v1.EffectivePermissions.permissions:type_name -> proto.v1.Permission
+	143, // 23: proto.v1.ListEffectivePermissionsResponse.effective_permissions:type_name -> proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
+	153, // 24: proto.v1.ListInvitesResponse.invites:type_name -> proto.v1.Invite
+	153, // 25: proto.v1.ListMyInvitesResponse.invites:type_name -> proto.v1.Invite
+	154, // 26: proto.v1.CreateSecretResponse.secret:type_name -> proto.v1.Secret
+	154, // 27: proto.v1.GetSecretResponse.secret:type_name -> proto.v1.Secret
+	154, // 28: proto.v1.ListSecretsResponse.secrets:type_name -> proto.v1.Secret
+	155, // 29: proto.v1.GetEnvironmentVariableResponse.environment_variable:type_name -> proto.v1.EnvironmentVariable
+	155, // 30: proto.v1.ListEnvironmentVariablesResponse.environment_variables:type_name -> proto.v1.EnvironmentVariable
+	156, // 31: proto.v1.SSHKey.timestamps:type_name -> proto.v1.Timestamps
 	101, // 32: proto.v1.CreateSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
 	101, // 33: proto.v1.GetSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
 	101, // 34: proto.v1.ListSSHKeysResponse.ssh_keys:type_name -> proto.v1.SSHKey
-	140, // 35: proto.v1.ServiceAccountResponse.created_at:type_name -> google.protobuf.Timestamp
-	140, // 36: proto.v1.ServiceAccountResponse.updated_at:type_name -> google.protobuf.Timestamp
-	140, // 37: proto.v1.ServiceAccountResponse.last_used_at:type_name -> google.protobuf.Timestamp
+	149, // 35: proto.v1.ServiceAccountResponse.created_at:type_name -> google.protobuf.Timestamp
+	149, // 36: proto.v1.ServiceAccountResponse.updated_at:type_name -> google.protobuf.Timestamp
+	149, // 37: proto.v1.ServiceAccountResponse.last_used_at:type_name -> google.protobuf.Timestamp
 	110, // 38: proto.v1.ListServiceAccountsResponse.service_accounts:type_name -> proto.v1.ServiceAccountResponse
-	140, // 39: proto.v1.GenerateServiceAccountTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	140, // 40: proto.v1.GenerateServiceAccountTokenResponse.created_at:type_name -> google.protobuf.Timestamp
+	149, // 39: proto.v1.GenerateServiceAccountTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	149, // 40: proto.v1.GenerateServiceAccountTokenResponse.created_at:type_name -> google.protobuf.Timestamp
 	120, // 41: proto.v1.ListServiceAccountTokensResponse.tokens:type_name -> proto.v1.ServiceAccountTokenInfo
-	140, // 42: proto.v1.ServiceAccountTokenInfo.created_at:type_name -> google.protobuf.Timestamp
-	140, // 43: proto.v1.ServiceAccountTokenInfo.expires_at:type_name -> google.protobuf.Timestamp
-	140, // 44: proto.v1.ServiceAccountTokenInfo.last_used_at:type_name -> google.protobuf.Timestamp
+	149, // 42: proto.v1.ServiceAccountTokenInfo.created_at:type_name -> google.protobuf.Timestamp
+	149, // 43: proto.v1.ServiceAccountTokenInfo.expires_at:type_name -> google.protobuf.Timestamp
+	149, // 44: proto.v1.ServiceAccountTokenInfo.last_used_at:type_name -> google.protobuf.Timestamp
 	132, // 45: proto.v1.ListOAuth2ClientsResponse.clients:type_name -> proto.v1.OAuth2Client
-	72,  // 46: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry.value:type_name -> proto.v1.EffectivePermissions
-	47,  // [47:47] is the sub-list for method output_type
-	47,  // [47:47] is the sub-list for method input_type
-	47,  // [47:47] is the sub-list for extension type_name
-	47,  // [47:47] is the sub-list for extension extendee
-	0,   // [0:47] is the sub-list for field type_name
+	157, // 46: proto.v1.SuspendPlatformVirtualMachineRequest.reason:type_name -> proto.v1.ComplianceReason
+	157, // 47: proto.v1.BlockOrganizationPurchasesRequest.reason:type_name -> proto.v1.ComplianceReason
+	157, // 48: proto.v1.BanUserRequest.reason:type_name -> proto.v1.ComplianceReason
+	157, // 49: proto.v1.BanOrganizationRequest.reason:type_name -> proto.v1.ComplianceReason
+	72,  // 50: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry.value:type_name -> proto.v1.EffectivePermissions
+	51,  // [51:51] is the sub-list for method output_type
+	51,  // [51:51] is the sub-list for method input_type
+	51,  // [51:51] is the sub-list for extension type_name
+	51,  // [51:51] is the sub-list for extension extendee
+	0,   // [0:51] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_iam_msgs_proto_init() }
@@ -8622,6 +9150,7 @@ func file_proto_v1_iam_msgs_proto_init() {
 	if File_proto_v1_iam_msgs_proto != nil {
 		return
 	}
+	file_proto_v1_client_proto_init()
 	file_proto_v1_common_proto_init()
 	file_proto_v1_iam_proto_init()
 	file_proto_v1_provider_proto_init()
@@ -8639,13 +9168,18 @@ func file_proto_v1_iam_msgs_proto_init() {
 	file_proto_v1_iam_msgs_proto_msgTypes[114].OneofWrappers = []any{}
 	file_proto_v1_iam_msgs_proto_msgTypes[116].OneofWrappers = []any{}
 	file_proto_v1_iam_msgs_proto_msgTypes[120].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[134].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[137].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[138].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[139].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[141].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_iam_msgs_proto_rawDesc), len(file_proto_v1_iam_msgs_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   135,
+			NumMessages:   144,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

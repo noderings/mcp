@@ -23,6 +23,7 @@ const (
 	MetadataService_GetVersion_FullMethodName          = "/proto.v1.MetadataService/GetVersion"
 	MetadataService_HealthCheck_FullMethodName         = "/proto.v1.MetadataService/HealthCheck"
 	MetadataService_GetPlatformVersions_FullMethodName = "/proto.v1.MetadataService/GetPlatformVersions"
+	MetadataService_ListDistros_FullMethodName         = "/proto.v1.MetadataService/ListDistros"
 )
 
 // MetadataServiceClient is the client API for MetadataService service.
@@ -33,6 +34,8 @@ type MetadataServiceClient interface {
 	HealthCheck(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthCheckResponse, error)
 	// GetPlatformVersions returns pinned versions for k3s, k3d, calico, liqo, liqoctl, and helm.
 	GetPlatformVersions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PlatformVersions, error)
+	// ListDistros returns the guest OS catalog used by the virtual machine image picker.
+	ListDistros(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListDistrosResponse, error)
 }
 
 type metadataServiceClient struct {
@@ -73,6 +76,16 @@ func (c *metadataServiceClient) GetPlatformVersions(ctx context.Context, in *emp
 	return out, nil
 }
 
+func (c *metadataServiceClient) ListDistros(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListDistrosResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDistrosResponse)
+	err := c.cc.Invoke(ctx, MetadataService_ListDistros_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MetadataServiceServer is the server API for MetadataService service.
 // All implementations must embed UnimplementedMetadataServiceServer
 // for forward compatibility.
@@ -81,6 +94,8 @@ type MetadataServiceServer interface {
 	HealthCheck(context.Context, *emptypb.Empty) (*HealthCheckResponse, error)
 	// GetPlatformVersions returns pinned versions for k3s, k3d, calico, liqo, liqoctl, and helm.
 	GetPlatformVersions(context.Context, *emptypb.Empty) (*PlatformVersions, error)
+	// ListDistros returns the guest OS catalog used by the virtual machine image picker.
+	ListDistros(context.Context, *emptypb.Empty) (*ListDistrosResponse, error)
 	mustEmbedUnimplementedMetadataServiceServer()
 }
 
@@ -99,6 +114,9 @@ func (UnimplementedMetadataServiceServer) HealthCheck(context.Context, *emptypb.
 }
 func (UnimplementedMetadataServiceServer) GetPlatformVersions(context.Context, *emptypb.Empty) (*PlatformVersions, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPlatformVersions not implemented")
+}
+func (UnimplementedMetadataServiceServer) ListDistros(context.Context, *emptypb.Empty) (*ListDistrosResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDistros not implemented")
 }
 func (UnimplementedMetadataServiceServer) mustEmbedUnimplementedMetadataServiceServer() {}
 func (UnimplementedMetadataServiceServer) testEmbeddedByValue()                         {}
@@ -175,6 +193,24 @@ func _MetadataService_GetPlatformVersions_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MetadataService_ListDistros_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetadataServiceServer).ListDistros(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetadataService_ListDistros_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetadataServiceServer).ListDistros(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MetadataService_ServiceDesc is the grpc.ServiceDesc for MetadataService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -193,6 +229,10 @@ var MetadataService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPlatformVersions",
 			Handler:    _MetadataService_GetPlatformVersions_Handler,
+		},
+		{
+			MethodName: "ListDistros",
+			Handler:    _MetadataService_ListDistros_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

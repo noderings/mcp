@@ -66,10 +66,10 @@ func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVir
 	if err := validateUUID("idempotency_key", in.IdempotencyKey); err != nil {
 		return nil, err
 	}
-	if err := s.requirePlan(ctx, in.PlanID); err != nil {
+	if err := s.requirePlanRegion(ctx, in.PlanID, in.RegionID); err != nil {
 		return nil, err
 	}
-	if err := s.requireRegion(ctx, in.RegionID); err != nil {
+	if err := s.requireSSHKeys(ctx, keys); err != nil {
 		return nil, err
 	}
 	out, err := s.client.CreateVirtualMachine(s.withTimeout(ctx), backend.CreateVirtualMachineParams{

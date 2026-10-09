@@ -231,6 +231,15 @@ service MarketplaceService {
       body: "*"
     };
   }
+  rpc GetPublicStorefront(GetPublicStorefrontRequest) returns (GetPublicStorefrontResponse) {
+    option (google.api.http) = {get: "/v1/public/storefronts/{slug}"};
+  }
+  rpc GetPublicStorefrontByID(GetPublicStorefrontByIDRequest) returns (GetPublicStorefrontResponse) {
+    option (google.api.http) = {get: "/v1/public/storefronts/by-id/{provider_id}"};
+  }
+  rpc ListPublicStorefronts(ListPublicStorefrontsRequest) returns (ListPublicStorefrontsResponse) {
+    option (google.api.http) = {get: "/v1/public/storefronts"};
+  }
 }
 
 service FirewallService {

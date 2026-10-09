@@ -692,6 +692,7 @@ message GetTicketStatisticsResponse {
   int64 average_first_response_time_seconds = 7;
   int64 average_resolution_time_seconds = 8;
   int32 sla_first_response_breached_tickets = 9;
+  // Deprecated: ticket SLA is first-response only. Always 0; kept for wire compatibility.
   int32 sla_resolution_breached_tickets = 10;
   int32 sla_compliant_tickets = 11;
 }
@@ -820,6 +821,7 @@ message ListMarketplaceProviderDirectoryRequest {
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 255
   ];
+  AssetType filter_asset_type = 4 [(buf.validate.field).required = false];
 }
 
 message ListMarketplaceProviderDirectoryResponse {
@@ -986,6 +988,7 @@ message ProviderCatalogPlan {
   ComputeCategory compute_category = 7;
   repeated PlanRegion regions = 8;
   repeated PlanPrice plan_prices = 9;
+  AssetType asset_type = 10;
 }
 
 // GetProvider payload: nested ProviderInfo shares the same core fields as list rows; extended
@@ -1004,6 +1007,176 @@ message ProviderDetails {
 
 message GetProviderResponse {
   ProviderDetails provider = 1;
+}
+
+// Public provider storefront (anonymous). Copy is always the latest approved revision.
+enum StorefrontRevisionStatus {
+  STOREFRONT_REVISION_STATUS_UNSPECIFIED = 0;
+  STOREFRONT_REVISION_STATUS_DRAFT = 1;
+  STOREFRONT_REVISION_STATUS_PENDING_REVIEW = 2;
+  STOREFRONT_REVISION_STATUS_APPROVED = 3;
+  STOREFRONT_REVISION_STATUS_REJECTED = 4;
+  STOREFRONT_REVISION_STATUS_SUPERSEDED = 5;
+}
+
+enum StorefrontParticipationStatus {
+  STOREFRONT_PARTICIPATION_STATUS_UNSPECIFIED = 0;
+  STOREFRONT_PARTICIPATION_STATUS_NOT_PARTICIPATING = 1;
+  STOREFRONT_PARTICIPATION_STATUS_DRAFT = 2;
+  STOREFRONT_PARTICIPATION_STATUS_PENDING_APPROVAL = 3;
+  STOREFRONT_PARTICIPATION_STATUS_LIVE = 4;
+  STOREFRONT_PARTICIPATION_STATUS_LIVE_CHANGES_PENDING = 5;
+  STOREFRONT_PARTICIPATION_STATUS_OPTED_OUT = 6;
+}
+
+message StorefrontFAQ {
+  string question = 1 [(buf.validate.field).string.max_len = 160];
+  string answer = 2 [(buf.validate.field).string.max_len = 500];
+}
+
+message StorefrontPublicReview {
+  string id = 1;
+  int32 star_rating = 2;
+  string comment = 3;
+  string provider_reply = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp provider_replied_at = 6;
+}
+
+message PublicStorefront {
+  string slug = 1;
+  string provider_id = 2;
+  string organization_name = 3;
+  string tagline = 4;
+  string about_html = 5;
+  string cover_image_url = 6;
+  // Approved storefront wordmark. Not the organization marketplace logo.
+  string logo_image_url = 15 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  repeated string highlight_keys = 7;
+  string highlight_custom = 8;
+  repeated string highlight_custom_lines = 16 [(buf.validate.field).repeated.max_items = 6];
+  repeated string featured_plan_ids = 9;
+  repeated StorefrontFAQ faqs = 10;
+  ProviderDetails catalog = 11;
+  repeated StorefrontPublicReview reviews = 12;
+  repeated string social_urls = 13;
+  google.protobuf.Timestamp approved_at = 14;
+}
+
+message PublicStorefrontCard {
+  string slug = 1;
+  string provider_id = 2;
+  string organization_name = 3;
+  // Approved storefront wordmark. Not the organization marketplace logo.
+  string provider_logo_url = 4 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  string tagline = 5;
+  float rating = 6;
+  int32 total_reviews = 7;
+  repeated string cities = 8;
+  string website = 9;
+}
+
+message GetPublicStorefrontRequest {
+  string slug = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 48
+  ];
+}
+
+message GetPublicStorefrontByIDRequest {
+  string provider_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message GetPublicStorefrontResponse {
+  PublicStorefront storefront = 1;
+}
+
+message ListPublicStorefrontsRequest {
+  int32 page = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 100
+  ];
+  int32 page_size = 2 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string search = 3 [(buf.validate.field).string.max_len = 255];
+  string filter_country = 4 [(buf.validate.field).string.max_len = 255];
+}
+
+message ListPublicStorefrontsResponse {
+  repeated PublicStorefrontCard storefronts = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message StorefrontRevision {
+  string id = 1;
+  StorefrontRevisionStatus status = 2;
+  string proposed_slug = 3;
+  string tagline = 4;
+  string about_markdown = 5;
+  string about_html = 6;
+  string cover_image_url = 7;
+  string logo_image_url = 15 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 524288
+  ];
+  repeated string highlight_keys = 8;
+  string highlight_custom = 9;
+  repeated string highlight_custom_lines = 16 [(buf.validate.field).repeated.max_items = 6];
+  repeated string featured_plan_ids = 10;
+  repeated StorefrontFAQ faqs = 11;
+  google.protobuf.Timestamp submitted_at = 12;
+  google.protobuf.Timestamp approved_at = 13;
+  string reject_reason = 14;
+}
+
+message MyStorefront {
+  bool opted_in = 1;
+  bool unpublished_by_ops = 2;
+  string live_slug = 3;
+  StorefrontParticipationStatus participation_status = 4;
+  StorefrontRevision live_revision = 5;
+  StorefrontRevision working_revision = 6;
+  string suggested_slug = 7;
+  bool slug_locked = 8;
+  repeated string highlight_allowlist = 9;
+}
+
+message GetMyStorefrontResponse {
+  MyStorefront storefront = 1;
+}
+
+message UpdateMyStorefrontRequest {
+  string proposed_slug = 1 [(buf.validate.field).string.max_len = 48];
+  string tagline = 2 [(buf.validate.field).string.max_len = 120];
+  string about_markdown = 3 [(buf.validate.field).string.max_len = 4000];
+  string cover_image_url = 4 [(buf.validate.field).string.max_len = 524288];
+  string logo_image_url = 9 [(buf.validate.field).string.max_len = 524288];
+  repeated string highlight_keys = 5 [(buf.validate.field).repeated.max_items = 6];
+  string highlight_custom = 6 [(buf.validate.field).string.max_len = 48];
+  repeated string highlight_custom_lines = 10 [(buf.validate.field).repeated.max_items = 6];
+  repeated string featured_plan_ids = 7 [(buf.validate.field).repeated.max_items = 256];
+  repeated StorefrontFAQ faqs = 8 [(buf.validate.field).repeated.max_items = 8];
+}
+
+message PreviewMyStorefrontResponse {
+  PublicStorefront storefront = 1;
+  StorefrontRevisionStatus source_status = 2;
 }
 
 // Region location information (deduplicated city+country combinations)
@@ -1069,6 +1242,7 @@ message ListAvailablePlansRequest {
     (buf.validate.field).required = false,
     (buf.validate.field).enum.defined_only = true
   ]; // Filter by compute category
+  AssetType filter_asset_type = 6 [(buf.validate.field).required = false];
 }
 
 message ListAvailablePlansResponse {

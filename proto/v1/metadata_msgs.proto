@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package proto.v1;
 
+import "proto/v1/common.proto";
+
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 message Metadata {
@@ -43,4 +45,25 @@ message PlatformVersions {
   repeated ComponentVersion components = 1;
   // Schema version for forward-compatible clients (currently "1").
   string schema_version = 2;
+}
+
+// DistroCatalogEntry is one guest operating system the marketplace can install.
+message DistroCatalogEntry {
+  // Distro is the enum sent when creating or reinstalling a virtual machine.
+  Distro distro = 1;
+  // Family groups versions in the OS picker (ubuntu, debian, fedora, centos, alma, rocky).
+  string family = 2;
+  // Name is the customer-facing family name, such as "Ubuntu" or "CentOS Stream".
+  string name = 3;
+  // Version is the version label shown next to the family, such as "24.04 LTS".
+  string version = 4;
+  // Label is the full display name, such as "Ubuntu 24.04 LTS".
+  string label = 5;
+  // IsDefault marks the version selected when the customer picks this family.
+  bool is_default = 6;
+}
+
+// ListDistrosResponse is the guest OS catalog.
+message ListDistrosResponse {
+  repeated DistroCatalogEntry distros = 1;
 }
