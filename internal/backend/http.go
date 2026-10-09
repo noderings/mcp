@@ -46,6 +46,9 @@ const (
 	pathNode              = "/v1/node/%s"
 	pathPlatforms         = "/v1/platforms"
 	pathRegions           = "/v1/regions"
+	pathDistros           = "/v1/distros"
+	pathSSHKeys           = "/v1/ssh-keys"
+	pathMarketplacePlan   = "/v1/marketplace/plans/%s"
 	pathHealthz           = "/v1/healthz"
 )
 
@@ -623,4 +626,40 @@ func (c *httpClient) HealthCheck(ctx context.Context) error {
 		return fmt.Errorf("backend not serving")
 	}
 	return nil
+}
+
+func (c *httpClient) GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	var resp protov1.GetMarketplacePlanResponse
+	if err := c.do(ctx, http.MethodGet, fmt.Sprintf(pathMarketplacePlan, url.PathEscape(planID)), nil, &resp); err != nil {
+		return nil, err
+	}
+	out := mapMarketplacePlan(&resp)
+	return &out, nil
+}
+
+func (c *httpClient) ListDistros(ctx context.Context) ([]DistroSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	var resp protov1.ListDistrosResponse
+	if err := c.do(ctx, http.MethodGet, pathDistros, nil, &resp); err != nil {
+		return nil, err
+	}
+	return mapDistros(resp.GetDistros()), nil
+}
+
+func (c *httpClient) ListSSHKeys(ctx context.Context) ([]SSHKeySummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	return collectPaged(defaultListPageSize, func(page int32) ([]SSHKeySummary, int32, error) {
+		var resp protov1.ListSSHKeysResponse
+		if err := c.do(ctx, http.MethodGet, pageQueryAt(pathSSHKeys, page), nil, &resp); err != nil {
+			return nil, 0, err
+		}
+		return mapSSHKeys(resp.GetSshKeys()), resp.GetTotalCount(), nil
+	})
 }

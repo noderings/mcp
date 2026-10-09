@@ -100,13 +100,29 @@ func (s *Service) requireNode(ctx context.Context, id string) error {
 	return nil
 }
 
+// mapPrecheckErr maps a backend error from a pre-validation lookup. Permission
+// failures name the RPC the service account needs, so a missing role is not
+// mistaken for a problem with the create call itself.
+func mapPrecheckErr(err error, rpc string) error {
+	te := toolerr.Map(err)
+	if te.Code == toolerr.CodeForbidden {
+		te.Hint = "service account needs read on " + rpc
+	}
+	return te
+}
+
 // requirePlanRegion checks that planID is a marketplace plan deployable in
 // regionID. Clients cannot list provider regions or provider plans, so the
 // marketplace plan lookup is the authoritative source for both IDs.
 func (s *Service) requirePlanRegion(ctx context.Context, planID, regionID string) error {
 	plan, err := s.client.GetMarketplacePlan(s.withTimeout(ctx), strings.TrimSpace(planID))
 	if err != nil {
-		return mapErr(err)
+		te := toolerr.Map(err)
+		if te.Code == toolerr.CodeNotFound {
+			return toolerr.New(toolerr.CodeNotFound, "marketplace plan not found",
+				"use list_marketplace_offerings to find a plan_id")
+		}
+		return mapPrecheckErr(err, "MarketplaceService.GetMarketplacePlan")
 	}
 	if !listed(plan.Regions, regionID, func(r backend.PlanRegionSummary) string { return r.RegionID }) {
 		return toolerr.New(toolerr.CodeNotFound, "region not available for this plan",
@@ -119,7 +135,7 @@ func (s *Service) requirePlanRegion(ctx context.Context, planID, regionID string
 func (s *Service) requireSSHKeys(ctx context.Context, ids []string) error {
 	keys, err := s.client.ListSSHKeys(s.withTimeout(ctx))
 	if err != nil {
-		return mapErr(err)
+		return mapPrecheckErr(err, "SSHKeyService.ListSSHKeys")
 	}
 	for _, id := range ids {
 		if !listed(keys, id, func(k backend.SSHKeySummary) string { return k.ID }) {

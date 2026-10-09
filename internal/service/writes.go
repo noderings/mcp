@@ -51,17 +51,23 @@ func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVir
 	}
 	distro, ok := backend.CanonicalDistro(in.Distro)
 	if !ok {
-		return nil, toolerr.New(toolerr.CodeInvalid, "distro is invalid", "use a Distro enum name such as DISTRO_UBUNTU_24_04")
+		return nil, toolerr.New(toolerr.CodeInvalid, "distro is invalid", "use a distro value from list_distros, e.g. DISTRO_UBUNTU_24_04")
 	}
 	if len(in.SSHKeyIDs) == 0 {
 		return nil, toolerr.New(toolerr.CodeInvalid, "ssh_key_ids is required", "provide at least one SSH key UUID; passwords are not accepted")
 	}
 	keys := make([]string, 0, len(in.SSHKeyIDs))
+	seenKeys := make(map[string]struct{}, len(in.SSHKeyIDs))
 	for _, id := range in.SSHKeyIDs {
 		if err := validateUUID("ssh_key_ids", id); err != nil {
 			return nil, err
 		}
-		keys = append(keys, strings.TrimSpace(id))
+		id = strings.TrimSpace(id)
+		if _, dup := seenKeys[id]; dup {
+			continue
+		}
+		seenKeys[id] = struct{}{}
+		keys = append(keys, id)
 	}
 	if err := validateUUID("idempotency_key", in.IdempotencyKey); err != nil {
 		return nil, err

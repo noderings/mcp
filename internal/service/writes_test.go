@@ -70,7 +70,8 @@ func TestCreateVirtualMachineUnlistedPlanRegionOrKey(t *testing.T) {
 		in := validCreateVM(t)
 		fake := withCatalog(&backend.Fake{}, in)
 		fake.MarketplacePlans = nil
-		_ = requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+		te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeNotFound)
+		require.Contains(t, te.Hint, "list_marketplace_offerings")
 		require.Equal(t, 0, fake.CreateVirtualMachineCalls)
 	})
 
@@ -82,6 +83,41 @@ func TestCreateVirtualMachineUnlistedPlanRegionOrKey(t *testing.T) {
 		require.Contains(t, te.Hint, "list_ssh_keys")
 		require.Equal(t, 0, fake.CreateVirtualMachineCalls)
 	})
+}
+
+func TestCreateVirtualMachineInvalidDistroHintsAtCatalog(t *testing.T) {
+	in := validCreateVM(t)
+	in.Distro = "UBUNTU"
+	te := requireToolErr(t, errOnly(New(&backend.Fake{}).CreateVirtualMachine(testCtx(), in)), toolerr.CodeInvalid)
+	require.Contains(t, te.Hint, "list_distros")
+}
+
+func TestCreateVirtualMachineDeduplicatesSSHKeys(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	key := in.SSHKeyIDs[0]
+	other := uuid.NewString()
+	in.SSHKeyIDs = []string{key, " " + key + " ", other, key}
+	fake := withCatalog(&backend.Fake{}, in)
+	fake.SSHKeys = append(fake.SSHKeys, backend.SSHKeySummary{ID: other, Name: "second"})
+
+	_, err := New(fake).CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.Equal(t, []string{key, other}, fake.LastCreateVM.SSHKeyIDs)
+}
+
+func TestCreateVirtualMachinePrecheckPermissionHint(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	fake := withCatalog(&backend.Fake{Err: status.Error(codes.PermissionDenied, "raw secret")}, in)
+
+	te := requireToolErr(t, errOnly(New(fake).CreateVirtualMachine(ctx, in)), toolerr.CodeForbidden)
+	require.Contains(t, te.Hint, "MarketplaceService.GetMarketplacePlan")
+	require.NotContains(t, te.Message, "raw secret")
+	require.Equal(t, 0, fake.CreateVirtualMachineCalls)
+
+	te = requireToolErr(t, New(fake).requireSSHKeys(ctx, in.SSHKeyIDs), toolerr.CodeForbidden)
+	require.Contains(t, te.Hint, "SSHKeyService.ListSSHKeys")
 }
 
 func TestCreateVirtualMachineValidation(t *testing.T) {

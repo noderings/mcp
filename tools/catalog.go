@@ -26,6 +26,13 @@ func RegisterPlans(s *server.MCPServer, svc *service.Service) {
 		readOnlyOpts()).Register(s)
 }
 
+// RegisterCatalog registers the organization-agnostic catalog reads: the
+// subscription plans and the guest OS list.
+func RegisterCatalog(s *server.MCPServer, svc *service.Service) {
+	RegisterPlans(s, svc)
+	RegisterDistros(s, svc)
+}
+
 // RegisterDistros registers the guest OS catalog (any organization type).
 func RegisterDistros(s *server.MCPServer, svc *service.Service) {
 	noderingsmcp.MustTool("list_distros", "List guest operating systems. Use the distro value as create_virtual_machine.distro.",

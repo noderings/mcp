@@ -26,8 +26,7 @@ var groups = []group{
 	{category: "dns", audience: AudienceClient, read: RegisterDNS, write: RegisterDNSWrites},
 	// Providers may use ticketing, so tickets are offered to every organization.
 	{category: "tickets", audience: AudienceAny, read: RegisterTickets, write: RegisterTicketWrites},
-	{category: "catalog", audience: AudienceAny, read: RegisterPlans},
-	{category: "catalog", audience: AudienceAny, read: RegisterDistros},
+	{category: "catalog", audience: AudienceAny, read: RegisterCatalog},
 	{category: "catalog", audience: AudienceClient, read: RegisterMarketplace},
 	{category: "provider", audience: AudienceProvider, read: RegisterProvider},
 }

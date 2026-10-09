@@ -826,3 +826,42 @@ func mapRegion(r *protov1.Region) RegionSummary {
 		Code: code,
 	}
 }
+
+func (c *grpcClient) GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	resp, err := c.marketplace.GetMarketplacePlan(ctx, &protov1.GetMarketplacePlanRequest{PlanId: planID})
+	if err != nil {
+		return nil, err
+	}
+	out := mapMarketplacePlan(resp)
+	return &out, nil
+}
+
+func (c *grpcClient) ListDistros(ctx context.Context) ([]DistroSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	resp, err := c.metadata.ListDistros(ctx, &emptypb.Empty{})
+	if err != nil {
+		return nil, err
+	}
+	return mapDistros(resp.GetDistros()), nil
+}
+
+func (c *grpcClient) ListSSHKeys(ctx context.Context) ([]SSHKeySummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	return collectPaged(defaultListPageSize, func(page int32) ([]SSHKeySummary, int32, error) {
+		resp, err := c.sshKeys.ListSSHKeys(ctx, &protov1.ListSSHKeysRequest{
+			Page:     page,
+			PageSize: defaultListPageSize,
+		})
+		if err != nil {
+			return nil, 0, err
+		}
+		return mapSSHKeys(resp.GetSshKeys()), resp.GetTotalCount(), nil
+	})
+}

@@ -2,6 +2,9 @@ package backend
 
 import (
 	"context"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 	"time"
 
@@ -77,4 +80,85 @@ func TestMapMarketplacePlanListsRegions(t *testing.T) {
 
 	empty := mapMarketplacePlan(&protov1.GetMarketplacePlanResponse{PlanId: "plan-2"})
 	require.NotNil(t, empty.Regions, "regions must serialize as [] not null")
+}
+
+func newCatalogHTTPClient(t *testing.T, handler http.HandlerFunc) Client {
+	t.Helper()
+	ts := httptest.NewServer(handler)
+	t.Cleanup(ts.Close)
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	return c
+}
+
+func TestHTTPListDistros(t *testing.T) {
+	c := newCatalogHTTPClient(t, func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, http.MethodGet, r.Method)
+		require.Equal(t, "/v1/distros", r.URL.Path)
+		require.Equal(t, "Bearer sa-jwt", r.Header.Get("Authorization"))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"distros":[
+			{"distro":"DISTRO_UBUNTU_24_04","family":"ubuntu","name":"Ubuntu","version":"24.04 LTS","label":"Ubuntu 24.04 LTS","isDefault":true},
+			{"distro":"DISTRO_UNSPECIFIED","label":"skipped"}]}`)
+	})
+
+	got, err := c.ListDistros(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, []DistroSummary{
+		{Distro: "DISTRO_UBUNTU_24_04", Family: "ubuntu", Name: "Ubuntu", Version: "24.04 LTS", Label: "Ubuntu 24.04 LTS", IsDefault: true},
+	}, got)
+}
+
+func TestHTTPListSSHKeysPaginatesAndOmitsPublicKey(t *testing.T) {
+	c := newCatalogHTTPClient(t, func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, http.MethodGet, r.Method)
+		require.Equal(t, "/v1/ssh-keys", r.URL.Path)
+		require.Equal(t, "100", r.URL.Query().Get("pageSize"))
+		require.Equal(t, "0", r.URL.Query().Get("page"))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"sshKeys":[{"id":"k1","name":"laptop","keyType":"ed25519","fingerprint":"SHA256:abc","publicKey":"ssh-ed25519 AAAA-secret"}],"totalCount":1}`)
+	})
+
+	got, err := c.ListSSHKeys(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, []SSHKeySummary{{ID: "k1", Name: "laptop", KeyType: "ed25519", Fingerprint: "SHA256:abc"}}, got)
+}
+
+func TestHTTPGetMarketplacePlan(t *testing.T) {
+	const planID = "11111111-1111-1111-1111-111111111111"
+	c := newCatalogHTTPClient(t, func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, http.MethodGet, r.Method)
+		require.Equal(t, "/v1/marketplace/plans/"+planID, r.URL.Path)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"planId":"`+planID+`","planCode":"SC-GC-2C-4G-40","organizationName":"Acme Cloud","vcpus":2,"ramGb":4,"diskGb":40,
+			"planRegions":[{"regionId":"region-1","city":"Frankfurt","country":"Germany"}]}`)
+	})
+
+	got, err := c.GetMarketplacePlan(context.Background(), planID)
+	require.NoError(t, err)
+	require.Equal(t, &MarketplacePlanSummary{
+		ID: planID, Code: "SC-GC-2C-4G-40", Provider: "Acme Cloud", VCPUs: 2, RAMGB: 4, DiskGB: 40,
+		Regions: []PlanRegionSummary{{RegionID: "region-1", City: "Frankfurt", Country: "Germany"}},
+	}, got)
+}
+
+func TestHTTPListMarketplaceOfferingsCarriesRegionID(t *testing.T) {
+	c := newCatalogHTTPClient(t, func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, http.MethodPost, r.Method)
+		require.Equal(t, "/v1/marketplace/search", r.URL.Path)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"results":[{"planId":"plan-1","planCode":"SC-GC-2C-4G-40","organizationName":"Acme Cloud","regionId":"region-1","regionCity":"Frankfurt","regionCountry":"Germany","vcpus":2,"ramGb":4,"diskGb":40}],"totalCount":1}`)
+	})
+
+	got, err := c.ListMarketplaceOfferings(context.Background(), "vps")
+	require.NoError(t, err)
+	require.Equal(t, []MarketplaceOfferingSummary{{
+		ID: "plan-1", Name: "SC-GC-2C-4G-40", Provider: "Acme Cloud",
+		RegionID: "region-1", Region: "Frankfurt, Germany", VCPUs: 2, RAMGB: 4, DiskGB: 40,
+	}}, got)
 }

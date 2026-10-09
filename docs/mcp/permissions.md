@@ -111,6 +111,8 @@ org. Without the role the tool returns `forbidden`. The tool requires a non-empt
 
 Before calling the backend, `create_virtual_machine` checks that the region is offered by the
 plan (`GetMarketplacePlan`) and that every SSH key belongs to the organization (`ListSSHKeys`).
+The service account therefore also needs `read` on `MarketplaceService.GetMarketplacePlan` and
+`SSHKeyService.ListSSHKeys`; without them create returns `forbidden` with a hint naming the RPC.
 
 ## provider
 
