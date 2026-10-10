@@ -157,6 +157,68 @@ func TestParseGatewayURLRejectsUserinfo(t *testing.T) {
 	require.Contains(t, err.Error(), "userinfo")
 }
 
+func TestHTTPClientMapsGatewayFailedPrecondition(t *testing.T) {
+	const msg = "Insufficient prepaid credits. Minimum balance of $10.00 required to provision resources."
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = io.WriteString(w, `{"code":9,"message":"`+msg+`","details":[]}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	_, err = c.ListOrganizations(context.Background())
+	require.Error(t, err)
+	st, ok := status.FromError(err)
+	require.True(t, ok)
+	require.Equal(t, codes.FailedPrecondition, st.Code())
+	require.Equal(t, msg, st.Message())
+	te := toolerr.Map(err)
+	require.Equal(t, toolerr.CodeFailedPrecondition, te.Code)
+	require.Equal(t, msg, te.Message)
+}
+
+func TestHTTPClientMapsBareBadRequestAsInvalid(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = io.WriteString(w, `{"message":"no"}`)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	_, err = c.ListOrganizations(context.Background())
+	require.Error(t, err)
+	st, ok := status.FromError(err)
+	require.True(t, ok)
+	require.Equal(t, codes.InvalidArgument, st.Code())
+	te := toolerr.Map(err)
+	require.Equal(t, toolerr.CodeInvalid, te.Code)
+	require.Equal(t, "invalid argument", te.Message)
+}
+
+func TestParseGatewayStatus(t *testing.T) {
+	code, msg, ok := parseGatewayStatus([]byte(`{"code":"FAILED_PRECONDITION","message":"wallet frozen","details":[]}`))
+	require.True(t, ok)
+	require.Equal(t, codes.FailedPrecondition, code)
+	require.Equal(t, "wallet frozen", msg)
+
+	_, _, ok = parseGatewayStatus([]byte(`{"code":400,"message":"no"}`))
+	require.False(t, ok)
+}
+
 func TestMapHTTPStatus(t *testing.T) {
 	require.NoError(t, mapHTTPStatus(200))
 	st, _ := status.FromError(mapHTTPStatus(401))

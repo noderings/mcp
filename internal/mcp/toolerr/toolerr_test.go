@@ -44,6 +44,20 @@ func TestMapGRPC(t *testing.T) {
 	}
 }
 
+func TestMapFailedPreconditionKeepsClientMessage(t *testing.T) {
+	msg := "Insufficient prepaid credits. Minimum balance of $10.00 required to provision resources."
+	e := Map(status.Error(codes.FailedPrecondition, msg))
+	require.Equal(t, CodeFailedPrecondition, e.Code)
+	require.Equal(t, msg, e.Message)
+}
+
+func TestMapFailedPreconditionDropsUnsafeMessage(t *testing.T) {
+	e := Map(status.Error(codes.FailedPrecondition, "token eyJhbGciOiJIUzI1NiJ9.secret"))
+	require.Equal(t, CodeFailedPrecondition, e.Code)
+	require.Equal(t, "request cannot be completed", e.Message)
+	require.NotContains(t, e.Message, "eyJ")
+}
+
 func TestResultJSON(t *testing.T) {
 	res := Result(New(CodeInvalid, "bad id", "use uuid"))
 	require.True(t, res.IsError)

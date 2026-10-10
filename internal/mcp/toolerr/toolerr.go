@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"google.golang.org/grpc/codes"
@@ -14,12 +16,13 @@ import (
 type Code string
 
 const (
-	CodeUnauthenticated Code = "unauthenticated"
-	CodeForbidden       Code = "forbidden"
-	CodeNotFound        Code = "not_found"
-	CodeInvalid         Code = "invalid"
-	CodeBackend         Code = "backend"
-	CodeInternal        Code = "internal"
+	CodeUnauthenticated    Code = "unauthenticated"
+	CodeForbidden          Code = "forbidden"
+	CodeNotFound           Code = "not_found"
+	CodeInvalid            Code = "invalid"
+	CodeFailedPrecondition Code = "failed_precondition"
+	CodeBackend            Code = "backend"
+	CodeInternal           Code = "internal"
 )
 
 // Error is returned to MCP clients as structured JSON (no secrets / stacks).
@@ -66,9 +69,29 @@ func Map(err error) Error {
 			return New(CodeNotFound, "resource not found", "")
 		case codes.InvalidArgument:
 			return New(CodeInvalid, "invalid argument", "")
+		case codes.FailedPrecondition:
+			return New(CodeFailedPrecondition, clientFacingMessage(st.Message(), "request cannot be completed"), "")
 		default:
 			return New(CodeBackend, "backend request failed", "")
 		}
 	}
 	return New(CodeInternal, "internal error", "")
+}
+
+const maxClientStatusMessage = 300
+
+// clientFacingMessage keeps a gateway sentence such as a credit refusal.
+// Internal details, tokens, and multi-line traces stay on the fallback.
+func clientFacingMessage(msg, fallback string) string {
+	msg = strings.TrimSpace(msg)
+	if msg == "" || strings.ContainsAny(msg, "\r\n") || utf8.RuneCountInString(msg) > maxClientStatusMessage {
+		return fallback
+	}
+	lower := strings.ToLower(msg)
+	for _, bad := range []string{"bearer ", "eyj", "password", "secret", "stack trace", "panic"} {
+		if strings.Contains(lower, bad) {
+			return fallback
+		}
+	}
+	return msg
 }

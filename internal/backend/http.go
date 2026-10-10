@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/tls"
 	"crypto/x509"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -164,7 +165,7 @@ func (c *httpClient) do(ctx context.Context, method, path string, in proto.Messa
 	if err != nil {
 		return status.Error(codes.Unavailable, "backend request failed")
 	}
-	if err := mapHTTPStatus(resp.StatusCode); err != nil {
+	if err := mapHTTPError(resp.StatusCode, raw); err != nil {
 		return err
 	}
 	if out == nil || len(raw) == 0 {
@@ -191,6 +192,77 @@ func mapHTTPStatus(code int) error {
 	default:
 		return status.Error(codes.Unavailable, "backend request failed")
 	}
+}
+
+// mapHTTPError prefers the grpc-gateway body. HTTP 400 is both InvalidArgument
+// and FailedPrecondition, so the status code alone mislabels credit and other
+// precondition failures as invalid argument.
+func mapHTTPError(httpStatus int, body []byte) error {
+	if httpStatus >= 200 && httpStatus < 300 {
+		return nil
+	}
+	if code, msg, ok := parseGatewayStatus(body); ok {
+		return status.Error(code, msg)
+	}
+	return mapHTTPStatus(httpStatus)
+}
+
+func parseGatewayStatus(body []byte) (codes.Code, string, bool) {
+	body = bytes.TrimSpace(body)
+	if len(body) == 0 || body[0] != '{' {
+		return 0, "", false
+	}
+	var payload struct {
+		Code    json.RawMessage `json:"code"`
+		Message string          `json:"message"`
+	}
+	if err := json.Unmarshal(body, &payload); err != nil {
+		return 0, "", false
+	}
+	code, ok := parseGatewayCode(payload.Code)
+	if !ok {
+		return 0, "", false
+	}
+	return code, strings.TrimSpace(payload.Message), true
+}
+
+func parseGatewayCode(raw json.RawMessage) (codes.Code, bool) {
+	if len(raw) == 0 || string(raw) == "null" {
+		return 0, false
+	}
+	var n int
+	if err := json.Unmarshal(raw, &n); err == nil {
+		c := codes.Code(n)
+		if c > codes.OK && c <= codes.Unauthenticated {
+			return c, true
+		}
+		return 0, false
+	}
+	var name string
+	if err := json.Unmarshal(raw, &name); err != nil {
+		return 0, false
+	}
+	c, ok := gatewayCodeNames[strings.ToUpper(strings.TrimSpace(name))]
+	return c, ok
+}
+
+var gatewayCodeNames = map[string]codes.Code{
+	"CANCELLED":           codes.Canceled,
+	"UNKNOWN":             codes.Unknown,
+	"INVALID_ARGUMENT":    codes.InvalidArgument,
+	"DEADLINE_EXCEEDED":   codes.DeadlineExceeded,
+	"NOT_FOUND":           codes.NotFound,
+	"ALREADY_EXISTS":      codes.AlreadyExists,
+	"PERMISSION_DENIED":   codes.PermissionDenied,
+	"RESOURCE_EXHAUSTED":  codes.ResourceExhausted,
+	"FAILED_PRECONDITION": codes.FailedPrecondition,
+	"ABORTED":             codes.Aborted,
+	"OUT_OF_RANGE":        codes.OutOfRange,
+	"UNIMPLEMENTED":       codes.Unimplemented,
+	"INTERNAL":            codes.Internal,
+	"UNAVAILABLE":         codes.Unavailable,
+	"DATA_LOSS":           codes.DataLoss,
+	"UNAUTHENTICATED":     codes.Unauthenticated,
 }
 
 func pageQueryAt(path string, page int32) string {
