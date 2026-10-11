@@ -66,3 +66,9 @@ Thumbs.db
 # Local Cursor artifacts (commit .cursor/rules)
 .cursor/plans/
 .agents/
+
+# Graphify scratch stays local. Share the graph a clone can query.
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/graph.html
+!graphify-out/GRAPH_REPORT.md
