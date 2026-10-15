@@ -2475,17 +2475,19 @@ func (x *GetNodeResponse) GetNode() *Node {
 }
 
 type UpdateNodeRequest struct {
-	state                      protoimpl.MessageState   `protogen:"open.v1"`
-	Id                         string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	RegionId                   string                   `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
-	CpuOverallocatePercent     int32                    `protobuf:"varint,3,opt,name=cpu_overallocate_percent,json=cpuOverallocatePercent,proto3" json:"cpu_overallocate_percent,omitempty"`
-	MemoryOverallocatePercent  int32                    `protobuf:"varint,4,opt,name=memory_overallocate_percent,json=memoryOverallocatePercent,proto3" json:"memory_overallocate_percent,omitempty"`
-	StorageOverallocatePercent int32                    `protobuf:"varint,5,opt,name=storage_overallocate_percent,json=storageOverallocatePercent,proto3" json:"storage_overallocate_percent,omitempty"`
-	VmidSeed                   int32                    `protobuf:"varint,6,opt,name=vmid_seed,json=vmidSeed,proto3" json:"vmid_seed,omitempty"`
-	MaintenanceMode            bool                     `protobuf:"varint,7,opt,name=maintenance_mode,json=maintenanceMode,proto3" json:"maintenance_mode,omitempty"`
-	VmStorageDestination       string                   `protobuf:"bytes,8,opt,name=vm_storage_destination,json=vmStorageDestination,proto3" json:"vm_storage_destination,omitempty"`
-	BackupStorageDestination   string                   `protobuf:"bytes,9,opt,name=backup_storage_destination,json=backupStorageDestination,proto3" json:"backup_storage_destination,omitempty"`
-	BackupStorageCompression   BackupStorageCompression `protobuf:"varint,10,opt,name=backup_storage_compression,json=backupStorageCompression,proto3,enum=proto.v1.BackupStorageCompression" json:"backup_storage_compression,omitempty"`
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	Id                         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	RegionId                   string                 `protobuf:"bytes,2,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	CpuOverallocatePercent     int32                  `protobuf:"varint,3,opt,name=cpu_overallocate_percent,json=cpuOverallocatePercent,proto3" json:"cpu_overallocate_percent,omitempty"`
+	MemoryOverallocatePercent  int32                  `protobuf:"varint,4,opt,name=memory_overallocate_percent,json=memoryOverallocatePercent,proto3" json:"memory_overallocate_percent,omitempty"`
+	StorageOverallocatePercent int32                  `protobuf:"varint,5,opt,name=storage_overallocate_percent,json=storageOverallocatePercent,proto3" json:"storage_overallocate_percent,omitempty"`
+	// Proxmox VMID seed. Zero means unchanged. Pterodactyl, VirtFusion, and
+	// SolusVM node edits omit it; the range applies only when a seed is sent.
+	VmidSeed                 int32                    `protobuf:"varint,6,opt,name=vmid_seed,json=vmidSeed,proto3" json:"vmid_seed,omitempty"`
+	MaintenanceMode          bool                     `protobuf:"varint,7,opt,name=maintenance_mode,json=maintenanceMode,proto3" json:"maintenance_mode,omitempty"`
+	VmStorageDestination     string                   `protobuf:"bytes,8,opt,name=vm_storage_destination,json=vmStorageDestination,proto3" json:"vm_storage_destination,omitempty"`
+	BackupStorageDestination string                   `protobuf:"bytes,9,opt,name=backup_storage_destination,json=backupStorageDestination,proto3" json:"backup_storage_destination,omitempty"`
+	BackupStorageCompression BackupStorageCompression `protobuf:"varint,10,opt,name=backup_storage_compression,json=backupStorageCompression,proto3,enum=proto.v1.BackupStorageCompression" json:"backup_storage_compression,omitempty"`
 	// Node provisioning settings (empty string / absent = leave unchanged)
 	NetworkBridge string `protobuf:"bytes,11,opt,name=network_bridge,json=networkBridge,proto3" json:"network_bridge,omitempty"`
 	NetworkName   string `protobuf:"bytes,12,opt,name=network_name,json=networkName,proto3" json:"network_name,omitempty"`
@@ -20090,7 +20092,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x0eGetNodeRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"5\n" +
 	"\x0fGetNodeResponse\x12\"\n" +
-	"\x04node\x18\x01 \x01(\v2\x0e.proto.v1.NodeR\x04node\"\xb7\n" +
+	"\x04node\x18\x01 \x01(\v2\x0e.proto.v1.NodeR\x04node\"\xba\n" +
 	"\n" +
 	"\x11UpdateNodeRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\x12#\n" +
@@ -20100,8 +20102,8 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x1bmemory_overallocate_percent\x18\x04 \x01(\x05B\r\xbaH\n" +
 	"\xc8\x01\x00\x1a\x05\x18\x90N(\x00R\x19memoryOverallocatePercent\x12O\n" +
 	"\x1cstorage_overallocate_percent\x18\x05 \x01(\x05B\r\xbaH\n" +
-	"\xc8\x01\x00\x1a\x05\x18\x90N(\x00R\x1astorageOverallocatePercent\x12-\n" +
-	"\tvmid_seed\x18\x06 \x01(\x05B\x10\xbaH\r\xc8\x01\x00\x1a\b\x18\xff\x93\xeb\xdc\x03(dR\bvmidSeed\x121\n" +
+	"\xc8\x01\x00\x1a\x05\x18\x90N(\x00R\x1astorageOverallocatePercent\x120\n" +
+	"\tvmid_seed\x18\x06 \x01(\x05B\x13\xbaH\x10\xc8\x01\x00\xd8\x01\x01\x1a\b\x18\xff\x93\xeb\xdc\x03(dR\bvmidSeed\x121\n" +
 	"\x10maintenance_mode\x18\a \x01(\bB\x06\xbaH\x03\xc8\x01\x00R\x0fmaintenanceMode\x12A\n" +
 	"\x16vm_storage_destination\x18\b \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\x14vmStorageDestination\x12I\n" +
 	"\x1abackup_storage_destination\x18\t \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\x18backupStorageDestination\x12h\n" +

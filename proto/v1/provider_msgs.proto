@@ -415,8 +415,11 @@ message UpdateNodeRequest {
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 10000
   ];
+  // Proxmox VMID seed. Zero means unchanged. Pterodactyl, VirtFusion, and
+  // SolusVM node edits omit it; the range applies only when a seed is sent.
   int32 vmid_seed = 6 [
     (buf.validate.field).required = false,
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).int32.gte = 100,
     (buf.validate.field).int32.lte = 999999999
   ];
