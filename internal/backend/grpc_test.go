@@ -6,6 +6,7 @@ import (
 	"time"
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/auth"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -141,11 +142,19 @@ func TestUnaryAuthInterceptorDoesNotForwardCallerAuthorization(t *testing.T) {
 		"authorization", "Bearer user-stolen-jwt",
 		"cookie", "session=abc",
 	))
+	ctx = auth.WithIdentity(ctx, auth.Identity{
+		Subject: "caller-fp",
+		Source:  "oauth",
+		UserID:  "user-1",
+		OrgID:   "org-acting",
+	})
 	err := c.unaryAuthInterceptor(ctx, "/proto.v1.OrganizationService/ListOrganizations", nil, nil, nil, invoker)
 	require.NoError(t, err)
 	require.Equal(t, []string{"Bearer sa-jwt"}, gotMD.Get("authorization"))
 	require.NotContains(t, gotMD.Get("authorization"), "Bearer user-stolen-jwt")
 	require.Empty(t, gotMD.Get("cookie"))
+	require.Equal(t, []string{"user-1"}, gotMD.Get("x-acting-user-id"))
+	require.Equal(t, []string{"org-acting"}, gotMD.Get("x-organization-id"))
 }
 
 type stubMetadata struct {

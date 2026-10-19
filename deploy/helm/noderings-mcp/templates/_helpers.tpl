@@ -50,14 +50,46 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end -}}
 {{- end -}}
 
+{{- define "noderings-mcp.authMode" -}}
+{{- $mode := .Values.config.http.authMode | default "shared-bearer" | toString -}}
+{{- if not (or (eq $mode "shared-bearer") (eq $mode "oauth")) -}}
+{{- fail "config.http.authMode must be shared-bearer or oauth" -}}
+{{- end -}}
+{{- $mode -}}
+{{- end -}}
+
 {{- define "noderings-mcp.requireHTTPSecrets" -}}
 {{- if not .Values.secrets.backendTokenSecretName -}}
 {{- fail "secrets.backendTokenSecretName is required (Noderings SA JWT Secret; do not inline TOKEN)" -}}
 {{- end -}}
 {{- $t := .Values.config.transport | toString -}}
 {{- if or (eq $t "streamable-http") (eq $t "sse") -}}
-{{- if not .Values.secrets.callerTokenSecretName -}}
-{{- fail "secrets.callerTokenSecretName is required for HTTP MCP (in-cluster bind is non-loopback)" -}}
+{{- if eq (include "noderings-mcp.authMode" .) "oauth" -}}
+{{- $o := .Values.config.http.oauth | default dict -}}
+{{- if not $o.issuer -}}
+{{- fail "config.http.oauth.issuer is required when authMode is oauth" -}}
+{{- end -}}
+{{- if not $o.resource -}}
+{{- fail "config.http.oauth.resource is required when authMode is oauth" -}}
+{{- end -}}
+{{- if not $o.jwksURL -}}
+{{- fail "config.http.oauth.jwksURL is required when authMode is oauth" -}}
+{{- end -}}
+{{- if .Values.secrets.callerTokenSecretName -}}
+{{- fail "secrets.callerTokenSecretName must be empty when authMode is oauth (shared bearer and OAuth are mutually exclusive)" -}}
+{{- end -}}
+{{- if $o.jwksInsecureSkipVerify -}}
+{{- fail "config.http.oauth.jwksInsecureSkipVerify is not allowed in-cluster (Tilt-only; use a trusted issuer cert)" -}}
+{{- end -}}
+{{- if .Values.production -}}
+{{- range (list $o.issuer $o.resource) -}}
+{{- if not (hasPrefix "https://" .) -}}
+{{- fail "production overlay requires https:// for config.http.oauth.issuer and resource (jwksURL may be an in-cluster URL)" -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- else if not .Values.secrets.callerTokenSecretName -}}
+{{- fail "secrets.callerTokenSecretName is required for HTTP MCP when authMode is shared-bearer (in-cluster bind is non-loopback)" -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}
@@ -101,12 +133,19 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end -}}
 
 {{- define "noderings-mcp.requireOrganizationID" -}}
+{{- if ne (include "noderings-mcp.authMode" .) "oauth" -}}
 {{- $id := .Values.config.backend.organizationID | toString -}}
 {{- if not $id -}}
-{{- fail "config.backend.organizationID is required (pin the service-account tenant; do not take org from tool arguments)" -}}
+{{- fail "config.backend.organizationID is required when authMode is shared-bearer (pin the service-account tenant; do not take org from tool arguments)" -}}
 {{- end -}}
 {{- if not (regexMatch "(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" $id) -}}
 {{- fail "config.backend.organizationID must be a UUID" -}}
+{{- end -}}
+{{- else -}}
+{{- $id := .Values.config.backend.organizationID | toString -}}
+{{- if and $id (not (regexMatch "(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" $id)) -}}
+{{- fail "config.backend.organizationID must be a UUID when set" -}}
+{{- end -}}
 {{- end -}}
 {{- end -}}
 

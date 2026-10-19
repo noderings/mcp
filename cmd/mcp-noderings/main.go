@@ -15,6 +15,7 @@ import (
 
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
 	"github.com/noderings/mcp/internal/httpx"
@@ -140,14 +141,23 @@ func run(cmd *cobra.Command, _ []string) error {
 	healthCancel := startAuxServers(ctx, cfg, &ready, log, client)
 	defer healthCancel()
 
-	org, err := resolveOrgType(ctx, client, cfg.Tools.OrgType, log, orgDetectBackoff)
-	if errors.Is(err, context.Canceled) {
-		return nil
+	oauthMode := cfg.HTTP.IsOAuth() && cfg.IsHTTPTransport()
+	var org backend.OrgType
+	if oauthMode {
+		// Register the full catalog; per-session filter uses token org_type.
+		org = backend.OrgTypeUnknown
+		metrics.SetOrgType("unknown") // per-session filter; gauge has no oauth label
+	} else {
+		var err error
+		org, err = resolveOrgType(ctx, client, cfg.Tools.OrgType, log, orgDetectBackoff)
+		if errors.Is(err, context.Canceled) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		metrics.SetOrgType(org.String())
 	}
-	if err != nil {
-		return err
-	}
-	metrics.SetOrgType(org.String())
 
 	svc := service.NewWithOrganization(client, cfg.Backend.OrganizationID)
 	mcpOpts := mcpserver.Options{
@@ -157,12 +167,16 @@ func run(cmd *cobra.Command, _ []string) error {
 		Metrics:            metrics,
 		StdioIdentity:      cfg.Transport == "stdio",
 		MaxConcurrentTools: cfg.Limits.MaxConcurrentTools,
+		OAuthToolFilter:    oauthMode,
 	}
 	if tp != nil {
 		mcpOpts.Tracer = observability.ToolTracer(tp)
 	}
 	mcpSrv := mcpserver.NewServer(mcpOpts)
-	if skipped := tools.Register(mcpSrv, svc, cfg, org); len(skipped) > 0 {
+	if oauthMode {
+		tools.RegisterAll(mcpSrv, svc, cfg)
+		log.Info().Msg("registered all enabled tools for oauth session filtering")
+	} else if skipped := tools.Register(mcpSrv, svc, cfg, org); len(skipped) > 0 {
 		level := zerolog.InfoLevel
 		if !org.Known() {
 			level = zerolog.WarnLevel
@@ -266,7 +280,6 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 	opts := httpx.SecurityOptions{
 		AllowedHosts:      hosts,
 		AllowedOrigins:    cfg.HTTP.AllowedOrigins,
-		CallerToken:       auth.NewTokenSource(cfg.HTTP.ServerAuthToken, cfg.HTTP.ServerAuthTokenFile),
 		RejectTokens:      auth.NewTokenSource(cfg.Backend.Token, cfg.Backend.TokenFile),
 		RequireAuth:       true,
 		MinTokenLen:       auth.MinCallerTokenLen,
@@ -275,6 +288,23 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 		Logger:            log,
 		RequestsPerSecond: cfg.Limits.HTTPRequestsPerSecond,
 		Burst:             cfg.Limits.HTTPBurst,
+	}
+	if cfg.HTTP.IsOAuth() {
+		v, err := oauth.NewValidator(oauth.Config{
+			Issuer:                 cfg.HTTP.OAuth.Issuer,
+			Resource:               cfg.HTTP.OAuth.Resource,
+			JWKSURL:                cfg.HTTP.OAuth.JWKSURL,
+			JWKSInsecureSkipVerify: cfg.HTTP.OAuth.JWKSInsecureSkipVerify,
+		})
+		if err != nil {
+			panic(fmt.Sprintf("oauth validator: %v", err))
+		}
+		opts.OAuthValidator = v
+		opts.OAuthIssuer = cfg.HTTP.OAuth.Issuer
+		opts.OAuthResource = cfg.HTTP.OAuth.Resource
+		opts.MinTokenLen = 0
+	} else {
+		opts.CallerToken = auth.NewTokenSource(cfg.HTTP.ServerAuthToken, cfg.HTTP.ServerAuthTokenFile)
 	}
 	return httpx.Wrap(handler, opts)
 }

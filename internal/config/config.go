@@ -1,11 +1,13 @@
 package config
 
 import (
+	"encoding/json"
 	"fmt"
 	"net"
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"time"
 
@@ -37,16 +39,49 @@ type Config struct {
 	Health        HealthConfig        `config:"health"`
 }
 
+// HTTP auth modes. Never accept both in one process.
+const (
+	AuthModeSharedBearer = "shared-bearer"
+	AuthModeOAuth        = "oauth"
+)
+
 type HTTPConfig struct {
-	Address             string   `config:"address"`
-	EndpointPath        string   `config:"endpointPath"`
-	BasePath            string   `config:"basePath"`
-	TLSCertFile         string   `config:"tlsCertFile"`
-	TLSKeyFile          string   `config:"tlsKeyFile"`
-	AllowedHosts        []string `config:"allowedHosts"`
-	AllowedOrigins      []string `config:"allowedOrigins"`
-	ServerAuthToken     string   `config:"serverAuthToken" sensitive:"true"`
-	ServerAuthTokenFile string   `config:"serverAuthTokenFile"`
+	Address             string      `config:"address"`
+	EndpointPath        string      `config:"endpointPath"`
+	BasePath            string      `config:"basePath"`
+	TLSCertFile         string      `config:"tlsCertFile"`
+	TLSKeyFile          string      `config:"tlsKeyFile"`
+	AllowedHosts        []string    `config:"allowedHosts"`
+	AllowedOrigins      []string    `config:"allowedOrigins"`
+	AuthMode            string      `config:"authMode" validate:"omitempty,oneof=shared-bearer oauth"`
+	ServerAuthToken     string      `config:"serverAuthToken" sensitive:"true"`
+	ServerAuthTokenFile string      `config:"serverAuthTokenFile"`
+	OAuth               OAuthConfig `config:"oauth"`
+}
+
+// OAuthConfig is required when AuthMode is oauth.
+type OAuthConfig struct {
+	Issuer   string `config:"issuer"`
+	Resource string `config:"resource"`
+	JWKSURL  string `config:"jwksURL"`
+	// JWKSInsecureSkipVerify skips TLS verification when fetching JWKS.
+	// Tilt-only: the in-cluster gateway uses a self-signed cert. Production
+	// Helm forbids this flag.
+	JWKSInsecureSkipVerify bool `config:"jwksInsecureSkipVerify"`
+}
+
+// EffectiveAuthMode returns shared-bearer when unset.
+func (h HTTPConfig) EffectiveAuthMode() string {
+	mode := strings.TrimSpace(h.AuthMode)
+	if mode == "" {
+		return AuthModeSharedBearer
+	}
+	return mode
+}
+
+// IsOAuth reports whether HTTP caller auth is JWT/JWKS.
+func (h HTTPConfig) IsOAuth() bool {
+	return h.EffectiveAuthMode() == AuthModeOAuth
 }
 
 type BackendConfig struct {
@@ -126,6 +161,7 @@ func Default() Config {
 		HTTP: HTTPConfig{
 			Address:      "localhost:8000",
 			EndpointPath: "/mcp",
+			AuthMode:     AuthModeSharedBearer,
 		},
 		Backend: BackendConfig{
 			Timeout: 30 * time.Second,
@@ -205,6 +241,7 @@ func Load(path string) (*Config, error) {
 			TagName:          "config",
 			WeaklyTypedInput: true,
 			Result:           &cfg,
+			DecodeHook:       stringToStringSliceHook(),
 			MatchName: func(mapKey, fieldName string) bool {
 				return strings.EqualFold(mapKey, fieldName)
 			},
@@ -225,6 +262,40 @@ func Load(path string) (*Config, error) {
 		return nil, err
 	}
 	return &cfg, nil
+}
+
+// stringToStringSliceHook accepts a JSON array or a comma-separated list for
+// []string fields. Kubernetes env values are strings, so NRMCP_HTTP_ALLOWEDHOSTS
+// cannot be a native YAML list.
+func stringToStringSliceHook() mapstructure.DecodeHookFuncType {
+	return func(from reflect.Type, to reflect.Type, data interface{}) (interface{}, error) {
+		if from.Kind() != reflect.String || to.Kind() != reflect.Slice || to.Elem().Kind() != reflect.String {
+			return data, nil
+		}
+		raw, ok := data.(string)
+		if !ok {
+			return data, nil
+		}
+		raw = strings.TrimSpace(raw)
+		if raw == "" {
+			return []string{}, nil
+		}
+		if strings.HasPrefix(raw, "[") {
+			var parsed []string
+			if err := json.Unmarshal([]byte(raw), &parsed); err == nil {
+				return parsed, nil
+			}
+		}
+		parts := strings.Split(raw, ",")
+		out := make([]string, 0, len(parts))
+		for _, part := range parts {
+			part = strings.TrimSpace(part)
+			if part != "" {
+				out = append(out, part)
+			}
+		}
+		return out, nil
+	}
 }
 
 // Validate checks cross-field rules.
@@ -261,13 +332,17 @@ func (c *Config) Validate() error {
 		if c.HTTP.EndpointPath == "" {
 			return fmt.Errorf("http.endpointPath is required for HTTP transports")
 		}
-		if err := c.validateCallerSecrets(); err != nil {
+		if err := c.validateHTTPAuth(); err != nil {
 			return err
 		}
-		if !c.HTTP.IsLoopback() && strings.TrimSpace(c.Backend.OrganizationID) == "" {
+		// OAuth mode binds org from the access token; do not require a pinned org.
+		if !c.HTTP.IsOAuth() && !c.HTTP.IsLoopback() && strings.TrimSpace(c.Backend.OrganizationID) == "" {
 			return fmt.Errorf("backend.organizationID is required when binding non-loopback HTTP")
 		}
-		if c.Backend.TLSInsecure && !c.HTTP.IsLoopback() {
+		// Shared-bearer on a non-loopback bind must not skip TLS (public MCP).
+		// OAuth mode may dial an in-cluster gRPC server with skip-verify the same
+		// way the Tilt gateway does; production Helm still fails if tlsInsecure is set.
+		if c.Backend.TLSInsecure && !c.HTTP.IsLoopback() && !c.HTTP.IsOAuth() {
 			return fmt.Errorf("backend.tlsInsecure is not allowed when binding non-loopback HTTP")
 		}
 	}
@@ -285,6 +360,47 @@ func (c *Config) Validate() error {
 	}
 	if c.Limits.HTTPBurst < 0 {
 		return fmt.Errorf("limits.httpBurst must be >= 0")
+	}
+	return nil
+}
+
+func (c *Config) validateHTTPAuth() error {
+	switch c.HTTP.EffectiveAuthMode() {
+	case AuthModeOAuth:
+		return c.validateOAuthAuth()
+	case AuthModeSharedBearer:
+		return c.validateCallerSecrets()
+	default:
+		return fmt.Errorf("http.authMode must be shared-bearer or oauth")
+	}
+}
+
+func (c *Config) validateOAuthAuth() error {
+	if c.HTTP.ServerAuthToken != "" || c.HTTP.ServerAuthTokenFile != "" {
+		return fmt.Errorf("http.serverAuthToken must not be set when http.authMode is oauth")
+	}
+	o := c.HTTP.OAuth
+	if strings.TrimSpace(o.Issuer) == "" || strings.TrimSpace(o.Resource) == "" || strings.TrimSpace(o.JWKSURL) == "" {
+		return fmt.Errorf("http.oauth.issuer, resource, and jwksURL are required when authMode is oauth")
+	}
+	for _, pair := range []struct {
+		name string
+		raw  string
+	}{
+		{"http.oauth.issuer", o.Issuer},
+		{"http.oauth.resource", o.Resource},
+		{"http.oauth.jwksURL", o.JWKSURL},
+	} {
+		u, err := url.Parse(strings.TrimSpace(pair.raw))
+		if err != nil || u.Scheme == "" || u.Host == "" {
+			return fmt.Errorf("%s must be an absolute URL", pair.name)
+		}
+		if u.Scheme != "http" && u.Scheme != "https" {
+			return fmt.Errorf("%s must be an http(s) URL", pair.name)
+		}
+	}
+	if _, err := auth.NewTokenSource(c.Backend.Token, c.Backend.TokenFile).Get(); err != nil {
+		return fmt.Errorf("backend token: %w", err)
 	}
 	return nil
 }

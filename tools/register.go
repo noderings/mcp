@@ -55,3 +55,65 @@ func Register(s *server.MCPServer, svc *service.Service, cfg *config.Config, org
 	}
 	return skipped
 }
+
+// RegisterAll registers every enabled group for both client and provider
+// audiences. Used when authMode=oauth so per-session filtering can hide tools.
+func RegisterAll(s *server.MCPServer, svc *service.Service, cfg *config.Config) {
+	seen := make(map[string]struct{})
+	for _, g := range groups {
+		if !cfg.CategoryEnabled(g.category) {
+			continue
+		}
+		key := g.category + "/" + g.audience.String()
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		g.read(s, svc)
+		if g.write != nil && !cfg.Tools.DisableWrite {
+			g.write(s, svc)
+		}
+	}
+}
+
+// ToolAudience returns the audience for a registered tool name.
+// Unknown tools are AudienceAny (backend still authorizes).
+func ToolAudience(name string) Audience {
+	if a, ok := toolAudiences[name]; ok {
+		return a
+	}
+	return AudienceAny
+}
+
+// toolAudiences must stay aligned with register_test audienceTools lists.
+var toolAudiences = map[string]Audience{
+	"get_identity":                 AudienceAny,
+	"list_organizations":           AudienceAny,
+	"get_organization":             AudienceAny,
+	"list_tickets":                 AudienceAny,
+	"get_ticket":                   AudienceAny,
+	"create_ticket":                AudienceAny,
+	"list_plans":                   AudienceAny,
+	"list_distros":                 AudienceAny,
+	"list_virtual_machines":        AudienceClient,
+	"get_virtual_machine":          AudienceClient,
+	"create_virtual_machine":       AudienceClient,
+	"update_virtual_machine_power": AudienceClient,
+	"create_snapshot":              AudienceClient,
+	"list_snapshots":               AudienceClient,
+	"list_backups":                 AudienceClient,
+	"list_firewall_rulesets":       AudienceClient,
+	"get_firewall_ruleset":         AudienceClient,
+	"list_dns_zones":               AudienceClient,
+	"get_dns_zone":                 AudienceClient,
+	"list_dns_records":             AudienceClient,
+	"upsert_dns_record":            AudienceClient,
+	"delete_dns_record":            AudienceClient,
+	"list_ssh_keys":                AudienceClient,
+	"list_marketplace_offerings":   AudienceClient,
+	"get_marketplace_plan":         AudienceClient,
+	"list_nodes":                   AudienceProvider,
+	"get_node":                     AudienceProvider,
+	"list_platforms":               AudienceProvider,
+	"list_regions":                 AudienceProvider,
+}

@@ -53,6 +53,21 @@ func TestLoadFromNRMCPEnv(t *testing.T) {
 	require.Equal(t, "11111111-1111-4111-8111-111111111111", cfg.Backend.OrganizationID)
 }
 
+func TestLoadAllowedHostsFromJSONAndCSVEnv(t *testing.T) {
+	t.Setenv("TOKEN", "sa-from-env")
+	t.Setenv("NRMCP_BACKEND_GRPCADDRESS", "127.0.0.1:10000")
+	t.Setenv("NRMCP_HTTP_ALLOWEDHOSTS", `["localhost","127.0.0.1","192.0.2.30"]`)
+
+	cfg, err := Load("")
+	require.NoError(t, err)
+	require.Equal(t, []string{"localhost", "127.0.0.1", "192.0.2.30"}, cfg.HTTP.AllowedHosts)
+
+	t.Setenv("NRMCP_HTTP_ALLOWEDHOSTS", "localhost, 127.0.0.1, 192.0.2.30")
+	cfg, err = Load("")
+	require.NoError(t, err)
+	require.Equal(t, []string{"localhost", "127.0.0.1", "192.0.2.30"}, cfg.HTTP.AllowedHosts)
+}
+
 func TestLoadDisableWriteFalse(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "config.yaml")
@@ -300,6 +315,22 @@ func TestValidateRejectsTLSInsecureOnNonLoopbackHTTP(t *testing.T) {
 
 	cfg.HTTP.Address = "0.0.0.0:8000"
 	cfg.Transport = "stdio"
+	require.NoError(t, cfg.Validate())
+}
+
+func TestValidateAllowsTLSInsecureOnNonLoopbackOAuth(t *testing.T) {
+	cfg := Default()
+	cfg.Transport = "streamable-http"
+	cfg.HTTP.Address = "0.0.0.0:8000"
+	cfg.HTTP.AuthMode = AuthModeOAuth
+	cfg.HTTP.OAuth = OAuthConfig{
+		Issuer:   "http://127.0.0.1:20000",
+		Resource: "http://127.0.0.1:8000/mcp",
+		JWKSURL:  "https://grpc-gateway:20000/oauth/jwks",
+	}
+	cfg.Backend.GRPCAddress = "grpc-server:10000"
+	cfg.Backend.Token = "sa"
+	cfg.Backend.TLSInsecure = true
 	require.NoError(t, cfg.Validate())
 }
 

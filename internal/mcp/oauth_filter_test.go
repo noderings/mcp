@@ -1,0 +1,76 @@
+package mcpserver
+
+import (
+	"context"
+	"testing"
+
+	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"github.com/stretchr/testify/require"
+)
+
+func TestOAuthToolFilterByOrgType(t *testing.T) {
+	all := []mcp.Tool{
+		{Name: "get_identity"},
+		{Name: "list_virtual_machines"},
+		{Name: "list_nodes"},
+		{Name: "create_virtual_machine"},
+	}
+
+	t.Run("client", func(t *testing.T) {
+		ctx := auth.WithIdentity(context.Background(), auth.Identity{
+			Subject: "fp", Source: "oauth", OrgType: "client", OrgID: "o1", UserID: "u1",
+		})
+		got := oauthToolFilter(ctx, all)
+		names := toolNames(got)
+		require.Contains(t, names, "get_identity")
+		require.Contains(t, names, "list_virtual_machines")
+		require.Contains(t, names, "create_virtual_machine")
+		require.NotContains(t, names, "list_nodes")
+	})
+
+	t.Run("provider", func(t *testing.T) {
+		ctx := auth.WithIdentity(context.Background(), auth.Identity{
+			Subject: "fp", Source: "oauth", OrgType: "provider", OrgID: "o1", UserID: "u1",
+		})
+		got := oauthToolFilter(ctx, all)
+		names := toolNames(got)
+		require.Contains(t, names, "get_identity")
+		require.Contains(t, names, "list_nodes")
+		require.NotContains(t, names, "list_virtual_machines")
+		require.NotContains(t, names, "create_virtual_machine")
+	})
+
+	t.Run("unknown_oauth_type", func(t *testing.T) {
+		ctx := auth.WithIdentity(context.Background(), auth.Identity{
+			Subject: "fp", Source: "oauth", OrgType: "weird", OrgID: "o1", UserID: "u1",
+		})
+		got := oauthToolFilter(ctx, all)
+		names := toolNames(got)
+		require.Equal(t, []string{"get_identity"}, names)
+	})
+}
+
+func TestOAuthToolCallGuardForbidden(t *testing.T) {
+	guard := oauthToolCallGuard(func(context.Context, mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		t.Fatal("handler must not run")
+		return nil, nil
+	})
+	ctx := auth.WithIdentity(context.Background(), auth.Identity{
+		Subject: "fp", Source: "oauth", OrgType: "client", OrgID: "o1", UserID: "u1",
+	})
+	res, err := guard(ctx, mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "list_nodes"}})
+	require.NoError(t, err)
+	require.True(t, res.IsError)
+	text := mcp.GetTextFromContent(res.Content[0])
+	require.Contains(t, text, string(toolerr.CodeForbidden))
+}
+
+func toolNames(tools []mcp.Tool) []string {
+	out := make([]string, 0, len(tools))
+	for _, t := range tools {
+		out = append(out, t.Name)
+	}
+	return out
+}

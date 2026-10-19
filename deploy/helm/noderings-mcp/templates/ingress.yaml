@@ -1,6 +1,6 @@
 {{- if .Values.ingress.enabled }}
-{{- if not .Values.secrets.callerTokenSecretName }}
-{{- fail "ingress.enabled requires secrets.callerTokenSecretName (do not expose MCP without HTTP caller auth)" }}
+{{- if and (not .Values.secrets.callerTokenSecretName) (ne (include "noderings-mcp.authMode" .) "oauth") }}
+{{- fail "ingress.enabled requires secrets.callerTokenSecretName when authMode is shared-bearer (do not expose MCP without HTTP caller auth)" }}
 {{- end }}
 {{- if not .Values.ingress.tls }}
 {{- fail "ingress.enabled requires ingress.tls (do not expose MCP caller tokens over HTTP)" }}

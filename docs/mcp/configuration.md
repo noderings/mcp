@@ -12,11 +12,13 @@ Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `
 | `http.endpointPath` | yaml/env/flag | `/mcp` | HTTP | no |
 | `http.allowedHosts` | yaml/env | loopback variants | no | no |
 | `http.allowedOrigins` | yaml/env | empty (reject Origin) | no | no |
-| `http.serverAuthToken` / `File` | yaml/env/flag `--server-auth-token` | — | every HTTP transport (≥32 chars) | **yes** |
+| `http.authMode` | yaml/env | `shared-bearer` (`shared-bearer` \| `oauth`) | no | no |
+| `http.serverAuthToken` / `File` | yaml/env/flag `--server-auth-token` | — | HTTP when `authMode=shared-bearer` (≥32 chars); **forbidden** when `oauth` | **yes** |
+| `http.oauth.issuer` / `resource` / `jwksURL` | yaml/env | — | when `authMode=oauth` (absolute http(s) URLs; `https://` in production) | no |
 | `backend.grpcAddress` | yaml/env | — | unless `httpURL` | no |
 | `backend.httpURL` | yaml/env | — | unless `grpcAddress` | no |
 | `backend.token` / `tokenFile` / `TOKEN` | yaml/env | — | yes | **yes** |
-| `backend.organizationID` | yaml/env | — | non-loopback HTTP / Helm (UUID pin) | no |
+| `backend.organizationID` | yaml/env | — | non-loopback HTTP / Helm in shared-bearer (UUID pin); **not required** in oauth (org from token) | no |
 | `backend.tlsCAFile` / `tlsServerName` / `tlsInsecure` | yaml/env | verify on; `tlsInsecure` refused on non-loopback HTTP / Helm | no | no |
 | `backend.timeout` | yaml/env | `30s` | no | no |
 | `log.level` | yaml/env | `info` | no | no |
@@ -59,9 +61,11 @@ visible organization), retrying transient backend errors a few times.
 - `tools.orgType: client|provider` with a successful detection that disagrees:
   startup fails with a clear error. If detection is unavailable the configured
   value is used.
-- The filter is applied at startup for the whole process. It is not a
-  security boundary; the backend authorizes every call. `--enabled-tools`
-  and `--disable-write` still apply on top of it.
+- Shared-bearer: the filter is applied at startup for the whole process. It
+  is not a security boundary; the backend authorizes every call.
+  `--enabled-tools` and `--disable-write` still apply on top of it.
+- OAuth: there is no startup org (`org_type` is carried in each access token),
+  so tools are filtered **per request** by the token's `org_type`.
 
 When `observability.healthzAddress` is set, the process serves **`GET /healthz`** (liveness) and **`GET /readyz`** (readiness). `/healthz` is process-local and stays up during drain. `/readyz` consults the readiness flag; on SIGTERM the flag is cleared before the MCP listener shuts down. If `health.backendCheck` is true, `/readyz` also requires Noderings `MetadataService.HealthCheck` = `SERVING`. Helm liveness uses `/healthz`; readiness uses `/readyz`.
 
@@ -76,15 +80,33 @@ OpenTelemetry tracing is **off by default**. Set `observability.otel.enabled` an
 Spans record tool name, status, and sanitized error class only — never arguments,
 tokens, Authorization, or cookies. Prometheus metrics are unchanged.
 
-HTTP transports answer `GET /.well-known/oauth-protected-resource` with **404**
-(no caller token required; Host/Origin still apply). RFC 9728 metadata is deferred
-until Noderings mints tokens with `aud` bound to this MCP resource.
+HTTP transports answer `GET /.well-known/oauth-protected-resource` without a
+caller token (Host/Origin still apply): **404** in `shared-bearer`, RFC 9728
+metadata in `oauth` (401s add `WWW-Authenticate: Bearer resource_metadata=…`).
+
+**OAuth mode (opt-in).** Set `http.authMode: oauth` plus `http.oauth.issuer`,
+`resource` (the MCP URL used as RFC 8707 `aud`), and `jwksURL`. Do not set
+`http.serverAuthToken*`; `backend.organizationID` is not required. The SA token
+(`TOKEN_FILE`) is still required: it impersonates the verified user via
+`x-acting-user-id` / `x-organization-id` taken from token claims. Shared-bearer
+stays the default and the two modes are mutually exclusive. In Helm, oauth
+requires empty `secrets.callerTokenSecretName`, and the production overlay
+requires `https://` issuer and resource.
 
 `backend.httpURL` is the Q10 HTTP-gateway fallback. `Dial` uses gRPC whenever
 `grpcAddress` is set. The URL must be `http` or `https` and must not contain
 userinfo. Both transports send the process-owned SA token only.
 
 See [`config.example.yaml`](../../config.example.yaml).
+
+### Local OAuth loop (`make dev`)
+
+1. Backend: `make apply-migrations` (MCP OAuth tables) and seed (`mcpOAuth.enabled`); mint a runtime SA JWT for `noderings-mcp-runtime`.
+2. MCP: `make run-streamable-http-oauth` with `NRMCP_BACKEND_TOKENFILE` pointing at that JWT (and gRPC `127.0.0.1:10000`).
+3. PKCE: `AUTH_TOKEN=<session> ORG_ID=<uuid> EXPECT_ORG_TYPE=client make oauth-pkce` (repeat with a provider org / user). See `scripts/oauth-pkce-devenv.sh`.
+4. Cursor (optional): `url: http://127.0.0.1:8000/mcp` plus seeded `client_id` `noderings-mcp` until CIMD hosts are configured.
+
+Tilt: resource `mcp` port-forwards `:8000`; Multipass: use the VM IP for issuer, resource, and `allowedHosts` ([backend/docs/multipass-mothership-devenv.md](../../../backend/docs/multipass-mothership-devenv.md)).
 
 ## Caller secrets and rotation
 
@@ -106,7 +128,8 @@ The file must not contain the Noderings SA JWT (`TOKEN` / `TOKEN_FILE`).
 `TOKEN_FILE` itself is a **single** JWT line (`#` comments allowed). Multiple
 JWT lines fail boot — that file is not a caller rotation list.
 
-OAuth short-lived tokens with `aud` bound to this MCP remain Q2.
+In `oauth` mode there are no shared caller secrets: access tokens are short-lived,
+issuer-signed, and audience-bound (rotate by key rotation at the issuer JWKS).
 
 ## Integration tests
 

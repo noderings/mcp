@@ -3,7 +3,9 @@ package httpx
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -13,13 +15,14 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/observability"
 	"github.com/rs/zerolog"
 	"golang.org/x/time/rate"
 )
 
-// OAuthProtectedResourcePath is RFC 9728. Returns 404 until Noderings mints
-// RFC 8707 tokens with aud bound to this MCP resource (Q2-B).
+// OAuthProtectedResourcePath is RFC 9728.
+// shared-bearer: 404. oauth: 200 with resource metadata.
 const OAuthProtectedResourcePath = "/.well-known/oauth-protected-resource"
 
 // SecurityOptions configure Host/Origin and caller auth for the MCP HTTP listener.
@@ -29,7 +32,12 @@ type SecurityOptions struct {
 	CallerToken    *auth.TokenSource
 	// RejectTokens is the process SA (or other secrets that must never be
 	// accepted as an HTTP caller). Compared after a caller match.
-	RejectTokens      *auth.TokenSource
+	RejectTokens *auth.TokenSource
+	// OAuthValidator, when set, authenticates Bearer JWTs (authMode=oauth).
+	// Mutually exclusive with CallerToken matching.
+	OAuthValidator    oauth.Validator
+	OAuthIssuer       string
+	OAuthResource     string
 	RequireAuth       bool
 	MaxBodyBytes      int64
 	MinTokenLen       int
@@ -74,9 +82,11 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 			return
 		}
 
-		// Clients probe this before they have a caller token. Do not advertise
-		// OAuth (no 401 / WWW-Authenticate) until Q2-B (Noderings MCP-audience tokens).
-		if r.URL.Path == OAuthProtectedResourcePath {
+		if isProtectedResourcePath(r.URL.Path) {
+			if opts.OAuthValidator != nil && opts.OAuthResource != "" {
+				writeProtectedResource(w, opts.OAuthResource, opts.OAuthIssuer, r.URL.Path)
+				return
+			}
 			http.NotFound(w, r)
 			return
 		}
@@ -86,28 +96,47 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 		if opts.RequireAuth {
 			tok, ok := auth.ParseBearer(r.Header.Get("Authorization"))
 			if !ok {
-				http.Error(w, "unauthorized", http.StatusUnauthorized)
-				return
-			}
-			var matched bool
-			var err error
-			fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
-			if err != nil || !matched {
-				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				writeUnauthorized(w, opts)
 				return
 			}
 			if opts.RejectTokens != nil {
 				_, rejected, err := opts.RejectTokens.Match(tok, 0)
 				if err != nil || rejected {
-					http.Error(w, "unauthorized", http.StatusUnauthorized)
+					writeUnauthorized(w, opts)
 					return
 				}
 			}
+			var id auth.Identity
+			if opts.OAuthValidator != nil {
+				principal, err := opts.OAuthValidator.Validate(r.Context(), tok)
+				if err != nil {
+					writeUnauthorized(w, opts)
+					return
+				}
+				fp = oauth.SessionFingerprint(principal)
+				id = auth.Identity{
+					Subject:  fp,
+					Source:   "oauth",
+					UserID:   principal.Subject,
+					OrgID:    principal.OrgID,
+					OrgType:  principal.OrgType,
+					ClientID: principal.ClientID,
+				}
+			} else {
+				var matched bool
+				var err error
+				fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
+				if err != nil || !matched {
+					writeUnauthorized(w, opts)
+					return
+				}
+				id = auth.Identity{Subject: fp, Source: "http-bearer"}
+			}
 			if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
-				http.Error(w, "unauthorized", http.StatusUnauthorized)
+				writeUnauthorized(w, opts)
 				return
 			}
-			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: fp, Source: "http-bearer"})
+			ctx = auth.WithIdentity(ctx, id)
 		} else {
 			// RequireAuth false is test-only. Production HTTP always sets RequireAuth.
 			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: "loopback", Source: "http-bearer"})
@@ -242,6 +271,65 @@ func Readyz(ready *atomic.Bool, check func(context.Context) error) http.Handler 
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok"))
 	})
+}
+
+func isProtectedResourcePath(path string) bool {
+	if path == OAuthProtectedResourcePath {
+		return true
+	}
+	return strings.HasPrefix(path, OAuthProtectedResourcePath+"/")
+}
+
+func writeUnauthorized(w http.ResponseWriter, opts SecurityOptions) {
+	if opts.OAuthValidator != nil && opts.OAuthResource != "" {
+		meta := opts.OAuthResource
+		if !strings.HasSuffix(meta, "/") {
+			// resource_metadata points at the well-known document for this resource.
+			u := strings.TrimSuffix(opts.OAuthResource, "/mcp")
+			if u == opts.OAuthResource {
+				u = opts.OAuthResource
+			}
+			_ = u
+		}
+		resourceMeta := protectedResourceMetadataURL(opts.OAuthResource)
+		w.Header().Set("WWW-Authenticate", fmt.Sprintf(
+			`Bearer resource_metadata=%q, scope="mcp:tools", error="invalid_token"`,
+			resourceMeta,
+		))
+	}
+	http.Error(w, "unauthorized", http.StatusUnauthorized)
+}
+
+func protectedResourceMetadataURL(resource string) string {
+	resource = strings.TrimSpace(resource)
+	if resource == "" {
+		return OAuthProtectedResourcePath
+	}
+	// RFC 9728: insert the resource path into /.well-known/oauth-protected-resource{path}
+	if i := strings.Index(resource, "://"); i >= 0 {
+		rest := resource[i+3:]
+		slash := strings.Index(rest, "/")
+		if slash < 0 {
+			return resource + OAuthProtectedResourcePath
+		}
+		origin := resource[:i+3+slash]
+		path := rest[slash:]
+		return origin + OAuthProtectedResourcePath + path
+	}
+	return OAuthProtectedResourcePath
+}
+
+func writeProtectedResource(w http.ResponseWriter, resource, issuer, requestPath string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	doc := map[string]any{
+		"resource":                 resource,
+		"authorization_servers":    []string{issuer},
+		"scopes_supported":         []string{"mcp:tools"},
+		"bearer_methods_supported": []string{"header"},
+	}
+	_ = requestPath
+	_ = json.NewEncoder(w).Encode(doc)
 }
 
 // DefaultAllowedHosts builds host allowlist from listen address.
