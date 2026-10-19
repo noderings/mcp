@@ -98,29 +98,29 @@ func (c *jwksClient) key(ctx context.Context, kid string) (*ecdsa.PublicKey, err
 	if kid == "" {
 		return nil, fmt.Errorf("missing kid")
 	}
-	if key, ok := c.cached(kid); ok {
+	if key, ok := c.cached(kid, false); ok {
 		return key, nil
 	}
 	if err := c.refresh(ctx); err != nil {
-		if key, ok := c.cached(kid); ok {
+		if key, ok := c.cached(kid, true); ok {
 			return key, nil
 		}
 		return nil, err
 	}
-	if key, ok := c.cached(kid); ok {
+	if key, ok := c.cached(kid, false); ok {
 		return key, nil
 	}
 	return nil, fmt.Errorf("unknown kid")
 }
 
-func (c *jwksClient) cached(kid string) (*ecdsa.PublicKey, bool) {
+func (c *jwksClient) cached(kid string, allowStale bool) (*ecdsa.PublicKey, bool) {
 	c.cache.mu.Lock()
 	defer c.cache.mu.Unlock()
 	if c.cache.keys == nil {
 		return nil, false
 	}
 	age := time.Since(c.cache.fetchedAt)
-	if age > jwksCacheTTL && age > jwksStaleMaxAge {
+	if age > jwksStaleMaxAge || (!allowStale && age > jwksCacheTTL) {
 		return nil, false
 	}
 	key, ok := c.cache.keys[kid]
@@ -140,7 +140,9 @@ func (c *jwksClient) refresh(ctx context.Context) error {
 	c.cache.mu.Unlock()
 
 	once.Do(func() {
-		err := c.fetch(ctx)
+		fetchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), jwksHTTPTimeout)
+		defer cancel()
+		err := c.fetch(fetchCtx)
 		c.cache.mu.Lock()
 		c.cache.fetchErr = err
 		c.cache.inflight = nil

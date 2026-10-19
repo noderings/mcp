@@ -8,16 +8,27 @@ import (
 )
 
 func TestToolAudienceTableCoversClientAndProvider(t *testing.T) {
-	require.Equal(t, AudienceClient, ToolAudience("list_virtual_machines"))
-	require.Equal(t, AudienceClient, ToolAudience("create_virtual_machine"))
-	require.Equal(t, AudienceProvider, ToolAudience("list_nodes"))
-	require.Equal(t, AudienceAny, ToolAudience("get_identity"))
+	client, ok := ToolAudience("list_virtual_machines")
+	require.True(t, ok)
+	require.Equal(t, AudienceClient, client)
+	create, ok := ToolAudience("create_virtual_machine")
+	require.True(t, ok)
+	require.Equal(t, AudienceClient, create)
+	provider, ok := ToolAudience("list_nodes")
+	require.True(t, ok)
+	require.Equal(t, AudienceProvider, provider)
+	identity, ok := ToolAudience("get_identity")
+	require.True(t, ok)
+	require.Equal(t, AudienceAny, identity)
 
-	require.True(t, ToolAudience("list_virtual_machines").Allows(backend.OrgTypeClient))
-	require.False(t, ToolAudience("list_virtual_machines").Allows(backend.OrgTypeProvider))
-	require.True(t, ToolAudience("list_nodes").Allows(backend.OrgTypeProvider))
-	require.False(t, ToolAudience("list_nodes").Allows(backend.OrgTypeClient))
-	require.True(t, ToolAudience("get_identity").Allows(backend.OrgTypeUnknown))
+	require.True(t, client.Allows(backend.OrgTypeClient))
+	require.False(t, client.Allows(backend.OrgTypeProvider))
+	require.True(t, provider.Allows(backend.OrgTypeProvider))
+	require.False(t, provider.Allows(backend.OrgTypeClient))
+	require.True(t, identity.Allows(backend.OrgTypeUnknown))
+
+	_, ok = ToolAudience("not_a_tool")
+	require.False(t, ok)
 }
 
 func TestRegisterAllIncludesBothAudiences(t *testing.T) {

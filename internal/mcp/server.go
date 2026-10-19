@@ -150,7 +150,8 @@ func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
 	org := oauthOrgFromContext(ctx)
 	out := make([]mcp.Tool, 0, len(toolsList))
 	for _, t := range toolsList {
-		if tools.ToolAudience(t.Name).Allows(org) {
+		aud, ok := tools.ToolAudience(t.Name)
+		if ok && aud.Allows(org) {
 			out = append(out, t)
 		}
 	}
@@ -160,7 +161,8 @@ func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
 func oauthToolCallGuard(next server.ToolHandlerFunc) server.ToolHandlerFunc {
 	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		org := oauthOrgFromContext(ctx)
-		if !tools.ToolAudience(req.Params.Name).Allows(org) {
+		aud, ok := tools.ToolAudience(req.Params.Name)
+		if !ok || !aud.Allows(org) {
 			return toolerr.Result(toolerr.New(toolerr.CodeForbidden, "tool not available for this organization", "")), nil
 		}
 		return next(ctx, req)

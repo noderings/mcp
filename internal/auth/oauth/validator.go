@@ -69,7 +69,7 @@ func (v *jwtValidator) Validate(ctx context.Context, raw string) (Principal, err
 	if !strings.EqualFold(alg, "ES256") {
 		return Principal{}, fmt.Errorf("invalid token")
 	}
-	if typ != "" && !strings.EqualFold(typ, "at+jwt") {
+	if !strings.EqualFold(typ, "at+jwt") {
 		return Principal{}, fmt.Errorf("invalid token")
 	}
 

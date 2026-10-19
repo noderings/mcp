@@ -282,19 +282,9 @@ func isProtectedResourcePath(path string) bool {
 
 func writeUnauthorized(w http.ResponseWriter, opts SecurityOptions) {
 	if opts.OAuthValidator != nil && opts.OAuthResource != "" {
-		meta := opts.OAuthResource
-		if !strings.HasSuffix(meta, "/") {
-			// resource_metadata points at the well-known document for this resource.
-			u := strings.TrimSuffix(opts.OAuthResource, "/mcp")
-			if u == opts.OAuthResource {
-				u = opts.OAuthResource
-			}
-			_ = u
-		}
-		resourceMeta := protectedResourceMetadataURL(opts.OAuthResource)
 		w.Header().Set("WWW-Authenticate", fmt.Sprintf(
 			`Bearer resource_metadata=%q, scope="mcp:tools", error="invalid_token"`,
-			resourceMeta,
+			protectedResourceMetadataURL(opts.OAuthResource),
 		))
 	}
 	http.Error(w, "unauthorized", http.StatusUnauthorized)

@@ -77,12 +77,10 @@ func RegisterAll(s *server.MCPServer, svc *service.Service, cfg *config.Config) 
 }
 
 // ToolAudience returns the audience for a registered tool name.
-// Unknown tools are AudienceAny (backend still authorizes).
-func ToolAudience(name string) Audience {
-	if a, ok := toolAudiences[name]; ok {
-		return a
-	}
-	return AudienceAny
+// The boolean is false when name is not in the audience table.
+func ToolAudience(name string) (Audience, bool) {
+	a, ok := toolAudiences[name]
+	return a, ok
 }
 
 // toolAudiences must stay aligned with register_test audienceTools lists.

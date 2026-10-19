@@ -20,6 +20,7 @@ import (
 	"github.com/knadh/koanf/providers/structs"
 	"github.com/knadh/koanf/v2"
 	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/auth/oauth"
 )
 
 const EnvPrefix = "NRMCP_"
@@ -401,6 +402,14 @@ func (c *Config) validateOAuthAuth() error {
 	}
 	if _, err := auth.NewTokenSource(c.Backend.Token, c.Backend.TokenFile).Get(); err != nil {
 		return fmt.Errorf("backend token: %w", err)
+	}
+	if _, err := oauth.NewValidator(oauth.Config{
+		Issuer:                 o.Issuer,
+		Resource:               o.Resource,
+		JWKSURL:                o.JWKSURL,
+		JWKSInsecureSkipVerify: o.JWKSInsecureSkipVerify,
+	}); err != nil {
+		return fmt.Errorf("http.oauth: %w", err)
 	}
 	return nil
 }

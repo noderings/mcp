@@ -249,11 +249,11 @@ func isBenignStdioExit(err error) bool {
 	return strings.Contains(msg, "EOF") || strings.Contains(msg, "closed")
 }
 
-func newMCPHTTPHandler(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool) http.Handler {
+func newMCPHTTPHandler(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool) (http.Handler, error) {
 	return newMCPHTTPHandlerWithSessions(cfg, mcpSrv, log, streamable, nil)
 }
 
-func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool, sessions *httpx.SessionBinder) http.Handler {
+func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool, sessions *httpx.SessionBinder) (http.Handler, error) {
 	var handler http.Handler
 	if streamable {
 		opts := []server.StreamableHTTPOption{
@@ -297,7 +297,7 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 			JWKSInsecureSkipVerify: cfg.HTTP.OAuth.JWKSInsecureSkipVerify,
 		})
 		if err != nil {
-			panic(fmt.Sprintf("oauth validator: %v", err))
+			return nil, fmt.Errorf("oauth validator: %w", err)
 		}
 		opts.OAuthValidator = v
 		opts.OAuthIssuer = cfg.HTTP.OAuth.Issuer
@@ -306,13 +306,16 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 	} else {
 		opts.CallerToken = auth.NewTokenSource(cfg.HTTP.ServerAuthToken, cfg.HTTP.ServerAuthTokenFile)
 	}
-	return httpx.Wrap(handler, opts)
+	return httpx.Wrap(handler, opts), nil
 }
 
 func serveHTTP(ctx context.Context, cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool, ready *atomic.Bool) error {
 	sessions := httpx.NewSessionBinder(cfg.Session.IdleTimeout)
 	defer sessions.Close()
-	handler := newMCPHTTPHandlerWithSessions(cfg, mcpSrv, log, streamable, sessions)
+	handler, err := newMCPHTTPHandlerWithSessions(cfg, mcpSrv, log, streamable, sessions)
+	if err != nil {
+		return err
+	}
 
 	srv := &http.Server{
 		Addr:              cfg.HTTP.Address,

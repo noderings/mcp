@@ -94,7 +94,7 @@ func TestStdioInitializeStdoutIsJSONRPC(t *testing.T) {
 func TestStreamableHTTPInitializeAuth(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("0.0.0.0:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), true))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, true))
 	defer ts.Close()
 
 	body, err := json.Marshal(initializeRPC())
@@ -136,7 +136,7 @@ func TestStreamableHTTPInitializeAuth(t *testing.T) {
 func TestLoopbackHTTPRequiresCallerToken(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("127.0.0.1:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), true))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, true))
 	defer ts.Close()
 
 	body, err := json.Marshal(initializeRPC())
@@ -149,7 +149,7 @@ func TestLoopbackHTTPRequiresCallerToken(t *testing.T) {
 func TestStreamableHTTPSessionRequiresCallerToken(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("0.0.0.0:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), true))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, true))
 	defer ts.Close()
 
 	body, err := json.Marshal(initializeRPC())
@@ -177,7 +177,7 @@ func TestStreamableHTTPSessionRequiresCallerToken(t *testing.T) {
 func TestStreamableHTTPUnknownSessionRejected(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("0.0.0.0:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), true))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, true))
 	defer ts.Close()
 
 	body, err := json.Marshal(initializeRPC())
@@ -200,7 +200,7 @@ func TestStreamableHTTPUnknownSessionRejected(t *testing.T) {
 func TestSSESmoke(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("0.0.0.0:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), false))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, false))
 	defer ts.Close()
 
 	t.Run("missing_token_401", func(t *testing.T) {
@@ -240,7 +240,7 @@ func TestSSESmoke(t *testing.T) {
 func TestWellKnownOAuthProtectedResourceUnauthenticated404(t *testing.T) {
 	const caller = "caller-secret-token-32-bytes-min!!"
 	cfg := httpTestConfig("0.0.0.0:8000", caller)
-	ts := httptest.NewServer(newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), true))
+	ts := httptest.NewServer(mustMCPHTTPHandler(t, cfg, true))
 	defer ts.Close()
 
 	resp, err := http.Get(ts.URL + httpx.OAuthProtectedResourcePath)
@@ -253,6 +253,13 @@ func TestWellKnownOAuthProtectedResourceUnauthenticated404(t *testing.T) {
 	require.NotContains(t, string(raw), "Bearer")
 	require.NotContains(t, string(raw), "authorization_servers")
 	require.Empty(t, resp.Header.Get("WWW-Authenticate"))
+}
+
+func mustMCPHTTPHandler(t *testing.T, cfg *config.Config, streamable bool) http.Handler {
+	t.Helper()
+	h, err := newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), streamable)
+	require.NoError(t, err)
+	return h
 }
 
 func testMCPServer() *server.MCPServer {
