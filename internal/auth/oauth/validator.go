@@ -2,7 +2,6 @@ package oauth
 
 import (
 	"context"
-	"crypto/ecdsa"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
@@ -12,6 +11,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/google/uuid"
 )
 
 const (
@@ -96,7 +96,10 @@ func (v *jwtValidator) Validate(ctx context.Context, raw string) (Principal, err
 	if err != nil || !tok.Valid {
 		return Principal{}, fmt.Errorf("invalid token")
 	}
-	if claims.Subject == "" || claims.OrgID == "" {
+	if _, err := uuid.Parse(claims.Subject); err != nil {
+		return Principal{}, fmt.Errorf("invalid token")
+	}
+	if _, err := uuid.Parse(claims.OrgID); err != nil {
 		return Principal{}, fmt.Errorf("invalid token")
 	}
 	orgType := strings.ToLower(strings.TrimSpace(claims.OrgType))
@@ -154,9 +157,6 @@ func scopeContains(scope, want string) bool {
 
 // SessionFingerprint is the session binder subject for an OAuth principal.
 func SessionFingerprint(p Principal) string {
-	sum := sha256.Sum256([]byte(p.Issuer + "\n" + p.Subject + "\n" + p.OrgID))
+	sum := sha256.Sum256([]byte(p.Issuer + "\n" + p.Subject + "\n" + p.OrgID + "\n" + p.ClientID))
 	return hex.EncodeToString(sum[:])
 }
-
-// Ensure key type is used (for tests that inject keys).
-var _ = (*ecdsa.PublicKey)(nil)

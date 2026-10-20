@@ -172,7 +172,10 @@ func (c *grpcClient) unaryAuthInterceptor(
 
 	// Tenant pin / oauth acting org only. Never copy a tool argument or
 	// inbound Authorization into outbound metadata (H2 tenant hop / passthrough).
-	id, _ := auth.FromContext(ctx)
+	id, err := auth.FromContext(ctx)
+	if err != nil {
+		id = auth.Identity{}
+	}
 	ctx = metadata.NewOutgoingContext(ctx, buildAuthMetadataWithActing(token, c.orgID, id))
 	return invoker(ctx, method, req, reply, cc, opts...)
 }

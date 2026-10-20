@@ -32,9 +32,11 @@ func TestValidatorAcceptsES256(t *testing.T) {
 	})
 	require.NoError(t, err)
 
+	const userID = "11111111-1111-1111-1111-111111111111"
+	const orgID = "22222222-2222-2222-2222-222222222222"
 	tok := mint(t, priv, "k1", jwt.MapClaims{
 		"iss":       "http://issuer.test",
-		"sub":       "user-1",
+		"sub":       userID,
 		"aud":       "http://127.0.0.1:8000/mcp",
 		"exp":       time.Now().Add(5 * time.Minute).Unix(),
 		"nbf":       time.Now().Add(-time.Minute).Unix(),
@@ -42,13 +44,13 @@ func TestValidatorAcceptsES256(t *testing.T) {
 		"jti":       "jti-1",
 		"client_id": "noderings-mcp",
 		"scope":     "mcp:tools",
-		"org_id":    "org-1",
+		"org_id":    orgID,
 		"org_type":  "client",
 	})
 	p, err := v.Validate(context.Background(), tok)
 	require.NoError(t, err)
-	require.Equal(t, "user-1", p.Subject)
-	require.Equal(t, "org-1", p.OrgID)
+	require.Equal(t, userID, p.Subject)
+	require.Equal(t, orgID, p.OrgID)
 	require.Equal(t, "client", p.OrgType)
 }
 
@@ -106,6 +108,35 @@ func TestValidatorRejectsWrongAudience(t *testing.T) {
 	require.Error(t, err)
 }
 
+func TestValidatorRejectsNonUUIDSubject(t *testing.T) {
+	priv, pub := mustKey(t)
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"keys": []map[string]string{jwkFromPub(t, pub, "k1")},
+		})
+	}))
+	t.Cleanup(ts.Close)
+
+	v, err := NewValidator(Config{
+		Issuer:   "http://issuer.test",
+		Resource: "http://127.0.0.1:8000/mcp",
+		JWKSURL:  ts.URL,
+	})
+	require.NoError(t, err)
+
+	tok := mint(t, priv, "k1", jwt.MapClaims{
+		"iss":      "http://issuer.test",
+		"sub":      "user-1",
+		"aud":      "http://127.0.0.1:8000/mcp",
+		"exp":      time.Now().Add(5 * time.Minute).Unix(),
+		"scope":    "mcp:tools",
+		"org_id":   "22222222-2222-2222-2222-222222222222",
+		"org_type": "client",
+	})
+	_, err = v.Validate(context.Background(), tok)
+	require.Error(t, err)
+}
+
 func mustKey(t *testing.T) (*ecdsa.PrivateKey, *ecdsa.PublicKey) {
 	t.Helper()
 	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
@@ -141,9 +172,10 @@ func mint(t *testing.T, priv *ecdsa.PrivateKey, kid string, claims jwt.MapClaims
 }
 
 func TestSessionFingerprintStable(t *testing.T) {
-	p := Principal{Issuer: "iss", Subject: "sub", OrgID: "org"}
+	p := Principal{Issuer: "iss", Subject: "sub", OrgID: "org", ClientID: "client-a"}
 	require.Equal(t, SessionFingerprint(p), SessionFingerprint(p))
-	require.NotEqual(t, SessionFingerprint(p), SessionFingerprint(Principal{Issuer: "iss", Subject: "sub", OrgID: "other"}))
+	require.NotEqual(t, SessionFingerprint(p), SessionFingerprint(Principal{Issuer: "iss", Subject: "sub", OrgID: "other", ClientID: "client-a"}))
+	require.NotEqual(t, SessionFingerprint(p), SessionFingerprint(Principal{Issuer: "iss", Subject: "sub", OrgID: "org", ClientID: "client-b"}))
 }
 
 func TestNewJWKSClientRejectsInsecureSkipOnHTTP(t *testing.T) {

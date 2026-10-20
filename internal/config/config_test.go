@@ -318,7 +318,32 @@ func TestValidateRejectsTLSInsecureOnNonLoopbackHTTP(t *testing.T) {
 	require.NoError(t, cfg.Validate())
 }
 
-func TestValidateAllowsTLSInsecureOnNonLoopbackOAuth(t *testing.T) {
+func TestValidateRejectsTLSInsecureOnNonLoopbackOAuth(t *testing.T) {
+	cfg := oauthHTTPConfig()
+	cfg.Backend.TLSInsecure = true
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "tlsInsecure")
+}
+
+func TestValidateOAuthRequiresGRPCAddress(t *testing.T) {
+	cfg := oauthHTTPConfig()
+	cfg.Backend.GRPCAddress = ""
+	cfg.Backend.HTTPURL = "http://127.0.0.1:20000"
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "grpcAddress")
+}
+
+func TestValidateOAuthRejectsPinnedOrganization(t *testing.T) {
+	cfg := oauthHTTPConfig()
+	cfg.Backend.OrganizationID = "11111111-1111-4111-8111-111111111111"
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "organizationID")
+}
+
+func oauthHTTPConfig() Config {
 	cfg := Default()
 	cfg.Transport = "streamable-http"
 	cfg.HTTP.Address = "0.0.0.0:8000"
@@ -330,8 +355,7 @@ func TestValidateAllowsTLSInsecureOnNonLoopbackOAuth(t *testing.T) {
 	}
 	cfg.Backend.GRPCAddress = "grpc-server:10000"
 	cfg.Backend.Token = "sa"
-	cfg.Backend.TLSInsecure = true
-	require.NoError(t, cfg.Validate())
+	return cfg
 }
 
 func TestValidateRejectsNegativeHTTPRateLimit(t *testing.T) {

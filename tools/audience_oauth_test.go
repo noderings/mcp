@@ -1,9 +1,15 @@
 package tools
 
 import (
+	"context"
 	"testing"
 
+	"github.com/mark3labs/mcp-go/client"
+	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/mark3labs/mcp-go/server"
 	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/config"
+	"github.com/noderings/mcp/internal/service"
 	"github.com/stretchr/testify/require"
 )
 
@@ -32,17 +38,29 @@ func TestToolAudienceTableCoversClientAndProvider(t *testing.T) {
 }
 
 func TestRegisterAllIncludesBothAudiences(t *testing.T) {
-	// Covered indirectly: RegisterAll registers every enabled group once.
-	// Ensure the catalog still distinguishes audiences used by oauth filtering.
-	seenClient, seenProvider := false, false
-	for _, g := range groups {
-		if g.audience == AudienceClient {
-			seenClient = true
-		}
-		if g.audience == AudienceProvider {
-			seenProvider = true
-		}
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"all"}
+	cfg.Tools.DisableWrite = true
+	s := server.NewMCPServer("test", "0.0.0", server.WithToolCapabilities(true))
+	RegisterAll(s, service.New(&backend.Fake{}), &cfg)
+
+	c, err := client.NewInProcessClient(s)
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	ctx := context.Background()
+	require.NoError(t, c.Start(ctx))
+	initReq := mcp.InitializeRequest{}
+	initReq.Params.ProtocolVersion = mcp.LATEST_PROTOCOL_VERSION
+	initReq.Params.ClientInfo = mcp.Implementation{Name: "test-client", Version: "0.0.1"}
+	_, err = c.Initialize(ctx, initReq)
+	require.NoError(t, err)
+	listed, err := c.ListTools(ctx, mcp.ListToolsRequest{})
+	require.NoError(t, err)
+
+	names := make([]string, 0, len(listed.Tools))
+	for _, tool := range listed.Tools {
+		names = append(names, tool.Name)
 	}
-	require.True(t, seenClient)
-	require.True(t, seenProvider)
+	require.Contains(t, names, "list_virtual_machines")
+	require.Contains(t, names, "list_nodes")
 }

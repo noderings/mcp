@@ -340,10 +340,7 @@ func (c *Config) Validate() error {
 		if !c.HTTP.IsOAuth() && !c.HTTP.IsLoopback() && strings.TrimSpace(c.Backend.OrganizationID) == "" {
 			return fmt.Errorf("backend.organizationID is required when binding non-loopback HTTP")
 		}
-		// Shared-bearer on a non-loopback bind must not skip TLS (public MCP).
-		// OAuth mode may dial an in-cluster gRPC server with skip-verify the same
-		// way the Tilt gateway does; production Helm still fails if tlsInsecure is set.
-		if c.Backend.TLSInsecure && !c.HTTP.IsLoopback() && !c.HTTP.IsOAuth() {
+		if c.Backend.TLSInsecure && !c.HTTP.IsLoopback() {
 			return fmt.Errorf("backend.tlsInsecure is not allowed when binding non-loopback HTTP")
 		}
 	}
@@ -379,6 +376,12 @@ func (c *Config) validateHTTPAuth() error {
 func (c *Config) validateOAuthAuth() error {
 	if c.HTTP.ServerAuthToken != "" || c.HTTP.ServerAuthTokenFile != "" {
 		return fmt.Errorf("http.serverAuthToken must not be set when http.authMode is oauth")
+	}
+	if strings.TrimSpace(c.Backend.GRPCAddress) == "" {
+		return fmt.Errorf("backend.grpcAddress is required when http.authMode is oauth")
+	}
+	if strings.TrimSpace(c.Backend.OrganizationID) != "" {
+		return fmt.Errorf("backend.organizationID must not be set when http.authMode is oauth")
 	}
 	o := c.HTTP.OAuth
 	if strings.TrimSpace(o.Issuer) == "" || strings.TrimSpace(o.Resource) == "" || strings.TrimSpace(o.JWKSURL) == "" {
