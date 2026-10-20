@@ -113,11 +113,11 @@ func TestWrapOAuthSetsIdentity(t *testing.T) {
 	h := Wrap(next, SecurityOptions{
 		AllowedHosts: []string{"127.0.0.1:8000"},
 		OAuthValidator: stubValidator{principal: oauth.Principal{
-			Issuer:   "http://127.0.0.1:20000",
-			Subject:  "user-1",
-			OrgID:    "org-1",
-			OrgType:  "provider",
-			ClientID: "noderings-mcp",
+			Issuer:    "http://127.0.0.1:20000",
+			Subject:   "user-1",
+			OrgID:     "org-1",
+			OrgType:   "provider",
+			ClientID:  "noderings-mcp",
 			ExpiresAt: time.Now().Add(time.Minute),
 		}},
 		OAuthIssuer:   "http://127.0.0.1:20000",

@@ -9,7 +9,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"math/big"
 	"net"
 	"net/http"
 	"net/url"
@@ -163,7 +162,7 @@ func (c *jwksClient) fetch(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("jwks fetch: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("jwks status %d", resp.StatusCode)
 	}
@@ -202,6 +201,8 @@ func (c *jwksClient) fetch(ctx context.Context) error {
 	return nil
 }
 
+const p256CoordSize = 32
+
 func parseECDSAP256(xB64, yB64 string) (*ecdsa.PublicKey, error) {
 	xb, err := base64.RawURLEncoding.DecodeString(xB64)
 	if err != nil {
@@ -211,12 +212,28 @@ func parseECDSAP256(xB64, yB64 string) (*ecdsa.PublicKey, error) {
 	if err != nil {
 		return nil, err
 	}
-	x := new(big.Int).SetBytes(xb)
-	y := new(big.Int).SetBytes(yb)
-	if !elliptic.P256().IsOnCurve(x, y) {
-		return nil, fmt.Errorf("point not on P-256")
+	point, err := uncompressedP256(xb, yb)
+	if err != nil {
+		return nil, err
 	}
-	return &ecdsa.PublicKey{Curve: elliptic.P256(), X: x, Y: y}, nil
+	pub, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), point)
+	if err != nil {
+		return nil, fmt.Errorf("point not on P-256: %w", err)
+	}
+	return pub, nil
+}
+
+// uncompressedP256 builds an SEC 1 uncompressed point. Coordinates may be
+// shorter than 32 bytes when a producer omitted leading zeros.
+func uncompressedP256(x, y []byte) ([]byte, error) {
+	if len(x) == 0 || len(x) > p256CoordSize || len(y) == 0 || len(y) > p256CoordSize {
+		return nil, fmt.Errorf("invalid P-256 coordinate length")
+	}
+	out := make([]byte, 1+2*p256CoordSize)
+	out[0] = 4
+	copy(out[1+p256CoordSize-len(x):1+p256CoordSize], x)
+	copy(out[1+2*p256CoordSize-len(y):], y)
+	return out, nil
 }
 
 func isLoopbackHost(host string) bool {
