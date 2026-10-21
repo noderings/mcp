@@ -103,10 +103,10 @@ See [`config.example.yaml`](../../config.example.yaml).
 
 1. Backend: `make apply-migrations` (MCP OAuth tables) and seed (`mcpOAuth.enabled`); mint a runtime SA JWT for `noderings-mcp-runtime`.
 2. MCP: `make run-streamable-http-oauth` with `NRMCP_BACKEND_TOKENFILE` pointing at that JWT (and gRPC `127.0.0.1:10000`).
-3. PKCE: `AUTH_TOKEN=<session> ORG_ID=<uuid> EXPECT_ORG_TYPE=client make oauth-pkce` (repeat with a provider org / user). See `scripts/oauth-pkce-devenv.sh`.
+3. PKCE: `AUTH_TOKEN=<session> ORG_ID=<uuid> EXPECT_ORG_TYPE=client make oauth-pkce` (repeat with a provider org / user). The script posts `/oauth/authorize/decision` with the session cookie. See `scripts/oauth-pkce-devenv.sh`. The `make dev` issuer is `http://127.0.0.1:20000`.
 4. Cursor (optional): `url: http://127.0.0.1:8000/mcp` plus seeded `client_id` `noderings-mcp` until CIMD hosts are configured.
 
-Tilt: resource `mcp` port-forwards `:8000`; Multipass: use the VM IP for issuer, resource, and `allowedHosts` ([backend/docs/multipass-mothership-devenv.md](../../../backend/docs/multipass-mothership-devenv.md)).
+Tilt: resource `mcp` port-forwards `:8000`. The Tilt issuer is `https://<public-host>:20000`; pass that as `ISSUER` so it matches the token `iss`. Multipass: use the VM IP for issuer, resource, and `allowedHosts` ([backend/docs/multipass-mothership-devenv.md](../../../backend/docs/multipass-mothership-devenv.md)).
 
 ## Caller secrets and rotation
 

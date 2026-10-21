@@ -127,6 +127,8 @@ run-streamable-http-oauth:
 	NRMCP_BACKEND_GRPCADDRESS=$${NRMCP_BACKEND_GRPCADDRESS:-127.0.0.1:10000} \
 	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/mcp-noderings -t streamable-http --address 127.0.0.1:8000 --endpoint-path /mcp
 
+# make dev uses the script default issuer (http://127.0.0.1:20000).
+# Tilt: ISSUER=https://<public-host>:20000 RESOURCE=http://<public-host>:8000/mcp
 # AUTH_TOKEN=... ORG_ID=... [EXPECT_ORG_TYPE=client|provider] make oauth-pkce
 oauth-pkce:
 	bash ./scripts/oauth-pkce-devenv.sh

@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
-# Scripted OAuth 2.1 PKCE against a local/Tilt MCP resource server.
+# Scripted OAuth 2.1 PKCE against a local or Tilt MCP resource server.
 #
-# Prerequisites (make dev or Tilt with mcp):
-#   - Gateway issuer at ISSUER (default http://127.0.0.1:20000)
+# GET /oauth/authorize stores a consent request and redirects to the consent
+# UI with request_id. It does not issue a code. approved and organization_id
+# on that GET are ignored. The code comes from
+# POST /oauth/authorize/decision with the session cookie.
+#
+# ISSUER must match the gateway auth.mcpOAuth.issuer byte-for-byte:
+#   make dev:  http://127.0.0.1:20000   (this script's default)
+#   Tilt/VM:   https://<public-host>:20000
+# An https issuer uses curl --insecure: the devenv gateway cert is self-signed.
+#
+# Prerequisites:
 #   - MCP at RESOURCE (default http://127.0.0.1:8000/mcp)
 #   - Session cookie for a user who belongs to ORG_ID
 #
 # Usage:
 #   AUTH_TOKEN=<jwt> ORG_ID=<uuid> ./scripts/oauth-pkce-devenv.sh
 #   AUTH_TOKEN=... ORG_ID=... EXPECT_ORG_TYPE=provider ./scripts/oauth-pkce-devenv.sh
+#   ISSUER=https://<vm-ip>:20000 RESOURCE=http://<vm-ip>:8000/mcp \
+#     AUTH_TOKEN=... ORG_ID=... ./scripts/oauth-pkce-devenv.sh
 #
 # Optional: CLIENT_ID (default noderings-mcp), ISSUER, RESOURCE, REDIRECT_URI
 set -euo pipefail
@@ -26,11 +37,33 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 1
 fi
 
+RESP_BODY="$(mktemp)"
+trap 'rm -f "${RESP_BODY}"' EXIT
+
+# issuer_curl adds --insecure only for the Tilt https issuer.
+issuer_curl() {
+  if [[ "${ISSUER}" == https://* ]]; then
+    curl -sS --insecure "$@"
+  else
+    curl -sS "$@"
+  fi
+}
+
+redirect_location() {
+  awk 'BEGIN{IGNORECASE=1} /^location:/{print $2; exit}' | tr -d '\r'
+}
+
+query_param() {
+  python3 -c 'import urllib.parse,sys
+q=urllib.parse.parse_qs(urllib.parse.urlparse(sys.argv[1]).query)
+print(q.get(sys.argv[2], [""])[0])' "$1" "$2"
+}
+
 VERIFIER="$(openssl rand -base64 48 | tr -d '=+/' | cut -c1-64)"
 CHALLENGE="$(printf '%s' "$VERIFIER" | openssl dgst -binary -sha256 | openssl base64 -A | tr '+/' '-_' | tr -d '=')"
 STATE="$(openssl rand -hex 8)"
 
-LOC="$(curl -sS -o /dev/null -D - -G \
+LOC="$(issuer_curl -D - -o "${RESP_BODY}" -G \
   --cookie "auth_token=${AUTH_TOKEN}" \
   "${ISSUER}/oauth/authorize" \
   --data-urlencode "response_type=code" \
@@ -41,22 +74,48 @@ LOC="$(curl -sS -o /dev/null -D - -G \
   --data-urlencode "resource=${RESOURCE}" \
   --data-urlencode "scope=mcp:tools" \
   --data-urlencode "state=${STATE}" \
-  --data-urlencode "approved=true" \
-  --data-urlencode "organization_id=${ORG_ID}" \
-  | awk 'BEGIN{IGNORECASE=1} /^location:/{print $2}' | tr -d '\r')"
+  | redirect_location)"
 
 if [[ -z "${LOC}" ]]; then
-  echo "authorize did not redirect (check membership, MCP oauth enabled, redirect_uri)" >&2
+  echo "authorize did not redirect: $(cat "${RESP_BODY}")" >&2
   exit 1
 fi
 
-CODE="$(python3 -c "import urllib.parse,sys; q=urllib.parse.urlparse(sys.argv[1]).query; print(dict(urllib.parse.parse_qsl(q)).get('code',''))" "${LOC}")"
+REQUEST_ID="$(query_param "${LOC}" request_id)"
+if [[ -z "${REQUEST_ID}" ]]; then
+  echo "no request_id in consent redirect: ${LOC}" >&2
+  exit 1
+fi
+
+DECISION_JSON="$(jq -n \
+  --arg request_id "${REQUEST_ID}" \
+  --arg organization_id "${ORG_ID}" \
+  '{request_id:$request_id, decision:"approve", organization_id:$organization_id}')"
+
+LOC="$(issuer_curl -D - -o "${RESP_BODY}" -X POST \
+  --cookie "auth_token=${AUTH_TOKEN}" \
+  -H 'Content-Type: application/json' \
+  --data "${DECISION_JSON}" \
+  "${ISSUER}/oauth/authorize/decision" \
+  | redirect_location)"
+
+if [[ -z "${LOC}" ]]; then
+  echo "decision did not redirect: $(cat "${RESP_BODY}")" >&2
+  exit 1
+fi
+
+CODE="$(query_param "${LOC}" code)"
+GOT_STATE="$(query_param "${LOC}" state)"
 if [[ -z "${CODE}" ]]; then
-  echo "no code in redirect: ${LOC}" >&2
+  echo "no code in decision redirect: ${LOC}" >&2
+  exit 1
+fi
+if [[ "${GOT_STATE}" != "${STATE}" ]]; then
+  echo "state mismatch in decision redirect: ${LOC}" >&2
   exit 1
 fi
 
-TOKEN_JSON="$(curl -sS -X POST "${ISSUER}/oauth/token" \
+TOKEN_JSON="$(issuer_curl -X POST "${ISSUER}/oauth/token" \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   --data-urlencode "grant_type=authorization_code" \
   --data-urlencode "code=${CODE}" \
