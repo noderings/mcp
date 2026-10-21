@@ -21,9 +21,14 @@ const identityKey ctxKey = 1
 // Identity is the authenticated MCP caller (HTTP) or process-local (stdio).
 // HTTP Subject is the SHA-256 fingerprint of the matching caller secret
 // (never the secret itself) so sessions and logs distinguish clients.
+// OAuth mode sets Source "oauth" and fills UserID/OrgID/OrgType/ClientID.
 type Identity struct {
-	Subject string
-	Source  string // "http-bearer" | "stdio"
+	Subject  string
+	Source   string // "http-bearer" | "stdio" | "oauth"
+	UserID   string
+	OrgID    string
+	OrgType  string // "client" | "provider"
+	ClientID string
 }
 
 // FromContext returns the caller identity or an error (fail closed).

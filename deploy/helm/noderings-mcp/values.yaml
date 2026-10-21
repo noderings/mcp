@@ -57,7 +57,8 @@ strategy:
     maxSurge: 1
 
 # Optional public Ingress. Disabled by default. Enabling it requires
-# secrets.callerTokenSecretName — MCP must not be exposed without caller auth.
+# secrets.callerTokenSecretName (shared-bearer) or authMode=oauth — MCP must not
+# be exposed without caller auth.
 ingress:
   enabled: false
   ingressClassName: traefik-public
@@ -66,13 +67,15 @@ ingress:
     # traefik.ingress.kubernetes.io/router.entrypoints: websecure
     # traefik.ingress.kubernetes.io/router.tls: "true"
   hosts: []
-    # - host: mcp.example.com
+    # - host: mcp.noderings.com
     #   paths:
     #     - path: /mcp
     #       pathType: Prefix
+    #     - path: /.well-known/oauth-protected-resource
+    #       pathType: Prefix
   tls: []
     # - hosts:
-    #     - mcp.example.com
+    #     - mcp.noderings.com
     #   secretName: noderings-mcp-tls
 
 # SessionBinder and mcp-go keep sessions in-process. replicaCount>1 or
@@ -116,11 +119,28 @@ config:
       - localhost:8000
       - 127.0.0.1:8000
     allowedOrigins: []
+    # shared-bearer (default): static caller secrets from secrets.callerTokenSecretName
+    #   and a pinned config.backend.organizationID.
+    # oauth (opt-in): JWT/JWKS caller auth. Requires oauth.issuer, resource, and
+    #   jwksURL; callerTokenSecretName must be empty; organizationID is NOT
+    #   required (org comes from the access token). backendTokenSecretName is
+    #   still required (SA impersonates the user via X-Acting-User-ID).
+    #   Production overlay requires https:// issuer and resource.
+    authMode: shared-bearer
+    oauth:
+      issuer: ""
+      resource: ""
+      jwksURL: ""
+      # Tilt-only (self-signed in-cluster gateway). Helm always fails if true.
+      jwksInsecureSkipVerify: false
   backend:
     grpcAddress: "api.example:10000"
-    # Required UUID. Pin the SA to one tenant. Helm fails if empty.
+    # Required UUID when authMode=shared-bearer (pin the SA to one tenant).
+    # Not required (and unused for tenancy) when authMode=oauth. Helm fails if
+    # empty in shared-bearer mode.
     organizationID: ""
-    # Helm fails if true (in-cluster bind is non-loopback).
+    # Helm fails if true (in-cluster bind is non-loopback). Tilt raw yaml may
+    # set this for oauth mode only; the Go binary allows that combination.
     tlsInsecure: false
     timeout: 30s
   log:
@@ -135,8 +155,9 @@ config:
       - catalog
       # provider is off: enable only if the SA may list nodes/platforms/regions
     disableWrite: true
-    # auto detects client vs provider from the SA token at startup (needs
-    # backend.organizationID, which this chart requires). Pin to client or
+    # auto detects client vs provider from the SA token at startup (shared-bearer: needs
+    # backend.organizationID; oauth: tools are filtered per request by the
+    # token's org_type). Pin to client or
     # provider to fail fast if the token belongs to the other org type.
     orgType: auto
   observability:
@@ -153,7 +174,7 @@ secrets:
   backendTokenSecretKey: token
   # existing Secret with key "token" for MCP HTTP caller secrets
   # (one ≥32-char secret per line; current+previous for rotation or one per client).
-  # Must not equal the backend SA JWT.
+  # Must not equal the backend SA JWT. Must be EMPTY when authMode=oauth.
   callerTokenSecretName: ""
   callerTokenSecretKey: token
   # optional mount path for TOKEN_FILE

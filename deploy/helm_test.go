@@ -112,6 +112,26 @@ func TestHelmTemplateRejectsTLSInsecure(t *testing.T) {
 	require.Contains(t, out, "tlsInsecure")
 }
 
+func helmOAuthSets() []string {
+	return []string{
+		"--set", "config.http.authMode=oauth",
+		"--set", "secrets.callerTokenSecretName=",
+		"--set", "config.backend.organizationID=",
+		"--set", "config.http.oauth.issuer=https://api.example.com",
+		"--set", "config.http.oauth.resource=https://mcp.example.com/mcp",
+		"--set", "config.http.oauth.jwksURL=https://api.example.com/.well-known/jwks.json",
+	}
+}
+
+func TestHelmTemplateRejectsJWKSInsecureSkipVerify(t *testing.T) {
+	args := append(helmCISets(), helmNetworkPolicySets()...)
+	args = append(args, helmOAuthSets()...)
+	args = append(args, "--set", "config.http.oauth.jwksInsecureSkipVerify=true")
+	out, err := helmTemplateChart(t, chartDir(t), args...)
+	require.Error(t, err, out)
+	require.Contains(t, out, "jwksInsecureSkipVerify")
+}
+
 func TestHelmTemplateRequiresEgressBackendSelector(t *testing.T) {
 	out, err := helmTemplateChart(t, chartDir(t), append(append(helmCISets(), helmIngressIsolation()...), helmMetricsScrapeSets()...)...)
 	require.Error(t, err, out)

@@ -10,8 +10,10 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/noderings/mcp/internal/observability"
+	"github.com/noderings/mcp/tools"
 	"github.com/rs/zerolog"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
@@ -29,6 +31,8 @@ type Options struct {
 	StdioIdentity bool
 	// MaxConcurrentTools caps overlapping tool handlers (0 = unlimited).
 	MaxConcurrentTools int
+	// OAuthToolFilter enables per-session tools/list + tools/call filtering by token org_type.
+	OAuthToolFilter bool
 }
 
 // NewServer builds an mcp-go server with recovery and tool metrics hooks.
@@ -120,8 +124,49 @@ func NewServer(opts Options) *server.MCPServer {
 		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(stdioIdentityMiddleware))
 	}
 	serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(requireIdentityMiddleware))
+	if opts.OAuthToolFilter {
+		serverOpts = append(serverOpts,
+			server.WithToolFilter(oauthToolFilter),
+			server.WithToolHandlerMiddleware(oauthToolCallGuard),
+		)
+	}
 
 	return server.NewMCPServer(opts.Name, opts.Version, serverOpts...)
+}
+
+func oauthOrgFromContext(ctx context.Context) backend.OrgType {
+	id, err := auth.FromContext(ctx)
+	if err != nil || id.Source != "oauth" {
+		return backend.OrgTypeUnknown
+	}
+	ot, err := backend.ParseOrgType(id.OrgType)
+	if err != nil {
+		return backend.OrgTypeUnknown
+	}
+	return ot
+}
+
+func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
+	org := oauthOrgFromContext(ctx)
+	out := make([]mcp.Tool, 0, len(toolsList))
+	for _, t := range toolsList {
+		aud, ok := tools.ToolAudience(t.Name)
+		if ok && aud.Allows(org) {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+func oauthToolCallGuard(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		org := oauthOrgFromContext(ctx)
+		aud, ok := tools.ToolAudience(req.Params.Name)
+		if !ok || !aud.Allows(org) {
+			return toolerr.Result(toolerr.New(toolerr.CodeForbidden, "tool not available for this organization", "")), nil
+		}
+		return next(ctx, req)
+	}
 }
 
 func tracingMiddleware(tr trace.Tracer) server.ToolHandlerMiddleware {

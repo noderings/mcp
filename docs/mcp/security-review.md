@@ -9,9 +9,9 @@ this document is the in-tree review.
 
 | Item | Status |
 |------|--------|
-| Q2 OAuth 2.1 + RFC 8707 audience-bound caller tokens | **A decided.** Shared bearer until Noderings mints `aud`=this MCP resource + AS metadata. C rejected. |
+| Q2 OAuth 2.1 + RFC 8707 audience-bound caller tokens | **Opt-in.** Shared bearer stays the default; `http.authMode: oauth` verifies Noderings-issued JWTs (JWKS, `iss`, `aud`, `exp`) and the SA impersonates the user via `x-acting-user-id`. Modes are mutually exclusive; org_type filters tools per request. |
 | Q8 OpenTelemetry | **Done.** Opt-in OTLP HTTP traces (`otel.enabled` default false). Prometheus metrics unchanged. Spans allowlist tool/status/error class only. |
-| Q9 `/.well-known/oauth-protected-resource` | Deferred. Unauthenticated probes get 404 until Q2. |
+| Q9 `/.well-known/oauth-protected-resource` | **Done for oauth mode** (RFC 9728 metadata + `WWW-Authenticate`). Shared-bearer (default) still returns 404. |
 | Q10 HTTP-gateway fallback | **Done.** gRPC when `grpcAddress` is set; `httpURL` only if that address is empty. Same SA TokenSource; no userinfo in the URL. |
 | HTTP request-rate limiter | **Done.** Process-local token-bucket (`limits.httpRequestsPerSecond`, default 32). |
 | Helm `networkPolicy.enabled` | Chart present, **default true**. |
@@ -32,7 +32,7 @@ this document is the in-tree review.
 | 9 | Unsafe deserialization | Mitigated | JSON into structs; body size limit. |
 | 10 | Oversized requests / DoS | Mitigated | `MaxBytesReader` → 413; header/timeouts; `MaxConcurrentTools` semaphore; HTTP token-bucket (429 + Retry-After). |
 | 11 | Session hijack | Mitigated | Caller bearer required on every HTTP request, including those with `Mcp-Session-Id` (`TestStreamableHTTPSessionRequiresCallerToken`); idle TTL configured. |
-| 12 | Replay | Deferred (Q2) | Long-lived shared secret; TLS + rotation. |
+| 12 | Replay | Mitigated (opt-in) / Accepted (default) | Default shared-bearer: long-lived shared secret; TLS + rotation. OAuth opt-in: short-lived, audience-bound JWTs (`aud` = MCP resource). |
 | 13 | Origin / DNS rebinding | Mitigated | Host/Origin allowlists; `*` rejected; `X-Forwarded-Host` ignored. |
 | 14 | Credential / log leakage | Mitigated | Redacting logger; hashed `session_id`; tests assert no `Bearer` / secrets / raw session ids in logs and results. |
 | 15 | Malicious MCP client | Mitigated | HTTP fail-closed on every bind (incl. loopback); stdio is process trust (documented). |

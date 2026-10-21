@@ -27,14 +27,14 @@ authenticated `context.Context` only; they do not implement transport auth.
 | ID | Decision | Reason |
 |----|----------|--------|
 | Q1 | `github.com/mark3labs/mcp-go` | Matches Grafana MCP; stdio + streamable-http + SSE |
-| Q2 | Shared bearer for HTTP callers (`server-auth-token`) | Keep A. Skip OAuth until Noderings mints RFC 8707 `aud`=this MCP resource + AS metadata |
+| Q2 | Shared bearer is the **default** HTTP caller auth (`server-auth-token`); OAuth 2.1 (`http.authMode: oauth`) is **opt-in** | OAuth verifies Noderings-issued JWTs (JWKS, `iss`, RFC 8707 `aud`, `exp`) and the SA impersonates the user. Modes are mutually exclusive |
 | Q3 | v1 read-only tools; writes gated by `--disable-write` (default on) | Least privilege / context window |
 | Q4 | Develop in `deploy/helm/noderings-mcp`; prod copy in `helm-charts/apps/noderings-mcp` | Digest-pinned `values-production.yaml`; Argo app-of-apps not wired until image + SA secret exist |
 | Q5 | Module `github.com/noderings/mcp` | Public path; not `module backend` |
 | Q6 | Default replicaCount=1, HPA off; multi-replica requires `sessionAffinity.enabled` | SessionBinder is process-local; not official-SDK stateless |
 | Q7 | Env prefix `NRMCP_` | Avoid collision with backend `NR_` |
 | Q8 | Opt-in OTLP HTTP traces; Prometheus remains the metrics path | Phase 28. Default off. No secrets in spans |
-| Q9 | `GET /.well-known/oauth-protected-resource` is **404** | No RFC 9728 body until Noderings can mint MCP-audience tokens |
+| Q9 | `GET /.well-known/oauth-protected-resource` is **404** in shared-bearer; RFC 9728 metadata in oauth mode | 401s in oauth mode carry `WWW-Authenticate: Bearer resource_metadata=…` |
 | Q10 | gRPC when `grpcAddress` is set; HTTP gateway only if that address is empty | Proto is the contract; HTTP uses proto `google.api.http` paths, not frontend OpenAPI |
 
 ## API contract
@@ -48,11 +48,19 @@ authenticated `context.Context` only; they do not implement transport auth.
 
 Two distinct credentials (never passthrough):
 
-1. **MCP caller token** (HTTP/SSE only): secret compared to
-   `serverAuthToken` / `serverAuthTokenFile` (one ≥32-char secret per line;
-   prefer one per client). Required for every HTTP bind, including loopback.
+1. **MCP caller credential** (HTTP/SSE only), one mode per process via
+   `http.authMode`:
+   - `shared-bearer` (**default**): secret compared to
+     `serverAuthToken` / `serverAuthTokenFile` (one ≥32-char secret per line;
+     prefer one per client). Required for every HTTP bind, including loopback.
+   - `oauth` (**opt-in**): Noderings-issued JWT access token verified against
+     `http.oauth.jwksURL` (`iss`, RFC 8707 `aud` = `http.oauth.resource`,
+     `exp`). `user_id`, `org_id`, `org_type` come from claims.
 2. **Noderings SA token**: opaque JWT from `TOKEN` / `TOKEN_FILE`, sent only as
-   gRPC metadata or HTTP `Authorization: Bearer …` (optional `x-organization-id`).
+   gRPC metadata or HTTP `Authorization: Bearer …`. Shared-bearer adds optional
+   `x-organization-id` (pinned org). OAuth adds `x-acting-user-id` and
+   `x-organization-id` from the verified token (**impersonation**: backend
+   authorizes as that user/org). The caller's token is never forwarded.
    The HTTP-gateway path is used only when `backend.grpcAddress` is empty.
 
 stdio trusts process/environment (MCP spec); logs go to **stderr**.
@@ -75,8 +83,8 @@ Phase J review: [`security-review.md`](security-review.md).
 
 ## Implementation status
 
-v1 is **phases 1–22** (complete). Post-v1 phases 23–29 are done except skipped
-OAuth (26). Optional live gRPC tests run only with `NRMCP_IT=1`. Full table:
+v1 is **phases 1–22** (complete). Post-v1 phases 23–29 are done; OAuth (26) is
+implemented as an opt-in mode (shared-bearer remains the default). Optional live gRPC tests run only with `NRMCP_IT=1`. Full table:
 [section O](../../.cursor/plans/noderings-mcp-server.md).
 
 ## References

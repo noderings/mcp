@@ -6,16 +6,23 @@ backend still authorizes every RPC. Grant the SA only the methods below for the
 tool categories you enable. Writes are off unless `tools.disableWrite` is
 false.
 
+**OAuth mode (opt-in, `http.authMode: oauth`).** The SA is the trusted
+first-party impersonator: it adds `x-acting-user-id` and `x-organization-id`
+from the verified access token, and the backend authorizes as that user/org
+(user roles, not only SA roles, apply). The caller's access token is never
+forwarded. Shared-bearer (default) keeps a single SA identity for all callers.
+
 HTTP-gateway paths match proto `google.api.http` annotations.
 
 ## Organization type (tool audience)
 
 The backend refuses client-scoped RPCs for provider organizations (except
 `TicketService`) and provider-scoped RPCs for client organizations. The MCP
-server mirrors that so the model is only offered tools that can work. At startup
-it detects the SA's organization type (see `tools.orgType` in
-[configuration.md](configuration.md)) and registers a category's tools only
-when its audience matches:
+server mirrors that so the model is only offered tools that can work. In
+shared-bearer mode it detects the SA's organization type at startup (see
+`tools.orgType` in [configuration.md](configuration.md)); in oauth mode the
+filter uses the token's `org_type` on each request. A category's tools are
+offered only when its audience matches:
 
 | Category / tools | Client org | Provider org | Unknown org |
 |------------------|:----------:|:------------:|:-----------:|

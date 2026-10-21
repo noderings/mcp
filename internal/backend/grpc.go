@@ -10,6 +10,7 @@ import (
 	"time"
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
@@ -29,6 +30,20 @@ func buildAuthMetadata(token, orgID string) metadata.MD {
 	md := metadata.Pairs("authorization", "Bearer "+token)
 	if orgID != "" {
 		md.Append("x-organization-id", orgID)
+	}
+	return md
+}
+
+// buildAuthMetadataWithActing adds first-party impersonation headers from an
+// OAuth identity. Never copies the caller's Bearer token.
+func buildAuthMetadataWithActing(token, pinnedOrg string, id auth.Identity) metadata.MD {
+	orgID := pinnedOrg
+	if id.Source == "oauth" && id.OrgID != "" {
+		orgID = id.OrgID
+	}
+	md := buildAuthMetadata(token, orgID)
+	if id.Source == "oauth" && id.UserID != "" && id.OrgID != "" {
+		md.Append("x-acting-user-id", id.UserID)
 	}
 	return md
 }
@@ -155,9 +170,13 @@ func (c *grpcClient) unaryAuthInterceptor(
 		return toolerr.New(toolerr.CodeUnauthenticated, "backend token is empty", "check TOKEN / TOKEN_FILE")
 	}
 
-	// Tenant pin only. Never copy a tool argument or context override into
-	// x-organization-id (H2 tenant hop).
-	ctx = metadata.NewOutgoingContext(ctx, buildAuthMetadata(token, c.orgID))
+	// Tenant pin / oauth acting org only. Never copy a tool argument or
+	// inbound Authorization into outbound metadata (H2 tenant hop / passthrough).
+	id, err := auth.FromContext(ctx)
+	if err != nil {
+		id = auth.Identity{}
+	}
+	ctx = metadata.NewOutgoingContext(ctx, buildAuthMetadataWithActing(token, c.orgID, id))
 	return invoker(ctx, method, req, reply, cc, opts...)
 }
 
@@ -190,11 +209,24 @@ func (c *grpcClient) HealthCheck(ctx context.Context) error {
 	return nil
 }
 
-// GetIdentity derives identity for the process SA token.
+// GetIdentity derives identity for the process SA token, or the acting org
+// when the request context carries an OAuth identity.
 // GetUserRequest only has Id (no "me"); SA JWTs typically have no user.
 // A pinned organization is loaded by GetOrganization. Unpinned SAs list
 // organizations and fill identity only when exactly one org is visible.
 func (c *grpcClient) GetIdentity(ctx context.Context) (*Identity, error) {
+	if id, err := auth.FromContext(ctx); err == nil && id.Source == "oauth" && id.OrgID != "" {
+		org, err := c.GetOrganization(ctx, id.OrgID)
+		if err != nil {
+			return nil, err
+		}
+		return &Identity{
+			IsService: false,
+			OrgID:     org.ID,
+			Name:      org.Name,
+			OrgType:   org.Type,
+		}, nil
+	}
 	if c.orgID != "" {
 		org, err := c.GetOrganization(ctx, c.orgID)
 		if err != nil {

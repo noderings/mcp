@@ -9,9 +9,17 @@
 #   secrets.backendTokenSecretName: noderings-mcp-sa-token
 #   secrets.callerTokenSecretName: noderings-mcp-caller-token
 #
-# Helm fails unless organizationID, backendTokenSecretName,
-# callerTokenSecretName, networkPolicy.ingressFrom, egressBackend selectors,
-# and metricsScrapeFrom are set. tlsInsecure is refused in-cluster.
+# Helm fails unless backendTokenSecretName, networkPolicy.ingressFrom,
+# egressBackend selectors, and metricsScrapeFrom are set. tlsInsecure and
+# jwksInsecureSkipVerify are refused
+# in-cluster.
+#
+# authMode=shared-bearer (default): also requires organizationID and
+# callerTokenSecretName.
+# authMode=oauth (opt-in): requires config.http.oauth.issuer, resource, and
+# jwksURL; callerTokenSecretName must be empty; organizationID is not required
+# (org comes from the access token). Production overlay requires https://
+# issuer and resource.
 # Service DNS and Ingress hosts are injected into config.http.allowedHosts.
 # Ingress (optional): also requires TLS and networkPolicy.enabled.
 # Caller Secret may list one token per line (rotation / per-client).
@@ -19,5 +27,10 @@
 # PDB is rendered when replicaCount >= 2 or autoscaling.maxReplicas >= 2.
 {{- if .Values.ingress.enabled }}
 #
+{{- if eq (include "noderings-mcp.authMode" .) "oauth" }}
+# Ingress is enabled. Callers must send Authorization: Bearer <OAuth access token>
+# issued by {{ .Values.config.http.oauth.issuer }} for resource {{ .Values.config.http.oauth.resource }}.
+{{- else }}
 # Ingress is enabled. Callers must send Authorization: Bearer <caller-token>.
+{{- end }}
 {{- end }}
