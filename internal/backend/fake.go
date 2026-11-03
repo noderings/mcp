@@ -3,6 +3,8 @@ package backend
 import (
 	"context"
 	"sync"
+
+	"github.com/google/uuid"
 )
 
 // Fake is an in-memory Client for unit tests.
@@ -32,6 +34,7 @@ type Fake struct {
 	CreateVirtualMachineCalls int
 	UpdatePowerCalls          int
 	CreateSnapshotCalls       int
+	CreateDNSZoneCalls        int
 	CreateDNSRecordCalls      int
 	Err                       error
 	HealthErr                 error
@@ -286,6 +289,20 @@ func (f *Fake) CreateSnapshot(ctx context.Context, vmID, description string) (*W
 	_ = vmID
 	_ = description
 	return &WriteResult{Success: true}, nil
+}
+
+func (f *Fake) CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error) {
+	f.mu.Lock()
+	f.CreateDNSZoneCalls++
+	f.mu.Unlock()
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	zone := DNSZoneSummary{ID: uuid.NewString(), Name: name, Status: "DNS_ZONE_STATE_PENDING_NS"}
+	f.mu.Lock()
+	f.Zones = append(f.Zones, zone)
+	f.mu.Unlock()
+	return &zone, nil
 }
 
 func (f *Fake) CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error) {

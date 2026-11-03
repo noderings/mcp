@@ -523,6 +523,22 @@ func (c *grpcClient) ListDNSRecords(ctx context.Context, zoneID string) ([]DNSRe
 	})
 }
 
+func (c *grpcClient) CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	resp, err := c.dnsZones.CreateDnsZone(ctx, &protov1.CreateDnsZoneRequest{Name: name})
+	if err != nil {
+		return nil, err
+	}
+	z := resp.GetZone()
+	if z == nil {
+		return nil, errNotFound("dns zone")
+	}
+	summary := mapDNSZone(z)
+	return &summary, nil
+}
+
 func (c *grpcClient) CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()

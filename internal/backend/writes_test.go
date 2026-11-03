@@ -56,3 +56,22 @@ func TestValidDNSRdata(t *testing.T) {
 	require.True(t, ValidDNSRdata("TXT", "v=spf1 -all"))
 	require.False(t, ValidDNSRdata("TXT", strings.Repeat("x", 256)))
 }
+
+func TestCanonicalDNSZoneName(t *testing.T) {
+	got, ok := CanonicalDNSZoneName(" Example.COM. ")
+	require.True(t, ok)
+	require.Equal(t, "example.com", got)
+
+	_, ok = CanonicalDNSZoneName("")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("@")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("localhost")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("1.2.3.4")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("exa mple.com")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("*.example.com")
+	require.False(t, ok)
+}

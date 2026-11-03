@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"golang.org/x/net/idna"
 )
 
 // CanonicalDistro returns the proto Distro enum name, or false if unknown/unspecified.
@@ -42,6 +43,49 @@ func CanonicalDNSRecordType(recordType string) (string, bool) {
 		return "", false
 	}
 	return n, true
+}
+
+// CanonicalDNSZoneName normalizes an apex domain for CreateDnsZone.
+// Stored form is lowercase ASCII (IDNA) without a trailing dot.
+func CanonicalDNSZoneName(raw string) (string, bool) {
+	s := strings.TrimSpace(strings.ToLower(raw))
+	s = strings.TrimSuffix(s, ".")
+	if s == "" || s == "@" {
+		return "", false
+	}
+	if net.ParseIP(s) != nil {
+		return "", false
+	}
+	if strings.ContainsAny(s, " /\\") || strings.Contains(s, "..") {
+		return "", false
+	}
+	ascii, err := idna.Lookup.ToASCII(s)
+	if err != nil {
+		return "", false
+	}
+	if len(ascii) > 253 {
+		return "", false
+	}
+	labels := strings.Split(ascii, ".")
+	if len(labels) < 2 {
+		return "", false
+	}
+	for _, label := range labels {
+		if label == "" || len(label) > 63 {
+			return "", false
+		}
+		if label[0] == '-' || label[len(label)-1] == '-' {
+			return "", false
+		}
+		for i := 0; i < len(label); i++ {
+			c := label[i]
+			if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' {
+				continue
+			}
+			return "", false
+		}
+	}
+	return ascii, true
 }
 
 // ValidDNSRdata reports whether content matches the record type.

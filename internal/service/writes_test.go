@@ -176,6 +176,9 @@ func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	_ = requireToolErr(t, errOnly(blocked.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
 		ZoneID: "bad", Name: "www", Type: "A", Content: "1.2.3.4",
 	})), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "")), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "localhost")), toolerr.CodeInvalid)
+	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "1.2.3.4")), toolerr.CodeInvalid)
 
 	vmID := uuid.NewString()
 	zone := uuid.NewString()
@@ -183,6 +186,14 @@ func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	fake.VMs = []backend.VMSummary{{ID: vmID, Name: "web"}}
 	fake.Zones = []backend.DNSZoneSummary{{ID: zone, Name: "example.com"}}
 	svc := New(fake)
+
+	created, err := svc.CreateDNSZone(ctx, " Example.COM. ")
+	require.NoError(t, err)
+	require.Equal(t, "example.com", created.Name)
+	require.NotEmpty(t, created.ID)
+	require.Equal(t, 1, fake.CreateDNSZoneCalls)
+	_ = requireToolErr(t, errOnly(svc.CreateDNSZone(ctx, "not a domain")), toolerr.CodeInvalid)
+	require.Equal(t, 1, fake.CreateDNSZoneCalls)
 	snap, err := svc.CreateSnapshot(ctx, vmID, " nightly ")
 	require.NoError(t, err)
 	require.True(t, snap.Success)
