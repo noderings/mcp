@@ -47,7 +47,7 @@ type createDNSZoneArgs struct {
 }
 
 func RegisterDNSWrites(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("create_dns_zone", "Create a blank DNS zone for an apex domain. Use the returned id with upsert_dns_record. Does not import existing records.",
+	noderingsmcp.MustTool("create_dns_zone", "Create a blank DNS zone for an apex domain. Use the returned id with upsert_dns_record. Does not import existing records. The zone stays pending until the registrar delegates the domain to the returned nameservers. Fails with already_exists if the domain is already hosted (use list_dns_zones) and when the zone quota is reached.",
 		func(ctx context.Context, args createDNSZoneArgs) (*backend.DNSZoneSummary, error) {
 			return svc.CreateDNSZone(ctx, args.Name)
 		},

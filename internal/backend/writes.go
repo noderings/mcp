@@ -45,25 +45,24 @@ func CanonicalDNSRecordType(recordType string) (string, bool) {
 	return n, true
 }
 
+// RFC 1035 length limits for DNS names.
+const (
+	maxDNSNameLen  = 253
+	maxDNSLabelLen = 63
+)
+
 // CanonicalDNSZoneName normalizes an apex domain for CreateDnsZone.
 // Stored form is lowercase ASCII (IDNA) without a trailing dot.
 func CanonicalDNSZoneName(raw string) (string, bool) {
-	s := strings.TrimSpace(strings.ToLower(raw))
-	s = strings.TrimSuffix(s, ".")
-	if s == "" || s == "@" {
-		return "", false
-	}
-	if net.ParseIP(s) != nil {
+	s := strings.TrimSuffix(strings.TrimSpace(strings.ToLower(raw)), ".")
+	if s == "" || net.ParseIP(s) != nil {
 		return "", false
 	}
 	if strings.ContainsAny(s, " /\\") || strings.Contains(s, "..") {
 		return "", false
 	}
 	ascii, err := idna.Lookup.ToASCII(s)
-	if err != nil {
-		return "", false
-	}
-	if len(ascii) > 253 {
+	if err != nil || len(ascii) > maxDNSNameLen {
 		return "", false
 	}
 	labels := strings.Split(ascii, ".")
@@ -71,21 +70,30 @@ func CanonicalDNSZoneName(raw string) (string, bool) {
 		return "", false
 	}
 	for _, label := range labels {
-		if label == "" || len(label) > 63 {
-			return "", false
-		}
-		if label[0] == '-' || label[len(label)-1] == '-' {
-			return "", false
-		}
-		for i := 0; i < len(label); i++ {
-			c := label[i]
-			if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' {
-				continue
-			}
+		if !validDNSLabel(label) {
 			return "", false
 		}
 	}
 	return ascii, true
+}
+
+// validDNSLabel reports whether label is a lowercase LDH label (letters,
+// digits, hyphen) that does not start or end with a hyphen.
+func validDNSLabel(label string) bool {
+	if label == "" || len(label) > maxDNSLabelLen {
+		return false
+	}
+	if label[0] == '-' || label[len(label)-1] == '-' {
+		return false
+	}
+	for i := 0; i < len(label); i++ {
+		c := label[i]
+		if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 // ValidDNSRdata reports whether content matches the record type.
@@ -129,24 +137,14 @@ func validDNSName(name string) bool {
 	if name == "@" {
 		return true
 	}
-	if name == "" || len(name) > 253 {
+	if name == "" || len(name) > maxDNSNameLen {
 		return false
 	}
 	for _, label := range strings.Split(name, ".") {
 		if label == "*" {
 			continue
 		}
-		if len(label) == 0 || len(label) > 63 {
-			return false
-		}
-		if label[0] == '-' || label[len(label)-1] == '-' {
-			return false
-		}
-		for i := 0; i < len(label); i++ {
-			c := label[i]
-			if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-' {
-				continue
-			}
+		if !validDNSLabel(label) {
 			return false
 		}
 	}

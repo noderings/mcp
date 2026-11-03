@@ -44,6 +44,40 @@ func TestMapGRPC(t *testing.T) {
 	}
 }
 
+func TestMapAlreadyExistsAndQuota(t *testing.T) {
+	exists := Map(status.Error(codes.AlreadyExists, "Domain already hosted."))
+	require.Equal(t, CodeAlreadyExists, exists.Code)
+	require.Equal(t, "Domain already hosted.", exists.Message)
+
+	unsafe := Map(status.Error(codes.AlreadyExists, "token eyJhbGciOiJIUzI1NiJ9.secret"))
+	require.Equal(t, CodeAlreadyExists, unsafe.Code)
+	require.Equal(t, "resource already exists", unsafe.Message)
+
+	quota := Map(status.Error(codes.ResourceExhausted, "Quota check failed for 'DNS zones': limit reached."))
+	require.Equal(t, CodeFailedPrecondition, quota.Code)
+	require.Equal(t, "Quota check failed for 'DNS zones': limit reached.", quota.Message)
+
+	quotaUnsafe := Map(status.Error(codes.ResourceExhausted, "panic: nil pointer"))
+	require.Equal(t, CodeFailedPrecondition, quotaUnsafe.Code)
+	require.Equal(t, "quota exceeded", quotaUnsafe.Message)
+}
+
+func TestMapKeepingInvalidMessage(t *testing.T) {
+	reserved := "this domain is reserved and cannot be hosted"
+	e := MapKeepingInvalidMessage(status.Error(codes.InvalidArgument, reserved))
+	require.Equal(t, CodeInvalid, e.Code)
+	require.Equal(t, reserved, e.Message)
+
+	unsafe := MapKeepingInvalidMessage(status.Error(codes.InvalidArgument, "bearer abc123"))
+	require.Equal(t, CodeInvalid, unsafe.Code)
+	require.Equal(t, "invalid argument", unsafe.Message)
+
+	// Other codes and passthrough errors behave exactly like Map.
+	require.Equal(t, CodeNotFound, MapKeepingInvalidMessage(status.Error(codes.NotFound, "missing")).Code)
+	passthrough := New(CodeInvalid, "id must be a UUID", "use a canonical UUID string")
+	require.Equal(t, passthrough, MapKeepingInvalidMessage(passthrough))
+}
+
 func TestMapFailedPreconditionKeepsClientMessage(t *testing.T) {
 	msg := "Insufficient prepaid credits. Minimum balance of $10.00 required to provision resources."
 	e := Map(status.Error(codes.FailedPrecondition, msg))

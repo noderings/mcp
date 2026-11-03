@@ -20,6 +20,7 @@ const (
 	CodeForbidden          Code = "forbidden"
 	CodeNotFound           Code = "not_found"
 	CodeInvalid            Code = "invalid"
+	CodeAlreadyExists      Code = "already_exists"
 	CodeFailedPrecondition Code = "failed_precondition"
 	CodeBackend            Code = "backend"
 	CodeInternal           Code = "internal"
@@ -69,13 +70,32 @@ func Map(err error) Error {
 			return New(CodeNotFound, "resource not found", "")
 		case codes.InvalidArgument:
 			return New(CodeInvalid, "invalid argument", "")
+		case codes.AlreadyExists:
+			return New(CodeAlreadyExists, clientFacingMessage(st.Message(), "resource already exists"), "")
 		case codes.FailedPrecondition:
 			return New(CodeFailedPrecondition, clientFacingMessage(st.Message(), "request cannot be completed"), "")
+		case codes.ResourceExhausted:
+			return New(CodeFailedPrecondition, clientFacingMessage(st.Message(), "quota exceeded"), "")
 		default:
 			return New(CodeBackend, "backend request failed", "")
 		}
 	}
 	return New(CodeInternal, "internal error", "")
+}
+
+// MapKeepingInvalidMessage is Map, except that a backend InvalidArgument keeps
+// its client-safe message (for example "this domain is reserved and cannot be
+// hosted") instead of the generic "invalid argument". Use it only for RPCs whose
+// validation messages are written for end users.
+func MapKeepingInvalidMessage(err error) Error {
+	te := Map(err)
+	if te.Code != CodeInvalid || te.Message != "invalid argument" {
+		return te
+	}
+	if st, ok := status.FromError(err); ok && st.Code() == codes.InvalidArgument {
+		te.Message = clientFacingMessage(st.Message(), te.Message)
+	}
+	return te
 }
 
 const maxClientStatusMessage = 300

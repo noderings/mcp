@@ -101,6 +101,8 @@ type DNSZoneSummary struct {
 	ID     string `json:"id"`
 	Name   string `json:"name"`
 	Status string `json:"status,omitempty"`
+	// Nameservers are the authoritative servers the registrar must delegate to.
+	Nameservers []string `json:"nameservers,omitempty"`
 }
 
 type DNSRecordSummary struct {

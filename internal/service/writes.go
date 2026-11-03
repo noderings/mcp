@@ -130,7 +130,10 @@ func (s *Service) CreateDNSZone(ctx context.Context, name string) (*backend.DNSZ
 		return nil, toolerr.New(toolerr.CodeInvalid, "name is invalid", "use a fully qualified domain such as example.com")
 	}
 	out, err := s.client.CreateDNSZone(s.withTimeout(ctx), apex)
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) CreateDNSRecord(ctx context.Context, in backend.CreateDNSRecordParams) (*backend.DNSRecordSummary, error) {

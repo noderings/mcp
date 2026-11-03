@@ -165,6 +165,68 @@ func TestUpdateVirtualMachinePower(t *testing.T) {
 	require.Equal(t, 1, fake.UpdatePowerCalls)
 }
 
+func TestCreateDNSZone(t *testing.T) {
+	ctx := testCtx()
+
+	t.Run("normalizes_the_name_sent_to_the_backend", func(t *testing.T) {
+		tests := []struct {
+			in, want string
+		}{
+			{" Example.COM. ", "example.com"},
+			{"sub.example.org", "sub.example.org"},
+			{"bücher.example", "xn--bcher-kva.example"},
+		}
+		for _, tt := range tests {
+			fake := &backend.Fake{}
+			created, err := New(fake).CreateDNSZone(ctx, tt.in)
+			require.NoError(t, err, tt.in)
+			require.Equal(t, tt.want, created.Name, tt.in)
+			require.Equal(t, tt.want, fake.LastCreateDNSZone, tt.in)
+			require.NotEmpty(t, created.ID, tt.in)
+			require.Equal(t, 1, fake.CreateDNSZoneCalls, tt.in)
+		}
+	})
+
+	t.Run("rejects_invalid_names_without_calling_the_backend", func(t *testing.T) {
+		for _, in := range []string{
+			"", "   ", "@", "localhost", "1.2.3.4", "not a domain", "exa/mple.com",
+			"-bad.example.com", "under_score.example.com", "*.example.com",
+			strings.Repeat("a", 64) + ".com",
+		} {
+			fake := &backend.Fake{Err: status.Error(codes.Internal, "backend must not run")}
+			_ = requireToolErr(t, errOnly(New(fake).CreateDNSZone(ctx, in)), toolerr.CodeInvalid)
+			require.Zero(t, fake.CreateDNSZoneCalls, "%q", in)
+		}
+	})
+
+	t.Run("already_hosted_maps_to_already_exists", func(t *testing.T) {
+		fake := &backend.Fake{Zones: []backend.DNSZoneSummary{{ID: uuid.NewString(), Name: "example.com"}}}
+		te := requireToolErr(t, errOnly(New(fake).CreateDNSZone(ctx, "Example.com")), toolerr.CodeAlreadyExists)
+		require.Equal(t, "Domain already hosted.", te.Message)
+		require.Len(t, fake.Zones, 1)
+	})
+
+	t.Run("backend_reason_is_kept_for_invalid_argument", func(t *testing.T) {
+		reserved := "this domain is reserved and cannot be hosted"
+		fake := &backend.Fake{Err: status.Error(codes.InvalidArgument, reserved)}
+		te := requireToolErr(t, errOnly(New(fake).CreateDNSZone(ctx, "example.com")), toolerr.CodeInvalid)
+		require.Equal(t, reserved, te.Message)
+	})
+
+	t.Run("quota_exhausted_maps_to_failed_precondition", func(t *testing.T) {
+		msg := "Quota check failed for 'DNS zones': limit reached."
+		fake := &backend.Fake{Err: status.Error(codes.ResourceExhausted, msg)}
+		te := requireToolErr(t, errOnly(New(fake).CreateDNSZone(ctx, "example.com")), toolerr.CodeFailedPrecondition)
+		require.Equal(t, msg, te.Message)
+	})
+
+	t.Run("permission_denied_does_not_leak_backend_text", func(t *testing.T) {
+		fake := &backend.Fake{Err: status.Error(codes.PermissionDenied, "raw secret")}
+		te := requireToolErr(t, errOnly(New(fake).CreateDNSZone(ctx, "example.com")), toolerr.CodeForbidden)
+		require.NotContains(t, te.Message, "raw secret")
+	})
+}
+
 func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	ctx := testCtx()
 	fake := &backend.Fake{Err: status.Error(codes.Internal, "backend must not run")}
@@ -176,9 +238,6 @@ func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	_ = requireToolErr(t, errOnly(blocked.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
 		ZoneID: "bad", Name: "www", Type: "A", Content: "1.2.3.4",
 	})), toolerr.CodeInvalid)
-	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "")), toolerr.CodeInvalid)
-	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "localhost")), toolerr.CodeInvalid)
-	_ = requireToolErr(t, errOnly(blocked.CreateDNSZone(ctx, "1.2.3.4")), toolerr.CodeInvalid)
 
 	vmID := uuid.NewString()
 	zone := uuid.NewString()
@@ -186,14 +245,6 @@ func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	fake.VMs = []backend.VMSummary{{ID: vmID, Name: "web"}}
 	fake.Zones = []backend.DNSZoneSummary{{ID: zone, Name: "example.com"}}
 	svc := New(fake)
-
-	created, err := svc.CreateDNSZone(ctx, " Example.COM. ")
-	require.NoError(t, err)
-	require.Equal(t, "example.com", created.Name)
-	require.NotEmpty(t, created.ID)
-	require.Equal(t, 1, fake.CreateDNSZoneCalls)
-	_ = requireToolErr(t, errOnly(svc.CreateDNSZone(ctx, "not a domain")), toolerr.CodeInvalid)
-	require.Equal(t, 1, fake.CreateDNSZoneCalls)
 	snap, err := svc.CreateSnapshot(ctx, vmID, " nightly ")
 	require.NoError(t, err)
 	require.True(t, snap.Success)

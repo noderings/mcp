@@ -74,4 +74,18 @@ func TestCanonicalDNSZoneName(t *testing.T) {
 	require.False(t, ok)
 	_, ok = CanonicalDNSZoneName("*.example.com")
 	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("-bad.example.com")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("under_score.example.com")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName("a..example.com")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName(strings.Repeat("a", 64) + ".com")
+	require.False(t, ok)
+	_, ok = CanonicalDNSZoneName(strings.Repeat("a.", 127) + "com")
+	require.False(t, ok)
+
+	got, ok = CanonicalDNSZoneName("bücher.example")
+	require.True(t, ok)
+	require.Equal(t, "xn--bcher-kva.example", got)
 }

@@ -807,9 +807,10 @@ func mapDNSZone(z *protov1.DnsZone) DNSZoneSummary {
 		return DNSZoneSummary{}
 	}
 	return DNSZoneSummary{
-		ID:     z.GetId(),
-		Name:   z.GetName(),
-		Status: z.GetState().String(),
+		ID:          z.GetId(),
+		Name:        z.GetName(),
+		Status:      z.GetState().String(),
+		Nameservers: z.GetAssignedNameservers(),
 	}
 }
 
