@@ -77,6 +77,7 @@ the backend still authorizes every call.
 
 | Tool | gRPC | HTTP |
 |------|------|------|
+| `create_dns_zone` | `DnsZoneService.CreateDnsZone` | `POST /v1/dns/zones` |
 | `upsert_dns_record` | `DnsRecordService.UpsertDnsRecord` | `PUT /v1/dns/zones/{id}/records` |
 
 ## tickets (read)

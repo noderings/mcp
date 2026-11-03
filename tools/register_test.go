@@ -38,7 +38,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 	provider := []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "create_snapshot",
-		"upsert_dns_record", "create_ticket",
+		"create_dns_zone", "upsert_dns_record", "create_ticket",
 	}
 
 	t.Run("identity_and_vms", func(t *testing.T) {
@@ -148,6 +148,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 
 		client := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeClient))
 		require.Contains(t, client, "create_virtual_machine")
+		require.Contains(t, client, "create_dns_zone")
 		require.Contains(t, client, "upsert_dns_record")
 		require.Contains(t, client, "create_ticket")
 	})
@@ -195,7 +196,7 @@ func TestAudienceAllows(t *testing.T) {
 func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "create_snapshot",
-		"upsert_dns_record", "create_ticket",
+		"create_dns_zone", "upsert_dns_record", "create_ticket",
 	}
 
 	t.Run("enabled_when_disable_write_false", func(t *testing.T) {
@@ -231,7 +232,8 @@ func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 		names := toolNames(listRegisteredMCPTools(t, &cfg))
 		require.NotContains(t, names, "create_virtual_machine")
 		require.NotContains(t, names, "create_ticket")
-		require.NotContains(t, names, "create_dns_record")
+		require.NotContains(t, names, "create_dns_zone")
+		require.NotContains(t, names, "upsert_dns_record")
 	})
 }
 
@@ -308,6 +310,16 @@ func TestCallWriteTools(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.False(t, res.IsError)
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{
+		Params: mcp.CallToolParams{
+			Name:      "create_dns_zone",
+			Arguments: map[string]any{"name": "newzone.example"},
+		},
+	})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Equal(t, 1, fake.CreateDNSZoneCalls)
 
 	res, err = c.CallTool(ctx, mcp.CallToolRequest{
 		Params: mcp.CallToolParams{
@@ -431,6 +443,7 @@ func TestToolAnnotations(t *testing.T) {
 		"create_virtual_machine":       {false, true},
 		"update_virtual_machine_power": {true, false},
 		"create_snapshot":              {false, false},
+		"create_dns_zone":              {false, false},
 		"upsert_dns_record":            {true, true},
 		"create_ticket":                {false, false},
 	}

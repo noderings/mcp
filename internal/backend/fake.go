@@ -3,6 +3,10 @@ package backend
 import (
 	"context"
 	"sync"
+
+	"github.com/google/uuid"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // Fake is an in-memory Client for unit tests.
@@ -22,6 +26,7 @@ type Fake struct {
 	Tickets                   []TicketSummary
 	Nodes                     []NodeSummary
 	LastCreateVM              *CreateVirtualMachineParams
+	LastCreateDNSZone         string
 	DNSRecords                []DNSRecordSummary
 	GetOrganizationCalls      int
 	GetVirtualMachineCalls    int
@@ -32,6 +37,7 @@ type Fake struct {
 	CreateVirtualMachineCalls int
 	UpdatePowerCalls          int
 	CreateSnapshotCalls       int
+	CreateDNSZoneCalls        int
 	CreateDNSRecordCalls      int
 	Err                       error
 	HealthErr                 error
@@ -286,6 +292,26 @@ func (f *Fake) CreateSnapshot(ctx context.Context, vmID, description string) (*W
 	_ = vmID
 	_ = description
 	return &WriteResult{Success: true}, nil
+}
+
+func (f *Fake) CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error) {
+	f.mu.Lock()
+	f.CreateDNSZoneCalls++
+	f.LastCreateDNSZone = name
+	f.mu.Unlock()
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for _, z := range f.Zones {
+		if z.Name == name {
+			return nil, status.Error(codes.AlreadyExists, "Domain already hosted.")
+		}
+	}
+	zone := DNSZoneSummary{ID: uuid.NewString(), Name: name, Status: "DNS_ZONE_STATE_PENDING_NS"}
+	f.Zones = append(f.Zones, zone)
+	return &zone, nil
 }
 
 func (f *Fake) CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error) {

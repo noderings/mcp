@@ -121,6 +121,21 @@ func (s *Service) CreateSnapshot(ctx context.Context, vmID, description string) 
 	return out, mapErr(err)
 }
 
+func (s *Service) CreateDNSZone(ctx context.Context, name string) (*backend.DNSZoneSummary, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	apex, ok := backend.CanonicalDNSZoneName(name)
+	if !ok {
+		return nil, toolerr.New(toolerr.CodeInvalid, "name is invalid", "use a fully qualified domain such as example.com")
+	}
+	out, err := s.client.CreateDNSZone(s.withTimeout(ctx), apex)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
+}
+
 func (s *Service) CreateDNSRecord(ctx context.Context, in backend.CreateDNSRecordParams) (*backend.DNSRecordSummary, error) {
 	if err := s.authorize(ctx); err != nil {
 		return nil, err

@@ -516,6 +516,21 @@ func (c *httpClient) ListDNSRecords(ctx context.Context, zoneID string) ([]DNSRe
 	})
 }
 
+func (c *httpClient) CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	var resp protov1.CreateDnsZoneResponse
+	if err := c.do(ctx, http.MethodPost, pathDNSZones, &protov1.CreateDnsZoneRequest{Name: name}, &resp); err != nil {
+		return nil, err
+	}
+	z := resp.GetZone()
+	if z == nil {
+		return nil, errNotFound("dns zone")
+	}
+	summary := mapDNSZone(z)
+	return &summary, nil
+}
+
 func (c *httpClient) CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()

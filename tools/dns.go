@@ -42,7 +42,17 @@ type createDNSRecordArgs struct {
 	AllowOverwrite bool   `json:"allow_overwrite,omitempty" jsonschema:"description=If true, upsert an existing name+type; default false (create only)"`
 }
 
+type createDNSZoneArgs struct {
+	Name string `json:"name" jsonschema:"required,description=Apex domain to host, e.g. example.com"`
+}
+
 func RegisterDNSWrites(s *server.MCPServer, svc *service.Service) {
+	noderingsmcp.MustTool("create_dns_zone", "Create a blank DNS zone for an apex domain. Use the returned id with upsert_dns_record. Does not import existing records. The zone stays pending until the registrar delegates the domain to the returned nameservers. Fails with already_exists if the domain is already hosted (use list_dns_zones) and when the zone quota is reached.",
+		func(ctx context.Context, args createDNSZoneArgs) (*backend.DNSZoneSummary, error) {
+			return svc.CreateDNSZone(ctx, args.Name)
+		},
+		writeOpts(false, false)).Register(s)
+
 	noderingsmcp.MustTool("upsert_dns_record", "Create a DNS record. Overwrites an existing name+type only when allow_overwrite is true. Types: A, AAAA, CNAME, MX, TXT.",
 		func(ctx context.Context, args createDNSRecordArgs) (*backend.DNSRecordSummary, error) {
 			return svc.CreateDNSRecord(ctx, backend.CreateDNSRecordParams{
