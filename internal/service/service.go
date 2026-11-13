@@ -15,8 +15,9 @@ import (
 // membership binding. It does not re-implement the backend permission matrix:
 // get-by-id and writes require the UUID to appear in the SA's current list.
 type Service struct {
-	client backend.Client
-	orgID  string
+	client    backend.Client
+	orgID     string
+	createVMs createVMKeyCache
 }
 
 func New(client backend.Client) *Service {

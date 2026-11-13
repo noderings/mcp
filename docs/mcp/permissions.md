@@ -116,6 +116,7 @@ org. Without the role the tool returns `forbidden`. The tool requires a non-empt
 | `plan_id`, `region_id` | `list_marketplace_offerings` (`id`, `region_id`) or `get_marketplace_plan` (`regions[].region_id`). `list_plans` returns Noderings subscription plans, not VM plans. |
 | `distro` | `list_distros` (`distro`) |
 | `ssh_key_ids` | `list_ssh_keys` (`id`) |
+| `idempotency_key` | Optional. Omit it: the MCP server mints a UUID and reuses it for the same caller, org, hostname, plan, region, distro, and SSH keys. Pass a UUID only to pin a known retry. |
 
 Before calling the backend, `create_virtual_machine` checks that the region is offered by the
 plan (`GetMarketplacePlan`) and that every SSH key belongs to the organization (`ListSSHKeys`).

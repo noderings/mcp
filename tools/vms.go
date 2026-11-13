@@ -63,7 +63,7 @@ type createVMArgs struct {
 	RegionID       string   `json:"region_id" jsonschema:"required,description=Region UUID from list_marketplace_offerings or get_marketplace_plan"`
 	Distro         string   `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, e.g. DISTRO_UBUNTU_24_04"`
 	SSHKeyIDs      []string `json:"ssh_key_ids" jsonschema:"required,description=SSH key UUIDs from list_ssh_keys; passwords are not accepted"`
-	IdempotencyKey string   `json:"idempotency_key" jsonschema:"required,description=Client-generated UUID for idempotent create"`
+	IdempotencyKey string   `json:"idempotency_key,omitempty" jsonschema:"description=Optional UUID to retry a known create. Omit this; the server mints and reuses a key for the same hostname, plan, region, distro, and SSH keys"`
 }
 
 type updateVMPowerArgs struct {
@@ -77,7 +77,7 @@ type createSnapshotArgs struct {
 }
 
 func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords).",
+	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords). Do not invent an idempotency_key; the server supplies one.",
 		func(ctx context.Context, args createVMArgs) (*backend.WriteResult, error) {
 			return svc.CreateVirtualMachine(ctx, backend.CreateVirtualMachineParams{
 				Hostname:       args.Hostname,
