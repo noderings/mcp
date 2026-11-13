@@ -54,6 +54,60 @@ func TestCreateVirtualMachine(t *testing.T) {
 	require.Equal(t, "web-1", got.Name)
 }
 
+func TestCreateVirtualMachineMintsIdempotencyKeyWhenOmitted(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	in.IdempotencyKey = ""
+	fake := withCatalog(&backend.Fake{}, in)
+	svc := New(fake)
+
+	_, err := svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.NotNil(t, fake.LastCreateVM)
+	minted := fake.LastCreateVM.IdempotencyKey
+	require.NoError(t, uuid.Validate(minted))
+
+	in.IdempotencyKey = "  "
+	_, err = svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.Equal(t, minted, fake.LastCreateVM.IdempotencyKey)
+	require.Equal(t, 2, fake.CreateVirtualMachineCalls)
+
+	in.Hostname = "web-2"
+	_, err = svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.NotEqual(t, minted, fake.LastCreateVM.IdempotencyKey)
+}
+
+func TestCreateVirtualMachineIdempotencyKeyPassThrough(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	want := in.IdempotencyKey
+	fake := withCatalog(&backend.Fake{}, in)
+	_, err := New(fake).CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.Equal(t, want, fake.LastCreateVM.IdempotencyKey)
+}
+
+func TestCreateVirtualMachineReusesKeyAcrossSSHKeyOrder(t *testing.T) {
+	ctx := testCtx()
+	in := validCreateVM(t)
+	in.IdempotencyKey = ""
+	a, b := in.SSHKeyIDs[0], uuid.NewString()
+	in.SSHKeyIDs = []string{a, b}
+	fake := withCatalog(&backend.Fake{}, in)
+	svc := New(fake)
+
+	_, err := svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	first := fake.LastCreateVM.IdempotencyKey
+
+	in.SSHKeyIDs = []string{b, a}
+	_, err = svc.CreateVirtualMachine(ctx, in)
+	require.NoError(t, err)
+	require.Equal(t, first, fake.LastCreateVM.IdempotencyKey)
+}
+
 func TestCreateVirtualMachineUnlistedPlanRegionOrKey(t *testing.T) {
 	ctx := testCtx()
 

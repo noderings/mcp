@@ -69,8 +69,11 @@ func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVir
 		seenKeys[id] = struct{}{}
 		keys = append(keys, id)
 	}
-	if err := validateUUID("idempotency_key", in.IdempotencyKey); err != nil {
-		return nil, err
+	providedKey := strings.TrimSpace(in.IdempotencyKey)
+	if providedKey != "" {
+		if err := validateUUID("idempotency_key", providedKey); err != nil {
+			return nil, err
+		}
 	}
 	if err := s.requirePlanRegion(ctx, in.PlanID, in.RegionID); err != nil {
 		return nil, err
@@ -78,13 +81,21 @@ func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVir
 	if err := s.requireSSHKeys(ctx, keys); err != nil {
 		return nil, err
 	}
+	hostname := strings.TrimSpace(in.Hostname)
+	planID := strings.TrimSpace(in.PlanID)
+	regionID := strings.TrimSpace(in.RegionID)
+	subject, org := s.createVMScope(ctx)
+	idempotencyKey := s.createVMs.resolve(
+		createVMIntentFingerprint(subject, org, hostname, planID, regionID, distro, keys),
+		providedKey,
+	)
 	out, err := s.client.CreateVirtualMachine(s.withTimeout(ctx), backend.CreateVirtualMachineParams{
-		Hostname:       strings.TrimSpace(in.Hostname),
-		PlanID:         strings.TrimSpace(in.PlanID),
-		RegionID:       strings.TrimSpace(in.RegionID),
+		Hostname:       hostname,
+		PlanID:         planID,
+		RegionID:       regionID,
 		Distro:         distro,
 		SSHKeyIDs:      keys,
-		IdempotencyKey: strings.TrimSpace(in.IdempotencyKey),
+		IdempotencyKey: idempotencyKey,
 	})
 	return out, mapErr(err)
 }

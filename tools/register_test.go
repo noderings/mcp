@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
@@ -219,6 +220,8 @@ func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 		require.Equal(t, "object", create.InputSchema.Type)
 		require.Equal(t, "object", create.OutputSchema.Type)
 		require.Contains(t, create.InputSchema.Properties, "ssh_key_ids")
+		require.NotContains(t, create.InputSchema.Properties, "idempotency_key")
+		require.Contains(t, create.InputSchema.Required, "hostname")
 		require.NotContains(t, create.InputSchema.Properties, "password")
 		require.NotContains(t, create.InputSchema.Properties, "user_data")
 		require.NotContains(t, create.InputSchema.Properties, "cloud_init_user_data_id")
@@ -262,7 +265,6 @@ func TestCallWriteTools(t *testing.T) {
 	planID := "11111111-1111-1111-1111-111111111111"
 	regionID := "22222222-2222-2222-2222-222222222222"
 	keyID := "33333333-3333-3333-3333-333333333333"
-	idem := "44444444-4444-4444-4444-444444444444"
 	zoneID := "55555555-5555-5555-5555-555555555555"
 	fake.MarketplacePlans = []backend.MarketplacePlanSummary{{
 		ID: planID, Code: "SC-GC-1C-1G-20",
@@ -275,12 +277,11 @@ func TestCallWriteTools(t *testing.T) {
 		Params: mcp.CallToolParams{
 			Name: "create_virtual_machine",
 			Arguments: map[string]any{
-				"hostname":        "web-1",
-				"plan_id":         planID,
-				"region_id":       regionID,
-				"distro":          "DISTRO_UBUNTU_24_04",
-				"ssh_key_ids":     []string{keyID},
-				"idempotency_key": idem,
+				"hostname":    "web-1",
+				"plan_id":     planID,
+				"region_id":   regionID,
+				"distro":      "DISTRO_UBUNTU_24_04",
+				"ssh_key_ids": []string{keyID},
 			},
 		},
 	})
@@ -289,12 +290,14 @@ func TestCallWriteTools(t *testing.T) {
 	require.NotNil(t, fake.LastCreateVM)
 	require.Equal(t, []string{keyID}, fake.LastCreateVM.SSHKeyIDs)
 	require.Equal(t, "web-1", fake.LastCreateVM.Hostname)
+	vmID := fake.LastCreateVM.IdempotencyKey
+	require.NoError(t, uuid.Validate(vmID))
 
 	res, err = c.CallTool(ctx, mcp.CallToolRequest{
 		Params: mcp.CallToolParams{
 			Name: "update_virtual_machine_power",
 			Arguments: map[string]any{
-				"id":     idem,
+				"id":     vmID,
 				"action": "start",
 			},
 		},
@@ -305,7 +308,7 @@ func TestCallWriteTools(t *testing.T) {
 	res, err = c.CallTool(ctx, mcp.CallToolRequest{
 		Params: mcp.CallToolParams{
 			Name:      "create_snapshot",
-			Arguments: map[string]any{"vm_id": idem, "description": "nightly"},
+			Arguments: map[string]any{"vm_id": vmID, "description": "nightly"},
 		},
 	})
 	require.NoError(t, err)
@@ -347,6 +350,58 @@ func TestCallWriteTools(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.False(t, res.IsError)
+}
+
+func TestCallCreateVirtualMachineOmitsIdempotencyKey(t *testing.T) {
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"vms"}
+	cfg.Tools.DisableWrite = false
+	planID := "11111111-1111-1111-1111-111111111111"
+	regionID := "22222222-2222-2222-2222-222222222222"
+	keyID := "33333333-3333-3333-3333-333333333333"
+	fake := &backend.Fake{
+		MarketplacePlans: []backend.MarketplacePlanSummary{{
+			ID:      planID,
+			Regions: []backend.PlanRegionSummary{{RegionID: regionID, City: "Frankfurt", Country: "Germany"}},
+		}},
+		SSHKeys: []backend.SSHKeySummary{{ID: keyID, Name: "laptop"}},
+	}
+	s := mcpserver.NewServer(mcpserver.Options{
+		Name: "t", Version: "0.0.1", Logger: zerolog.Nop(), StdioIdentity: true,
+	})
+	tools.Register(s, service.New(fake), &cfg, backend.OrgTypeClient)
+
+	c, err := client.NewInProcessClient(s)
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	ctx := context.Background()
+	require.NoError(t, c.Start(ctx))
+
+	initReq := mcp.InitializeRequest{}
+	initReq.Params.ProtocolVersion = mcp.LATEST_PROTOCOL_VERSION
+	initReq.Params.ClientInfo = mcp.Implementation{Name: "test-client", Version: "0.0.1"}
+	_, err = c.Initialize(ctx, initReq)
+	require.NoError(t, err)
+
+	args := map[string]any{
+		"hostname":    "web-1",
+		"plan_id":     planID,
+		"region_id":   regionID,
+		"distro":      "DISTRO_UBUNTU_24_04",
+		"ssh_key_ids": []string{keyID},
+	}
+	res, err := c.CallTool(ctx, mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "create_virtual_machine", Arguments: args}})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.NotNil(t, fake.LastCreateVM)
+	minted := fake.LastCreateVM.IdempotencyKey
+	require.NoError(t, uuid.Validate(minted))
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "create_virtual_machine", Arguments: args}})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Equal(t, minted, fake.LastCreateVM.IdempotencyKey)
+	require.Equal(t, 2, fake.CreateVirtualMachineCalls)
 }
 
 func TestCallWriteToolWhenDisabled(t *testing.T) {
@@ -409,13 +464,12 @@ func TestCallWriteToolRejectsUnknownFields(t *testing.T) {
 		Params: mcp.CallToolParams{
 			Name: "create_virtual_machine",
 			Arguments: map[string]any{
-				"hostname":        "web-1",
-				"plan_id":         "11111111-1111-1111-1111-111111111111",
-				"region_id":       "22222222-2222-2222-2222-222222222222",
-				"distro":          "DISTRO_UBUNTU_24_04",
-				"ssh_key_ids":     []string{"33333333-3333-3333-3333-333333333333"},
-				"idempotency_key": "44444444-4444-4444-4444-444444444444",
-				"password":        "must-not-be-accepted",
+				"hostname":    "web-1",
+				"plan_id":     "11111111-1111-1111-1111-111111111111",
+				"region_id":   "22222222-2222-2222-2222-222222222222",
+				"distro":      "DISTRO_UBUNTU_24_04",
+				"ssh_key_ids": []string{"33333333-3333-3333-3333-333333333333"},
+				"password":    "must-not-be-accepted",
 			},
 		},
 	})
