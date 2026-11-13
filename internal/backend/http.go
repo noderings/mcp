@@ -396,6 +396,18 @@ func (c *httpClient) UpdateVirtualMachinePower(ctx context.Context, id, action s
 	return &summary, nil
 }
 
+func (c *httpClient) DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	var resp protov1.SuccessResponse
+	// The gateway reads the id from the path and discards a body.
+	err := c.do(ctx, http.MethodDelete, fmt.Sprintf(pathVM, url.PathEscape(id)), nil, &resp)
+	if err != nil {
+		return nil, err
+	}
+	return &WriteResult{Success: resp.GetSuccess()}, nil
+}
+
 func (c *httpClient) CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()

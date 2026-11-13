@@ -97,6 +97,7 @@ var toolAudiences = map[string]Audience{
 	"get_virtual_machine":          AudienceClient,
 	"create_virtual_machine":       AudienceClient,
 	"update_virtual_machine_power": AudienceClient,
+	"delete_virtual_machine":       AudienceClient,
 	"create_snapshot":              AudienceClient,
 	"list_snapshots":               AudienceClient,
 	"list_backups":                 AudienceClient,

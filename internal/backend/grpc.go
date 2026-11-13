@@ -375,6 +375,20 @@ func (c *grpcClient) UpdateVirtualMachinePower(ctx context.Context, id, action s
 	return &summary, nil
 }
 
+func (c *grpcClient) DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+
+	resp, err := c.vms.DeleteVirtualMachine(ctx, &protov1.DeleteVirtualMachineRequest{Id: id})
+	if err != nil {
+		return nil, err
+	}
+	if resp == nil {
+		return nil, errNotFound("virtual machine")
+	}
+	return &WriteResult{Success: resp.GetSuccess()}, nil
+}
+
 func (c *grpcClient) CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
