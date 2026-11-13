@@ -36,6 +36,8 @@ type Fake struct {
 	GetNodeCalls              int
 	CreateVirtualMachineCalls int
 	UpdatePowerCalls          int
+	DeleteVirtualMachineCalls int
+	LastDeleteVMID            string
 	CreateSnapshotCalls       int
 	CreateDNSZoneCalls        int
 	CreateDNSRecordCalls      int
@@ -277,6 +279,25 @@ func (f *Fake) UpdateVirtualMachinePower(ctx context.Context, id, action string)
 			f.VMs[i].Status = action
 			out := f.VMs[i]
 			return &out, nil
+		}
+	}
+	return nil, errNotFound("virtual_machine")
+}
+
+func (f *Fake) DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error) {
+	f.mu.Lock()
+	f.DeleteVirtualMachineCalls++
+	f.mu.Unlock()
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for i, v := range f.VMs {
+		if v.ID == id {
+			f.VMs = append(f.VMs[:i], f.VMs[i+1:]...)
+			f.LastDeleteVMID = id
+			return &WriteResult{Success: true}, nil
 		}
 	}
 	return nil, errNotFound("virtual_machine")

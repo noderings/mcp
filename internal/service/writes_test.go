@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"strings"
 	"testing"
 
@@ -217,6 +218,33 @@ func TestUpdateVirtualMachinePower(t *testing.T) {
 	unknown := uuid.NewString()
 	_ = requireToolErr(t, errOnly(svc.UpdateVirtualMachinePower(ctx, unknown, "start")), toolerr.CodeNotFound)
 	require.Equal(t, 1, fake.UpdatePowerCalls)
+}
+
+func TestDeleteVirtualMachine(t *testing.T) {
+	ctx := testCtx()
+	id := uuid.NewString()
+	fake := &backend.Fake{VMs: []backend.VMSummary{{ID: id, Name: "web", Status: "RUNNING"}}}
+	svc := New(fake)
+
+	got, err := svc.DeleteVirtualMachine(ctx, " "+id+" ")
+	require.NoError(t, err)
+	require.True(t, got.Success)
+	require.Equal(t, id, fake.LastDeleteVMID)
+	require.Empty(t, fake.VMs)
+
+	// A repeat finds no VM, so the backend delete is not called again.
+	_ = requireToolErr(t, errOnly(svc.DeleteVirtualMachine(ctx, id)), toolerr.CodeNotFound)
+	require.Equal(t, 1, fake.DeleteVirtualMachineCalls)
+
+	unknown := uuid.NewString()
+	_ = requireToolErr(t, errOnly(svc.DeleteVirtualMachine(ctx, unknown)), toolerr.CodeNotFound)
+	require.Equal(t, 1, fake.DeleteVirtualMachineCalls)
+
+	blocked := &backend.Fake{Err: status.Error(codes.Internal, "backend must not run")}
+	_ = requireToolErr(t, errOnly(New(blocked).DeleteVirtualMachine(ctx, "not-a-uuid")), toolerr.CodeInvalid)
+	require.Zero(t, blocked.DeleteVirtualMachineCalls)
+
+	_ = requireToolErr(t, errOnly(New(fake).DeleteVirtualMachine(context.Background(), id)), toolerr.CodeUnauthenticated)
 }
 
 func TestCreateDNSZone(t *testing.T) {

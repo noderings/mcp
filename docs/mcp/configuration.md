@@ -41,7 +41,7 @@ use the connection `Host` only — `X-Forwarded-Host` / `Forwarded` are ignored
 Service DNS plus Ingress hosts (the chart injects those).
 
 When `tools.disableWrite` is `true` (the default), mutating tools are not registered:
-`create_virtual_machine`, `update_virtual_machine_power`, `create_snapshot`,
+`create_virtual_machine`, `update_virtual_machine_power`, `delete_virtual_machine`, `create_snapshot`,
 `create_dns_zone`, `upsert_dns_record`, `create_ticket`. Set it to `false` to
 expose those tools for enabled categories. VM create accepts SSH key UUIDs only
 (no password / user_data). `create_dns_zone` creates a blank apex zone.

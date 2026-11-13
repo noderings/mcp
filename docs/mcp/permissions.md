@@ -63,6 +63,7 @@ the backend still authorizes every call.
 |------|------|------|
 | `create_virtual_machine` | `VirtualMachineService.CreateVirtualMachine` | `POST /v1/virtual-machines` |
 | `update_virtual_machine_power` | `StartVirtualMachine` / `StopVirtualMachine` / `RestartVirtualMachine` | `POST /v1/virtual-machines/{id}:start\|stop\|restart` |
+| `delete_virtual_machine` | `VirtualMachineService.DeleteVirtualMachine` | `DELETE /v1/virtual-machines/{id}` |
 | `create_snapshot` | `SnapshotService.CreateSnapshot` | `POST /v1/virtual-machines/{id}/snapshots` |
 
 ## dns (read)
@@ -123,6 +124,16 @@ Before calling the backend, `create_virtual_machine` checks that the region is o
 plan (`GetMarketplacePlan`) and that every SSH key belongs to the organization (`ListSSHKeys`).
 The service account therefore also needs `read` on `MarketplaceService.GetMarketplacePlan` and
 `SSHKeyService.ListSSHKeys`; without them create returns `forbidden` with a hint naming the RPC.
+
+### `delete_virtual_machine`
+
+The tool checks that the VM is in `ListVirtualMachines` before calling delete, so the
+service account needs `read` on `VirtualMachineService.ListVirtualMachines` and `delete`
+on `VirtualMachineService.DeleteVirtualMachine`. The backend soft-deletes the VM, its
+snapshots, and its backups, and releases addresses. When no active VMs remain, it
+cancels the subscription immediately and records a final hourly usage charge. A second call returns not found.
+The tool is marked destructive and idempotent. OAuth mode authorizes as the acting user,
+so that user needs permission to delete the VM.
 
 ## provider
 

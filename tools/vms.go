@@ -70,6 +70,10 @@ type updateVMPowerArgs struct {
 	Action string `json:"action" jsonschema:"required,description=Power action: start, stop, or reboot"`
 }
 
+type deleteVMArgs struct {
+	ID string `json:"id" jsonschema:"required,description=Virtual machine UUID from list_virtual_machines or get_virtual_machine"`
+}
+
 type createSnapshotArgs struct {
 	VMID        string `json:"vm_id" jsonschema:"required,description=Virtual machine UUID"`
 	Description string `json:"description,omitempty" jsonschema:"description=Optional snapshot description"`
@@ -93,6 +97,12 @@ func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
 			return svc.UpdateVirtualMachinePower(ctx, args.ID, args.Action)
 		},
 		writeOpts(true, false)).Register(s)
+
+	noderingsmcp.MustTool("delete_virtual_machine", "Permanently delete a virtual machine. Removes the VM, its snapshots, and its backups, and releases its addresses. If this was the last VM on its subscription, that subscription is cancelled immediately and a final hourly usage charge is recorded. Call only when the user explicitly asked to delete this VM.",
+		func(ctx context.Context, args deleteVMArgs) (*backend.WriteResult, error) {
+			return svc.DeleteVirtualMachine(ctx, args.ID)
+		},
+		writeOpts(true, true)).Register(s)
 
 	noderingsmcp.MustTool("create_snapshot", "Create a snapshot of a virtual machine.",
 		func(ctx context.Context, args createSnapshotArgs) (*backend.WriteResult, error) {

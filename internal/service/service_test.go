@@ -30,6 +30,7 @@ func TestUUIDValidationInvalid(t *testing.T) {
 	calls := []call{
 		{"GetOrganization", func(id string) error { _, err := svc.GetOrganization(ctx, id); return err }},
 		{"GetVirtualMachine", func(id string) error { _, err := svc.GetVirtualMachine(ctx, id); return err }},
+		{"DeleteVirtualMachine", func(id string) error { _, err := svc.DeleteVirtualMachine(ctx, id); return err }},
 		{"ListSnapshots", func(id string) error { _, err := svc.ListSnapshots(ctx, id); return err }},
 		{"ListBackups", func(id string) error { _, err := svc.ListBackups(ctx, id); return err }},
 		{"GetFirewallRuleSet", func(id string) error { _, err := svc.GetFirewallRuleSet(ctx, id); return err }},

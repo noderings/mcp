@@ -41,6 +41,7 @@ type Client interface {
 
 	CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error)
 	UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error)
+	DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error)
 	CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error)
 	CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error)
 	CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error)

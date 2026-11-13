@@ -38,7 +38,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 	}
 	provider := []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
 	writes := []string{
-		"create_virtual_machine", "update_virtual_machine_power", "create_snapshot",
+		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "create_ticket",
 	}
 
@@ -141,6 +141,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 		provider := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeProvider))
 		require.Contains(t, provider, "create_ticket")
 		require.NotContains(t, provider, "create_virtual_machine")
+		require.NotContains(t, provider, "delete_virtual_machine")
 		require.NotContains(t, provider, "upsert_dns_record")
 
 		unknown := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeUnknown))
@@ -149,6 +150,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 
 		client := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeClient))
 		require.Contains(t, client, "create_virtual_machine")
+		require.Contains(t, client, "delete_virtual_machine")
 		require.Contains(t, client, "create_dns_zone")
 		require.Contains(t, client, "upsert_dns_record")
 		require.Contains(t, client, "create_ticket")
@@ -196,7 +198,7 @@ func TestAudienceAllows(t *testing.T) {
 
 func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 	writes := []string{
-		"create_virtual_machine", "update_virtual_machine_power", "create_snapshot",
+		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "create_ticket",
 	}
 
@@ -313,6 +315,17 @@ func TestCallWriteTools(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.False(t, res.IsError)
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{
+		Params: mcp.CallToolParams{
+			Name:      "delete_virtual_machine",
+			Arguments: map[string]any{"id": vmID},
+		},
+	})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Equal(t, 1, fake.DeleteVirtualMachineCalls)
+	require.Equal(t, vmID, fake.LastDeleteVMID)
 
 	res, err = c.CallTool(ctx, mcp.CallToolRequest{
 		Params: mcp.CallToolParams{
@@ -496,6 +509,7 @@ func TestToolAnnotations(t *testing.T) {
 	}{
 		"create_virtual_machine":       {false, true},
 		"update_virtual_machine_power": {true, false},
+		"delete_virtual_machine":       {true, true},
 		"create_snapshot":              {false, false},
 		"create_dns_zone":              {false, false},
 		"upsert_dns_record":            {true, true},

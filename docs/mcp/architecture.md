@@ -71,7 +71,7 @@ Curated snake_case tools by category (`identity`, `vms`, `dns`, `tickets`,
 `catalog`, `provider`). No generic `call_api`. No progressive `search_tools` in v1.
 
 Write tools (`create_virtual_machine`, `update_virtual_machine_power`,
-`create_snapshot`, `create_dns_zone`, `upsert_dns_record`, `create_ticket`) are
+`delete_virtual_machine`, `create_snapshot`, `create_dns_zone`, `upsert_dns_record`, `create_ticket`) are
 registered only when `tools.disableWrite` is false (default true). VM create
 uses SSH key IDs only. `create_dns_zone` creates a blank apex zone (no record
 import). `upsert_dns_record` maps to proto `UpsertDnsRecord` and is create-only
