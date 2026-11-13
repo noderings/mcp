@@ -130,8 +130,8 @@ The service account therefore also needs `read` on `MarketplaceService.GetMarket
 The tool checks that the VM is in `ListVirtualMachines` before calling delete, so the
 service account needs `read` on `VirtualMachineService.ListVirtualMachines` and `delete`
 on `VirtualMachineService.DeleteVirtualMachine`. The backend soft-deletes the VM, its
-snapshots, and its backups, releases addresses, records a final hourly usage charge, and
-cancels the subscription when no active VMs remain. A second call returns not found.
+snapshots, and its backups, and releases addresses. When no active VMs remain, it
+cancels the subscription immediately and records a final hourly usage charge. A second call returns not found.
 The tool is marked destructive and idempotent. OAuth mode authorizes as the acting user,
 so that user needs permission to delete the VM.
 

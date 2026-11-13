@@ -98,7 +98,7 @@ func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
 		},
 		writeOpts(true, false)).Register(s)
 
-	noderingsmcp.MustTool("delete_virtual_machine", "Permanently delete a virtual machine and stop usage billing. Removes the VM, its snapshots, and its backups, releases its addresses, and records a final hourly usage charge. If this was the last VM on its subscription, that subscription is cancelled. Call only when the user explicitly asked to delete this VM.",
+	noderingsmcp.MustTool("delete_virtual_machine", "Permanently delete a virtual machine. Removes the VM, its snapshots, and its backups, and releases its addresses. If this was the last VM on its subscription, that subscription is cancelled immediately and a final hourly usage charge is recorded. Call only when the user explicitly asked to delete this VM.",
 		func(ctx context.Context, args deleteVMArgs) (*backend.WriteResult, error) {
 			return svc.DeleteVirtualMachine(ctx, args.ID)
 		},

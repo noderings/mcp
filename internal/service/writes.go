@@ -130,7 +130,13 @@ func (s *Service) DeleteVirtualMachine(ctx context.Context, id string) (*backend
 		return nil, err
 	}
 	out, err := s.client.DeleteVirtualMachine(s.withTimeout(ctx), id)
-	return out, mapErr(err)
+	if err != nil {
+		return nil, mapErr(err)
+	}
+	if out == nil || !out.Success {
+		return nil, toolerr.New(toolerr.CodeBackend, "virtual machine was not deleted", "")
+	}
+	return out, nil
 }
 
 func (s *Service) CreateSnapshot(ctx context.Context, vmID, description string) (*backend.WriteResult, error) {

@@ -287,7 +287,6 @@ func (f *Fake) UpdateVirtualMachinePower(ctx context.Context, id, action string)
 func (f *Fake) DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error) {
 	f.mu.Lock()
 	f.DeleteVirtualMachineCalls++
-	f.LastDeleteVMID = id
 	f.mu.Unlock()
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -297,6 +296,7 @@ func (f *Fake) DeleteVirtualMachine(ctx context.Context, id string) (*WriteResul
 	for i, v := range f.VMs {
 		if v.ID == id {
 			f.VMs = append(f.VMs[:i], f.VMs[i+1:]...)
+			f.LastDeleteVMID = id
 			return &WriteResult{Success: true}, nil
 		}
 	}
