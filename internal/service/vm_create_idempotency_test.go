@@ -41,8 +41,18 @@ func TestCreateVMKeyCacheProvidedKeyPassthrough(t *testing.T) {
 	require.Equal(t, given, cache.resolve("intent-a", ""))
 
 	other := uuid.NewString()
-	require.Equal(t, other, cache.resolve("intent-a", other), "an explicit key still wins for that call")
+	require.Equal(t, given, cache.resolve("intent-a", other), "a later explicit key must not unbind the intent")
 	require.Equal(t, given, cache.resolve("intent-a", ""), "omitted retries keep the first bound key")
+}
+
+func TestCreateVMKeyCacheCapsSize(t *testing.T) {
+	var cache createVMKeyCache
+	first := cache.resolve("keep", "")
+	for i := 0; i < maxCreateVMKeys; i++ {
+		cache.resolve(uuid.NewString(), "")
+	}
+	require.Less(t, len(cache.keys), maxCreateVMKeys)
+	require.NotEqual(t, first, cache.resolve("keep", ""), "eviction drops prior intents so a new key is minted")
 }
 
 func TestCreateVMKeyCacheConcurrentMint(t *testing.T) {

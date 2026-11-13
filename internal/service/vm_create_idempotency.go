@@ -10,6 +10,10 @@ import (
 	"github.com/noderings/mcp/internal/auth"
 )
 
+// Bound to this process. Multi-replica HTTP must use session affinity
+// (see architecture Q6); a restart starts a new intent.
+const maxCreateVMKeys = 256
+
 // createVMKeyCache remembers the UUID minted for a create-VM intent so a later
 // tool call with the same arguments reuses it. The backend requires a client
 // key; the model is a poor source of one, so the service is the client.
@@ -25,14 +29,15 @@ func (c *createVMKeyCache) resolve(fingerprint, provided string) string {
 	if c.keys == nil {
 		c.keys = make(map[string]string)
 	}
-	if provided != "" {
-		if _, exists := c.keys[fingerprint]; !exists {
-			c.keys[fingerprint] = provided
-		}
-		return provided
-	}
 	if k := c.keys[fingerprint]; k != "" {
 		return k
+	}
+	if len(c.keys) >= maxCreateVMKeys {
+		c.keys = make(map[string]string, maxCreateVMKeys)
+	}
+	if provided != "" {
+		c.keys[fingerprint] = provided
+		return provided
 	}
 	k := uuid.NewString()
 	c.keys[fingerprint] = k
