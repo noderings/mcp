@@ -14,13 +14,13 @@ type vmIDArgs struct {
 }
 
 func RegisterVMs(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("list_virtual_machines", "List virtual machines (compact summaries).",
+	noderingsmcp.MustTool("list_virtual_machines", "List virtual machines. Each summary includes id, name, status, region, and ipv4/ipv6 when allocated.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.VMSummary, error) {
 			return svc.ListVirtualMachines(ctx)
 		},
 		readOnlyOpts()).Register(s)
 
-	noderingsmcp.MustTool("get_virtual_machine", "Get a virtual machine by UUID.",
+	noderingsmcp.MustTool("get_virtual_machine", "Get a virtual machine by UUID, including ipv4 and ipv6 when allocated. Does not return a guest login user or SSH key material.",
 		func(ctx context.Context, args idArgs) (*backend.VMSummary, error) {
 			return svc.GetVirtualMachine(ctx, args.ID)
 		},
