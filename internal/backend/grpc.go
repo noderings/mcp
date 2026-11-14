@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"fmt"
+	"net/netip"
 	"os"
 	"strings"
 	"time"
@@ -761,20 +762,37 @@ func mapVM(vm *protov1.VirtualMachine) VMSummary {
 	if vm == nil {
 		return VMSummary{}
 	}
-	region := strings.TrimSpace(vm.GetRegionCity())
-	if country := strings.TrimSpace(vm.GetRegionCountry()); country != "" {
-		if region != "" {
-			region = region + ", " + country
-		} else {
-			region = country
-		}
-	}
 	return VMSummary{
 		ID:     vm.GetId(),
 		Name:   vm.GetHostname(),
 		Status: vm.GetOperationStatus().String(),
-		Region: region,
+		Region: vmRegion(vm),
+		IPv4:   hostAddress(vm.GetIpv4()),
+		IPv6:   hostAddress(vm.GetIpv6()),
 	}
+}
+
+func vmRegion(vm *protov1.VirtualMachine) string {
+	region := strings.TrimSpace(vm.GetRegionCity())
+	country := strings.TrimSpace(vm.GetRegionCountry())
+	if region != "" && country != "" {
+		return region + ", " + country
+	}
+	if region != "" {
+		return region
+	}
+	return country
+}
+
+// hostAddress returns the canonical form of an address a client can connect to.
+// Missing, malformed, loopback, link-local, and multicast values are dropped.
+// Private and unique-local addresses are kept.
+func hostAddress(raw string) string {
+	addr, err := netip.ParseAddr(strings.TrimSpace(raw))
+	if err != nil || !addr.IsGlobalUnicast() {
+		return ""
+	}
+	return addr.Unmap().WithZone("").String()
 }
 
 func mapSnapshot(s *protov1.Snapshot) SnapshotSummary {

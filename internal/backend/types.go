@@ -76,6 +76,10 @@ type VMSummary struct {
 	Name   string `json:"name"`
 	Status string `json:"status,omitempty"`
 	Region string `json:"region,omitempty"`
+	// IPv4 and IPv6 are the primary addresses from GetVirtualMachine / ListVirtualMachines.
+	// Empty when the platform has not allocated one. Private and ULA addresses are included.
+	IPv4 string `json:"ipv4,omitempty"`
+	IPv6 string `json:"ipv6,omitempty"`
 }
 
 type SnapshotSummary struct {

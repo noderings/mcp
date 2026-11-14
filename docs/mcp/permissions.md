@@ -57,6 +57,8 @@ the backend still authorizes every call.
 
 `list_ssh_keys` returns UUID, name, key type and fingerprint only; the public key is never returned.
 
+`list_virtual_machines` and `get_virtual_machine` include `ipv4` and `ipv6` when the platform has allocated them. They do not return a guest login user. The selected SSH keys are installed for `root` on standard OS images; that user is not part of the API response, so the tool does not invent one.
+
 ## vms (writes)
 
 | Tool | gRPC | HTTP |
