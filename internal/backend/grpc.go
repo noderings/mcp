@@ -789,10 +789,10 @@ func vmRegion(vm *protov1.VirtualMachine) string {
 // Private and unique-local addresses are kept.
 func hostAddress(raw string) string {
 	addr, err := netip.ParseAddr(strings.TrimSpace(raw))
-	if err != nil || !addr.IsValid() || !addr.IsGlobalUnicast() {
+	if err != nil || !addr.IsGlobalUnicast() {
 		return ""
 	}
-	return addr.String()
+	return addr.Unmap().WithZone("").String()
 }
 
 func mapSnapshot(s *protov1.Snapshot) SnapshotSummary {
