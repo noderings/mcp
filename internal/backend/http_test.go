@@ -11,10 +11,12 @@ import (
 	"testing"
 	"time"
 
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 func TestDialRequiresAddressOrHTTPURL(t *testing.T) {
@@ -384,6 +386,37 @@ func TestHTTPListVirtualMachinesPaginates(t *testing.T) {
 	require.Len(t, vms, 101)
 	require.Equal(t, "vm-000", vms[0].ID)
 	require.Equal(t, "vm-100", vms[100].ID)
+}
+
+func TestHTTPListPrefixesSendsNetworkFilter(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, "/v1/ipam/prefixes", r.URL.Path)
+		require.Equal(t, "11111111-1111-4111-8111-111111111111", r.URL.Query().Get("filterNetworkId"))
+		w.Header().Set("Content-Type", "application/json")
+		b, err := protojson.Marshal(&protov1.ListPrefixesResponse{
+			Prefixes: []*protov1.Prefix{{
+				Id:        "22222222-2222-4222-8222-222222222222",
+				Cidr:      "192.0.2.0/24",
+				NetworkId: "11111111-1111-4111-8111-111111111111",
+			}},
+			Total: 1,
+		})
+		require.NoError(t, err)
+		_, _ = w.Write(b)
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{
+		HTTPURL:     ts.URL,
+		TokenSource: staticToken("sa-jwt"),
+		Timeout:     time.Second,
+	})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	prefixes, err := c.ListPrefixes(context.Background(), "11111111-1111-4111-8111-111111111111")
+	require.NoError(t, err)
+	require.Equal(t, "22222222-2222-4222-8222-222222222222", prefixes[0].ID)
 }
 
 func TestCollectPaged(t *testing.T) {

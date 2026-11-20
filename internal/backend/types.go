@@ -37,7 +37,26 @@ type Client interface {
 	ListNodes(ctx context.Context) ([]NodeSummary, error)
 	GetNode(ctx context.Context, id string) (*NodeSummary, error)
 	ListPlatforms(ctx context.Context) ([]PlatformSummary, error)
+	GetPlatform(ctx context.Context, id string) (*PlatformSummary, error)
 	ListRegions(ctx context.Context) ([]RegionSummary, error)
+	GetRegion(ctx context.Context, id string) (*RegionSummary, error)
+
+	ListAgents(ctx context.Context) ([]AgentSummary, error)
+	GetAgent(ctx context.Context, id string) (*AgentSummary, error)
+	GetDashboardSummary(ctx context.Context) (*DashboardSummary, error)
+	ListProviderVirtualMachines(ctx context.Context, in ListProviderVMsParams) ([]ProviderVMSummary, error)
+	ListProviderCustomers(ctx context.Context) ([]ProviderCustomerSummary, error)
+	GetProviderCustomer(ctx context.Context, clientOrganizationID string) (*ProviderCustomerSummary, error)
+
+	ListNetworks(ctx context.Context) ([]NetworkSummary, error)
+	ListPrefixes(ctx context.Context, networkID string) ([]PrefixSummary, error)
+	GetPrefix(ctx context.Context, id string) (*PrefixSummary, error)
+	GetPrefixUtilization(ctx context.Context, prefixID string) (*PrefixUtilization, error)
+
+	ListVMTemplates(ctx context.Context) ([]VMTemplateSummary, error)
+	ListPreflightChecks(ctx context.Context) ([]PreflightPlanSummary, error)
+	GetProviderOnboardingChecklist(ctx context.Context) (*OnboardingChecklist, error)
+	GetNodePlacementPolicy(ctx context.Context) (*NodePlacementPolicy, error)
 
 	CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error)
 	UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error)
@@ -46,6 +65,13 @@ type Client interface {
 	CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error)
 	CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error)
 	CreateTicket(ctx context.Context, title, message string) (*TicketSummary, error)
+
+	CreateNetwork(ctx context.Context, in CreateNetworkParams) (*WriteResult, error)
+	CreatePrefix(ctx context.Context, in CreatePrefixParams) (*WriteResult, error)
+	AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error)
+	RemoveReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error)
+	UpdateNodePlacementPolicy(ctx context.Context, in UpdateNodePlacementPolicyParams) (*NodePlacementPolicy, error)
+	CreateVMTemplate(ctx context.Context, in CreateVMTemplateParams) (*WriteResult, error)
 
 	// HealthCheck probes Noderings MetadataService for optional readiness.
 	HealthCheck(ctx context.Context) error
@@ -187,14 +213,164 @@ type NodeSummary struct {
 }
 
 type PlatformSummary struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID            string `json:"id"`
+	Name          string `json:"name"`
+	Driver        string `json:"driver,omitempty"`
+	ServiceStatus string `json:"service_status,omitempty"`
+	EndpointURL   string `json:"endpoint_url,omitempty"`
 }
 
 type RegionSummary struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
 	Code string `json:"code,omitempty"`
+}
+
+type AgentSummary struct {
+	ID                  string `json:"id"`
+	Name                string `json:"name"`
+	Status              string `json:"status,omitempty"`
+	GatewayRegion       string `json:"gateway_region,omitempty"`
+	PublicIP            string `json:"public_ip,omitempty"`
+	Provisioned         bool   `json:"provisioned,omitempty"`
+	InboundPeeringState string `json:"inbound_peering_state,omitempty"`
+	HypervisorDriver    string `json:"hypervisor_driver,omitempty"`
+}
+
+type DashboardSummaryTickets struct {
+	OpenLast7d                             int32 `json:"open_last_7d"`
+	EscalatedLast7d                        int32 `json:"escalated_last_7d"`
+	SLAFirstResponseBreaches               int32 `json:"sla_first_response_breaches"`
+	TotalInWindow                          int32 `json:"total_in_window"`
+	OpenNeedingProviderFirstResponseLast7d int32 `json:"open_needing_provider_first_response_last_7d"`
+}
+
+type DashboardRegionBreakdown struct {
+	RegionID            string `json:"region_id"`
+	RegionLabel         string `json:"region_label,omitempty"`
+	ActiveVMCount       int32  `json:"active_vm_count"`
+	ActiveCustomerCount int32  `json:"active_customer_count"`
+	NodeCount           int32  `json:"node_count"`
+}
+
+type DashboardPlanBreakdown struct {
+	PlanID                  string `json:"plan_id"`
+	Name                    string `json:"name"`
+	Code                    string `json:"code,omitempty"`
+	ActiveSubscriptionCount int32  `json:"active_subscription_count"`
+}
+
+type DashboardSummary struct {
+	Tickets             DashboardSummaryTickets    `json:"tickets"`
+	ByRegion            []DashboardRegionBreakdown `json:"by_region"`
+	ActiveVMTotal       int32                      `json:"active_vm_total"`
+	ActiveCustomerTotal int32                      `json:"active_customer_total"`
+	NodeTotal           int32                      `json:"node_total"`
+	PlanBreakdown       []DashboardPlanBreakdown   `json:"plan_breakdown"`
+}
+
+type ListProviderVMsParams struct {
+	NodeID                string
+	RegionID              string
+	PlatformID            string
+	CustomerEmailContains string
+}
+
+type ProviderVMSummary struct {
+	ID                   string `json:"id"`
+	Hostname             string `json:"hostname"`
+	CPU                  int32  `json:"cpu,omitempty"`
+	MemoryMB             int32  `json:"memory_mb,omitempty"`
+	StorageMB            int32  `json:"storage_mb,omitempty"`
+	Distro               string `json:"distro,omitempty"`
+	ClientOrganizationID string `json:"client_organization_id,omitempty"`
+	ClientContactEmail   string `json:"client_contact_email,omitempty"`
+	IPv4                 string `json:"ipv4,omitempty"`
+	IPv6                 string `json:"ipv6,omitempty"`
+	ComplianceHeld       bool   `json:"compliance_held,omitempty"`
+}
+
+type ProviderCustomerSummary struct {
+	OrganizationID   string `json:"organization_id"`
+	OrganizationName string `json:"organization_name,omitempty"`
+	Email            string `json:"email,omitempty"`
+	FirstName        string `json:"first_name,omitempty"`
+	LastName         string `json:"last_name,omitempty"`
+	VMActivityStatus string `json:"vm_activity_status,omitempty"`
+	PurchasesBlocked bool   `json:"purchases_blocked,omitempty"`
+}
+
+type NetworkSummary struct {
+	ID               string   `json:"id"`
+	Name             string   `json:"name,omitempty"`
+	DNSServers       []string `json:"dns_servers,omitempty"`
+	MacAddressPrefix string   `json:"mac_address_prefix,omitempty"`
+}
+
+type PrefixSummary struct {
+	ID                       string   `json:"id"`
+	CIDR                     string   `json:"cidr"`
+	Gateway                  string   `json:"gateway,omitempty"`
+	NetworkID                string   `json:"network_id,omitempty"`
+	AllocationStrategy       string   `json:"allocation_strategy,omitempty"`
+	ReservedCount            int      `json:"reserved_count"`
+	ReservedIPs              []string `json:"reserved_ips,omitempty"`
+	ReservedPrefixes         []string `json:"reserved_prefixes,omitempty"`
+	Description              string   `json:"description,omitempty"`
+	VMAssignmentPrefixLength int32    `json:"vm_assignment_prefix_length,omitempty"`
+}
+
+type PrefixUtilization struct {
+	TotalIPs            int32   `json:"total_ips"`
+	AllocatedCount      int32   `json:"allocated_count"`
+	ReservedCount       int32   `json:"reserved_count"`
+	AvailableCount      int32   `json:"available_count"`
+	UtilizationPercent  float64 `json:"utilization_percent"`
+	CapacityUnitLabel   string  `json:"capacity_unit_label,omitempty"`
+	CapacityIsOpenEnded bool    `json:"capacity_is_open_ended,omitempty"`
+}
+
+type VMTemplateSummary struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Distro     string `json:"distro,omitempty"`
+	TemplateID int32  `json:"template_id"`
+	NodeID     string `json:"node_id"`
+}
+
+type PreflightPlanSummary struct {
+	PlanID           string `json:"plan_id,omitempty"`
+	PlanCode         string `json:"plan_code,omitempty"`
+	PlanName         string `json:"plan_name,omitempty"`
+	MarketplaceReady bool   `json:"marketplace_ready"`
+	SummaryNote      string `json:"summary_note,omitempty"`
+}
+
+type OnboardingStepSummary struct {
+	Code       string `json:"code"`
+	Title      string `json:"title,omitempty"`
+	Completed  bool   `json:"completed"`
+	ActionPath string `json:"action_path,omitempty"`
+	Hint       string `json:"hint,omitempty"`
+}
+
+type OnboardingChecklist struct {
+	Onboarded       bool                    `json:"onboarded"`
+	NextStep        string                  `json:"next_step,omitempty"`
+	ProgressMessage string                  `json:"progress_message,omitempty"`
+	CompletedCount  int32                   `json:"completed_count"`
+	TotalCount      int32                   `json:"total_count"`
+	Steps           []OnboardingStepSummary `json:"steps,omitempty"`
+}
+
+type NodePlacementRegionOverride struct {
+	RegionID string `json:"region_id"`
+	Strategy string `json:"strategy"`
+}
+
+type NodePlacementPolicy struct {
+	DefaultStrategy string                        `json:"default_strategy"`
+	RegionOverrides []NodePlacementRegionOverride `json:"region_overrides"`
 }
 
 // WriteResult is the compact outcome of a mutating RPC that returns SuccessResponse.
@@ -220,6 +396,36 @@ type CreateDNSRecordParams struct {
 	Content        string
 	TTL            int64
 	AllowOverwrite bool
+}
+
+type CreateNetworkParams struct {
+	Name             string
+	Description      string
+	DNSServers       []string
+	MacAddressPrefix string
+}
+
+type CreatePrefixParams struct {
+	NetworkID                string
+	CIDR                     string
+	Gateway                  string
+	ReservedIPs              []string
+	AllocationStrategy       string
+	Description              string
+	VMAssignmentPrefixLength int32
+}
+
+type UpdateNodePlacementPolicyParams struct {
+	DefaultStrategy string
+	RegionOverrides []NodePlacementRegionOverride
+}
+
+type CreateVMTemplateParams struct {
+	Name                string
+	Distro              string
+	TemplateID          int32
+	NodeID              string
+	CloudInitTemplateID string
 }
 
 // DialOptions configures the gRPC (preferred) or HTTP-gateway backend connection.

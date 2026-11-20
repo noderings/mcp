@@ -46,7 +46,26 @@ const (
 	pathNodes             = "/v1/nodes"
 	pathNode              = "/v1/node/%s"
 	pathPlatforms         = "/v1/platforms"
+	pathPlatform          = "/v1/platform/%s"
 	pathRegions           = "/v1/regions"
+	pathRegion            = "/v1/regions/%s"
+	pathAgents            = "/v1/agents"
+	pathAgent             = "/v1/agents/%s"
+	pathDashboardSummary  = "/v1/provider/dashboard/summary"
+	pathDashboardVMs      = "/v1/provider/dashboard/virtual-machines"
+	pathProviderCustomers = "/v1/provider/customers"
+	pathProviderCustomer  = "/v1/provider/customers/%s"
+	pathIPAMNetworks      = "/v1/ipam/networks"
+	pathIPAMPrefixes      = "/v1/ipam/prefixes"
+	pathIPAMPrefix        = "/v1/ipam/prefixes/%s"
+	pathIPAMPrefixUtil    = "/v1/ipam/prefixes/%s/utilization"
+	pathIPAMReservedIP    = "/v1/ipam/prefixes/%s/reserved-ips"
+	pathIPAMReservedIPDel = "/v1/ipam/prefixes/%s/reserved-ips/%s"
+	pathVMTemplates       = "/v1/vmtemplates"
+	pathVMTemplate        = "/v1/vmtemplate"
+	pathPreflightChecks   = "/v1/provider/preflight-checks"
+	pathOnboardingCheck   = "/v1/provider/onboarding/checklist"
+	pathNodePlacement     = "/v1/node-placement-policy"
 	pathDistros           = "/v1/distros"
 	pathSSHKeys           = "/v1/ssh-keys"
 	pathMarketplacePlan   = "/v1/marketplace/plans/%s"
@@ -692,7 +711,7 @@ func (c *httpClient) ListPlatforms(ctx context.Context) ([]PlatformSummary, erro
 		}
 		out := make([]PlatformSummary, 0, len(resp.GetPlatforms()))
 		for _, p := range resp.GetPlatforms() {
-			out = append(out, PlatformSummary{ID: p.GetId(), Name: p.GetName()})
+			out = append(out, mapPlatform(p))
 		}
 		return out, resp.GetTotalCount(), nil
 	})

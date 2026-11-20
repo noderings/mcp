@@ -25,6 +25,17 @@ type Fake struct {
 	Firewalls                 []FirewallRuleSetSummary
 	Tickets                   []TicketSummary
 	Nodes                     []NodeSummary
+	Platforms                 []PlatformSummary
+	Agents                    []AgentSummary
+	Dashboard                 *DashboardSummary
+	ProviderVMs               []ProviderVMSummary
+	ProviderCustomers         []ProviderCustomerSummary
+	Networks                  []NetworkSummary
+	Prefixes                  []PrefixSummary
+	VMTemplates               []VMTemplateSummary
+	PreflightPlans            []PreflightPlanSummary
+	Onboarding                *OnboardingChecklist
+	NodePlacement             *NodePlacementPolicy
 	LastCreateVM              *CreateVirtualMachineParams
 	LastCreateDNSZone         string
 	DNSRecords                []DNSRecordSummary
@@ -238,13 +249,38 @@ func (f *Fake) GetNode(ctx context.Context, id string) (*NodeSummary, error) {
 	return nil, errNotFound("node")
 }
 func (f *Fake) ListPlatforms(ctx context.Context) ([]PlatformSummary, error) {
-	return nil, f.fail()
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.Platforms, nil
+}
+func (f *Fake) GetPlatform(ctx context.Context, id string) (*PlatformSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, p := range f.Platforms {
+		if p.ID == id {
+			return &p, nil
+		}
+	}
+	return nil, errNotFound("platform")
 }
 func (f *Fake) ListRegions(ctx context.Context) ([]RegionSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Regions, nil
+}
+func (f *Fake) GetRegion(ctx context.Context, id string) (*RegionSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, r := range f.Regions {
+		if r.ID == id {
+			return &r, nil
+		}
+	}
+	return nil, errNotFound("region")
 }
 
 func (f *Fake) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error) {
@@ -355,6 +391,207 @@ func (f *Fake) CreateTicket(ctx context.Context, title, message string) (*Ticket
 	}
 	_ = message
 	return &TicketSummary{ID: "ticket-1", Subject: title, Status: "OPEN"}, nil
+}
+
+func (f *Fake) ListAgents(ctx context.Context) ([]AgentSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.Agents, nil
+}
+func (f *Fake) GetAgent(ctx context.Context, id string) (*AgentSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, a := range f.Agents {
+		if a.ID == id {
+			return &a, nil
+		}
+	}
+	return nil, errNotFound("agent")
+}
+func (f *Fake) GetDashboardSummary(ctx context.Context) (*DashboardSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	if f.Dashboard == nil {
+		return &DashboardSummary{ByRegion: []DashboardRegionBreakdown{}, PlanBreakdown: []DashboardPlanBreakdown{}}, nil
+	}
+	return f.Dashboard, nil
+}
+func (f *Fake) ListProviderVirtualMachines(ctx context.Context, in ListProviderVMsParams) ([]ProviderVMSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	_ = in
+	return f.ProviderVMs, nil
+}
+func (f *Fake) ListProviderCustomers(ctx context.Context) ([]ProviderCustomerSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.ProviderCustomers, nil
+}
+func (f *Fake) GetProviderCustomer(ctx context.Context, clientOrganizationID string) (*ProviderCustomerSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, c := range f.ProviderCustomers {
+		if c.OrganizationID == clientOrganizationID {
+			return &c, nil
+		}
+	}
+	return nil, errNotFound("provider_customer")
+}
+func (f *Fake) ListNetworks(ctx context.Context) ([]NetworkSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.Networks, nil
+}
+func (f *Fake) ListPrefixes(ctx context.Context, networkID string) ([]PrefixSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	out := make([]PrefixSummary, 0, len(f.Prefixes))
+	for _, p := range f.Prefixes {
+		if p.NetworkID == networkID {
+			out = append(out, p)
+		}
+	}
+	return out, nil
+}
+func (f *Fake) GetPrefix(ctx context.Context, id string) (*PrefixSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, p := range f.Prefixes {
+		if p.ID == id {
+			return &p, nil
+		}
+	}
+	return nil, errNotFound("prefix")
+}
+func (f *Fake) GetPrefixUtilization(ctx context.Context, prefixID string) (*PrefixUtilization, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	for _, p := range f.Prefixes {
+		if p.ID == prefixID {
+			return &PrefixUtilization{TotalIPs: 254, AvailableCount: 200, ReservedCount: int32(p.ReservedCount)}, nil
+		}
+	}
+	return nil, errNotFound("prefix")
+}
+func (f *Fake) ListVMTemplates(ctx context.Context) ([]VMTemplateSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.VMTemplates, nil
+}
+func (f *Fake) ListPreflightChecks(ctx context.Context) ([]PreflightPlanSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.PreflightPlans, nil
+}
+func (f *Fake) GetProviderOnboardingChecklist(ctx context.Context) (*OnboardingChecklist, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	if f.Onboarding == nil {
+		return &OnboardingChecklist{Steps: []OnboardingStepSummary{}}, nil
+	}
+	return f.Onboarding, nil
+}
+func (f *Fake) GetNodePlacementPolicy(ctx context.Context) (*NodePlacementPolicy, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	if f.NodePlacement == nil {
+		return &NodePlacementPolicy{DefaultStrategy: "NODE_PLACEMENT_STRATEGY_FIRST_STABLE", RegionOverrides: []NodePlacementRegionOverride{}}, nil
+	}
+	return f.NodePlacement, nil
+}
+func (f *Fake) CreateNetwork(ctx context.Context, in CreateNetworkParams) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.Networks = append(f.Networks, NetworkSummary{ID: uuid.NewString(), Name: in.Name, DNSServers: append([]string(nil), in.DNSServers...), MacAddressPrefix: in.MacAddressPrefix})
+	return &WriteResult{Success: true}, nil
+}
+func (f *Fake) CreatePrefix(ctx context.Context, in CreatePrefixParams) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.Prefixes = append(f.Prefixes, PrefixSummary{
+		ID: uuid.NewString(), CIDR: in.CIDR, Gateway: in.Gateway, NetworkID: in.NetworkID,
+		AllocationStrategy: in.AllocationStrategy, ReservedIPs: append([]string(nil), in.ReservedIPs...), ReservedCount: len(in.ReservedIPs),
+	})
+	return &WriteResult{Success: true}, nil
+}
+func (f *Fake) AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for i, p := range f.Prefixes {
+		if p.ID == prefixID {
+			f.Prefixes[i].ReservedIPs = append(f.Prefixes[i].ReservedIPs, ipAddress)
+			f.Prefixes[i].ReservedCount = len(f.Prefixes[i].ReservedIPs)
+			return &WriteResult{Success: true}, nil
+		}
+	}
+	return nil, errNotFound("prefix")
+}
+func (f *Fake) RemoveReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	for i, p := range f.Prefixes {
+		if p.ID != prefixID {
+			continue
+		}
+		kept := make([]string, 0, len(p.ReservedIPs))
+		for _, ip := range p.ReservedIPs {
+			if ip != ipAddress {
+				kept = append(kept, ip)
+			}
+		}
+		f.Prefixes[i].ReservedIPs = kept
+		f.Prefixes[i].ReservedCount = len(kept)
+		return &WriteResult{Success: true}, nil
+	}
+	return nil, errNotFound("prefix")
+}
+func (f *Fake) UpdateNodePlacementPolicy(ctx context.Context, in UpdateNodePlacementPolicyParams) (*NodePlacementPolicy, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	out := NodePlacementPolicy{DefaultStrategy: in.DefaultStrategy, RegionOverrides: append([]NodePlacementRegionOverride(nil), in.RegionOverrides...)}
+	if out.RegionOverrides == nil {
+		out.RegionOverrides = []NodePlacementRegionOverride{}
+	}
+	f.mu.Lock()
+	f.NodePlacement = &out
+	f.mu.Unlock()
+	return &out, nil
+}
+func (f *Fake) CreateVMTemplate(ctx context.Context, in CreateVMTemplateParams) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.VMTemplates = append(f.VMTemplates, VMTemplateSummary{ID: uuid.NewString(), Name: in.Name, Distro: in.Distro, TemplateID: in.TemplateID, NodeID: in.NodeID})
+	return &WriteResult{Success: true}, nil
 }
 
 func (f *Fake) HealthCheck(ctx context.Context) error {

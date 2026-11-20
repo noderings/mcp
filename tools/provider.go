@@ -33,4 +33,55 @@ func RegisterProvider(s *server.MCPServer, svc *service.Service) {
 			return svc.ListRegions(ctx)
 		},
 		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("get_platform", "Get a platform by UUID. Includes driver, service status, and endpoint URL.",
+		func(ctx context.Context, args idArgs) (*backend.PlatformSummary, error) {
+			return svc.GetPlatform(ctx, args.ID)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("get_region", "Get a region by UUID.",
+		func(ctx context.Context, args idArgs) (*backend.RegionSummary, error) {
+			return svc.GetRegion(ctx, args.ID)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("list_agents", "List provider agents. Does not return peering configuration or install commands.",
+		func(ctx context.Context, _ emptyArgs) ([]backend.AgentSummary, error) {
+			return svc.ListAgents(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("get_agent", "Get a provider agent by UUID. Does not return peering configuration or error text.",
+		func(ctx context.Context, args idArgs) (*backend.AgentSummary, error) {
+			return svc.GetAgent(ctx, args.ID)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("list_vm_templates", "List VM templates. template_id is the hypervisor template id already present on the node.",
+		func(ctx context.Context, _ emptyArgs) ([]backend.VMTemplateSummary, error) {
+			return svc.ListVMTemplates(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("list_preflight_checks", "List marketplace preflight status for provider plans.",
+		func(ctx context.Context, _ emptyArgs) ([]backend.PreflightPlanSummary, error) {
+			return svc.ListPreflightChecks(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("get_provider_onboarding_checklist", "Get the provider onboarding checklist.",
+		func(ctx context.Context, _ emptyArgs) (*backend.OnboardingChecklist, error) {
+			return svc.GetProviderOnboardingChecklist(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
+	noderingsmcp.MustTool("get_node_placement_policy", "Get the node placement policy. Read this before update_node_placement_policy; that call replaces the whole policy.",
+		func(ctx context.Context, _ emptyArgs) (*backend.NodePlacementPolicy, error) {
+			return svc.GetNodePlacementPolicy(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
+	RegisterProviderFleet(s, svc)
+	RegisterProviderIPAM(s, svc)
 }

@@ -52,8 +52,11 @@ commands.
 ## Client vs provider tools
 
 Only tools relevant to the service account's organization are registered: client
-orgs get VMs, DNS and marketplace search; provider orgs get nodes, platforms and
-regions; both get identity, tickets and plans. The type is detected at startup
+orgs get VMs, DNS and marketplace search; provider orgs get nodes, platforms,
+regions, agents, customers, guest VMs, IPAM, templates, and preflight. Provider
+writes (assign agent, create network or prefix, reserve an address, placement
+policy, create VM template) stay off unless `--disable-write=false`. Both org
+types get identity, tickets and plans. The type is detected at startup
 (`--org-type auto`, the default) or pinned with `--org-type client|provider`.
 See [configuration](docs/mcp/configuration.md) and
 [permissions](docs/mcp/permissions.md).
