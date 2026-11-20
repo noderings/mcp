@@ -41,7 +41,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 		"list_agents", "get_agent", "get_dashboard_summary", "list_provider_virtual_machines",
 		"list_provider_customers", "get_provider_customer", "list_networks", "list_prefixes",
 		"get_prefix_utilization", "list_vm_templates", "list_preflight_checks",
-		"get_provider_onboarding_checklist", "get_node_placement_policy",
+		"get_provider_onboarding_checklist", "get_node_placement_policy", "list_template_plans",
 	}
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
@@ -105,7 +105,7 @@ var (
 		"list_agents", "get_agent", "get_dashboard_summary", "list_provider_virtual_machines",
 		"list_provider_customers", "get_provider_customer", "list_networks", "list_prefixes",
 		"get_prefix_utilization", "list_vm_templates", "list_preflight_checks",
-		"get_provider_onboarding_checklist", "get_node_placement_policy",
+		"get_provider_onboarding_checklist", "get_node_placement_policy", "list_template_plans",
 	}
 )
 
@@ -154,6 +154,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 		require.Contains(t, provider, "create_ticket")
 		require.Contains(t, provider, "create_network")
 		require.Contains(t, provider, "create_prefix")
+		require.Contains(t, provider, "create_plan")
 		require.NotContains(t, provider, "create_virtual_machine")
 		require.NotContains(t, provider, "delete_virtual_machine")
 		require.NotContains(t, provider, "upsert_dns_record")
@@ -169,6 +170,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 		require.Contains(t, client, "upsert_dns_record")
 		require.Contains(t, client, "create_ticket")
 		require.NotContains(t, client, "create_network")
+		require.NotContains(t, client, "create_plan")
 	})
 }
 
@@ -535,6 +537,7 @@ func TestToolAnnotations(t *testing.T) {
 		"remove_reserved_ip":           {false, false},
 		"update_node_placement_policy": {false, true},
 		"create_vm_template":           {false, false},
+		"create_plan":                  {false, false},
 	}
 
 	require.NotEmpty(t, listed)

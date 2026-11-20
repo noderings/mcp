@@ -227,3 +227,100 @@ func (s *Service) CreateVMTemplate(ctx context.Context, in backend.CreateVMTempl
 	}
 	return out, nil
 }
+
+const maxCreatePlanNodes = 32
+
+func (s *Service) CreatePlan(ctx context.Context, in backend.CreatePlanParams) (*backend.WriteResult, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	if err := validateUUID("plan_id", in.TemplatePlanID); err != nil {
+		return nil, err
+	}
+	if err := s.requireTemplatePlan(ctx, in.TemplatePlanID); err != nil {
+		return nil, err
+	}
+	if err := validateUUID("region_id", in.RegionID); err != nil {
+		return nil, err
+	}
+	if err := s.requireRegion(ctx, in.RegionID); err != nil {
+		return nil, err
+	}
+	nodeIDs, err := normalizePlanNodeIDs(in.NodeIDs)
+	if err != nil {
+		return nil, err
+	}
+	nodes, err := s.client.ListNodes(s.withTimeout(ctx))
+	if err != nil {
+		return nil, mapPrecheckErr(err, "NodeService.ListNodes")
+	}
+	for _, id := range nodeIDs {
+		if !listed(nodes, id, func(n backend.NodeSummary) string { return n.ID }) {
+			return nil, toolerr.New(toolerr.CodeNotFound, "node not found", "use list_nodes to find node UUIDs")
+		}
+	}
+	currency, err := normalizePlanCurrency(in.Currency)
+	if err != nil {
+		return nil, err
+	}
+	out, err := s.client.CreatePlan(s.withTimeout(ctx), backend.CreatePlanParams{
+		TemplatePlanID: strings.TrimSpace(in.TemplatePlanID),
+		RegionID:       strings.TrimSpace(in.RegionID),
+		NodeIDs:        nodeIDs,
+		Currency:       currency,
+	})
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
+}
+
+func (s *Service) requireTemplatePlan(ctx context.Context, id string) error {
+	items, err := s.client.ListTemplatePlans(s.withTimeout(ctx))
+	if err != nil {
+		return mapPrecheckErr(err, "PlanService.ListPlans")
+	}
+	if !listed(items, id, func(p backend.TemplatePlanSummary) string { return p.ID }) {
+		return toolerr.New(toolerr.CodeNotFound, "template plan not found", "use list_template_plans to find template plan UUIDs")
+	}
+	return nil
+}
+
+func normalizePlanNodeIDs(raw []string) ([]string, error) {
+	out := make([]string, 0, len(raw))
+	seen := map[string]struct{}{}
+	for _, item := range raw {
+		id := strings.TrimSpace(item)
+		if id == "" {
+			continue
+		}
+		if err := validateUUID("node_id", id); err != nil {
+			return nil, err
+		}
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		out = append(out, id)
+		if len(out) > maxCreatePlanNodes {
+			return nil, toolerr.New(toolerr.CodeInvalid, "node_ids must contain at most 32 nodes", "")
+		}
+	}
+	if len(out) == 0 {
+		return nil, toolerr.New(toolerr.CodeInvalid, "node_ids is required", "pass at least one node UUID from list_nodes")
+	}
+	return out, nil
+}
+
+func normalizePlanCurrency(raw string) (string, error) {
+	currency := strings.ToUpper(strings.TrimSpace(raw))
+	if len(currency) != 3 {
+		return "", toolerr.New(toolerr.CodeInvalid, "currency must be a 3-letter ISO code", "for example EUR")
+	}
+	for _, c := range currency {
+		if c < 'A' || c > 'Z' {
+			return "", toolerr.New(toolerr.CodeInvalid, "currency must be a 3-letter ISO code", "for example EUR")
+		}
+	}
+	return currency, nil
+}

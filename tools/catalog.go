@@ -19,7 +19,7 @@ type marketplaceArgs struct {
 
 // RegisterPlans registers the subscription plan catalog (any organization type).
 func RegisterPlans(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("list_plans", "List Noderings subscription plans (billing tiers). Not the plan_id for create_virtual_machine; use list_marketplace_offerings for that.",
+	noderingsmcp.MustTool("list_plans", "List Noderings subscription plans (billing tiers). Not the plan_id for create_virtual_machine; use list_marketplace_offerings for that. Not the plan_id for create_plan; use list_template_plans for that.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.PlanSummary, error) {
 			return svc.ListPlans(ctx)
 		},

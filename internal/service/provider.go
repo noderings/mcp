@@ -182,6 +182,14 @@ func (s *Service) ListPreflightChecks(ctx context.Context) ([]backend.PreflightP
 	return out, mapErr(err)
 }
 
+func (s *Service) ListTemplatePlans(ctx context.Context) ([]backend.TemplatePlanSummary, error) {
+	if err := s.authorize(ctx); err != nil {
+		return nil, err
+	}
+	out, err := s.client.ListTemplatePlans(s.withTimeout(ctx))
+	return out, mapErr(err)
+}
+
 func (s *Service) GetProviderOnboardingChecklist(ctx context.Context) (*backend.OnboardingChecklist, error) {
 	if err := s.authorize(ctx); err != nil {
 		return nil, err

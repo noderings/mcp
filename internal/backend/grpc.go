@@ -80,6 +80,7 @@ type grpcClient struct {
 	preflight     protov1.PreflightServiceClient
 	onboarding    protov1.ProviderOnboardingServiceClient
 	nodePlacement protov1.NodePlacementServiceClient
+	providerPlans protov1.ProviderPlanServiceClient
 }
 
 // Dial connects to Noderings. gRPC is used when Address is set; otherwise HTTPURL
@@ -145,6 +146,7 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 	c.preflight = protov1.NewPreflightServiceClient(conn)
 	c.onboarding = protov1.NewProviderOnboardingServiceClient(conn)
 	c.nodePlacement = protov1.NewNodePlacementServiceClient(conn)
+	c.providerPlans = protov1.NewProviderPlanServiceClient(conn)
 
 	_ = ctx
 	return c, nil
@@ -663,6 +665,40 @@ func (c *grpcClient) ListPlans(ctx context.Context) ([]PlanSummary, error) {
 		}
 		return out, resp.GetTotalCount(), nil
 	})
+}
+
+func (c *grpcClient) ListTemplatePlans(ctx context.Context) ([]TemplatePlanSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	templatesOnly := true
+	return collectPaged(defaultListPageSize, func(page int32) ([]TemplatePlanSummary, int32, error) {
+		resp, err := c.plans.ListPlans(ctx, &protov1.ListPlansRequest{
+			Page: page, PageSize: defaultListPageSize, IsTemplate: &templatesOnly,
+		})
+		if err != nil {
+			return nil, 0, err
+		}
+		out := make([]TemplatePlanSummary, 0, len(resp.GetPlans()))
+		for _, p := range resp.GetPlans() {
+			if p == nil {
+				continue
+			}
+			out = append(out, TemplatePlanSummary{ID: p.GetId(), Name: p.GetName(), Code: p.GetCode(), Currency: p.GetCurrency()})
+		}
+		return out, resp.GetTotalCount(), nil
+	})
+}
+
+func (c *grpcClient) CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResult, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	resp, err := c.providerPlans.CreatePlan(ctx, &protov1.CreatePlanRequest{
+		PlanId: in.TemplatePlanID, Currency: in.Currency, RegionId: in.RegionID, NodeIds: in.NodeIDs,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &WriteResult{Success: resp.GetSuccess()}, nil
 }
 
 func (c *grpcClient) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {

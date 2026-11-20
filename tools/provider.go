@@ -70,6 +70,12 @@ func RegisterProvider(s *server.MCPServer, svc *service.Service) {
 		},
 		readOnlyOpts()).Register(s)
 
+	noderingsmcp.MustTool("list_template_plans", "List template plans a provider can clone. These are not subscription tiers. Use an id from here as create_plan.plan_id. Prices are not returned.",
+		func(ctx context.Context, _ emptyArgs) ([]backend.TemplatePlanSummary, error) {
+			return svc.ListTemplatePlans(ctx)
+		},
+		readOnlyOpts()).Register(s)
+
 	noderingsmcp.MustTool("get_provider_onboarding_checklist", "Get the provider onboarding checklist.",
 		func(ctx context.Context, _ emptyArgs) (*backend.OnboardingChecklist, error) {
 			return svc.GetProviderOnboardingChecklist(ctx)
