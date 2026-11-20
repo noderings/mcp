@@ -45,7 +45,7 @@ type createPlanArgs struct {
 	PlanID   string   `json:"plan_id" jsonschema:"required,description=Template plan UUID from list_template_plans"`
 	RegionID string   `json:"region_id" jsonschema:"required,description=Region UUID from list_regions"`
 	NodeIDs  []string `json:"node_ids" jsonschema:"required,description=Node UUIDs from list_nodes. At least one, at most 32"`
-	Currency string   `json:"currency" jsonschema:"required,description=ISO 4217 currency code, for example EUR. Prices stay on the template"`
+	Currency string   `json:"currency" jsonschema:"required,description=ISO 4217 currency code. Must match the template currency from list_template_plans"`
 }
 
 type createVMTemplateArgs struct {

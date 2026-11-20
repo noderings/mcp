@@ -9,6 +9,10 @@ import (
 	"github.com/noderings/mcp/internal/service"
 )
 
+type listTemplatePlansArgs struct {
+	Code string `json:"code,omitempty" jsonschema:"description=Optional template code, for example SC-GC-1C-1G-20"`
+}
+
 func RegisterProvider(s *server.MCPServer, svc *service.Service) {
 	noderingsmcp.MustTool("list_nodes", "List provider nodes.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.NodeSummary, error) {
@@ -70,9 +74,9 @@ func RegisterProvider(s *server.MCPServer, svc *service.Service) {
 		},
 		readOnlyOpts()).Register(s)
 
-	noderingsmcp.MustTool("list_template_plans", "List template plans a provider can clone. These are not subscription tiers. Use an id from here as create_plan.plan_id. Prices are not returned.",
-		func(ctx context.Context, _ emptyArgs) ([]backend.TemplatePlanSummary, error) {
-			return svc.ListTemplatePlans(ctx)
+	noderingsmcp.MustTool("list_template_plans", "List template plans a provider can clone. These are not subscription tiers. Pass code to narrow the list. Use an id from here as create_plan.plan_id. Prices are not returned.",
+		func(ctx context.Context, args listTemplatePlansArgs) ([]backend.TemplatePlanSummary, error) {
+			return svc.ListTemplatePlans(ctx, args.Code)
 		},
 		readOnlyOpts()).Register(s)
 

@@ -182,12 +182,25 @@ func (s *Service) ListPreflightChecks(ctx context.Context) ([]backend.PreflightP
 	return out, mapErr(err)
 }
 
-func (s *Service) ListTemplatePlans(ctx context.Context) ([]backend.TemplatePlanSummary, error) {
+func (s *Service) ListTemplatePlans(ctx context.Context, code string) ([]backend.TemplatePlanSummary, error) {
 	if err := s.authorize(ctx); err != nil {
 		return nil, err
 	}
 	out, err := s.client.ListTemplatePlans(s.withTimeout(ctx))
-	return out, mapErr(err)
+	if err != nil {
+		return nil, mapErr(err)
+	}
+	code = strings.TrimSpace(code)
+	if code == "" {
+		return out, nil
+	}
+	filtered := make([]backend.TemplatePlanSummary, 0)
+	for _, plan := range out {
+		if strings.EqualFold(strings.TrimSpace(plan.Code), code) {
+			filtered = append(filtered, plan)
+		}
+	}
+	return filtered, nil
 }
 
 func (s *Service) GetProviderOnboardingChecklist(ctx context.Context) (*backend.OnboardingChecklist, error) {

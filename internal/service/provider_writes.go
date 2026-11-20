@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"net/netip"
 	"strings"
 	"unicode/utf8"
@@ -234,11 +235,22 @@ func (s *Service) CreatePlan(ctx context.Context, in backend.CreatePlanParams) (
 	if err := s.authorize(ctx); err != nil {
 		return nil, err
 	}
+	currency, err := normalizePlanCurrency(in.Currency)
+	if err != nil {
+		return nil, err
+	}
 	if err := validateUUID("plan_id", in.TemplatePlanID); err != nil {
 		return nil, err
 	}
-	if err := s.requireTemplatePlan(ctx, in.TemplatePlanID); err != nil {
+	tpl, err := s.requireTemplatePlan(ctx, in.TemplatePlanID)
+	if err != nil {
 		return nil, err
+	}
+	templateCurrency := strings.ToUpper(strings.TrimSpace(tpl.Currency))
+	if templateCurrency != "" && currency != templateCurrency {
+		return nil, toolerr.New(toolerr.CodeInvalid,
+			"currency must match the template currency",
+			"this template uses "+templateCurrency)
 	}
 	if err := validateUUID("region_id", in.RegionID); err != nil {
 		return nil, err
@@ -259,10 +271,6 @@ func (s *Service) CreatePlan(ctx context.Context, in backend.CreatePlanParams) (
 			return nil, toolerr.New(toolerr.CodeNotFound, "node not found", "use list_nodes to find node UUIDs")
 		}
 	}
-	currency, err := normalizePlanCurrency(in.Currency)
-	if err != nil {
-		return nil, err
-	}
 	out, err := s.client.CreatePlan(s.withTimeout(ctx), backend.CreatePlanParams{
 		TemplatePlanID: strings.TrimSpace(in.TemplatePlanID),
 		RegionID:       strings.TrimSpace(in.RegionID),
@@ -275,15 +283,18 @@ func (s *Service) CreatePlan(ctx context.Context, in backend.CreatePlanParams) (
 	return out, nil
 }
 
-func (s *Service) requireTemplatePlan(ctx context.Context, id string) error {
+func (s *Service) requireTemplatePlan(ctx context.Context, id string) (backend.TemplatePlanSummary, error) {
 	items, err := s.client.ListTemplatePlans(s.withTimeout(ctx))
 	if err != nil {
-		return mapPrecheckErr(err, "PlanService.ListPlans")
+		return backend.TemplatePlanSummary{}, mapPrecheckErr(err, "PlanService.ListPlans")
 	}
-	if !listed(items, id, func(p backend.TemplatePlanSummary) string { return p.ID }) {
-		return toolerr.New(toolerr.CodeNotFound, "template plan not found", "use list_template_plans to find template plan UUIDs")
+	id = strings.TrimSpace(id)
+	for _, item := range items {
+		if item.ID == id {
+			return item, nil
+		}
 	}
-	return nil
+	return backend.TemplatePlanSummary{}, toolerr.New(toolerr.CodeNotFound, "template plan not found", "use list_template_plans to find template plan UUIDs")
 }
 
 func normalizePlanNodeIDs(raw []string) ([]string, error) {
@@ -303,7 +314,9 @@ func normalizePlanNodeIDs(raw []string) ([]string, error) {
 		seen[id] = struct{}{}
 		out = append(out, id)
 		if len(out) > maxCreatePlanNodes {
-			return nil, toolerr.New(toolerr.CodeInvalid, "node_ids must contain at most 32 nodes", "")
+			return nil, toolerr.New(toolerr.CodeInvalid,
+				fmt.Sprintf("node_ids must contain at most %d nodes", maxCreatePlanNodes),
+				"pass node UUIDs from list_nodes")
 		}
 	}
 	if len(out) == 0 {
