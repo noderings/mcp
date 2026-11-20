@@ -12,6 +12,13 @@ import (
 
 const sessionHeader = "Mcp-Session-Id"
 
+// anonymousSessionFingerprint marks a session created by OAuth catalog
+// discovery, which has no bearer token. It is not a digest, so it cannot
+// collide with a caller-token or OAuth session fingerprint (both hex SHA-256).
+// The session is not a credential: tool calls still require an access token,
+// and the first valid token adopts the session.
+const anonymousSessionFingerprint = "anonymous"
+
 type sessionBinding struct {
 	fingerprint string
 	seen        time.Time
@@ -53,6 +60,17 @@ func (b *SessionBinder) Close() {
 // CheckInbound rejects a presented session that was never issued for this fingerprint.
 // An empty session ID is allowed (initialize). Idle sessions are treated as unknown.
 func (b *SessionBinder) CheckInbound(sessionID, fingerprint string) bool {
+	return b.check(sessionID, fingerprint, false)
+}
+
+// ClaimAnonymous accepts a session already bound to fingerprint, and adopts a
+// discovery session (anonymousSessionFingerprint) for that fingerprint.
+// It does not move a session from one caller to another.
+func (b *SessionBinder) ClaimAnonymous(sessionID, fingerprint string) bool {
+	return b.check(sessionID, fingerprint, true)
+}
+
+func (b *SessionBinder) check(sessionID, fingerprint string, claimAnonymous bool) bool {
 	if b == nil || sessionID == "" {
 		return true
 	}
@@ -68,7 +86,10 @@ func (b *SessionBinder) CheckInbound(sessionID, fingerprint string) bool {
 		return false
 	}
 	if bound.fingerprint != fingerprint {
-		return false
+		if !claimAnonymous || fingerprint == "" || fingerprint == anonymousSessionFingerprint || bound.fingerprint != anonymousSessionFingerprint {
+			return false
+		}
+		bound.fingerprint = fingerprint
 	}
 	bound.seen = now
 	b.sessions[sessionID] = bound
@@ -76,6 +97,9 @@ func (b *SessionBinder) CheckInbound(sessionID, fingerprint string) bool {
 }
 
 // BindIssued records a session ID returned by the MCP transport for this fingerprint.
+// An anonymous discovery response must not replace an authenticated binding, and
+// one caller must not replace another's. Adoption of a discovery session happens
+// in ClaimAnonymous, under the same lock, before the handler runs.
 func (b *SessionBinder) BindIssued(sessionID, fingerprint string) {
 	if b == nil || sessionID == "" || fingerprint == "" {
 		return
@@ -84,6 +108,11 @@ func (b *SessionBinder) BindIssued(sessionID, fingerprint string) {
 	defer b.mu.Unlock()
 	if b.sessions == nil {
 		b.sessions = make(map[string]sessionBinding)
+	}
+	if prev, ok := b.sessions[sessionID]; ok && prev.fingerprint != fingerprint {
+		if prev.fingerprint != anonymousSessionFingerprint || fingerprint == anonymousSessionFingerprint {
+			return
+		}
 	}
 	b.sessions[sessionID] = sessionBinding{fingerprint: fingerprint, seen: b.now()}
 }

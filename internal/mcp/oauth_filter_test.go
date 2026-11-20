@@ -50,6 +50,11 @@ func TestOAuthToolFilterByOrgType(t *testing.T) {
 		names := toolNames(got)
 		require.Equal(t, []string{"get_identity"}, names)
 	})
+
+	t.Run("no_identity_lists_catalog", func(t *testing.T) {
+		got := oauthToolFilter(context.Background(), all)
+		require.Equal(t, toolNames(all), toolNames(got))
+	})
 }
 
 func TestOAuthToolCallGuardForbidden(t *testing.T) {

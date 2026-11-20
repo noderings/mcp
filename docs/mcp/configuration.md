@@ -66,7 +66,9 @@ visible organization), retrying transient backend errors a few times.
   is not a security boundary; the backend authorizes every call.
   `--enabled-tools` and `--disable-write` still apply on top of it.
 - OAuth: there is no startup org (`org_type` is carried in each access token),
-  so tools are filtered **per request** by the token's `org_type`.
+  so a signed-in `tools/list` is filtered **per request** by the token's
+  `org_type`. A request with no token lists every enabled tool and cannot
+  call one.
 
 When `observability.healthzAddress` is set, the process serves **`GET /healthz`** (liveness) and **`GET /readyz`** (readiness). `/healthz` is process-local and stays up during drain. `/readyz` consults the readiness flag; on SIGTERM the flag is cleared before the MCP listener shuts down. If `health.backendCheck` is true, `/readyz` also requires Noderings `MetadataService.HealthCheck` = `SERVING`. Helm liveness uses `/healthz`; readiness uses `/readyz`.
 
@@ -93,6 +95,16 @@ metadata in `oauth` (401s add `WWW-Authenticate: Bearer resource_metadata=…`).
 stays the default and the two modes are mutually exclusive. In Helm, oauth
 requires empty `secrets.callerTokenSecretName`, and the production overlay
 requires `https://` issuer and resource.
+
+In oauth mode the catalog is public: `initialize`, `notifications/initialized`,
+`ping`, `tools/list`, `prompts/list`, `resources/list`, and
+`resources/templates/list` succeed with no `Authorization` header. `tools/call`
+and every other method still return 401 with
+`WWW-Authenticate: Bearer resource_metadata=…`. A signed-in `tools/list` is
+still filtered by the token's `org_type`; the anonymous list is the full
+enabled catalog. Unauthenticated `GET` returns 405 with `Allow: POST` so a
+health check does not sit on the SSE stream. Shared-bearer does not open this
+catalog; every request still needs the caller secret.
 
 `backend.httpURL` is the Q10 HTTP-gateway fallback. `Dial` uses gRPC whenever
 `grpcAddress` is set. The URL must be `http` or `https` and must not contain
