@@ -31,7 +31,8 @@ type Options struct {
 	StdioIdentity bool
 	// MaxConcurrentTools caps overlapping tool handlers (0 = unlimited).
 	MaxConcurrentTools int
-	// OAuthToolFilter enables per-session tools/list + tools/call filtering by token org_type.
+	// OAuthToolFilter filters tools/list and tools/call by the token org_type.
+	// A request with no OAuth identity lists the full catalog.
 	OAuthToolFilter bool
 }
 
@@ -113,6 +114,12 @@ func NewServer(opts Options) *server.MCPServer {
 		server.WithRecovery(),
 		server.WithHooks(hooks),
 		server.WithToolCapabilities(true),
+		// No prompts or resources are registered. The capabilities are on so
+		// prompts/list, resources/list, and resources/templates/list answer
+		// with an empty list instead of "method not found". Directory health
+		// checks call those methods after initialize.
+		server.WithPromptCapabilities(false),
+		server.WithResourceCapabilities(false, false),
 	}
 	if opts.Tracer != nil {
 		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(tracingMiddleware(opts.Tracer)))
@@ -147,6 +154,13 @@ func oauthOrgFromContext(ctx context.Context) backend.OrgType {
 }
 
 func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
+	id, err := auth.FromContext(ctx)
+	if err != nil || id.Source != "oauth" {
+		// Catalog discovery has no verified organization. Advertise every
+		// registered tool. tools/call still requires OAuth, and the audience
+		// guard below still refuses a call the token's org cannot make.
+		return toolsList
+	}
 	org := oauthOrgFromContext(ctx)
 	out := make([]mcp.Tool, 0, len(toolsList))
 	for _, t := range toolsList {

@@ -31,7 +31,7 @@ this document is the in-tree review.
 | 8 | Path traversal | Mitigated | No FS tools; `TOKEN_FILE` path from config. |
 | 9 | Unsafe deserialization | Mitigated | JSON into structs; body size limit. |
 | 10 | Oversized requests / DoS | Mitigated | `MaxBytesReader` → 413; header/timeouts; `MaxConcurrentTools` semaphore; HTTP token-bucket (429 + Retry-After). |
-| 11 | Session hijack | Mitigated | Caller bearer required on every HTTP request, including those with `Mcp-Session-Id` (`TestStreamableHTTPSessionRequiresCallerToken`); idle TTL configured. |
+| 11 | Session hijack | Mitigated | Shared-bearer: caller secret required on every request, including those with `Mcp-Session-Id` (`TestStreamableHTTPSessionRequiresCallerToken`). OAuth: discovery methods are public; `tools/call` stays 401, and the first valid token adopts the discovery session. Idle TTL configured. |
 | 12 | Replay | Mitigated (opt-in) / Accepted (default) | Default shared-bearer: long-lived shared secret; TLS + rotation. OAuth opt-in: short-lived, audience-bound JWTs (`aud` = MCP resource). |
 | 13 | Origin / DNS rebinding | Mitigated | Host/Origin allowlists; `*` rejected; `X-Forwarded-Host` ignored. |
 | 14 | Credential / log leakage | Mitigated | Redacting logger; hashed `session_id`; tests assert no `Bearer` / secrets / raw session ids in logs and results. |

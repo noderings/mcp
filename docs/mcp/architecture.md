@@ -56,6 +56,12 @@ Two distinct credentials (never passthrough):
    - `oauth` (**opt-in**): Noderings-issued JWT access token verified against
      `http.oauth.jwksURL` (`iss`, RFC 8707 `aud` = `http.oauth.resource`,
      `exp`). `user_id`, `org_id`, `org_type` come from claims.
+     `initialize`, `notifications/initialized`, `ping`, `tools/list`,
+     `prompts/list`, `resources/list`, and `resources/templates/list` answer
+     without a token so a directory can index the catalog. `tools/call` and
+     every other method still require the JWT and answer 401 with
+     `WWW-Authenticate`. Unauthenticated `GET` is 405 (no idle SSE stream).
+     The first valid token adopts the discovery session; a second token does not.
 2. **Noderings SA token**: opaque JWT from `TOKEN` / `TOKEN_FILE`, sent only as
    gRPC metadata or HTTP `Authorization: Bearer …`. Shared-bearer adds optional
    `x-organization-id` (pinned org). OAuth adds `x-acting-user-id` and

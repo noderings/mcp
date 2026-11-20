@@ -53,6 +53,36 @@ func TestSessionIDFromRequestHeaderAndSSEQuery(t *testing.T) {
 	require.Equal(t, "a/b", sessionIDFromRequest(req))
 }
 
+func TestSessionBinderClaimAnonymous(t *testing.T) {
+	b := NewSessionBinder(0)
+	t.Cleanup(b.Close)
+	b.BindIssued("sess-1", anonymousSessionFingerprint)
+
+	require.True(t, b.ClaimAnonymous("sess-1", "fp-a"))
+	require.True(t, b.CheckInbound("sess-1", "fp-a"))
+	require.False(t, b.CheckInbound("sess-1", anonymousSessionFingerprint))
+	require.False(t, b.ClaimAnonymous("sess-1", "fp-b"))
+	require.False(t, b.ClaimAnonymous("missing", "fp-a"))
+	require.True(t, b.ClaimAnonymous("", "fp-a"))
+}
+
+func TestSessionBinderDoesNotDowngradeAuthenticatedSession(t *testing.T) {
+	b := NewSessionBinder(0)
+	t.Cleanup(b.Close)
+	b.BindIssued("sess-user", "fp-a")
+	b.BindIssued("sess-user", anonymousSessionFingerprint)
+	require.True(t, b.CheckInbound("sess-user", "fp-a"))
+	require.False(t, b.CheckInbound("sess-user", anonymousSessionFingerprint))
+
+	b.BindIssued("sess-user", "fp-b")
+	require.True(t, b.CheckInbound("sess-user", "fp-a"))
+	require.False(t, b.CheckInbound("sess-user", "fp-b"))
+
+	b.BindIssued("sess-anon", anonymousSessionFingerprint)
+	b.BindIssued("sess-anon", "fp-a")
+	require.True(t, b.CheckInbound("sess-anon", "fp-a"))
+}
+
 func TestSessionBinderNoIdleKeepsForever(t *testing.T) {
 	b := NewSessionBinder(0)
 	t.Cleanup(b.Close)

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"mime"
 	"net"
 	"net/http"
 	"strings"
@@ -91,52 +92,78 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 			return
 		}
 
+		body, ok := readLimitedBody(w, r, opts)
+		if !ok {
+			return
+		}
+
 		ctx := r.Context()
 		fp := ""
 		if opts.RequireAuth {
-			tok, ok := auth.ParseBearer(r.Header.Get("Authorization"))
-			if !ok {
-				writeUnauthorized(w, opts)
+			tok, hasBearer := auth.ParseBearer(r.Header.Get("Authorization"))
+			switch {
+			case opts.OAuthValidator != nil && !hasBearer && r.Method == http.MethodGet:
+				// Unauthenticated GET would open an idle SSE stream and stall
+				// directory health checks. A bearer token still gets the stream.
+				w.Header().Set("Allow", "POST")
+				http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 				return
-			}
-			if opts.RejectTokens != nil {
-				_, rejected, err := opts.RejectTokens.Match(tok, 0)
-				if err != nil || rejected {
+			case opts.OAuthValidator != nil && !hasBearer && anonymousDiscovery(r, body):
+				// Catalog discovery. No identity is attached, so tool handlers
+				// cannot run even if a method is misclassified.
+				fp = anonymousSessionFingerprint
+				if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
 					writeUnauthorized(w, opts)
 					return
 				}
-			}
-			var id auth.Identity
-			if opts.OAuthValidator != nil {
-				principal, err := opts.OAuthValidator.Validate(r.Context(), tok)
-				if err != nil {
+			default:
+				if !hasBearer {
 					writeUnauthorized(w, opts)
 					return
 				}
-				fp = oauth.SessionFingerprint(principal)
-				id = auth.Identity{
-					Subject:  fp,
-					Source:   "oauth",
-					UserID:   principal.Subject,
-					OrgID:    principal.OrgID,
-					OrgType:  principal.OrgType,
-					ClientID: principal.ClientID,
+				if opts.RejectTokens != nil {
+					_, rejected, err := opts.RejectTokens.Match(tok, 0)
+					if err != nil || rejected {
+						writeUnauthorized(w, opts)
+						return
+					}
 				}
-			} else {
-				var matched bool
-				var err error
-				fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
-				if err != nil || !matched {
-					writeUnauthorized(w, opts)
-					return
+				var id auth.Identity
+				if opts.OAuthValidator != nil {
+					principal, err := opts.OAuthValidator.Validate(r.Context(), tok)
+					if err != nil {
+						writeUnauthorized(w, opts)
+						return
+					}
+					fp = oauth.SessionFingerprint(principal)
+					id = auth.Identity{
+						Subject:  fp,
+						Source:   "oauth",
+						UserID:   principal.Subject,
+						OrgID:    principal.OrgID,
+						OrgType:  principal.OrgType,
+						ClientID: principal.ClientID,
+					}
+					if sid := sessionIDFromRequest(r); !opts.Sessions.ClaimAnonymous(sid, fp) {
+						writeUnauthorized(w, opts)
+						return
+					}
+				} else {
+					var matched bool
+					var err error
+					fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
+					if err != nil || !matched {
+						writeUnauthorized(w, opts)
+						return
+					}
+					id = auth.Identity{Subject: fp, Source: "http-bearer"}
+					if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
+						writeUnauthorized(w, opts)
+						return
+					}
 				}
-				id = auth.Identity{Subject: fp, Source: "http-bearer"}
+				ctx = auth.WithIdentity(ctx, id)
 			}
-			if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
-				writeUnauthorized(w, opts)
-				return
-			}
-			ctx = auth.WithIdentity(ctx, id)
 		} else {
 			// RequireAuth false is test-only. Production HTTP always sets RequireAuth.
 			ctx = auth.WithIdentity(ctx, auth.Identity{Subject: "loopback", Source: "http-bearer"})
@@ -153,23 +180,11 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 		})
 
 		// Never forward inbound Authorization into handlers that might dial backend.
+		// Clone shares the already-consumed body; replace it with the buffer.
 		r2 := r.Clone(ctx)
 		r2.Header.Del("Authorization")
-		if opts.MaxBodyBytes > 0 && r2.Body != nil {
-			limited := http.MaxBytesReader(w, r2.Body, opts.MaxBodyBytes)
-			buf, err := io.ReadAll(limited)
-			if err != nil {
-				var maxErr *http.MaxBytesError
-				if errors.As(err, &maxErr) {
-					http.Error(w, "request too large", http.StatusRequestEntityTooLarge)
-					return
-				}
-				opts.Logger.Warn().Err(err).Msg("read body")
-				http.Error(w, "bad request", http.StatusBadRequest)
-				return
-			}
-			r2.Body = io.NopCloser(bytes.NewReader(buf))
-		}
+		r2.Body = io.NopCloser(bytes.NewReader(body))
+		r2.ContentLength = int64(len(body))
 		cap := &sessionCapture{ResponseWriter: w, binder: opts.Sessions, fp: fp}
 		next.ServeHTTP(cap, r2)
 		if fp != "" {
@@ -271,6 +286,64 @@ func Readyz(ready *atomic.Bool, check func(context.Context) error) http.Handler 
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write([]byte("ok"))
 	})
+}
+
+func readLimitedBody(w http.ResponseWriter, r *http.Request, opts SecurityOptions) ([]byte, bool) {
+	if r == nil || r.Body == nil {
+		return nil, true
+	}
+	limit := opts.MaxBodyBytes
+	if limit <= 0 {
+		limit = 1 << 20
+	}
+	limited := http.MaxBytesReader(w, r.Body, limit)
+	buf, err := io.ReadAll(limited)
+	if err != nil {
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			http.Error(w, "request too large", http.StatusRequestEntityTooLarge)
+			return nil, false
+		}
+		opts.Logger.Warn().Err(err).Msg("read body")
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return nil, false
+	}
+	return buf, true
+}
+
+// anonymousDiscovery is the OAuth catalog surface. These methods return server
+// metadata or empty built-in lists. They do not call the Noderings backend.
+// tools/call, resources/read, and prompts/get are intentionally absent.
+func anonymousDiscovery(r *http.Request, body []byte) bool {
+	if r == nil || r.Method != http.MethodPost {
+		return false
+	}
+	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if err != nil || mediaType != "application/json" {
+		return false
+	}
+	body = bytes.TrimSpace(body)
+	if len(body) == 0 || body[0] != '{' {
+		return false
+	}
+	var msg struct {
+		Method string `json:"method"`
+	}
+	if err := json.Unmarshal(body, &msg); err != nil {
+		return false
+	}
+	switch msg.Method {
+	case "initialize",
+		"notifications/initialized",
+		"ping",
+		"tools/list",
+		"prompts/list",
+		"resources/list",
+		"resources/templates/list":
+		return true
+	default:
+		return false
+	}
 }
 
 func isProtectedResourcePath(path string) bool {

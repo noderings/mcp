@@ -21,8 +21,10 @@ The backend refuses client-scoped RPCs for provider organizations (except
 server mirrors that so the model is only offered tools that can work. In
 shared-bearer mode it detects the SA's organization type at startup (see
 `tools.orgType` in [configuration.md](configuration.md)); in oauth mode the
-filter uses the token's `org_type` on each request. A category's tools are
-offered only when its audience matches:
+filter uses the token's `org_type` on each request. A request with no access
+token lists every enabled tool (catalog discovery) and cannot call one. A
+category's tools are offered to a signed-in caller only when its audience
+matches:
 
 | Category / tools | Client org | Provider org | Unknown org |
 |------------------|:----------:|:------------:|:-----------:|
