@@ -208,7 +208,7 @@ func doMCP(t *testing.T, client *http.Client, method, url string, body []byte, a
 	}
 	resp, err := client.Do(req)
 	require.NoError(t, err)
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	raw, err := io.ReadAll(resp.Body)
 	require.NoError(t, err)
 	return mcpHTTPResult{status: resp.StatusCode, header: resp.Header, body: raw}
