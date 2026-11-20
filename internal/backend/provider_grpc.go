@@ -323,6 +323,7 @@ func (c *grpcClient) CreateVMTemplate(ctx context.Context, in CreateVMTemplatePa
 	defer cancel()
 	resp, err := c.vmTemplates.CreateVMTemplate(ctx, &protov1.CreateVMTemplateRequest{
 		Name: in.Name, Distro: distroProto(in.Distro), TemplateId: in.TemplateID, NodeId: in.NodeID,
+		CloudInitTemplateId: in.CloudInitTemplateID,
 	})
 	if err != nil {
 		return nil, err

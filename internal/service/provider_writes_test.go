@@ -31,11 +31,27 @@ func TestCreatePrefixRejectsGatewayOutsideCIDR(t *testing.T) {
 	require.Equal(t, toolerr.CodeInvalid, toolerr.Map(err).Code)
 }
 
-func TestCreatePrefixRequiresIPv6AssignmentLength(t *testing.T) {
+func TestCreatePrefixRequiresNetworkID(t *testing.T) {
 	svc := New(&backend.Fake{})
-	_, err := svc.CreatePrefix(testCtx(), backend.CreatePrefixParams{CIDR: "2001:db8::/48"})
+	_, err := svc.CreatePrefix(testCtx(), backend.CreatePrefixParams{CIDR: "10.0.0.0/24"})
+	require.Error(t, err)
+	got := toolerr.Map(err)
+	require.Equal(t, toolerr.CodeInvalid, got.Code)
+	require.Contains(t, got.Message, "network_id")
+}
+
+func TestCreatePrefixRequiresIPv6AssignmentLength(t *testing.T) {
+	networkID := "11111111-1111-1111-1111-111111111111"
+	svc := New(&backend.Fake{
+		Networks: []backend.NetworkSummary{{ID: networkID, Name: "net"}},
+	})
+	_, err := svc.CreatePrefix(testCtx(), backend.CreatePrefixParams{NetworkID: networkID, CIDR: "2001:db8::/48"})
 	require.Error(t, err)
 	require.Equal(t, toolerr.CodeInvalid, toolerr.Map(err).Code)
+	_, err = svc.CreatePrefix(testCtx(), backend.CreatePrefixParams{
+		NetworkID: networkID, CIDR: "2001:db8::/48", VMAssignmentPrefixLength: 64,
+	})
+	require.NoError(t, err)
 }
 
 func TestCreateVMTemplateRejectsBadUUID(t *testing.T) {

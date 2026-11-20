@@ -315,6 +315,7 @@ type PrefixSummary struct {
 	AllocationStrategy       string   `json:"allocation_strategy,omitempty"`
 	ReservedCount            int      `json:"reserved_count"`
 	ReservedIPs              []string `json:"reserved_ips,omitempty"`
+	ReservedPrefixes         []string `json:"reserved_prefixes,omitempty"`
 	Description              string   `json:"description,omitempty"`
 	VMAssignmentPrefixLength int32    `json:"vm_assignment_prefix_length,omitempty"`
 }
@@ -420,10 +421,11 @@ type UpdateNodePlacementPolicyParams struct {
 }
 
 type CreateVMTemplateParams struct {
-	Name       string
-	Distro     string
-	TemplateID int32
-	NodeID     string
+	Name                string
+	Distro              string
+	TemplateID          int32
+	NodeID              string
+	CloudInitTemplateID string
 }
 
 // DialOptions configures the gRPC (preferred) or HTTP-gateway backend connection.

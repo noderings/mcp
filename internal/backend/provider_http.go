@@ -334,6 +334,7 @@ func (c *httpClient) CreateVMTemplate(ctx context.Context, in CreateVMTemplatePa
 	defer cancel()
 	req := &protov1.CreateVMTemplateRequest{
 		Name: in.Name, Distro: distroProto(in.Distro), TemplateId: in.TemplateID, NodeId: in.NodeID,
+		CloudInitTemplateId: in.CloudInitTemplateID,
 	}
 	var resp protov1.SuccessResponse
 	if err := c.do(ctx, http.MethodPost, pathVMTemplate, req, &resp); err != nil {

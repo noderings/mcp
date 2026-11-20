@@ -33,7 +33,10 @@ func (s *Service) CreateNetwork(ctx context.Context, in backend.CreateNetworkPar
 	out, err := s.client.CreateNetwork(s.withTimeout(ctx), backend.CreateNetworkParams{
 		Name: name, Description: desc, DNSServers: dns, MacAddressPrefix: mac,
 	})
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) CreatePrefix(ctx context.Context, in backend.CreatePrefixParams) (*backend.WriteResult, error) {
@@ -45,13 +48,11 @@ func (s *Service) CreatePrefix(ctx context.Context, in backend.CreatePrefixParam
 		return nil, err
 	}
 	networkID := strings.TrimSpace(in.NetworkID)
-	if networkID != "" {
-		if err := validateUUID("network_id", networkID); err != nil {
-			return nil, err
-		}
-		if err := s.requireNetwork(ctx, networkID); err != nil {
-			return nil, err
-		}
+	if err := validateUUID("network_id", networkID); err != nil {
+		return nil, err
+	}
+	if err := s.requireNetwork(ctx, networkID); err != nil {
+		return nil, err
 	}
 	gateway := strings.TrimSpace(in.Gateway)
 	if gateway != "" {
@@ -84,8 +85,13 @@ func (s *Service) CreatePrefix(ctx context.Context, in backend.CreatePrefixParam
 		}
 		strategy = canonical
 	}
-	if prefix.Addr().Is6() && in.VMAssignmentPrefixLength <= 0 {
-		return nil, toolerr.New(toolerr.CodeInvalid, "vm_assignment_prefix_length is required for IPv6", "set the assignment length, for example 64")
+	if prefix.Addr().Is6() {
+		assignment := int(in.VMAssignmentPrefixLength)
+		if assignment <= prefix.Bits() || assignment > 128 {
+			return nil, toolerr.New(toolerr.CodeInvalid,
+				"vm_assignment_prefix_length must be greater than the prefix length and at most 128",
+				"for a /48, 64 is valid")
+		}
 	}
 	desc := strings.TrimSpace(in.Description)
 	if utf8.RuneCountInString(desc) > 500 {
@@ -95,7 +101,10 @@ func (s *Service) CreatePrefix(ctx context.Context, in backend.CreatePrefixParam
 		NetworkID: networkID, CIDR: prefix.String(), Gateway: gateway, ReservedIPs: reserved,
 		AllocationStrategy: strategy, Description: desc, VMAssignmentPrefixLength: in.VMAssignmentPrefixLength,
 	})
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*backend.WriteResult, error) {
@@ -107,7 +116,10 @@ func (s *Service) AddReservedIP(ctx context.Context, prefixID, ipAddress string)
 		return nil, err
 	}
 	out, err := s.client.AddReservedIP(s.withTimeout(ctx), prefix.ID, strings.TrimSpace(ipAddress))
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) RemoveReservedIP(ctx context.Context, prefixID, ipAddress string) (*backend.WriteResult, error) {
@@ -119,7 +131,10 @@ func (s *Service) RemoveReservedIP(ctx context.Context, prefixID, ipAddress stri
 		return nil, err
 	}
 	out, err := s.client.RemoveReservedIP(s.withTimeout(ctx), prefix.ID, strings.TrimSpace(ipAddress))
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) prefixForReservation(ctx context.Context, prefixID string) (*backend.PrefixSummary, netip.Prefix, error) {
@@ -127,9 +142,6 @@ func (s *Service) prefixForReservation(ctx context.Context, prefixID string) (*b
 		return nil, netip.Prefix{}, err
 	}
 	if err := validateUUID("prefix_id", prefixID); err != nil {
-		return nil, netip.Prefix{}, err
-	}
-	if err := s.requirePrefix(ctx, prefixID); err != nil {
 		return nil, netip.Prefix{}, err
 	}
 	prefix, err := s.client.GetPrefix(s.withTimeout(ctx), strings.TrimSpace(prefixID))
@@ -175,7 +187,10 @@ func (s *Service) UpdateNodePlacementPolicy(ctx context.Context, in backend.Upda
 	out, err := s.client.UpdateNodePlacementPolicy(s.withTimeout(ctx), backend.UpdateNodePlacementPolicyParams{
 		DefaultStrategy: strategy, RegionOverrides: overrides,
 	})
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }
 
 func (s *Service) CreateVMTemplate(ctx context.Context, in backend.CreateVMTemplateParams) (*backend.WriteResult, error) {
@@ -191,10 +206,13 @@ func (s *Service) CreateVMTemplate(ctx context.Context, in backend.CreateVMTempl
 	if !ok {
 		return nil, toolerr.New(toolerr.CodeInvalid, "distro is invalid", "use a distro value from list_distros, for example DISTRO_UBUNTU_24_04")
 	}
-	if in.TemplateID < 1 || in.TemplateID > 999999999 {
-		return nil, toolerr.New(toolerr.CodeInvalid, "template_id must be between 1 and 999999999", "use the hypervisor template id already present on the node")
+	if in.TemplateID < 100 || in.TemplateID > 999999999 {
+		return nil, toolerr.New(toolerr.CodeInvalid, "template_id must be between 100 and 999999999", "Proxmox template ids start at 100")
 	}
 	if err := validateUUID("node_id", in.NodeID); err != nil {
+		return nil, err
+	}
+	if err := validateUUID("cloud_init_template_id", in.CloudInitTemplateID); err != nil {
 		return nil, err
 	}
 	if err := s.requireNode(ctx, in.NodeID); err != nil {
@@ -202,6 +220,10 @@ func (s *Service) CreateVMTemplate(ctx context.Context, in backend.CreateVMTempl
 	}
 	out, err := s.client.CreateVMTemplate(s.withTimeout(ctx), backend.CreateVMTemplateParams{
 		Name: name, Distro: distro, TemplateID: in.TemplateID, NodeID: strings.TrimSpace(in.NodeID),
+		CloudInitTemplateID: strings.TrimSpace(in.CloudInitTemplateID),
 	})
-	return out, mapErr(err)
+	if err != nil {
+		return nil, toolerr.MapKeepingInvalidMessage(err)
+	}
+	return out, nil
 }

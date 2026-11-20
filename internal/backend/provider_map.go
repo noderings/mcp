@@ -135,18 +135,15 @@ func mapPrefix(p *protov1.Prefix) PrefixSummary {
 	if p == nil {
 		return PrefixSummary{}
 	}
-	reserved := append([]string(nil), p.GetReservedIps()...)
-	if reserved == nil {
-		reserved = []string{}
-	}
+	reservedPrefixes := append([]string(nil), p.GetReservedPrefixes()...)
 	return PrefixSummary{
 		ID:                       p.GetId(),
 		CIDR:                     p.GetCidr(),
 		Gateway:                  p.GetGateway(),
 		NetworkID:                p.GetNetworkId(),
 		AllocationStrategy:       p.GetAllocationStrategy().String(),
-		ReservedCount:            len(reserved),
-		ReservedIPs:              reserved,
+		ReservedCount:            len(p.GetReservedIps()),
+		ReservedPrefixes:         reservedPrefixes,
 		Description:              p.GetDescription(),
 		VMAssignmentPrefixLength: p.GetVmAssignmentPrefixLength(),
 	}

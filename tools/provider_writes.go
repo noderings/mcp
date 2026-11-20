@@ -17,7 +17,7 @@ type createNetworkArgs struct {
 }
 
 type createPrefixArgs struct {
-	NetworkID                string   `json:"network_id,omitempty" jsonschema:"description=Network UUID from list_networks"`
+	NetworkID                string   `json:"network_id" jsonschema:"required,description=Network UUID from list_networks"`
 	CIDR                     string   `json:"cidr" jsonschema:"required,description=Prefix in CIDR notation, for example 10.0.0.0/24"`
 	Gateway                  string   `json:"gateway,omitempty" jsonschema:"description=Gateway address inside the CIDR"`
 	ReservedIPs              []string `json:"reserved_ips,omitempty" jsonschema:"description=Addresses inside the CIDR to reserve"`
@@ -42,10 +42,11 @@ type updatePlacementArgs struct {
 }
 
 type createVMTemplateArgs struct {
-	Name       string `json:"name" jsonschema:"required,description=Template name, 3 to 255 characters"`
-	Distro     string `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, for example DISTRO_UBUNTU_24_04"`
-	TemplateID int32  `json:"template_id" jsonschema:"required,description=Hypervisor template id already present on the node"`
-	NodeID     string `json:"node_id" jsonschema:"required,description=Node UUID from list_nodes"`
+	Name                string `json:"name" jsonschema:"required,description=Template name, 3 to 255 characters"`
+	Distro              string `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, for example DISTRO_UBUNTU_24_04"`
+	TemplateID          int32  `json:"template_id" jsonschema:"required,description=Hypervisor template id already present on the node. Proxmox ids start at 100"`
+	NodeID              string `json:"node_id" jsonschema:"required,description=Node UUID from list_nodes"`
+	CloudInitTemplateID string `json:"cloud_init_template_id" jsonschema:"required,description=UUID of a Cloud-Init template that already exists. This tool does not create Cloud-Init scripts"`
 }
 
 func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
@@ -91,10 +92,11 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 		},
 		writeOpts(false, true)).Register(s)
 
-	noderingsmcp.MustTool("create_vm_template", "Record a VM template that already exists on a node. template_id is the hypervisor template id, not a value to invent. Cloud-init templates are not accepted.",
+	noderingsmcp.MustTool("create_vm_template", "Record a VM template that already exists on a node. template_id is the hypervisor template id, not a value to invent. cloud_init_template_id must already exist.",
 		func(ctx context.Context, args createVMTemplateArgs) (*backend.WriteResult, error) {
 			return svc.CreateVMTemplate(ctx, backend.CreateVMTemplateParams{
 				Name: args.Name, Distro: args.Distro, TemplateID: args.TemplateID, NodeID: args.NodeID,
+				CloudInitTemplateID: args.CloudInitTemplateID,
 			})
 		},
 		writeOpts(false, false)).Register(s)

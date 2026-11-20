@@ -175,11 +175,11 @@ Summaries omit metadata, payment details, MAC addresses, and peering error text.
 | Tool | gRPC | HTTP | Pre-check |
 |------|------|------|-----------|
 | `create_network` | `IPAMService.CreateNetwork` | `POST /v1/ipam/networks` | |
-| `create_prefix` | `IPAMService.CreatePrefix` | `POST /v1/ipam/prefixes` | `ListNetworks` when `network_id` is set |
-| `add_reserved_ip` | `IPAMService.AddReservedIP` | `POST /v1/ipam/prefixes/{prefix_id}/reserved-ips` | `ListPrefixes`, `GetPrefix` |
-| `remove_reserved_ip` | `IPAMService.RemoveReservedIP` | `DELETE /v1/ipam/prefixes/{prefix_id}/reserved-ips/{ip_address}` | `ListPrefixes`, `GetPrefix` |
+| `create_prefix` | `IPAMService.CreatePrefix` | `POST /v1/ipam/prefixes` | `ListNetworks`. `network_id` is required. |
+| `add_reserved_ip` | `IPAMService.AddReservedIP` | `POST /v1/ipam/prefixes/{prefix_id}/reserved-ips` | `GetPrefix` |
+| `remove_reserved_ip` | `IPAMService.RemoveReservedIP` | `DELETE /v1/ipam/prefixes/{prefix_id}/reserved-ips/{ip_address}` | `GetPrefix` |
 | `update_node_placement_policy` | `NodePlacementService.UpdateNodePlacementPolicy` | `PUT /v1/node-placement-policy` | `ListRegions` for each override. Replaces the whole policy. |
-| `create_vm_template` | `VMTemplateService.CreateVMTemplate` | `POST /v1/vmtemplate` | `ListNodes`. `template_id` must already exist on that node. |
+| `create_vm_template` | `VMTemplateService.CreateVMTemplate` | `POST /v1/vmtemplate` | `ListNodes`. `template_id` must already exist on that node. `cloud_init_template_id` must already exist. |
 
 `get_platform` and `get_region` also require the id to appear in `ListPlatforms` / `ListRegions`.
 `get_agent` and `get_provider_customer` require `ListAgents` / `ListProviderCustomers`.
