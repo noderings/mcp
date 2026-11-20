@@ -140,17 +140,50 @@ so that user needs permission to delete the VM.
 ## provider
 
 **Off by default, and registered only for provider organizations.** These are provider-admin APIs. Do not add `provider` (or
-`all`) to `tools.enabled` unless the SA is already supposed to call
-`NodeService` / `PlatformService` / `RegionService`. Enabling the category
-does not grant those RPCs — the backend still 403s — but it exposes the
-tools to the model.
+`all`) to `tools.enabled` unless the SA is already supposed to call the RPCs below.
+Enabling the category does not grant those RPCs — the backend still 403s — but it exposes the
+tools to the model. Writes are registered only when `tools.disableWrite` is false.
+
+### provider (read)
 
 | Tool | gRPC | HTTP |
 |------|------|------|
 | `list_nodes` | `NodeService.ListNodes` | `GET /v1/nodes` |
 | `get_node` | `NodeService.GetNode` | `GET /v1/node/{id}` |
 | `list_platforms` | `PlatformService.ListPlatforms` | `GET /v1/platforms` |
+| `get_platform` | `PlatformService.GetPlatform` | `GET /v1/platform/{id}` |
 | `list_regions` | `RegionService.ListRegions` | `GET /v1/regions` |
+| `get_region` | `RegionService.GetRegion` | `GET /v1/regions/{id}` |
+| `list_agents` | `AgentService.ListAgents` | `GET /v1/agents` |
+| `get_agent` | `AgentService.GetAgent` | `GET /v1/agents/{id}` |
+| `get_dashboard_summary` | `ProviderDashboardService.GetDashboardSummary` | `GET /v1/provider/dashboard/summary` |
+| `list_provider_virtual_machines` | `ProviderDashboardService.ListDashboardVirtualMachines` | `GET /v1/provider/dashboard/virtual-machines` |
+| `list_provider_customers` | `ProviderCustomerService.ListProviderCustomers` | `GET /v1/provider/customers` |
+| `get_provider_customer` | `ProviderCustomerService.GetProviderCustomer` | `GET /v1/provider/customers/{client_organization_id}` |
+| `list_networks` | `IPAMService.ListNetworks` | `GET /v1/ipam/networks` |
+| `list_prefixes` | `IPAMService.ListPrefixes` | `GET /v1/ipam/prefixes?filterNetworkId=` |
+| `get_prefix_utilization` | `IPAMService.GetPrefixUtilization` | `GET /v1/ipam/prefixes/{prefix_id}/utilization` |
+| `list_vm_templates` | `VMTemplateService.ListVMTemplates` | `GET /v1/vmtemplates` |
+| `list_preflight_checks` | `PreflightService.ListPreflightChecks` | `GET /v1/provider/preflight-checks` |
+| `get_provider_onboarding_checklist` | `ProviderOnboardingService.GetProviderOnboardingChecklist` | `GET /v1/provider/onboarding/checklist` |
+| `get_node_placement_policy` | `NodePlacementService.GetNodePlacementPolicy` | `GET /v1/node-placement-policy` |
+
+Summaries omit metadata, payment details, MAC addresses, and peering error text.
+
+### provider (writes)
+
+| Tool | gRPC | HTTP | Pre-check |
+|------|------|------|-----------|
+| `create_network` | `IPAMService.CreateNetwork` | `POST /v1/ipam/networks` | |
+| `create_prefix` | `IPAMService.CreatePrefix` | `POST /v1/ipam/prefixes` | `ListNetworks` when `network_id` is set |
+| `add_reserved_ip` | `IPAMService.AddReservedIP` | `POST /v1/ipam/prefixes/{prefix_id}/reserved-ips` | `ListPrefixes`, `GetPrefix` |
+| `remove_reserved_ip` | `IPAMService.RemoveReservedIP` | `DELETE /v1/ipam/prefixes/{prefix_id}/reserved-ips/{ip_address}` | `ListPrefixes`, `GetPrefix` |
+| `update_node_placement_policy` | `NodePlacementService.UpdateNodePlacementPolicy` | `PUT /v1/node-placement-policy` | `ListRegions` for each override. Replaces the whole policy. |
+| `create_vm_template` | `VMTemplateService.CreateVMTemplate` | `POST /v1/vmtemplate` | `ListNodes`. `template_id` must already exist on that node. |
+
+`get_platform` and `get_region` also require the id to appear in `ListPlatforms` / `ListRegions`.
+`get_agent` and `get_provider_customer` require `ListAgents` / `ListProviderCustomers`.
+`get_prefix_utilization` requires `ListPrefixes`.
 
 ## Optional readiness
 

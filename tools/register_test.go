@@ -36,7 +36,13 @@ func TestListToolsEnabledCategories(t *testing.T) {
 		"list_firewall_rulesets", "get_firewall_ruleset",
 		"list_ssh_keys",
 	}
-	provider := []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
+	provider := []string{
+		"list_nodes", "get_node", "list_platforms", "get_platform", "list_regions", "get_region",
+		"list_agents", "get_agent", "get_dashboard_summary", "list_provider_virtual_machines",
+		"list_provider_customers", "get_provider_customer", "list_networks", "list_prefixes",
+		"get_prefix_utilization", "list_vm_templates", "list_preflight_checks",
+		"get_provider_onboarding_checklist", "get_node_placement_policy",
+	}
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "create_ticket",
@@ -94,7 +100,13 @@ var (
 		"list_ssh_keys",
 		"list_marketplace_offerings", "get_marketplace_plan",
 	}
-	providerOnlyTools = []string{"list_nodes", "get_node", "list_platforms", "list_regions"}
+	providerOnlyTools = []string{
+		"list_nodes", "get_node", "list_platforms", "get_platform", "list_regions", "get_region",
+		"list_agents", "get_agent", "get_dashboard_summary", "list_provider_virtual_machines",
+		"list_provider_customers", "get_provider_customer", "list_networks", "list_prefixes",
+		"get_prefix_utilization", "list_vm_templates", "list_preflight_checks",
+		"get_provider_onboarding_checklist", "get_node_placement_policy",
+	}
 )
 
 func TestRegisterFiltersByOrgType(t *testing.T) {
@@ -140,6 +152,8 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 
 		provider := toolNames(listRegisteredMCPToolsFor(t, &cfg, backend.OrgTypeProvider))
 		require.Contains(t, provider, "create_ticket")
+		require.Contains(t, provider, "create_network")
+		require.Contains(t, provider, "create_prefix")
 		require.NotContains(t, provider, "create_virtual_machine")
 		require.NotContains(t, provider, "delete_virtual_machine")
 		require.NotContains(t, provider, "upsert_dns_record")
@@ -154,6 +168,7 @@ func TestRegisterFiltersByOrgType(t *testing.T) {
 		require.Contains(t, client, "create_dns_zone")
 		require.Contains(t, client, "upsert_dns_record")
 		require.Contains(t, client, "create_ticket")
+		require.NotContains(t, client, "create_network")
 	})
 }
 
@@ -514,6 +529,12 @@ func TestToolAnnotations(t *testing.T) {
 		"create_dns_zone":              {false, false},
 		"upsert_dns_record":            {true, true},
 		"create_ticket":                {false, false},
+		"create_network":               {false, false},
+		"create_prefix":                {false, false},
+		"add_reserved_ip":              {false, false},
+		"remove_reserved_ip":           {false, false},
+		"update_node_placement_policy": {false, true},
+		"create_vm_template":           {false, false},
 	}
 
 	require.NotEmpty(t, listed)

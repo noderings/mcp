@@ -71,6 +71,15 @@ type grpcClient struct {
 	regions     protov1.RegionServiceClient
 	sshKeys     protov1.SSHKeyServiceClient
 	metadata    protov1.MetadataServiceClient
+
+	agents        protov1.AgentServiceClient
+	dashboard     protov1.ProviderDashboardServiceClient
+	customers     protov1.ProviderCustomerServiceClient
+	ipam          protov1.IPAMServiceClient
+	vmTemplates   protov1.VMTemplateServiceClient
+	preflight     protov1.PreflightServiceClient
+	onboarding    protov1.ProviderOnboardingServiceClient
+	nodePlacement protov1.NodePlacementServiceClient
 }
 
 // Dial connects to Noderings. gRPC is used when Address is set; otherwise HTTPURL
@@ -128,6 +137,14 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 	c.regions = protov1.NewRegionServiceClient(conn)
 	c.sshKeys = protov1.NewSSHKeyServiceClient(conn)
 	c.metadata = protov1.NewMetadataServiceClient(conn)
+	c.agents = protov1.NewAgentServiceClient(conn)
+	c.dashboard = protov1.NewProviderDashboardServiceClient(conn)
+	c.customers = protov1.NewProviderCustomerServiceClient(conn)
+	c.ipam = protov1.NewIPAMServiceClient(conn)
+	c.vmTemplates = protov1.NewVMTemplateServiceClient(conn)
+	c.preflight = protov1.NewPreflightServiceClient(conn)
+	c.onboarding = protov1.NewProviderOnboardingServiceClient(conn)
+	c.nodePlacement = protov1.NewNodePlacementServiceClient(conn)
 
 	_ = ctx
 	return c, nil
@@ -721,7 +738,7 @@ func (c *grpcClient) ListPlatforms(ctx context.Context) ([]PlatformSummary, erro
 		}
 		out := make([]PlatformSummary, 0, len(resp.GetPlatforms()))
 		for _, p := range resp.GetPlatforms() {
-			out = append(out, PlatformSummary{ID: p.GetId(), Name: p.GetName()})
+			out = append(out, mapPlatform(p))
 		}
 		return out, resp.GetTotalCount(), nil
 	})
