@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/observability"
@@ -40,6 +41,10 @@ const (
 	discoveryIcon        = "https://noderings.com/favicon.png"
 	discoveryVersion     = "0.1.0"
 )
+
+// methodNotificationInitialized is the lifecycle notification sent after
+// initialize. mcp-go does not export this method.
+const methodNotificationInitialized mcp.MCPMethod = "notifications/initialized"
 
 // SecurityOptions configure Host/Origin and caller auth for the MCP HTTP listener.
 type SecurityOptions struct {
@@ -361,14 +366,14 @@ func anonymousDiscovery(r *http.Request, body []byte) bool {
 	if err := json.Unmarshal(body, &msg); err != nil {
 		return false
 	}
-	switch msg.Method {
-	case "initialize",
-		"notifications/initialized",
-		"ping",
-		"tools/list",
-		"prompts/list",
-		"resources/list",
-		"resources/templates/list":
+	switch mcp.MCPMethod(msg.Method) {
+	case mcp.MethodInitialize,
+		methodNotificationInitialized,
+		mcp.MethodPing,
+		mcp.MethodToolsList,
+		mcp.MethodPromptsList,
+		mcp.MethodResourcesList,
+		mcp.MethodResourcesTemplatesList:
 		return true
 	default:
 		return false

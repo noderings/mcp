@@ -55,6 +55,14 @@ func TestOAuthToolFilterByOrgType(t *testing.T) {
 		got := oauthToolFilter(context.Background(), all)
 		require.Equal(t, toolNames(all), toolNames(got))
 	})
+
+	t.Run("non_oauth_identity_is_unknown_org", func(t *testing.T) {
+		ctx := auth.WithIdentity(context.Background(), auth.Identity{
+			Subject: "fp", Source: "http-bearer",
+		})
+		got := oauthToolFilter(ctx, all)
+		require.Equal(t, []string{"get_identity"}, toolNames(got))
+	})
 }
 
 func TestOAuthToolCallGuardForbidden(t *testing.T) {
