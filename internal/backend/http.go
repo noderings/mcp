@@ -647,6 +647,42 @@ func (c *httpClient) ListPlans(ctx context.Context) ([]PlanSummary, error) {
 	})
 }
 
+func (c *httpClient) ListTemplatePlans(ctx context.Context) ([]TemplatePlanSummary, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	return collectPaged(defaultListPageSize, func(page int32) ([]TemplatePlanSummary, int32, error) {
+		q := url.Values{}
+		q.Set("page", fmt.Sprint(page))
+		q.Set("pageSize", fmt.Sprint(defaultListPageSize))
+		q.Set("isTemplate", "true")
+		var resp protov1.ListPlansResponse
+		if err := c.do(ctx, http.MethodGet, pathPlans+"?"+q.Encode(), nil, &resp); err != nil {
+			return nil, 0, err
+		}
+		out := make([]TemplatePlanSummary, 0, len(resp.GetPlans()))
+		for _, p := range resp.GetPlans() {
+			if p == nil {
+				continue
+			}
+			out = append(out, TemplatePlanSummary{ID: p.GetId(), Name: p.GetName(), Code: p.GetCode(), Currency: p.GetCurrency()})
+		}
+		return out, resp.GetTotalCount(), nil
+	})
+}
+
+func (c *httpClient) CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResult, error) {
+	ctx, cancel := c.withTimeout(ctx)
+	defer cancel()
+	req := &protov1.CreatePlanRequest{
+		PlanId: in.TemplatePlanID, Currency: in.Currency, RegionId: in.RegionID, NodeIds: in.NodeIDs,
+	}
+	var resp protov1.SuccessResponse
+	if err := c.do(ctx, http.MethodPost, pathPlans, req, &resp); err != nil {
+		return nil, err
+	}
+	return &WriteResult{Success: resp.GetSuccess()}, nil
+}
+
 func (c *httpClient) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()

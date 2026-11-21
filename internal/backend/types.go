@@ -26,6 +26,7 @@ type Client interface {
 	GetTicket(ctx context.Context, id string) (*TicketSummary, error)
 
 	ListPlans(ctx context.Context) ([]PlanSummary, error)
+	ListTemplatePlans(ctx context.Context) ([]TemplatePlanSummary, error)
 	ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error)
 	GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error)
 
@@ -72,6 +73,7 @@ type Client interface {
 	RemoveReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error)
 	UpdateNodePlacementPolicy(ctx context.Context, in UpdateNodePlacementPolicyParams) (*NodePlacementPolicy, error)
 	CreateVMTemplate(ctx context.Context, in CreateVMTemplateParams) (*WriteResult, error)
+	CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResult, error)
 
 	// HealthCheck probes Noderings MetadataService for optional readiness.
 	HealthCheck(ctx context.Context) error
@@ -154,6 +156,15 @@ type TicketSummary struct {
 type PlanSummary struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
+}
+
+// TemplatePlanSummary is a provider template that CreatePlan can clone.
+// It carries no prices.
+type TemplatePlanSummary struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	Code     string `json:"code,omitempty"`
+	Currency string `json:"currency,omitempty"`
 }
 
 // MarketplaceOfferingSummary is one marketplace search hit. ID is the plan_id
@@ -426,6 +437,15 @@ type CreateVMTemplateParams struct {
 	TemplateID          int32
 	NodeID              string
 	CloudInitTemplateID string
+}
+
+// CreatePlanParams clones a template plan. Price, CPU, and credit-policy
+// overrides are intentionally absent so a tool call cannot publish new prices.
+type CreatePlanParams struct {
+	TemplatePlanID string
+	RegionID       string
+	NodeIDs        []string
+	Currency       string
 }
 
 // DialOptions configures the gRPC (preferred) or HTTP-gateway backend connection.

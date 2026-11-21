@@ -169,6 +169,7 @@ tools to the model. Writes are registered only when `tools.disableWrite` is fals
 | `list_preflight_checks` | `PreflightService.ListPreflightChecks` | `GET /v1/provider/preflight-checks` |
 | `get_provider_onboarding_checklist` | `ProviderOnboardingService.GetProviderOnboardingChecklist` | `GET /v1/provider/onboarding/checklist` |
 | `get_node_placement_policy` | `NodePlacementService.GetNodePlacementPolicy` | `GET /v1/node-placement-policy` |
+| `list_template_plans` | `PlanService.ListPlans` | `GET /v1/plans?isTemplate=true` |
 
 Summaries omit metadata, payment details, MAC addresses, and peering error text.
 
@@ -182,6 +183,7 @@ Summaries omit metadata, payment details, MAC addresses, and peering error text.
 | `remove_reserved_ip` | `IPAMService.RemoveReservedIP` | `DELETE /v1/ipam/prefixes/{prefix_id}/reserved-ips/{ip_address}` | `GetPrefix` |
 | `update_node_placement_policy` | `NodePlacementService.UpdateNodePlacementPolicy` | `PUT /v1/node-placement-policy` | `ListRegions` for each override. Replaces the whole policy. |
 | `create_vm_template` | `VMTemplateService.CreateVMTemplate` | `POST /v1/vmtemplate` | `ListNodes`. `template_id` must already exist on that node. `cloud_init_template_id` must already exist. |
+| `create_plan` | `ProviderPlanService.CreatePlan` | `POST /v1/plans` | `ListPlans` with `isTemplate=true`, `ListRegions`, `ListNodes`. Clones the template. Does not send prices, CPU limits, or credit policy. |
 
 `get_platform` and `get_region` also require the id to appear in `ListPlatforms` / `ListRegions`.
 `get_agent` and `get_provider_customer` require `ListAgents` / `ListProviderCustomers`.

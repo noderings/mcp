@@ -41,6 +41,13 @@ type updatePlacementArgs struct {
 	RegionOverrides []placementOverrideArgs `json:"region_overrides,omitempty" jsonschema:"description=Full replacement list. Omitting overrides clears them. Read get_node_placement_policy first."`
 }
 
+type createPlanArgs struct {
+	PlanID   string   `json:"plan_id" jsonschema:"required,description=Template plan UUID from list_template_plans"`
+	RegionID string   `json:"region_id" jsonschema:"required,description=Region UUID from list_regions"`
+	NodeIDs  []string `json:"node_ids" jsonschema:"required,description=Node UUIDs from list_nodes. At least one, at most 32"`
+	Currency string   `json:"currency" jsonschema:"required,description=ISO 4217 currency code. Must match the template currency from list_template_plans"`
+}
+
 type createVMTemplateArgs struct {
 	Name                string `json:"name" jsonschema:"required,description=Template name, 3 to 255 characters"`
 	Distro              string `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, for example DISTRO_UBUNTU_24_04"`
@@ -97,6 +104,14 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 			return svc.CreateVMTemplate(ctx, backend.CreateVMTemplateParams{
 				Name: args.Name, Distro: args.Distro, TemplateID: args.TemplateID, NodeID: args.NodeID,
 				CloudInitTemplateID: args.CloudInitTemplateID,
+			})
+		},
+		writeOpts(false, false)).Register(s)
+
+	noderingsmcp.MustTool("create_plan", "Clone a template plan into one region on the given nodes. Prices, CPU limits, and credit policy stay on the template. Returns success only; call list_preflight_checks to find the new plan.",
+		func(ctx context.Context, args createPlanArgs) (*backend.WriteResult, error) {
+			return svc.CreatePlan(ctx, backend.CreatePlanParams{
+				TemplatePlanID: args.PlanID, RegionID: args.RegionID, NodeIDs: args.NodeIDs, Currency: args.Currency,
 			})
 		},
 		writeOpts(false, false)).Register(s)

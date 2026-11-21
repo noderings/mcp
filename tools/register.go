@@ -136,4 +136,6 @@ var toolAudiences = map[string]Audience{
 	"remove_reserved_ip":                AudienceProvider,
 	"update_node_placement_policy":      AudienceProvider,
 	"create_vm_template":                AudienceProvider,
+	"list_template_plans":               AudienceProvider,
+	"create_plan":                       AudienceProvider,
 }

@@ -419,6 +419,49 @@ func TestHTTPListPrefixesSendsNetworkFilter(t *testing.T) {
 	require.Equal(t, "22222222-2222-4222-8222-222222222222", prefixes[0].ID)
 }
 
+func TestHTTPListTemplatePlansAndCreatePlanOmitsPrices(t *testing.T) {
+	var created protov1.CreatePlanRequest
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch {
+		case r.Method == http.MethodGet && r.URL.Path == "/v1/plans":
+			require.Equal(t, "true", r.URL.Query().Get("isTemplate"))
+			b, err := protojson.Marshal(&protov1.ListPlansResponse{
+				Plans:      []*protov1.Plan{{Id: "11111111-1111-1111-1111-111111111111", Name: "Shared", Code: "SC-GC", Currency: "EUR"}},
+				TotalCount: 1,
+			})
+			require.NoError(t, err)
+			_, _ = w.Write(b)
+		case r.Method == http.MethodPost && r.URL.Path == "/v1/plans":
+			body, err := io.ReadAll(r.Body)
+			require.NoError(t, err)
+			require.NoError(t, protojson.Unmarshal(body, &created))
+			require.NotContains(t, string(body), "planPrices")
+			require.NotContains(t, string(body), "cpuLimit")
+			_, _ = w.Write([]byte(`{"success":true}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{HTTPURL: ts.URL, TokenSource: staticToken("sa-jwt"), Timeout: time.Second})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	plans, err := c.ListTemplatePlans(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, "SC-GC", plans[0].Code)
+	out, err := c.CreatePlan(context.Background(), CreatePlanParams{
+		TemplatePlanID: plans[0].ID, RegionID: "22222222-2222-2222-2222-222222222222",
+		NodeIDs: []string{"33333333-3333-3333-3333-333333333333"}, Currency: "EUR",
+	})
+	require.NoError(t, err)
+	require.True(t, out.Success)
+	require.Equal(t, "EUR", created.GetCurrency())
+	require.Empty(t, created.GetPlanPrices())
+}
+
 func TestCollectPaged(t *testing.T) {
 	t.Run("stops on short page", func(t *testing.T) {
 		got, err := collectPaged(2, func(page int32) ([]int, int32, error) {

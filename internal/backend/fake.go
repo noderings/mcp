@@ -16,6 +16,8 @@ type Fake struct {
 	Orgs                      []OrganizationSummary
 	VMs                       []VMSummary
 	Plans                     []PlanSummary
+	TemplatePlans             []TemplatePlanSummary
+	LastCreatePlan            *CreatePlanParams
 	Regions                   []RegionSummary
 	Offerings                 []MarketplaceOfferingSummary
 	MarketplacePlans          []MarketplacePlanSummary
@@ -198,6 +200,23 @@ func (f *Fake) ListPlans(ctx context.Context) ([]PlanSummary, error) {
 		return nil, err
 	}
 	return f.Plans, nil
+}
+func (f *Fake) ListTemplatePlans(ctx context.Context) ([]TemplatePlanSummary, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	return f.TemplatePlans, nil
+}
+func (f *Fake) CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResult, error) {
+	if err := f.fail(); err != nil {
+		return nil, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	copied := in
+	copied.NodeIDs = append([]string(nil), in.NodeIDs...)
+	f.LastCreatePlan = &copied
+	return &WriteResult{Success: true}, nil
 }
 func (f *Fake) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {
 	if err := f.fail(); err != nil {
