@@ -32,7 +32,8 @@ type Options struct {
 	// MaxConcurrentTools caps overlapping tool handlers (0 = unlimited).
 	MaxConcurrentTools int
 	// OAuthToolFilter filters tools/list and tools/call by the token org_type.
-	// A request with no OAuth identity lists the full catalog.
+	// A request with no identity lists the full catalog. Any other identity
+	// is filtered as an unknown organization.
 	OAuthToolFilter bool
 }
 
@@ -155,13 +156,16 @@ func oauthOrgFromContext(ctx context.Context) backend.OrgType {
 
 func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
 	id, err := auth.FromContext(ctx)
-	if err != nil || id.Source != "oauth" {
+	if err != nil {
 		// Catalog discovery has no verified organization. Advertise every
 		// registered tool. tools/call still requires OAuth, and the audience
 		// guard below still refuses a call the token's org cannot make.
 		return toolsList
 	}
-	org := oauthOrgFromContext(ctx)
+	org := backend.OrgTypeUnknown
+	if id.Source == "oauth" {
+		org = oauthOrgFromContext(ctx)
+	}
 	out := make([]mcp.Tool, 0, len(toolsList))
 	for _, t := range toolsList {
 		aud, ok := tools.ToolAudience(t.Name)

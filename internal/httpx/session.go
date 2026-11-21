@@ -86,7 +86,11 @@ func (b *SessionBinder) check(sessionID, fingerprint string, claimAnonymous bool
 		return false
 	}
 	if bound.fingerprint != fingerprint {
-		if !claimAnonymous || fingerprint == "" || fingerprint == anonymousSessionFingerprint || bound.fingerprint != anonymousSessionFingerprint {
+		canAdopt := claimAnonymous &&
+			fingerprint != "" &&
+			fingerprint != anonymousSessionFingerprint &&
+			bound.fingerprint == anonymousSessionFingerprint
+		if !canAdopt {
 			return false
 		}
 		bound.fingerprint = fingerprint
