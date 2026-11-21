@@ -12,6 +12,7 @@ this document is the in-tree review.
 | Q2 OAuth 2.1 + RFC 8707 audience-bound caller tokens | **Opt-in.** Shared bearer stays the default; `http.authMode: oauth` verifies Noderings-issued JWTs (JWKS, `iss`, `aud`, `exp`) and the SA impersonates the user via `x-acting-user-id`. Modes are mutually exclusive; org_type filters tools per request. |
 | Q8 OpenTelemetry | **Done.** Opt-in OTLP HTTP traces (`otel.enabled` default false). Prometheus metrics unchanged. Spans allowlist tool/status/error class only. |
 | Q9 `/.well-known/oauth-protected-resource` | **Done for oauth mode** (RFC 9728 metadata + `WWW-Authenticate`). Shared-bearer (default) still returns 404. |
+| Q11 `/.well-known/mcp.json` | **Done.** Public GET/HEAD metadata (name, endpoint, icon). No tool list, no token. Host and Origin checks still apply. Endpoint is `http.oauth.resource` when set. |
 | Q10 HTTP-gateway fallback | **Done.** gRPC when `grpcAddress` is set; `httpURL` only if that address is empty. Same SA TokenSource; no userinfo in the URL. |
 | HTTP request-rate limiter | **Done.** Process-local token-bucket (`limits.httpRequestsPerSecond`, default 32). |
 | Helm `networkPolicy.enabled` | Chart present, **default true**. |

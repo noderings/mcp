@@ -277,17 +277,25 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 	if sessions == nil {
 		sessions = httpx.NewSessionBinder(0)
 	}
+	transportName := "streamable-http"
+	if !streamable {
+		transportName = "sse"
+	}
 	opts := httpx.SecurityOptions{
-		AllowedHosts:      hosts,
-		AllowedOrigins:    cfg.HTTP.AllowedOrigins,
-		RejectTokens:      auth.NewTokenSource(cfg.Backend.Token, cfg.Backend.TokenFile),
-		RequireAuth:       true,
-		MinTokenLen:       auth.MinCallerTokenLen,
-		MaxBodyBytes:      cfg.Limits.MaxBodyBytes,
-		Sessions:          sessions,
-		Logger:            log,
-		RequestsPerSecond: cfg.Limits.HTTPRequestsPerSecond,
-		Burst:             cfg.Limits.HTTPBurst,
+		AllowedHosts:       hosts,
+		AllowedOrigins:     cfg.HTTP.AllowedOrigins,
+		RejectTokens:       auth.NewTokenSource(cfg.Backend.Token, cfg.Backend.TokenFile),
+		DiscoveryEndpoint:  cfg.HTTP.OAuth.Resource,
+		EndpointPath:       cfg.HTTP.EndpointPath,
+		ServerVersion:      version,
+		DiscoveryTransport: transportName,
+		RequireAuth:        true,
+		MinTokenLen:        auth.MinCallerTokenLen,
+		MaxBodyBytes:       cfg.Limits.MaxBodyBytes,
+		Sessions:           sessions,
+		Logger:             log,
+		RequestsPerSecond:  cfg.Limits.HTTPRequestsPerSecond,
+		Burst:              cfg.Limits.HTTPBurst,
 	}
 	if cfg.HTTP.IsOAuth() {
 		v, err := oauth.NewValidator(oauth.Config{

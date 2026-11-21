@@ -26,6 +26,21 @@ import (
 // shared-bearer: 404. oauth: 200 with resource metadata.
 const OAuthProtectedResourcePath = "/.well-known/oauth-protected-resource"
 
+// MCPDiscoveryPath is the public server card. Directories fetch it before
+// they connect. The Notion document (name, description, icon, endpoint) is
+// what Cursor reads. The nested server.endpoints object is what mcpub publishes
+// on its own host. The body is metadata only.
+const MCPDiscoveryPath = "/.well-known/mcp.json"
+
+const (
+	discoveryName        = "NodeRings"
+	discoveryServerName  = "noderings-mcp"
+	discoveryDescription = "Operate NodeRings virtual machines, DNS, tickets, and provider infrastructure from an MCP client."
+	discoveryHomepage    = "https://noderings.com"
+	discoveryIcon        = "https://noderings.com/favicon.png"
+	discoveryVersion     = "0.1.0"
+)
+
 // SecurityOptions configure Host/Origin and caller auth for the MCP HTTP listener.
 type SecurityOptions struct {
 	AllowedHosts   []string
@@ -36,16 +51,25 @@ type SecurityOptions struct {
 	RejectTokens *auth.TokenSource
 	// OAuthValidator, when set, authenticates Bearer JWTs (authMode=oauth).
 	// Mutually exclusive with CallerToken matching.
-	OAuthValidator    oauth.Validator
-	OAuthIssuer       string
-	OAuthResource     string
-	RequireAuth       bool
-	MaxBodyBytes      int64
-	MinTokenLen       int
-	Sessions          *SessionBinder
-	Logger            zerolog.Logger
-	RequestsPerSecond float64
-	Burst             int
+	OAuthValidator oauth.Validator
+	OAuthIssuer    string
+	OAuthResource  string
+	// DiscoveryEndpoint is the absolute MCP URL written into /.well-known/mcp.json.
+	// Empty uses OAuthResource, then the request host plus EndpointPath.
+	DiscoveryEndpoint string
+	// EndpointPath is the MCP HTTP path. Used only when no absolute discovery URL is set.
+	EndpointPath string
+	// ServerVersion is the version field in the discovery document.
+	ServerVersion string
+	// DiscoveryTransport is "streamable-http" or "sse".
+	DiscoveryTransport string
+	RequireAuth        bool
+	MaxBodyBytes       int64
+	MinTokenLen        int
+	Sessions           *SessionBinder
+	Logger             zerolog.Logger
+	RequestsPerSecond  float64
+	Burst              int
 }
 
 // Wrap applies fail-closed auth, Host/Origin checks, and body size limits.
@@ -80,6 +104,11 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 		if lim != nil && !lim.Allow() {
 			w.Header().Set("Retry-After", "1")
 			http.Error(w, "too many requests", http.StatusTooManyRequests)
+			return
+		}
+
+		if r.URL.Path == MCPDiscoveryPath {
+			writeMCPDiscovery(w, r, opts)
 			return
 		}
 
@@ -344,6 +373,88 @@ func anonymousDiscovery(r *http.Request, body []byte) bool {
 	default:
 		return false
 	}
+}
+
+type discoveryDocument struct {
+	Name        string          `json:"name"`
+	Description string          `json:"description"`
+	Icon        string          `json:"icon"`
+	Endpoint    string          `json:"endpoint"`
+	Transport   string          `json:"transport"`
+	Version     string          `json:"version"`
+	Homepage    string          `json:"homepage"`
+	Server      discoveryServer `json:"server"`
+}
+
+type discoveryServer struct {
+	Name        string            `json:"name"`
+	Version     string            `json:"version"`
+	Description string            `json:"description"`
+	Homepage    string            `json:"homepage"`
+	Endpoints   map[string]string `json:"endpoints"`
+}
+
+func writeMCPDiscovery(w http.ResponseWriter, r *http.Request, opts SecurityOptions) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	endpoint := discoveryEndpoint(r, opts)
+	version := opts.ServerVersion
+	if version == "" {
+		version = discoveryVersion
+	}
+	transport := opts.DiscoveryTransport
+	if transport == "" {
+		transport = "streamable-http"
+	}
+	doc := discoveryDocument{
+		Name:        discoveryName,
+		Description: discoveryDescription,
+		Icon:        discoveryIcon,
+		Endpoint:    endpoint,
+		Transport:   transport,
+		Version:     version,
+		Homepage:    discoveryHomepage,
+		Server: discoveryServer{
+			Name:        discoveryServerName,
+			Version:     version,
+			Description: discoveryDescription,
+			Homepage:    discoveryHomepage,
+			Endpoints:   map[string]string{transport: endpoint},
+		},
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	enc := json.NewEncoder(w)
+	enc.SetEscapeHTML(false)
+	_ = enc.Encode(doc)
+}
+
+func discoveryEndpoint(r *http.Request, opts SecurityOptions) string {
+	if ep := strings.TrimSpace(opts.DiscoveryEndpoint); ep != "" {
+		return strings.TrimRight(ep, "/")
+	}
+	if ep := strings.TrimSpace(opts.OAuthResource); ep != "" {
+		return strings.TrimRight(ep, "/")
+	}
+	path := opts.EndpointPath
+	if path == "" {
+		path = "/mcp"
+	}
+	if !strings.HasPrefix(path, "/") {
+		path = "/" + path
+	}
+	scheme := "http"
+	host := ""
+	if r != nil {
+		if r.TLS != nil {
+			scheme = "https"
+		}
+		host = r.Host
+	}
+	return scheme + "://" + host + path
 }
 
 func isProtectedResourcePath(path string) bool {

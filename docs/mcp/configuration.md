@@ -87,6 +87,11 @@ HTTP transports answer `GET /.well-known/oauth-protected-resource` without a
 caller token (Host/Origin still apply): **404** in `shared-bearer`, RFC 9728
 metadata in `oauth` (401s add `WWW-Authenticate: Bearer resource_metadata=…`).
 
+`GET /.well-known/mcp.json` is also public. It returns the server name, icon,
+and MCP endpoint. The endpoint is `http.oauth.resource` when that is set;
+otherwise it is the request host plus `http.endpointPath`. POST is 405. The
+document does not list tools.
+
 **OAuth mode (opt-in).** Set `http.authMode: oauth` plus `http.oauth.issuer`,
 `resource` (the MCP URL used as RFC 8707 `aud`), and `jwksURL`. Do not set
 `http.serverAuthToken*`; `backend.organizationID` is not required. The SA token
@@ -102,8 +107,10 @@ In oauth mode the catalog is public: `initialize`, `notifications/initialized`,
 and every other method still return 401 with
 `WWW-Authenticate: Bearer resource_metadata=…`. A signed-in `tools/list` is
 still filtered by the token's `org_type`; the anonymous list is the full
-enabled catalog. Unauthenticated `GET` returns 405 with `Allow: POST` so a
-health check does not sit on the SSE stream. Shared-bearer does not open this
+enabled catalog. Unauthenticated `GET` of the MCP endpoint returns 405 with
+`Allow: POST` so a health check does not sit on the SSE stream.
+`GET /.well-known/mcp.json` is the exception and returns the discovery
+document. Shared-bearer does not open this
 catalog; every request still needs the caller secret.
 
 `backend.httpURL` is the Q10 HTTP-gateway fallback. `Dial` uses gRPC whenever

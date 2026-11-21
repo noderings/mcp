@@ -5,7 +5,7 @@ Summarized mitigations. Full narrative is in the architecture plan.
 | Threat | Mitigation | Location |
 |--------|------------|----------|
 | Token passthrough / confused deputy | Separate caller vs SA tokens; strip inbound Authorization before backend | `internal/auth`, `internal/backend` |
-| Unauthenticated HTTP | Shared-bearer: bearer required on every request, including loopback. OAuth: catalog methods (`initialize`, `tools/list`, `prompts/list`, `resources/list`, and the initialized/ping/templates companions) answer without a token. `tools/call` and every other method are 401 with `WWW-Authenticate`. Unauthenticated GET is 405 | `internal/httpx` |
+| Unauthenticated HTTP | Shared-bearer: bearer required on every request, including loopback, except `GET /.well-known/mcp.json` (public name and endpoint, no tool list). OAuth: that discovery document, plus catalog methods (`initialize`, `tools/list`, `prompts/list`, `resources/list`, and the initialized/ping/templates companions), answer without a token. `tools/call` and every other method are 401 with `WWW-Authenticate`. Unauthenticated GET of the MCP endpoint is 405 | `internal/httpx` |
 | DNS rebinding | Host + Origin allowlists; CORS off; ignore X-Forwarded-Host (TLS at Ingress; allowlist = Service DNS + Ingress host) | `internal/httpx` |
 | Prompt / tool injection | Writes off by default; compact outputs; typed args | `tools/` |
 | SSRF | Backend gRPC address or HTTP URL from config only; HTTP URL rejects userinfo | `internal/config`, `internal/backend` |

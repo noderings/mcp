@@ -45,6 +45,13 @@ func TestOAuthCatalogDiscoveryAndToolCallAuth(t *testing.T) {
 
 	initBody, err := json.Marshal(initializeRPC())
 	require.NoError(t, err)
+
+	disc := doMCP(t, client, http.MethodGet, ts.URL+httpx.MCPDiscoveryPath, nil, "", "")
+	require.Equal(t, http.StatusOK, disc.status)
+	require.NotContains(t, disc.header.Get("WWW-Authenticate"), "Bearer")
+	require.Contains(t, string(disc.body), `"endpoint":"https://mcp.noderings.com/mcp"`)
+	require.NotContains(t, string(disc.body), ts.URL)
+
 	resp := doMCP(t, client, http.MethodPost, ts.URL+"/mcp", initBody, "", "")
 	require.Equal(t, http.StatusOK, resp.status)
 	require.NotContains(t, resp.body, mustNotRun)

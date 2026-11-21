@@ -35,6 +35,7 @@ authenticated `context.Context` only; they do not implement transport auth.
 | Q7 | Env prefix `NRMCP_` | Avoid collision with backend `NR_` |
 | Q8 | Opt-in OTLP HTTP traces; Prometheus remains the metrics path | Phase 28. Default off. No secrets in spans |
 | Q9 | `GET /.well-known/oauth-protected-resource` is **404** in shared-bearer; RFC 9728 metadata in oauth mode | 401s in oauth mode carry `WWW-Authenticate: Bearer resource_metadata=…` |
+| Q11 | `GET /.well-known/mcp.json` is public discovery metadata (name, endpoint, icon). No token and no tool list. Host and Origin checks still apply | Directories fetch this path before connecting. The endpoint is `http.oauth.resource` when set, so the document does not echo the request Host |
 | Q10 | gRPC when `grpcAddress` is set; HTTP gateway only if that address is empty | Proto is the contract; HTTP uses proto `google.api.http` paths, not frontend OpenAPI |
 
 ## API contract
@@ -60,7 +61,8 @@ Two distinct credentials (never passthrough):
      `prompts/list`, `resources/list`, and `resources/templates/list` answer
      without a token so a directory can index the catalog. `tools/call` and
      every other method still require the JWT and answer 401 with
-     `WWW-Authenticate`. Unauthenticated `GET` is 405 (no idle SSE stream).
+     `WWW-Authenticate`. Unauthenticated `GET` of the MCP endpoint is 405 (no idle SSE stream).
+     `GET /.well-known/mcp.json` is public and returns the discovery document.
      The first valid token adopts the discovery session; a second token does not.
 2. **Noderings SA token**: opaque JWT from `TOKEN` / `TOKEN_FILE`, sent only as
    gRPC metadata or HTTP `Authorization: Bearer …`. Shared-bearer adds optional
