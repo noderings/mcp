@@ -70,98 +70,6 @@ func (ServingStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{0}
 }
 
-type Metadata struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Version        string                 `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
-	VersionDetails string                 `protobuf:"bytes,3,opt,name=version_details,json=versionDetails,proto3" json:"version_details,omitempty"`
-	BuildDate      string                 `protobuf:"bytes,4,opt,name=build_date,json=buildDate,proto3" json:"build_date,omitempty"`
-	BuildCommit    string                 `protobuf:"bytes,5,opt,name=build_commit,json=buildCommit,proto3" json:"build_commit,omitempty"`
-	BuildBranch    string                 `protobuf:"bytes,6,opt,name=build_branch,json=buildBranch,proto3" json:"build_branch,omitempty"`
-	BuildTag       string                 `protobuf:"bytes,7,opt,name=build_tag,json=buildTag,proto3" json:"build_tag,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *Metadata) Reset() {
-	*x = Metadata{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Metadata) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Metadata) ProtoMessage() {}
-
-func (x *Metadata) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Metadata.ProtoReflect.Descriptor instead.
-func (*Metadata) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *Metadata) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Metadata) GetVersion() string {
-	if x != nil {
-		return x.Version
-	}
-	return ""
-}
-
-func (x *Metadata) GetVersionDetails() string {
-	if x != nil {
-		return x.VersionDetails
-	}
-	return ""
-}
-
-func (x *Metadata) GetBuildDate() string {
-	if x != nil {
-		return x.BuildDate
-	}
-	return ""
-}
-
-func (x *Metadata) GetBuildCommit() string {
-	if x != nil {
-		return x.BuildCommit
-	}
-	return ""
-}
-
-func (x *Metadata) GetBuildBranch() string {
-	if x != nil {
-		return x.BuildBranch
-	}
-	return ""
-}
-
-func (x *Metadata) GetBuildTag() string {
-	if x != nil {
-		return x.BuildTag
-	}
-	return ""
-}
-
 type HealthCheckResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Status        ServingStatus          `protobuf:"varint,1,opt,name=status,proto3,enum=proto.v1.ServingStatus" json:"status,omitempty"`
@@ -171,7 +79,7 @@ type HealthCheckResponse struct {
 
 func (x *HealthCheckResponse) Reset() {
 	*x = HealthCheckResponse{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[1]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -183,7 +91,7 @@ func (x *HealthCheckResponse) String() string {
 func (*HealthCheckResponse) ProtoMessage() {}
 
 func (x *HealthCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[1]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -196,7 +104,7 @@ func (x *HealthCheckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HealthCheckResponse.ProtoReflect.Descriptor instead.
 func (*HealthCheckResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{1}
+	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *HealthCheckResponse) GetStatus() ServingStatus {
@@ -206,164 +114,21 @@ func (x *HealthCheckResponse) GetStatus() ServingStatus {
 	return ServingStatus_UNKNOWN
 }
 
-// ComponentVersion describes a pinned installable platform component.
-type ComponentVersion struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Component name: k3s | k3d | calico | liqo | liqoctl | helm
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// Exact version / tag to install (e.g. "v1.31.5+k3s1", "v3.30.2").
-	Version string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
-	// Optional minimum acceptable local version for skip-install checks.
-	MinVersion string `protobuf:"bytes,3,opt,name=min_version,json=minVersion,proto3" json:"min_version,omitempty"`
-	// Optional download URL override; CLI derives GitHub URLs when empty.
-	DownloadUrl string `protobuf:"bytes,4,opt,name=download_url,json=downloadUrl,proto3" json:"download_url,omitempty"`
-	// Optional SHA-256 hex digest of the download artifact.
-	ChecksumSha256 string `protobuf:"bytes,5,opt,name=checksum_sha256,json=checksumSha256,proto3" json:"checksum_sha256,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ComponentVersion) Reset() {
-	*x = ComponentVersion{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ComponentVersion) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ComponentVersion) ProtoMessage() {}
-
-func (x *ComponentVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ComponentVersion.ProtoReflect.Descriptor instead.
-func (*ComponentVersion) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ComponentVersion) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *ComponentVersion) GetVersion() string {
-	if x != nil {
-		return x.Version
-	}
-	return ""
-}
-
-func (x *ComponentVersion) GetMinVersion() string {
-	if x != nil {
-		return x.MinVersion
-	}
-	return ""
-}
-
-func (x *ComponentVersion) GetDownloadUrl() string {
-	if x != nil {
-		return x.DownloadUrl
-	}
-	return ""
-}
-
-func (x *ComponentVersion) GetChecksumSha256() string {
-	if x != nil {
-		return x.ChecksumSha256
-	}
-	return ""
-}
-
-// PlatformVersions is the install matrix for provider CLI tooling and cluster components.
-type PlatformVersions struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	Components []*ComponentVersion    `protobuf:"bytes,1,rep,name=components,proto3" json:"components,omitempty"`
-	// Schema version for forward-compatible clients (currently "1").
-	SchemaVersion string `protobuf:"bytes,2,opt,name=schema_version,json=schemaVersion,proto3" json:"schema_version,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlatformVersions) Reset() {
-	*x = PlatformVersions{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlatformVersions) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlatformVersions) ProtoMessage() {}
-
-func (x *PlatformVersions) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlatformVersions.ProtoReflect.Descriptor instead.
-func (*PlatformVersions) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *PlatformVersions) GetComponents() []*ComponentVersion {
-	if x != nil {
-		return x.Components
-	}
-	return nil
-}
-
-func (x *PlatformVersions) GetSchemaVersion() string {
-	if x != nil {
-		return x.SchemaVersion
-	}
-	return ""
-}
-
-// DistroCatalogEntry is one guest operating system the marketplace can install.
 type DistroCatalogEntry struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Distro is the enum sent when creating or reinstalling a virtual machine.
-	Distro Distro `protobuf:"varint,1,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
-	// Family groups versions in the OS picker (ubuntu, debian, fedora, centos, alma, rocky).
-	Family string `protobuf:"bytes,2,opt,name=family,proto3" json:"family,omitempty"`
-	// Name is the customer-facing family name, such as "Ubuntu" or "CentOS Stream".
-	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	// Version is the version label shown next to the family, such as "24.04 LTS".
-	Version string `protobuf:"bytes,4,opt,name=version,proto3" json:"version,omitempty"`
-	// Label is the full display name, such as "Ubuntu 24.04 LTS".
-	Label string `protobuf:"bytes,5,opt,name=label,proto3" json:"label,omitempty"`
-	// IsDefault marks the version selected when the customer picks this family.
-	IsDefault     bool `protobuf:"varint,6,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Distro        Distro                 `protobuf:"varint,1,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
+	Family        string                 `protobuf:"bytes,2,opt,name=family,proto3" json:"family,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Version       string                 `protobuf:"bytes,4,opt,name=version,proto3" json:"version,omitempty"`
+	Label         string                 `protobuf:"bytes,5,opt,name=label,proto3" json:"label,omitempty"`
+	IsDefault     bool                   `protobuf:"varint,6,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DistroCatalogEntry) Reset() {
 	*x = DistroCatalogEntry{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[4]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +140,7 @@ func (x *DistroCatalogEntry) String() string {
 func (*DistroCatalogEntry) ProtoMessage() {}
 
 func (x *DistroCatalogEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[4]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +153,7 @@ func (x *DistroCatalogEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DistroCatalogEntry.ProtoReflect.Descriptor instead.
 func (*DistroCatalogEntry) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *DistroCatalogEntry) GetDistro() Distro {
@@ -433,7 +198,6 @@ func (x *DistroCatalogEntry) GetIsDefault() bool {
 	return false
 }
 
-// ListDistrosResponse is the guest OS catalog.
 type ListDistrosResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Distros       []*DistroCatalogEntry  `protobuf:"bytes,1,rep,name=distros,proto3" json:"distros,omitempty"`
@@ -443,7 +207,7 @@ type ListDistrosResponse struct {
 
 func (x *ListDistrosResponse) Reset() {
 	*x = ListDistrosResponse{}
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[5]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -455,7 +219,7 @@ func (x *ListDistrosResponse) String() string {
 func (*ListDistrosResponse) ProtoMessage() {}
 
 func (x *ListDistrosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[5]
+	mi := &file_proto_v1_metadata_msgs_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -468,7 +232,7 @@ func (x *ListDistrosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDistrosResponse.ProtoReflect.Descriptor instead.
 func (*ListDistrosResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_metadata_msgs_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ListDistrosResponse) GetDistros() []*DistroCatalogEntry {
@@ -482,30 +246,9 @@ var File_proto_v1_metadata_msgs_proto protoreflect.FileDescriptor
 
 const file_proto_v1_metadata_msgs_proto_rawDesc = "" +
 	"\n" +
-	"\x1cproto/v1/metadata_msgs.proto\x12\bproto.v1\x1a\x15proto/v1/common.proto\"\xe3\x01\n" +
-	"\bMetadata\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
-	"\aversion\x18\x02 \x01(\tR\aversion\x12'\n" +
-	"\x0fversion_details\x18\x03 \x01(\tR\x0eversionDetails\x12\x1d\n" +
-	"\n" +
-	"build_date\x18\x04 \x01(\tR\tbuildDate\x12!\n" +
-	"\fbuild_commit\x18\x05 \x01(\tR\vbuildCommit\x12!\n" +
-	"\fbuild_branch\x18\x06 \x01(\tR\vbuildBranch\x12\x1b\n" +
-	"\tbuild_tag\x18\a \x01(\tR\bbuildTag\"F\n" +
+	"\x1cproto/v1/metadata_msgs.proto\x12\bproto.v1\x1a\x15proto/v1/common.proto\"F\n" +
 	"\x13HealthCheckResponse\x12/\n" +
-	"\x06status\x18\x01 \x01(\x0e2\x17.proto.v1.ServingStatusR\x06status\"\xad\x01\n" +
-	"\x10ComponentVersion\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
-	"\aversion\x18\x02 \x01(\tR\aversion\x12\x1f\n" +
-	"\vmin_version\x18\x03 \x01(\tR\n" +
-	"minVersion\x12!\n" +
-	"\fdownload_url\x18\x04 \x01(\tR\vdownloadUrl\x12'\n" +
-	"\x0fchecksum_sha256\x18\x05 \x01(\tR\x0echecksumSha256\"u\n" +
-	"\x10PlatformVersions\x12:\n" +
-	"\n" +
-	"components\x18\x01 \x03(\v2\x1a.proto.v1.ComponentVersionR\n" +
-	"components\x12%\n" +
-	"\x0eschema_version\x18\x02 \x01(\tR\rschemaVersion\"\xb9\x01\n" +
+	"\x06status\x18\x01 \x01(\x0e2\x17.proto.v1.ServingStatusR\x06status\"\xb9\x01\n" +
 	"\x12DistroCatalogEntry\x12(\n" +
 	"\x06distro\x18\x01 \x01(\x0e2\x10.proto.v1.DistroR\x06distro\x12\x16\n" +
 	"\x06family\x18\x02 \x01(\tR\x06family\x12\x12\n" +
@@ -535,27 +278,23 @@ func file_proto_v1_metadata_msgs_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_v1_metadata_msgs_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_proto_v1_metadata_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_proto_v1_metadata_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_proto_v1_metadata_msgs_proto_goTypes = []any{
 	(ServingStatus)(0),          // 0: proto.v1.ServingStatus
-	(*Metadata)(nil),            // 1: proto.v1.Metadata
-	(*HealthCheckResponse)(nil), // 2: proto.v1.HealthCheckResponse
-	(*ComponentVersion)(nil),    // 3: proto.v1.ComponentVersion
-	(*PlatformVersions)(nil),    // 4: proto.v1.PlatformVersions
-	(*DistroCatalogEntry)(nil),  // 5: proto.v1.DistroCatalogEntry
-	(*ListDistrosResponse)(nil), // 6: proto.v1.ListDistrosResponse
-	(Distro)(0),                 // 7: proto.v1.Distro
+	(*HealthCheckResponse)(nil), // 1: proto.v1.HealthCheckResponse
+	(*DistroCatalogEntry)(nil),  // 2: proto.v1.DistroCatalogEntry
+	(*ListDistrosResponse)(nil), // 3: proto.v1.ListDistrosResponse
+	(Distro)(0),                 // 4: proto.v1.Distro
 }
 var file_proto_v1_metadata_msgs_proto_depIdxs = []int32{
 	0, // 0: proto.v1.HealthCheckResponse.status:type_name -> proto.v1.ServingStatus
-	3, // 1: proto.v1.PlatformVersions.components:type_name -> proto.v1.ComponentVersion
-	7, // 2: proto.v1.DistroCatalogEntry.distro:type_name -> proto.v1.Distro
-	5, // 3: proto.v1.ListDistrosResponse.distros:type_name -> proto.v1.DistroCatalogEntry
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	4, // 1: proto.v1.DistroCatalogEntry.distro:type_name -> proto.v1.Distro
+	2, // 2: proto.v1.ListDistrosResponse.distros:type_name -> proto.v1.DistroCatalogEntry
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_metadata_msgs_proto_init() }
@@ -570,7 +309,7 @@ func file_proto_v1_metadata_msgs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_metadata_msgs_proto_rawDesc), len(file_proto_v1_metadata_msgs_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   6,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

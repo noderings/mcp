@@ -9,73 +9,6 @@ import "proto/v1/common.proto";
 
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
-enum SubscriptionStatus {
-  SUBSCRIPTION_STATUS_UNSPECIFIED = 0;
-  SUBSCRIPTION_STATUS_TRIALING = 1;
-  SUBSCRIPTION_STATUS_ACTIVE = 2;
-  SUBSCRIPTION_STATUS_PAST_DUE = 3;
-  SUBSCRIPTION_STATUS_CANCELED = 4;
-  SUBSCRIPTION_STATUS_PAUSED = 5;
-}
-
-message Subscription {
-  // Fields
-  string id = 1;
-  google.protobuf.Timestamp start_date = 2;
-  google.protobuf.Timestamp trial_end_date = 3;
-  google.protobuf.Timestamp current_period_start = 4;
-  google.protobuf.Timestamp current_period_end = 5;
-  google.protobuf.Timestamp canceled_at = 6;
-  SubscriptionStatus subscription_status = 7;
-  bool cancel_at_period_end = 8;
-  int32 quantity = 17 [(buf.validate.field).required = false]; // Quantity of this subscription item (e.g., number of VMs,
-  // seats, etc.), defaults to 1
-
-  // Relations
-  string organization = 9;
-  string organization_name = 10;
-  string activated_by_user = 11;
-  string plan = 12;
-  string plan_name = 13;
-  // Plan catalog code (e.g. SC-GC-1C-1G-20) for display alongside plan_name.
-  string plan_code = 22 [(buf.validate.field).required = false];
-  // Primary linked VM hostname for client compute subscriptions (empty otherwise).
-  string resource_hostname = 23 [(buf.validate.field).required = false];
-  // Provider organization name for the linked VM (empty when not applicable).
-  string resource_provider_name = 24 [(buf.validate.field).required = false];
-  // Linked VM id for navigation (empty when not applicable).
-  string resource_vm_id = 25 [(buf.validate.field).required = false];
-  // Region label for the linked VM (e.g. city and country, or datacenter name).
-  string resource_region_name = 26 [(buf.validate.field).required = false];
-  // Linked VM resource snapshot for display (0 when not applicable).
-  int32 resource_cpu = 27 [(buf.validate.field).required = false];
-  int32 resource_memory = 28 [(buf.validate.field).required = false];
-  int32 resource_storage = 29 [(buf.validate.field).required = false];
-  // Plan billing cadence (monthly, hourly, etc.).
-  BillingPeriod plan_billing_period = 30 [(buf.validate.field).required = false];
-  // Bound catalog amount for the current period (plan unit price × quantity). Empty when unknown.
-  string recurring_amount = 31 [(buf.validate.field).required = false];
-  // ISO currency for recurring_amount (e.g. USD).
-  string currency = 32 [(buf.validate.field).required = false];
-  BillingType billing_type = 33 [(buf.validate.field).required = false];
-  PricingModel pricing_model = 34 [(buf.validate.field).required = false];
-  // True when the bound plan also has metered/usage prices (bandwidth, compute hours, etc.).
-  bool has_usage_charges = 35 [(buf.validate.field).required = false];
-  // Active add-on subscriptions on this subscription (name, quantity, and catalog price).
-  repeated AddonSubscription addon_subscriptions = 36 [(buf.validate.field).required = false];
-
-  // Platform fee (only for provider organizations)
-  string platform_fee_id = 18 [(buf.validate.field).required = false]; // Platform fee ID if applicable
-  string platform_fee_type = 19 [(buf.validate.field).required = false]; // Platform fee type (percentage, fixed, etc.)
-  double platform_fee_percent = 20 [(buf.validate.field).required = false]; // Platform fee percentage (e.g., 10.0 for 10%)
-  string platform_fee_currency = 21 [(buf.validate.field).required = false]; // Currency for platform fee
-
-  // Metadata
-  google.protobuf.Struct metadata = 14;
-  Status status = 15;
-  Timestamps timestamps = 16;
-}
-
 enum EndUser {
   END_USER_UNSPECIFIED = 0;
   END_USER_CLIENT = 1;
@@ -107,7 +40,7 @@ enum BillingType {
   BILLING_TYPE_SUBSCRIPTION = 1;
   BILLING_TYPE_USAGE = 2;
   BILLING_TYPE_FREE = 8;
-  BILLING_TYPE_PERCENTAGE = 9; // Percentage-based pricing (e.g., 30% of parent plan)
+  BILLING_TYPE_PERCENTAGE = 9;
 }
 
 enum AssetCategory {
@@ -156,8 +89,8 @@ enum PricingModel {
 
 enum ProductType {
   PRODUCT_TYPE_UNSPECIFIED = 0;
-  PRODUCT_TYPE_PLAN = 1; // Standalone subscription plan
-  PRODUCT_TYPE_ADDON = 2; // Addon attached to a subscription
+  PRODUCT_TYPE_PLAN = 1;
+  PRODUCT_TYPE_ADDON = 2;
 }
 
 enum ChargeTiming {
@@ -183,7 +116,7 @@ enum MetricAggregation {
 }
 
 message Plan {
-  // Fields
+
   string id = 1;
   string name = 2 [
     (buf.validate.field).required = true,
@@ -210,8 +143,8 @@ message Plan {
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 3
   ];
-  string setup_fee = 13 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places
-  // precision (e.g., "10.00" for $10.00)
+  string setup_fee = 13 [(buf.validate.field).required = false];
+
   int32 trial_days = 14 [(buf.validate.field).required = false];
   bool trial_available = 15 [(buf.validate.field).required = false];
   int32 grace_period_days = 16 [(buf.validate.field).required = false];
@@ -230,224 +163,76 @@ message Plan {
       "F]{12}$"
   ];
 
-  // Relations
   repeated string ruleset_ids = 25 [(buf.validate.field).required = false];
   repeated PlanPrice plan_prices = 27 [(buf.validate.field).required = false];
   repeated string subscription_ids = 28 [(buf.validate.field).required = false];
   repeated string region_ids = 33 [(buf.validate.field).required = false];
-  // Nodes explicitly assigned to this plan (placement / preflight candidates).
+
   repeated string node_ids = 35 [(buf.validate.field).required = false];
 
-  // Organization/tenant information
-  string organization_name = 34 [(buf.validate.field).required = false]; // Name of the organization that owns this plan
+  string organization_name = 34 [(buf.validate.field).required = false];
 
-  // Provider choice when client prepaid credits are exhausted.
-  // Values: "suspend" (default), "continue_with_dunning". Relevant for usage-based Offerings.
   string on_credit_exhaustion = 36 [(buf.validate.field).required = false];
 
-  // Metadata
   google.protobuf.Struct metadata = 29;
   Status status = 30;
   Timestamps timestamps = 31;
 }
 
 message PlanPrice {
-  // Fields
+
   string id = 1;
 
-  // Pricing model configuration
   PricingModel pricing_model = 2 [(buf.validate.field).required = true];
   ChargeTiming charge_timing = 3 [(buf.validate.field).required = true];
   TierMode tier_mode = 4 [(buf.validate.field).required = true];
 
-  // Pricing details
   string currency = 5 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 3
   ];
-  string unit_amount = 6 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
+  string unit_amount = 6 [(buf.validate.field).required = false];
   string unit_name = 7 [(buf.validate.field).required = false];
   int32 unit_quantity = 8 [(buf.validate.field).required = false];
 
-  // Usage-based pricing
   string metric_name = 9 [(buf.validate.field).required = false];
   MetricAggregation metric_aggregation = 10 [(buf.validate.field).required = false];
 
-  // Package pricing
   int32 package_size = 11 [(buf.validate.field).required = false];
-  string package_price = 12 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
-  string overage_price = 13 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
+  string package_price = 12 [(buf.validate.field).required = false];
+  string overage_price = 13 [(buf.validate.field).required = false];
 
-  // Billing configuration
   BillingPeriod billing_period = 14 [(buf.validate.field).required = true];
   int32 billing_interval = 15 [(buf.validate.field).required = false];
 
-  // Minimum and maximum charges
-  string minimum_charge = 16 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
-  string maximum_charge = 17 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
+  string minimum_charge = 16 [(buf.validate.field).required = false];
+  string maximum_charge = 17 [(buf.validate.field).required = false];
 
-  // Free tier configuration
   int32 free_units = 18 [(buf.validate.field).required = false];
-  string free_amount = 19 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
+  string free_amount = 19 [(buf.validate.field).required = false];
 
-  // Proration and billing
   bool prorate = 20 [(buf.validate.field).required = false];
   bool metered = 21 [(buf.validate.field).required = false];
 
-  // Status and lifecycle
   google.protobuf.Timestamp effective_from = 22 [(buf.validate.field).required = false];
   google.protobuf.Timestamp effective_until = 23 [(buf.validate.field).required = false];
 
-  // External integration
   string external_id = 24 [(buf.validate.field).required = false];
 
-  // Addon-specific fields (for unified pricing)
-  ProductType product_type = 32 [(buf.validate.field).required = false]; // Type: plan or addon
-  string parent_plan_id = 33 [(buf.validate.field).required = false]; // For addon prices: reference to parent plan (percentage-based pricing)
-  int32 min_quantity = 34 [(buf.validate.field).required = false]; // Minimum quantity (primarily for addons)
-  int32 max_quantity = 35 [(buf.validate.field).required = false]; // Maximum quantity (primarily for addons)
-  google.protobuf.Struct pricing_formula = 36 [(buf.validate.field).required = false]; // Pricing formula for percentage/complex calculations
+  ProductType product_type = 32 [(buf.validate.field).required = false];
+  string parent_plan_id = 33 [(buf.validate.field).required = false];
+  int32 min_quantity = 34 [(buf.validate.field).required = false];
+  int32 max_quantity = 35 [(buf.validate.field).required = false];
+  google.protobuf.Struct pricing_formula = 36 [(buf.validate.field).required = false];
 
-  // Relations
   repeated Plan plan_prices = 25 [(buf.validate.field).required = false];
   repeated string pricing_tier_ids = 26 [(buf.validate.field).required = false];
   repeated string subscription_template_ids = 28 [(buf.validate.field).required = false];
   repeated string metric_ids = 29 [(buf.validate.field).required = false];
 
-  // Metadata
   google.protobuf.Struct metadata = 30;
   Status status = 31;
   Timestamps timestamps = 37;
-}
-
-enum UsageRecordStatus {
-  USAGE_RECORD_STATUS_UNSPECIFIED = 0;
-  USAGE_RECORD_STATUS_PENDING = 1;
-  USAGE_RECORD_STATUS_PROCESSED = 2;
-  USAGE_RECORD_STATUS_BILLED = 3;
-  USAGE_RECORD_STATUS_FAILED = 4;
-}
-
-message UsageRecord {
-  // Fields
-  string id = 1;
-
-  // Usage data
-  string quantity = 2 [(buf.validate.field).required = true]; // Stored as string for decimal precision
-  google.protobuf.Timestamp timestamp = 3 [(buf.validate.field).required = true];
-  google.protobuf.Timestamp billing_period_start = 4 [(buf.validate.field).required = true];
-  google.protobuf.Timestamp billing_period_end = 5 [(buf.validate.field).required = true];
-
-  // Usage metadata
-  string event_id = 6 [(buf.validate.field).required = false]; // For deduplication
-  google.protobuf.Struct properties = 7; // Additional metadata (region, instance_id, etc.)
-
-  // Processing status
-  UsageRecordStatus usage_record_status = 8;
-  string error_message = 9 [(buf.validate.field).required = false];
-  google.protobuf.Timestamp processed_at = 10;
-
-  // External integration
-  string external_id = 11 [(buf.validate.field).required = false];
-
-  // Relations
-  string subscription_id = 12 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string metric_id = 13 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string invoice_id = 14 [(buf.validate.field).required = false];
-  string invoice_line_id = 15 [(buf.validate.field).required = false];
-
-  // Relation details (populated in responses)
-  string subscription_name = 16;
-  string metric_name = 17;
-  string metric_code = 18;
-
-  // Metadata
-  google.protobuf.Struct metadata = 19;
-  Status status = 20;
-  Timestamps timestamps = 21;
-}
-
-enum MetricType {
-  METRIC_TYPE_UNSPECIFIED = 0;
-  METRIC_TYPE_COUNTER = 1;
-  METRIC_TYPE_GAUGE = 2;
-  METRIC_TYPE_HISTOGRAM = 3;
-  METRIC_TYPE_SUMMARY = 4;
-}
-
-enum AggregationType {
-  AGGREGATION_TYPE_UNSPECIFIED = 0;
-  AGGREGATION_TYPE_SUM = 1;
-  AGGREGATION_TYPE_MAX = 2;
-  AGGREGATION_TYPE_MIN = 3;
-  AGGREGATION_TYPE_AVG = 4;
-  AGGREGATION_TYPE_COUNT = 5;
-  AGGREGATION_TYPE_LAST_DURING_PERIOD = 6;
-}
-
-message Metric {
-  // Fields
-  string id = 1;
-
-  // Metric identification
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 2,
-    (buf.validate.field).string.max_len = 255
-  ];
-  string code = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 2,
-    (buf.validate.field).string.max_len = 100
-  ];
-  string description = 4 [(buf.validate.field).required = false];
-
-  // Metric configuration
-  MetricType metric_type = 5;
-  AggregationType aggregation_type = 6;
-  string unit = 7 [(buf.validate.field).required = false];
-  string unit_plural = 8 [(buf.validate.field).required = false];
-
-  // Billing configuration
-  bool billable = 9;
-  bool recurring = 10;
-  int32 retention_days = 11;
-
-  // External integration
-  string external_id = 12 [(buf.validate.field).required = false];
-
-  // Metadata
-  google.protobuf.Struct metadata = 13;
-  Status status = 14;
-  Timestamps timestamps = 15;
-}
-
-message UsageAggregate {
-  string subscription_id = 1;
-  string metric_id = 2;
-  string metric_name = 3;
-  string metric_code = 4;
-  AggregationType aggregation_type = 5;
-
-  // Aggregated values
-  string total_quantity = 6; // Decimal as string
-  int32 record_count = 7;
-  google.protobuf.Timestamp first_timestamp = 8;
-  google.protobuf.Timestamp last_timestamp = 9;
-
-  // Billing period
-  google.protobuf.Timestamp billing_period_start = 10;
-  google.protobuf.Timestamp billing_period_end = 11;
 }
 
 enum AddonType {
@@ -465,132 +250,21 @@ enum AddonStatus {
   ADDON_STATUS_PENDING_ACTIVATION = 4;
 }
 
-enum AddonPriceKind {
-  ADDON_PRICE_KIND_UNSPECIFIED = 0;
-  ADDON_PRICE_KIND_ONE_TIME = 1;
-  ADDON_PRICE_KIND_SUBSCRIPTION = 2;
-  ADDON_PRICE_KIND_USAGE_BASED = 3;
-}
-
-message Addon {
-  // Fields
-  string id = 1;
-
-  // Basic information
-  string code = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 2,
-    (buf.validate.field).string.max_len = 50
-  ];
-  string name = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 255
-  ];
-  string description = 4 [(buf.validate.field).required = false];
-
-  // Classification
-  AddonType addon_type = 5;
-  AssetCategory addon_category = 6;
-
-  // Configuration
-  bool is_template = 7;
-  bool is_public = 8;
-  bool requires_approval = 9;
-  bool auto_attach = 10;
-
-  // Compatibility
-  repeated string compatible_plan_codes = 11;
-  repeated string compatible_asset_types = 12;
-
-  // Owner organization (for tenant-specific add-ons)
-  string tenant_id = 13 [(buf.validate.field).required = false];
-
-  // External integration
-  string external_id = 14 [(buf.validate.field).required = false];
-
-  // Metadata
-  google.protobuf.Struct metadata = 15;
-  Status status = 16;
-  Timestamps timestamps = 17;
-
-  // Prices for non-template addons (populated in ListAddons response)
-  repeated AddonPrice addon_prices = 18 [(buf.validate.field).required = false];
-}
-
-// DEPRECATED: AddonPrice is deprecated. Use PlanPrice with
-// product_type=PRODUCT_TYPE_ADDON instead. This message is kept for backward
-// compatibility but should not be used for new code.
-message AddonPrice {
-  // Fields
-  string id = 1;
-  string addon_id = 2;
-
-  // Pricing
-  AddonPriceKind kind = 3;
-  string currency = 4 [(buf.validate.field).string.max_len = 3];
-  string unit_amount = 5; // Decimal string with 6 decimal places precision
-  string unit_name = 6;
-
-  // Billing configuration
-  BillingPeriod billing_period = 7;
-  int32 billing_interval = 8;
-
-  // Usage-based pricing
-  string metric_name = 9;
-  MetricAggregation metric_aggregation = 10;
-
-  // Constraints
-  int32 min_quantity = 11;
-  int32 max_quantity = 12;
-  bool prorate = 13;
-
-  // Minimum and maximum charges (for usage-based pricing)
-  string minimum_charge = 20 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
-  string maximum_charge = 21 [(buf.validate.field).required = false]; // Decimal string with 6 decimal places precision
-
-  // Pricing formula for percentage-based or complex pricing
-  // Example: {"type": "percentage", "value": 30.0, "base":
-  // "parent_plan.base_price"}
-  google.protobuf.Struct pricing_formula = 22 [(buf.validate.field).required = false];
-
-  // Pricing model and charge timing
-  PricingModel pricing_model = 23;
-  ChargeTiming charge_timing = 24;
-
-  // Lifecycle
-  google.protobuf.Timestamp effective_from = 14;
-  google.protobuf.Timestamp effective_until = 15;
-
-  // External integration
-  string external_id = 16 [(buf.validate.field).required = false];
-
-  // Metadata
-  google.protobuf.Struct metadata = 17;
-  Status status = 18;
-  Timestamps timestamps = 19;
-}
-
 message AddonSubscription {
-  // Fields
+
   string id = 1;
 
-  // Quantity
   int32 quantity = 2 [(buf.validate.field).int32.gte = 1];
 
-  // Lifecycle dates
   google.protobuf.Timestamp start_date = 3;
   google.protobuf.Timestamp end_date = 4;
 
-  // Status
   AddonStatus addon_status = 5;
   bool cancel_at_period_end = 6;
   google.protobuf.Timestamp canceled_at = 7;
 
-  // External integration
   string external_id = 8 [(buf.validate.field).required = false];
 
-  // Relations
   string subscription_id = 9 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
@@ -610,95 +284,23 @@ message AddonSubscription {
       "F]{12}$"
   ];
 
-  // Relation details (populated in responses)
   string subscription_name = 12;
   string addon_name = 13;
   string addon_code = 14;
 
-  // Catalog unit amount for the bound addon price (decimal string). Empty when unknown.
   string unit_amount = 18 [(buf.validate.field).required = false];
   string currency = 19 [(buf.validate.field).required = false];
   PricingModel pricing_model = 20 [(buf.validate.field).required = false];
   AddonType addon_type = 21 [(buf.validate.field).required = false];
 
-  // Metadata
   google.protobuf.Struct metadata = 15;
   Status status = 16;
   Timestamps timestamps = 17;
 }
 
-// RuleEffect represents the effect type of a rule
-enum RuleEffect {
-  RULE_EFFECT_UNSPECIFIED = 0;
-  RULE_EFFECT_ENABLE = 1; // Feature toggle: true/false (use false to disable)
-  RULE_EFFECT_ENTITLE = 2; // Entitlement: granted
-  RULE_EFFECT_LIMIT = 3; // Limit: numeric ceiling
-}
-
-// RuleStatus represents the status of a rule from the ruleset
-message Rules {
-  string rule_key = 1; // Rule key (e.g., "organization.max_members", "secrets.enabled")
-  RuleEffect effect = 2; // Rule effect type
-  oneof value {
-    bool bool_value = 3; // Boolean value for ENABLE/ENTITLE effects
-    int64 int64_value = 4; // Numeric value for LIMIT effect
-  }
-  int64 current_usage = 5; // Optional: current usage count (only for LIMIT rules)
-}
-
-enum PaymentStatus {
-  PAYMENT_STATUS_UNSPECIFIED = 0;
-  PAYMENT_STATUS_PENDING = 1;
-  PAYMENT_STATUS_PROCESSING = 2;
-  PAYMENT_STATUS_SUCCEEDED = 3;
-  PAYMENT_STATUS_FAILED = 4;
-  PAYMENT_STATUS_CANCELED = 5;
-  PAYMENT_STATUS_REFUNDED = 6;
-  PAYMENT_STATUS_PARTIALLY_REFUNDED = 7;
-}
-
-// Payment represents a payment transaction for an invoice
-message Payment {
-  string id = 1;
-  string invoice_id = 2; // Invoice this payment is for
-  optional string payment_method_id = 3; // Payment method used for this payment
-  PaymentStatus payment_status = 4;
-  string amount = 5; // Decimal string with 6 decimal places precision
-  string currency = 6; // Currency code (ISO 4217)
-  optional string transaction_id = 7; // Payment provider transaction ID
-  optional string payment_provider = 8;
-  optional string failure_reason = 9; // Reason for payment failure (if applicable)
-  optional string failure_code = 10; // Payment provider failure code (if applicable)
-  optional google.protobuf.Timestamp processed_at = 11; // When payment was processed
-  optional string refund_amount = 12; // Decimal string with 6 decimal places precision
-  optional string refund_reason = 13; // Reason for refund (if applicable)
-  optional google.protobuf.Timestamp refunded_at = 14; // When payment was refunded
-  google.protobuf.Timestamp created_at = 15;
-  Status status = 16;
-  Timestamps timestamps = 17;
-}
-
-enum RefundStatus {
-  REFUND_STATUS_UNSPECIFIED = 0;
-  REFUND_STATUS_PENDING = 1;
-  REFUND_STATUS_PROCESSING = 2;
-  REFUND_STATUS_SUCCEEDED = 3;
-  REFUND_STATUS_FAILED = 4;
-  REFUND_STATUS_CANCELED = 5;
-}
-
-// Refund represents a refund transaction for a payment
-message Refund {
-  string id = 1;
-  string payment_id = 2; // Payment this refund is for
-  RefundStatus refund_status = 3;
-  string amount = 4; // Decimal string with 6 decimal places precision
-  string currency = 5; // Currency code (ISO 4217)
-  optional string provider_refund_id = 6; // Payment provider refund ID (e.g.,
-  optional string payment_provider = 7;
-  optional string failure_reason = 8; // Reason for refund failure (if applicable)
-  optional google.protobuf.Timestamp processed_at = 9; // When refund was processed
-  google.protobuf.Timestamp created_at = 10;
-  Status status = 11;
-  Timestamps timestamps = 12;
+message CouponInput {
+  string code = 1 [
+    (buf.validate.field).required = false,
+    (buf.validate.field).string.max_len = 64
+  ];
 }

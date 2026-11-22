@@ -3,9 +3,6 @@ syntax = "proto3";
 package proto.v1;
 
 import "google/api/annotations.proto";
-import "google/protobuf/empty.proto";
-import "proto/v1/client.proto";
-import "proto/v1/client_msgs.proto";
 import "proto/v1/common.proto";
 import "proto/v1/provider.proto";
 import "proto/v1/provider_msgs.proto";
@@ -13,150 +10,50 @@ import "proto/v1/subscription_msgs.proto";
 
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
-service DomainService {
-  rpc CreateDomain(CreateDomainRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/domain"
-      body: "*"
-    };
-  }
-  rpc GetDomain(GetDomainRequest) returns (GetDomainResponse) {
-    option (google.api.http) = {get: "/v1/domain"};
-  }
-  rpc DeleteDomain(DeleteDomainRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/domain/{id}"};
-  }
-  rpc VerifyDomain(VerifyDomainRequest) returns (SuccessResponse) {
-    option (google.api.http) = {get: "/v1/domain/verify/{id}"};
-  }
-}
-
 service AgentService {
-  rpc CreateAgent(CreateAgentRequest) returns (GetAgentResponse) {
-    option (google.api.http) = {
-      post: "/v1/agents"
-      body: "*"
-    };
-  }
+
   rpc GetAgent(GetAgentRequest) returns (GetAgentResponse) {
     option (google.api.http) = {get: "/v1/agents/{id}"};
   }
-  rpc UpdateAgent(UpdateAgentRequest) returns (UpdateAgentResponse) {
-    option (google.api.http) = {
-      patch: "/v1/agents/{id}"
-      body: "*"
-    };
-  }
-  rpc DeleteAgent(DeleteAgentRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/agents/{id}"};
-  }
+
   rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse) {
     option (google.api.http) = {get: "/v1/agents"};
-  }
-  rpc GeneratePeeringConfig(GeneratePeeringConfigRequest) returns (GeneratePeeringConfigResponse) {
-    option (google.api.http) = {
-      post: "/v1/agents/{id}:generatePeeringConfig"
-      body: "*"
-    };
   }
 
 }
 
 service PlatformService {
-  rpc CreatePlatform(CreatePlatformRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/platform"
-      body: "*"
-    };
-  }
-  rpc AssignAgent(AssignAgentRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/platforms/{platform_id}:AssignAgent"
-      body: "*"
-    };
-  }
-  rpc UnassignAgent(UnassignAgentRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/platforms/{platform_id}:UnassignAgent"
-      body: "*"
-    };
-  }
+
   rpc GetPlatform(GetPlatformRequest) returns (GetPlatformResponse) {
     option (google.api.http) = {get: "/v1/platform/{id}"};
   }
-  rpc UpdatePlatform(UpdatePlatformRequest) returns (UpdatePlatformResponse) {
-    option (google.api.http) = {
-      patch: "/v1/platform/{id}"
-      body: "*"
-    };
-  }
-  rpc DeletePlatform(DeletePlatformRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/platform/{id}"};
-  }
+
   rpc ListPlatforms(ListPlatformsRequest) returns (ListPlatformsResponse) {
     option (google.api.http) = {get: "/v1/platforms"};
   }
 }
 
 service NodeService {
-  rpc CreateNode(CreateNodeRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/node"
-      body: "*"
-    };
-  }
 
   rpc GetNode(GetNodeRequest) returns (GetNodeResponse) {
     option (google.api.http) = {get: "/v1/node/{id}"};
   }
-  rpc UpdateNode(UpdateNodeRequest) returns (UpdateNodeResponse) {
-    option (google.api.http) = {
-      patch: "/v1/node/{id}"
-      body: "*"
-    };
-  }
-  rpc DeleteNode(DeleteNodeRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/node/{id}"};
-  }
+
   rpc ListNodes(ListNodesRequest) returns (ListNodesResponse) {
     option (google.api.http) = {get: "/v1/nodes"};
   }
-  // Dedicated CPU cores: full topology + per-CPU occupancy for the node
-  // topology board (docs/README-DEDICATED-CPU-CORES.md §6.3/§8.3).
-  rpc GetNodeCPUMap(GetNodeCPUMapRequest) returns (GetNodeCPUMapResponse) {
-    option (google.api.http) = {get: "/v1/node/{id}/cpu-map"};
-  }
-  // Dedicated CPU cores: parse-preview of a topology paste without persisting.
-  rpc ValidateNodeTopology(ValidateNodeTopologyRequest) returns (ValidateNodeTopologyResponse) {
-    option (google.api.http) = {
-      post: "/v1/node/topology/validate"
-      body: "*"
-    };
-  }
+
 }
 
 service RegionService {
-  rpc CreateRegion(CreateRegionRequest) returns (Region) {
-    option (google.api.http) = {
-      post: "/v1/regions"
-      body: "*"
-    };
-  }
-  rpc DeleteRegion(DeleteRegionRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/regions/{id}"};
-  }
+
   rpc GetRegion(GetRegionRequest) returns (Region) {
     option (google.api.http) = {get: "/v1/regions/{id}"};
   }
   rpc ListRegions(ListRegionsRequest) returns (ListRegionsResponse) {
     option (google.api.http) = {get: "/v1/regions"};
   }
-  rpc ListCountriesCities(ListCountriesCitiesRequest) returns (ListCountriesCitiesResponse) {
-    option (google.api.http) = {get: "/v1/countries-cities"};
-  }
-  rpc ListDatacenters(ListDatacentersRequest) returns (ListDatacentersResponse) {
-    option (google.api.http) = {get: "/v1/datacenters"};
-  }
+
 }
 
 service NodePlacementService {
@@ -179,51 +76,8 @@ service VMTemplateService {
     };
   }
 
-  rpc GetVMTemplate(GetVMTemplateRequest) returns (GetVMTemplateResponse) {
-    option (google.api.http) = {get: "/v1/vmtemplate/{id}"};
-  }
-
-  rpc UpdateVMTemplate(UpdateVMTemplateRequest) returns (UpdateVMTemplateResponse) {
-    option (google.api.http) = {
-      patch: "/v1/vmtemplate/{id}"
-      body: "*"
-    };
-  }
-
-  rpc DeleteVMTemplate(DeleteVMTemplateRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/vmtemplate/{id}"};
-  }
-
   rpc ListVMTemplates(ListVMTemplatesRequest) returns (ListVMTemplatesResponse) {
     option (google.api.http) = {get: "/v1/vmtemplates"};
-  }
-}
-
-service CloudInitTemplateService {
-  rpc CreateCloudInitTemplate(CreateCloudInitTemplateRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/cloudinittemplate"
-      body: "*"
-    };
-  }
-
-  rpc GetCloudInitTemplate(GetCloudInitTemplateRequest) returns (GetCloudInitTemplateResponse) {
-    option (google.api.http) = {get: "/v1/cloudinittemplate/{id}"};
-  }
-
-  rpc UpdateCloudInitTemplate(UpdateCloudInitTemplateRequest) returns (UpdateCloudInitTemplateResponse) {
-    option (google.api.http) = {
-      patch: "/v1/cloudinittemplate/{id}"
-      body: "*"
-    };
-  }
-
-  rpc DeleteCloudInitTemplate(DeleteCloudInitTemplateRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/cloudinittemplate/{id}"};
-  }
-
-  rpc ListCloudInitTemplates(ListCloudInitTemplatesRequest) returns (ListCloudInitTemplatesResponse) {
-    option (google.api.http) = {get: "/v1/cloudinittemplates"};
   }
 }
 
@@ -234,28 +88,9 @@ service ProviderPlanService {
       body: "*"
     };
   }
-  rpc UpdatePlan(UpdatePlanRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      patch: "/v1/plans/{id}"
-      body: "*"
-    };
-  }
-  rpc DeletePlan(DeletePlanRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/plans/{id}"};
-  }
-  rpc CalculatePlanPricing(CalculatePlanPricingRequest) returns (CalculatePlanPricingResponse) {
-    option (google.api.http) = {
-      post: "/v1/plans:calculate"
-      body: "*"
-    };
-  }
-  // Nodes the provider may assign to a plan (catalog-eligible for tier/category).
-  rpc ListAssignableNodesForPlan(ListAssignableNodesForPlanRequest) returns (ListAssignableNodesForPlanResponse) {
-    option (google.api.http) = {get: "/v1/provider/plans/assignable-nodes"};
-  }
+
 }
 
-// Self-serve provider onboarding checklist (region → platform → node → …).
 service ProviderOnboardingService {
   rpc GetProviderOnboardingChecklist(GetProviderOnboardingChecklistRequest) returns (GetProviderOnboardingChecklistResponse) {
     option (google.api.http) = {get: "/v1/provider/onboarding/checklist"};
@@ -263,47 +98,18 @@ service ProviderOnboardingService {
 }
 
 service IPAMService {
-  // IPAM Network management
+
   rpc CreateNetwork(CreateNetworkRequest) returns (SuccessResponse) {
     option (google.api.http) = {
       post: "/v1/ipam/networks"
       body: "*"
     };
   }
-  rpc GetNetwork(GetNetworkRequest) returns (GetNetworkResponse) {
-    option (google.api.http) = {get: "/v1/ipam/networks/{id}"};
-  }
-  rpc UpdateNetwork(UpdateNetworkRequest) returns (UpdateNetworkResponse) {
-    option (google.api.http) = {
-      patch: "/v1/ipam/networks/{id}"
-      body: "*"
-    };
-  }
-  rpc DeleteNetwork(DeleteNetworkRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/ipam/networks/{id}"};
-  }
+
   rpc ListNetworks(ListNetworksRequest) returns (ListNetworksResponse) {
     option (google.api.http) = {get: "/v1/ipam/networks"};
   }
 
-  // Node-Network assignment
-  rpc AssignNetworkToNode(AssignNetworkToNodeRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/ipam/networks/{network_id}/assign-node"
-      body: "*"
-    };
-  }
-  rpc UnassignNetworkFromNode(UnassignNetworkFromNodeRequest) returns (SuccessResponse) {
-    option (google.api.http) = {post: "/v1/ipam/nodes/{node_id}/unassign-network"};
-  }
-  rpc GetNodeNetwork(GetNodeNetworkRequest) returns (GetNodeNetworkResponse) {
-    option (google.api.http) = {get: "/v1/ipam/nodes/{node_id}/network"};
-  }
-  rpc ListNetworkNodes(ListNetworkNodesRequest) returns (ListNetworkNodesResponse) {
-    option (google.api.http) = {get: "/v1/ipam/networks/{network_id}/nodes"};
-  }
-
-  // Prefix management
   rpc CreatePrefix(CreatePrefixRequest) returns (SuccessResponse) {
     option (google.api.http) = {
       post: "/v1/ipam/prefixes"
@@ -313,25 +119,11 @@ service IPAMService {
   rpc GetPrefix(GetPrefixRequest) returns (GetPrefixResponse) {
     option (google.api.http) = {get: "/v1/ipam/prefixes/{id}"};
   }
-  rpc UpdatePrefix(UpdatePrefixRequest) returns (UpdatePrefixResponse) {
-    option (google.api.http) = {
-      patch: "/v1/ipam/prefixes/{id}"
-      body: "*"
-    };
-  }
-  rpc DeletePrefix(DeletePrefixRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/ipam/prefixes/{id}"};
-  }
+
   rpc ListPrefixes(ListPrefixesRequest) returns (ListPrefixesResponse) {
     option (google.api.http) = {get: "/v1/ipam/prefixes"};
   }
 
-  // IP Allocation (read-only - allocations are managed automatically)
-  rpc ListAllocations(ListAllocationsRequest) returns (ListAllocationsResponse) {
-    option (google.api.http) = {get: "/v1/ipam/allocations"};
-  }
-
-  // IP Reservation (manage reserved_ips array in prefix)
   rpc AddReservedIP(AddReservedIPRequest) returns (SuccessResponse) {
     option (google.api.http) = {
       post: "/v1/ipam/prefixes/{prefix_id}/reserved-ips"
@@ -341,140 +133,33 @@ service IPAMService {
   rpc RemoveReservedIP(RemoveReservedIPRequest) returns (SuccessResponse) {
     option (google.api.http) = {delete: "/v1/ipam/prefixes/{prefix_id}/reserved-ips/{ip_address}"};
   }
-  rpc ReserveAllPrefixIPs(ReserveAllPrefixIPsRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/ipam/prefixes/{prefix_id}/reserved-ips/reserve-all"
-      body: "*"
-    };
-  }
-  rpc ClearAllPrefixReservedIPs(ClearAllPrefixReservedIPsRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/ipam/prefixes/{prefix_id}/reserved-ips/clear-all"
-      body: "*"
-    };
-  }
-  rpc AddReservedPrefix(AddReservedPrefixRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/ipam/prefixes/{prefix_id}/reserved-prefixes"
-      body: "*"
-    };
-  }
-  rpc RemoveReservedPrefix(RemoveReservedPrefixRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/ipam/prefixes/{prefix_id}/reserved-prefixes"};
-  }
 
-  // Utility
   rpc GetPrefixUtilization(GetPrefixUtilizationRequest) returns (GetPrefixUtilizationResponse) {
     option (google.api.http) = {get: "/v1/ipam/prefixes/{prefix_id}/utilization"};
   }
-  rpc ListAvailableIPs(ListAvailableIPsRequest) returns (ListAvailableIPsResponse) {
-    option (google.api.http) = {get: "/v1/ipam/prefixes/{prefix_id}/available-ips"};
-  }
+
 }
 
 service ProviderDashboardService {
-  rpc ListDashboardInfrastructure(ListDashboardInfrastructureRequest) returns (ListDashboardInfrastructureResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/infrastructure"};
-  }
+
   rpc GetDashboardSummary(GetDashboardSummaryRequest) returns (GetDashboardSummaryResponse) {
     option (google.api.http) = {get: "/v1/provider/dashboard/summary"};
   }
   rpc ListDashboardVirtualMachines(ListDashboardVirtualMachinesRequest) returns (ListDashboardVirtualMachinesResponse) {
     option (google.api.http) = {get: "/v1/provider/dashboard/virtual-machines"};
   }
-  rpc GetDashboardAssetSalesTimeseries(GetDashboardAssetSalesTimeseriesRequest) returns (GetDashboardAssetSalesTimeseriesResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/asset-sales-timeseries"};
-  }
-  rpc GetDashboardCustomerAcquisitionTimeseries(GetDashboardCustomerAcquisitionTimeseriesRequest) returns (GetDashboardCustomerAcquisitionTimeseriesResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/customer-acquisition-timeseries"};
-  }
-  rpc ListDashboardTicketStatistics(ListDashboardTicketStatisticsRequest) returns (ListDashboardTicketStatisticsResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/tickets/statistics"};
-  }
-  rpc ListDashboardIpam(ListDashboardIpamRequest) returns (ListDashboardIpamResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/ipam"};
-  }
-  rpc ListDashboardIpamAssignments(ListDashboardIpamAssignmentsRequest) returns (ListDashboardIpamAssignmentsResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/ipam/assignments"};
-  }
-  rpc ListDashboardPlanSubscriptionStats(ListDashboardPlanSubscriptionStatsRequest) returns (ListDashboardPlanSubscriptionStatsResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/plan-subscription-stats"};
-  }
-  rpc ListDashboardAddonCatalogStats(ListDashboardAddonCatalogStatsRequest) returns (ListDashboardAddonCatalogStatsResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/addon-catalog-stats"};
-  }
-  rpc GetDashboardBillingSales(GetDashboardBillingSalesRequest) returns (GetDashboardBillingSalesResponse) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/billing-sales"};
-  }
+
 }
 
-/** Provider dashboard: Plans & subscriptions tab KPIs only (separate gRPC service from ProviderDashboardService). */
-service ProviderDashboardPlansTabService {
-  rpc GetDashboardPlansTabStats(google.protobuf.Empty) returns (ProviderDashboardPlansTabStats) {
-    option (google.api.http) = {get: "/v1/provider/dashboard/plans-tab-stats"};
-  }
-}
-
-// ProviderCustomerService lists client organizations that have purchased infrastructure from the authenticated provider.
 service ProviderCustomerService {
   rpc ListProviderCustomers(ListProviderCustomersRequest) returns (ListProviderCustomersResponse) {
     option (google.api.http) = {get: "/v1/provider/customers"};
   }
-  // Path must not be `/customers/stats`: some gateways match `/customers/{client_organization_id}` first and treat "stats" as a UUID field (validation error).
-  rpc GetProviderCustomerStats(google.protobuf.Empty) returns (GetProviderCustomerStatsResponse) {
-    option (google.api.http) = {get: "/v1/provider/customer-stats"};
-  }
+
   rpc GetProviderCustomer(GetProviderCustomerRequest) returns (GetProviderCustomerResponse) {
     option (google.api.http) = {get: "/v1/provider/customers/{client_organization_id}"};
   }
-  rpc GetProviderCustomerBilling(GetProviderCustomerRequest) returns (GetProviderCustomerBillingResponse) {
-    option (google.api.http) = {get: "/v1/provider/customers/{client_organization_id}/billing"};
-  }
-  rpc ListProviderCustomerAssets(ListProviderCustomerAssetsRequest) returns (ListProviderCustomerAssetsResponse) {
-    option (google.api.http) = {get: "/v1/provider/customers/{client_organization_id}/assets"};
-  }
-  rpc StartProviderCustomerVirtualMachine(ProviderOperateCustomerVirtualMachineRequest) returns (VirtualMachine) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:start"
-      body: "*"
-    };
-  }
-  rpc StopProviderCustomerVirtualMachine(ProviderOperateCustomerVirtualMachineRequest) returns (VirtualMachine) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:stop"
-      body: "*"
-    };
-  }
-  rpc RestartProviderCustomerVirtualMachine(ProviderOperateCustomerVirtualMachineRequest) returns (VirtualMachine) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:restart"
-      body: "*"
-    };
-  }
-  rpc SuspendProviderCustomerVirtualMachine(SuspendProviderCustomerVirtualMachineRequest) returns (VirtualMachine) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:suspend"
-      body: "*"
-    };
-  }
-  rpc UnblockProviderCustomerVirtualMachine(UnblockProviderCustomerVirtualMachineRequest) returns (VirtualMachine) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}/virtual-machines/{virtual_machine_id}:unblock"
-      body: "*"
-    };
-  }
-  rpc BlockProviderCustomerPurchases(BlockProviderCustomerPurchasesRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}:block-purchases"
-      body: "*"
-    };
-  }
-  rpc UnblockProviderCustomerPurchases(UnblockProviderCustomerPurchasesRequest) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/customers/{client_organization_id}:unblock-purchases"
-      body: "*"
-    };
-  }
+
 }
 
 service PreflightService {
@@ -483,124 +168,3 @@ service PreflightService {
   }
 }
 
-service LiveValidationService {
-  rpc StartPlanLiveValidation(StartPlanLiveValidationRequest) returns (StartPlanLiveValidationResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/plans/{plan_id}/live-validation"
-      body: "*"
-    };
-  }
-  rpc GetPlanLiveValidation(GetPlanLiveValidationRequest) returns (GetPlanLiveValidationResponse) {
-    option (google.api.http) = {get: "/v1/provider/plans/{plan_id}/live-validation"};
-  }
-  rpc DeletePlanLiveValidation(DeletePlanLiveValidationRequest) returns (SuccessResponse) {
-    option (google.api.http) = {delete: "/v1/provider/plans/{plan_id}/live-validation"};
-  }
-  rpc ListEligibleNodesForPlan(ListEligibleNodesForPlanRequest) returns (ListEligibleNodesForPlanResponse) {
-    option (google.api.http) = {get: "/v1/provider/plans/{plan_id}/live-validation/nodes"};
-  }
-  rpc ListPlanLiveValidations(ListPlanLiveValidationsRequest) returns (ListPlanLiveValidationsResponse) {
-    option (google.api.http) = {get: "/v1/provider/live-validations"};
-  }
-  rpc ListPlanLiveValidationBenchmarks(ListPlanLiveValidationBenchmarksRequest) returns (ListPlanLiveValidationBenchmarksResponse) {
-    option (google.api.http) = {get: "/v1/provider/plans/{plan_id}/live-validation/benchmarks"};
-  }
-}
-
-service ProviderReviewService {
-  rpc ListProviderReviews(ListProviderReviewsRequest) returns (ListProviderReviewsResponse) {
-    option (google.api.http) = {get: "/v1/provider-reviews"};
-  }
-  rpc CreateProviderReviewReply(CreateProviderReviewReplyRequest) returns (CreateProviderReviewReplyResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider-reviews/{review_id}/reply"
-      body: "*"
-    };
-  }
-  rpc UpdateProviderReviewReply(UpdateProviderReviewReplyRequest) returns (UpdateProviderReviewReplyResponse) {
-    option (google.api.http) = {
-      patch: "/v1/provider-reviews/{review_id}/reply"
-      body: "*"
-    };
-  }
-  rpc DeleteProviderReviewReply(DeleteProviderReviewReplyRequest) returns (DeleteProviderReviewReplyResponse) {
-    option (google.api.http) = {delete: "/v1/provider-reviews/{review_id}/reply"};
-  }
-}
-
-// ProviderNetworkService manages provider network policies (outbound SMTP, etc.).
-service ProviderNetworkService {
-  rpc GetSmtpOutboundProviderPolicy(google.protobuf.Empty) returns (GetSmtpOutboundProviderPolicyResponse) {
-    option (google.api.http) = {get: "/v1/provider/network/smtp-outbound-policy"};
-  }
-  rpc UpdateSmtpOutboundProviderPolicy(UpdateSmtpOutboundProviderPolicyRequest) returns (GetSmtpOutboundProviderPolicyResponse) {
-    option (google.api.http) = {
-      put: "/v1/provider/network/smtp-outbound-policy"
-      body: "*"
-    };
-  }
-  rpc ListVirtualMachineSmtpOutboundPolicies(ListVirtualMachineSmtpOutboundPoliciesRequest) returns (ListVirtualMachineSmtpOutboundPoliciesResponse) {
-    option (google.api.http) = {get: "/v1/provider/network/smtp-outbound-policies"};
-  }
-  rpc UpdateVirtualMachineSmtpOutboundPolicy(UpdateVirtualMachineSmtpOutboundPolicyRequest) returns (VirtualMachineSmtpOutboundPolicyView) {
-    option (google.api.http) = {
-      put: "/v1/provider/network/smtp-outbound-policies/{virtual_machine_id}"
-      body: "*"
-    };
-  }
-}
-
-// ProviderTicketNotificationService is the provider-org policy for copying
-// NodeRings tickets to a helpdesk mailbox (WHMCS pipe, Freshdesk, shared inbox).
-service ProviderTicketNotificationService {
-  rpc GetProviderTicketNotificationPolicy(google.protobuf.Empty) returns (GetProviderTicketNotificationPolicyResponse) {
-    option (google.api.http) = {get: "/v1/provider/ticket-notification-policy"};
-  }
-  rpc UpdateProviderTicketNotificationPolicy(UpdateProviderTicketNotificationPolicyRequest) returns (GetProviderTicketNotificationPolicyResponse) {
-    option (google.api.http) = {
-      put: "/v1/provider/ticket-notification-policy"
-      body: "*"
-    };
-  }
-  rpc SendProviderTicketNotificationTest(google.protobuf.Empty) returns (SuccessResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/ticket-notification-policy:send-test"
-      body: "*"
-    };
-  }
-}
-
-// ProviderStorefrontService is the provider-org editor for the optional public shop.
-// There is no publish RPC: NodeRings approves a pending_review revision in the database.
-service ProviderStorefrontService {
-  rpc GetMyStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
-    option (google.api.http) = {get: "/v1/provider/storefront"};
-  }
-  rpc UpdateMyStorefront(UpdateMyStorefrontRequest) returns (GetMyStorefrontResponse) {
-    option (google.api.http) = {
-      patch: "/v1/provider/storefront"
-      body: "*"
-    };
-  }
-  rpc SubmitMyStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/storefront/submit"
-      body: "*"
-    };
-  }
-  rpc OptInStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/storefront/opt-in"
-      body: "*"
-    };
-  }
-  rpc OptOutStorefront(google.protobuf.Empty) returns (GetMyStorefrontResponse) {
-    option (google.api.http) = {
-      post: "/v1/provider/storefront/opt-out"
-      body: "*"
-    };
-  }
-  rpc PreviewMyStorefront(google.protobuf.Empty) returns (PreviewMyStorefrontResponse) {
-    option (google.api.http) = {get: "/v1/provider/storefront/preview"};
-  }
-}

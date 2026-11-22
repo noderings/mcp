@@ -22,7 +22,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Status of the object
 type Status int32
 
 const (
@@ -130,28 +129,21 @@ func (ServiceStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
-// Distribution enum for VM templates
 type Distro int32
 
 const (
-	Distro_DISTRO_UNSPECIFIED Distro = 0
-	// Ubuntu distributions
+	Distro_DISTRO_UNSPECIFIED  Distro = 0
 	Distro_DISTRO_UBUNTU_22_04 Distro = 2
 	Distro_DISTRO_UBUNTU_24_04 Distro = 3
 	Distro_DISTRO_UBUNTU_26_04 Distro = 4
-	// Fedora distributions
-	Distro_DISTRO_FEDORA_43 Distro = 14
-	Distro_DISTRO_FEDORA_44 Distro = 15
-	// Debian distributions
-	Distro_DISTRO_DEBIAN_12 Distro = 21
-	Distro_DISTRO_DEBIAN_13 Distro = 22
-	// CentOS distributions
-	Distro_DISTRO_CENTOS_9  Distro = 32
-	Distro_DISTRO_CENTOS_10 Distro = 33
-	// Rocky Linux distributions
-	Distro_DISTRO_ROCKY_9  Distro = 41
-	Distro_DISTRO_ROCKY_10 Distro = 42
-	// AlmaLinux distributions
+	Distro_DISTRO_FEDORA_43    Distro = 14
+	Distro_DISTRO_FEDORA_44    Distro = 15
+	Distro_DISTRO_DEBIAN_12    Distro = 21
+	Distro_DISTRO_DEBIAN_13    Distro = 22
+	Distro_DISTRO_CENTOS_9     Distro = 32
+	Distro_DISTRO_CENTOS_10    Distro = 33
+	Distro_DISTRO_ROCKY_9      Distro = 41
+	Distro_DISTRO_ROCKY_10     Distro = 42
 	Distro_DISTRO_ALMALINUX_9  Distro = 51
 	Distro_DISTRO_ALMALINUX_10 Distro = 52
 )
@@ -219,7 +211,6 @@ func (Distro) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_common_proto_rawDescGZIP(), []int{2}
 }
 
-// Object details
 type Timestamps struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`

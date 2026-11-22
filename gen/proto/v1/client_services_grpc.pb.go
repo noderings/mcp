@@ -11,7 +11,6 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -20,22 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VirtualMachineService_CreateVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
-	VirtualMachineService_GetVirtualMachine_FullMethodName       = "/proto.v1.VirtualMachineService/GetVirtualMachine"
-	VirtualMachineService_DeleteVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
-	VirtualMachineService_ListVirtualMachines_FullMethodName     = "/proto.v1.VirtualMachineService/ListVirtualMachines"
-	VirtualMachineService_StartVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/StartVirtualMachine"
-	VirtualMachineService_RestartVirtualMachine_FullMethodName   = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
-	VirtualMachineService_StopVirtualMachine_FullMethodName      = "/proto.v1.VirtualMachineService/StopVirtualMachine"
-	VirtualMachineService_ReinstallVirtualMachine_FullMethodName = "/proto.v1.VirtualMachineService/ReinstallVirtualMachine"
-	VirtualMachineService_UpdateVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/UpdateVirtualMachine"
-	VirtualMachineService_AttachVMFirewall_FullMethodName        = "/proto.v1.VirtualMachineService/AttachVMFirewall"
-	VirtualMachineService_DetachVMFirewall_FullMethodName        = "/proto.v1.VirtualMachineService/DetachVMFirewall"
-	VirtualMachineService_ListVMTags_FullMethodName              = "/proto.v1.VirtualMachineService/ListVMTags"
-	VirtualMachineService_EnableBackup_FullMethodName            = "/proto.v1.VirtualMachineService/EnableBackup"
-	VirtualMachineService_DisableBackup_FullMethodName           = "/proto.v1.VirtualMachineService/DisableBackup"
-	VirtualMachineService_EnableAdditionalIP_FullMethodName      = "/proto.v1.VirtualMachineService/EnableAdditionalIP"
-	VirtualMachineService_DisableAdditionalIP_FullMethodName     = "/proto.v1.VirtualMachineService/DisableAdditionalIP"
+	VirtualMachineService_CreateVirtualMachine_FullMethodName  = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
+	VirtualMachineService_GetVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/GetVirtualMachine"
+	VirtualMachineService_DeleteVirtualMachine_FullMethodName  = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
+	VirtualMachineService_ListVirtualMachines_FullMethodName   = "/proto.v1.VirtualMachineService/ListVirtualMachines"
+	VirtualMachineService_StartVirtualMachine_FullMethodName   = "/proto.v1.VirtualMachineService/StartVirtualMachine"
+	VirtualMachineService_RestartVirtualMachine_FullMethodName = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
+	VirtualMachineService_StopVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/StopVirtualMachine"
 )
 
 // VirtualMachineServiceClient is the client API for VirtualMachineService service.
@@ -49,20 +39,6 @@ type VirtualMachineServiceClient interface {
 	StartVirtualMachine(ctx context.Context, in *UpdateVMOperationStatusRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
 	RestartVirtualMachine(ctx context.Context, in *UpdateVMOperationStatusRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
 	StopVirtualMachine(ctx context.Context, in *UpdateVMOperationStatusRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
-	ReinstallVirtualMachine(ctx context.Context, in *ReinstallVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
-	UpdateVirtualMachine(ctx context.Context, in *UpdateVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
-	AttachVMFirewall(ctx context.Context, in *AttachVMFirewallRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	DetachVMFirewall(ctx context.Context, in *DetachVMFirewallRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	// ListVMTags returns all unique tags from virtual machines belonging to the organization
-	ListVMTags(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListVMTagsResponse, error)
-	// EnableBackup enables backup addon for a virtual machine
-	EnableBackup(ctx context.Context, in *EnableBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	// DisableBackup disables backup addon for a virtual machine
-	DisableBackup(ctx context.Context, in *DisableBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	// EnableAdditionalIP allocates an extra IPv4 from the VM primary prefix and subscribes to ADDITIONAL-IP billing.
-	EnableAdditionalIP(ctx context.Context, in *EnableAdditionalIPRequest, opts ...grpc.CallOption) (*EnableAdditionalIPResponse, error)
-	// DisableAdditionalIP releases one additional IPv4 and updates ADDITIONAL-IP addon quantity.
-	DisableAdditionalIP(ctx context.Context, in *DisableAdditionalIPRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type virtualMachineServiceClient struct {
@@ -143,96 +119,6 @@ func (c *virtualMachineServiceClient) StopVirtualMachine(ctx context.Context, in
 	return out, nil
 }
 
-func (c *virtualMachineServiceClient) ReinstallVirtualMachine(ctx context.Context, in *ReinstallVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VirtualMachine)
-	err := c.cc.Invoke(ctx, VirtualMachineService_ReinstallVirtualMachine_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) UpdateVirtualMachine(ctx context.Context, in *UpdateVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VirtualMachine)
-	err := c.cc.Invoke(ctx, VirtualMachineService_UpdateVirtualMachine_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) AttachVMFirewall(ctx context.Context, in *AttachVMFirewallRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_AttachVMFirewall_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) DetachVMFirewall(ctx context.Context, in *DetachVMFirewallRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_DetachVMFirewall_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) ListVMTags(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListVMTagsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListVMTagsResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_ListVMTags_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) EnableBackup(ctx context.Context, in *EnableBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_EnableBackup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) DisableBackup(ctx context.Context, in *DisableBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_DisableBackup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) EnableAdditionalIP(ctx context.Context, in *EnableAdditionalIPRequest, opts ...grpc.CallOption) (*EnableAdditionalIPResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EnableAdditionalIPResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_EnableAdditionalIP_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) DisableAdditionalIP(ctx context.Context, in *DisableAdditionalIPRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_DisableAdditionalIP_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // VirtualMachineServiceServer is the server API for VirtualMachineService service.
 // All implementations must embed UnimplementedVirtualMachineServiceServer
 // for forward compatibility.
@@ -244,20 +130,6 @@ type VirtualMachineServiceServer interface {
 	StartVirtualMachine(context.Context, *UpdateVMOperationStatusRequest) (*VirtualMachine, error)
 	RestartVirtualMachine(context.Context, *UpdateVMOperationStatusRequest) (*VirtualMachine, error)
 	StopVirtualMachine(context.Context, *UpdateVMOperationStatusRequest) (*VirtualMachine, error)
-	ReinstallVirtualMachine(context.Context, *ReinstallVirtualMachineRequest) (*VirtualMachine, error)
-	UpdateVirtualMachine(context.Context, *UpdateVirtualMachineRequest) (*VirtualMachine, error)
-	AttachVMFirewall(context.Context, *AttachVMFirewallRequest) (*SuccessResponse, error)
-	DetachVMFirewall(context.Context, *DetachVMFirewallRequest) (*SuccessResponse, error)
-	// ListVMTags returns all unique tags from virtual machines belonging to the organization
-	ListVMTags(context.Context, *emptypb.Empty) (*ListVMTagsResponse, error)
-	// EnableBackup enables backup addon for a virtual machine
-	EnableBackup(context.Context, *EnableBackupRequest) (*SuccessResponse, error)
-	// DisableBackup disables backup addon for a virtual machine
-	DisableBackup(context.Context, *DisableBackupRequest) (*SuccessResponse, error)
-	// EnableAdditionalIP allocates an extra IPv4 from the VM primary prefix and subscribes to ADDITIONAL-IP billing.
-	EnableAdditionalIP(context.Context, *EnableAdditionalIPRequest) (*EnableAdditionalIPResponse, error)
-	// DisableAdditionalIP releases one additional IPv4 and updates ADDITIONAL-IP addon quantity.
-	DisableAdditionalIP(context.Context, *DisableAdditionalIPRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedVirtualMachineServiceServer()
 }
 
@@ -288,33 +160,6 @@ func (UnimplementedVirtualMachineServiceServer) RestartVirtualMachine(context.Co
 }
 func (UnimplementedVirtualMachineServiceServer) StopVirtualMachine(context.Context, *UpdateVMOperationStatusRequest) (*VirtualMachine, error) {
 	return nil, status.Error(codes.Unimplemented, "method StopVirtualMachine not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) ReinstallVirtualMachine(context.Context, *ReinstallVirtualMachineRequest) (*VirtualMachine, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReinstallVirtualMachine not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) UpdateVirtualMachine(context.Context, *UpdateVirtualMachineRequest) (*VirtualMachine, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateVirtualMachine not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) AttachVMFirewall(context.Context, *AttachVMFirewallRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method AttachVMFirewall not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) DetachVMFirewall(context.Context, *DetachVMFirewallRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetachVMFirewall not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) ListVMTags(context.Context, *emptypb.Empty) (*ListVMTagsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListVMTags not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) EnableBackup(context.Context, *EnableBackupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableBackup not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) DisableBackup(context.Context, *DisableBackupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableBackup not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) EnableAdditionalIP(context.Context, *EnableAdditionalIPRequest) (*EnableAdditionalIPResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableAdditionalIP not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) DisableAdditionalIP(context.Context, *DisableAdditionalIPRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableAdditionalIP not implemented")
 }
 func (UnimplementedVirtualMachineServiceServer) mustEmbedUnimplementedVirtualMachineServiceServer() {}
 func (UnimplementedVirtualMachineServiceServer) testEmbeddedByValue()                               {}
@@ -463,168 +308,6 @@ func _VirtualMachineService_StopVirtualMachine_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _VirtualMachineService_ReinstallVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ReinstallVirtualMachineRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).ReinstallVirtualMachine(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_ReinstallVirtualMachine_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).ReinstallVirtualMachine(ctx, req.(*ReinstallVirtualMachineRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_UpdateVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateVirtualMachineRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).UpdateVirtualMachine(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_UpdateVirtualMachine_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).UpdateVirtualMachine(ctx, req.(*UpdateVirtualMachineRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_AttachVMFirewall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AttachVMFirewallRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).AttachVMFirewall(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_AttachVMFirewall_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).AttachVMFirewall(ctx, req.(*AttachVMFirewallRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_DetachVMFirewall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DetachVMFirewallRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).DetachVMFirewall(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_DetachVMFirewall_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).DetachVMFirewall(ctx, req.(*DetachVMFirewallRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_ListVMTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).ListVMTags(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_ListVMTags_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).ListVMTags(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_EnableBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EnableBackupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).EnableBackup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_EnableBackup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).EnableBackup(ctx, req.(*EnableBackupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_DisableBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DisableBackupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).DisableBackup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_DisableBackup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).DisableBackup(ctx, req.(*DisableBackupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_EnableAdditionalIP_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EnableAdditionalIPRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).EnableAdditionalIP(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_EnableAdditionalIP_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).EnableAdditionalIP(ctx, req.(*EnableAdditionalIPRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_DisableAdditionalIP_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DisableAdditionalIPRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).DisableAdditionalIP(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_DisableAdditionalIP_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).DisableAdditionalIP(ctx, req.(*DisableAdditionalIPRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // VirtualMachineService_ServiceDesc is the grpc.ServiceDesc for VirtualMachineService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -660,69 +343,15 @@ var VirtualMachineService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "StopVirtualMachine",
 			Handler:    _VirtualMachineService_StopVirtualMachine_Handler,
 		},
-		{
-			MethodName: "ReinstallVirtualMachine",
-			Handler:    _VirtualMachineService_ReinstallVirtualMachine_Handler,
-		},
-		{
-			MethodName: "UpdateVirtualMachine",
-			Handler:    _VirtualMachineService_UpdateVirtualMachine_Handler,
-		},
-		{
-			MethodName: "AttachVMFirewall",
-			Handler:    _VirtualMachineService_AttachVMFirewall_Handler,
-		},
-		{
-			MethodName: "DetachVMFirewall",
-			Handler:    _VirtualMachineService_DetachVMFirewall_Handler,
-		},
-		{
-			MethodName: "ListVMTags",
-			Handler:    _VirtualMachineService_ListVMTags_Handler,
-		},
-		{
-			MethodName: "EnableBackup",
-			Handler:    _VirtualMachineService_EnableBackup_Handler,
-		},
-		{
-			MethodName: "DisableBackup",
-			Handler:    _VirtualMachineService_DisableBackup_Handler,
-		},
-		{
-			MethodName: "EnableAdditionalIP",
-			Handler:    _VirtualMachineService_EnableAdditionalIP_Handler,
-		},
-		{
-			MethodName: "DisableAdditionalIP",
-			Handler:    _VirtualMachineService_DisableAdditionalIP_Handler,
-		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/client_services.proto",
 }
 
 const (
-	TicketService_CreateTicket_FullMethodName                  = "/proto.v1.TicketService/CreateTicket"
-	TicketService_GetTicket_FullMethodName                     = "/proto.v1.TicketService/GetTicket"
-	TicketService_DeleteTicket_FullMethodName                  = "/proto.v1.TicketService/DeleteTicket"
-	TicketService_ListTickets_FullMethodName                   = "/proto.v1.TicketService/ListTickets"
-	TicketService_SearchTickets_FullMethodName                 = "/proto.v1.TicketService/SearchTickets"
-	TicketService_AddReplyToTicket_FullMethodName              = "/proto.v1.TicketService/AddReplyToTicket"
-	TicketService_SetTicketPriority_FullMethodName             = "/proto.v1.TicketService/SetTicketPriority"
-	TicketService_SetTicketStatus_FullMethodName               = "/proto.v1.TicketService/SetTicketStatus"
-	TicketService_AddInternalComment_FullMethodName            = "/proto.v1.TicketService/AddInternalComment"
-	TicketService_ListInternalComments_FullMethodName          = "/proto.v1.TicketService/ListInternalComments"
-	TicketService_CreateTicketAttachmentUpload_FullMethodName  = "/proto.v1.TicketService/CreateTicketAttachmentUpload"
-	TicketService_ConfirmTicketAttachmentUpload_FullMethodName = "/proto.v1.TicketService/ConfirmTicketAttachmentUpload"
-	TicketService_UploadTicketAttachmentContent_FullMethodName = "/proto.v1.TicketService/UploadTicketAttachmentContent"
-	TicketService_DownloadTicketAttachment_FullMethodName      = "/proto.v1.TicketService/DownloadTicketAttachment"
-	TicketService_ListTicketAttachments_FullMethodName         = "/proto.v1.TicketService/ListTicketAttachments"
-	TicketService_DeleteTicketAttachment_FullMethodName        = "/proto.v1.TicketService/DeleteTicketAttachment"
-	TicketService_CreateTicketTemplate_FullMethodName          = "/proto.v1.TicketService/CreateTicketTemplate"
-	TicketService_UpdateTicketTemplate_FullMethodName          = "/proto.v1.TicketService/UpdateTicketTemplate"
-	TicketService_GetTicketTemplate_FullMethodName             = "/proto.v1.TicketService/GetTicketTemplate"
-	TicketService_ListTicketTemplates_FullMethodName           = "/proto.v1.TicketService/ListTicketTemplates"
-	TicketService_DeleteTicketTemplate_FullMethodName          = "/proto.v1.TicketService/DeleteTicketTemplate"
+	TicketService_CreateTicket_FullMethodName = "/proto.v1.TicketService/CreateTicket"
+	TicketService_GetTicket_FullMethodName    = "/proto.v1.TicketService/GetTicket"
+	TicketService_ListTickets_FullMethodName  = "/proto.v1.TicketService/ListTickets"
 )
 
 // TicketServiceClient is the client API for TicketService service.
@@ -731,25 +360,7 @@ const (
 type TicketServiceClient interface {
 	CreateTicket(ctx context.Context, in *CreateTicketRequest, opts ...grpc.CallOption) (*CreateTicketResponse, error)
 	GetTicket(ctx context.Context, in *GetTicketRequest, opts ...grpc.CallOption) (*GetTicketResponse, error)
-	DeleteTicket(ctx context.Context, in *DeleteTicketRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	ListTickets(ctx context.Context, in *ListTicketsRequest, opts ...grpc.CallOption) (*ListTicketsResponse, error)
-	SearchTickets(ctx context.Context, in *SearchTicketsRequest, opts ...grpc.CallOption) (*SearchTicketsResponse, error)
-	AddReplyToTicket(ctx context.Context, in *AddReplyToTicketRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	SetTicketPriority(ctx context.Context, in *SetTicketPriorityRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	SetTicketStatus(ctx context.Context, in *SetTicketStatusRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	AddInternalComment(ctx context.Context, in *AddInternalCommentRequest, opts ...grpc.CallOption) (*AddInternalCommentResponse, error)
-	ListInternalComments(ctx context.Context, in *ListInternalCommentsRequest, opts ...grpc.CallOption) (*ListInternalCommentsResponse, error)
-	CreateTicketAttachmentUpload(ctx context.Context, in *CreateTicketAttachmentUploadRequest, opts ...grpc.CallOption) (*CreateTicketAttachmentUploadResponse, error)
-	ConfirmTicketAttachmentUpload(ctx context.Context, in *ConfirmTicketAttachmentUploadRequest, opts ...grpc.CallOption) (*TicketAttachment, error)
-	UploadTicketAttachmentContent(ctx context.Context, in *UploadTicketAttachmentContentRequest, opts ...grpc.CallOption) (*TicketAttachment, error)
-	DownloadTicketAttachment(ctx context.Context, in *DownloadTicketAttachmentRequest, opts ...grpc.CallOption) (*DownloadTicketAttachmentResponse, error)
-	ListTicketAttachments(ctx context.Context, in *ListTicketAttachmentsRequest, opts ...grpc.CallOption) (*ListTicketAttachmentsResponse, error)
-	DeleteTicketAttachment(ctx context.Context, in *DeleteTicketAttachmentRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	CreateTicketTemplate(ctx context.Context, in *CreateTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error)
-	UpdateTicketTemplate(ctx context.Context, in *UpdateTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error)
-	GetTicketTemplate(ctx context.Context, in *GetTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error)
-	ListTicketTemplates(ctx context.Context, in *ListTicketTemplatesRequest, opts ...grpc.CallOption) (*ListTicketTemplatesResponse, error)
-	DeleteTicketTemplate(ctx context.Context, in *DeleteTicketTemplateRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type ticketServiceClient struct {
@@ -780,190 +391,10 @@ func (c *ticketServiceClient) GetTicket(ctx context.Context, in *GetTicketReques
 	return out, nil
 }
 
-func (c *ticketServiceClient) DeleteTicket(ctx context.Context, in *DeleteTicketRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_DeleteTicket_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *ticketServiceClient) ListTickets(ctx context.Context, in *ListTicketsRequest, opts ...grpc.CallOption) (*ListTicketsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListTicketsResponse)
 	err := c.cc.Invoke(ctx, TicketService_ListTickets_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) SearchTickets(ctx context.Context, in *SearchTicketsRequest, opts ...grpc.CallOption) (*SearchTicketsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SearchTicketsResponse)
-	err := c.cc.Invoke(ctx, TicketService_SearchTickets_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) AddReplyToTicket(ctx context.Context, in *AddReplyToTicketRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_AddReplyToTicket_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) SetTicketPriority(ctx context.Context, in *SetTicketPriorityRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_SetTicketPriority_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) SetTicketStatus(ctx context.Context, in *SetTicketStatusRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_SetTicketStatus_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) AddInternalComment(ctx context.Context, in *AddInternalCommentRequest, opts ...grpc.CallOption) (*AddInternalCommentResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddInternalCommentResponse)
-	err := c.cc.Invoke(ctx, TicketService_AddInternalComment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) ListInternalComments(ctx context.Context, in *ListInternalCommentsRequest, opts ...grpc.CallOption) (*ListInternalCommentsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListInternalCommentsResponse)
-	err := c.cc.Invoke(ctx, TicketService_ListInternalComments_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) CreateTicketAttachmentUpload(ctx context.Context, in *CreateTicketAttachmentUploadRequest, opts ...grpc.CallOption) (*CreateTicketAttachmentUploadResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateTicketAttachmentUploadResponse)
-	err := c.cc.Invoke(ctx, TicketService_CreateTicketAttachmentUpload_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) ConfirmTicketAttachmentUpload(ctx context.Context, in *ConfirmTicketAttachmentUploadRequest, opts ...grpc.CallOption) (*TicketAttachment, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TicketAttachment)
-	err := c.cc.Invoke(ctx, TicketService_ConfirmTicketAttachmentUpload_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) UploadTicketAttachmentContent(ctx context.Context, in *UploadTicketAttachmentContentRequest, opts ...grpc.CallOption) (*TicketAttachment, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TicketAttachment)
-	err := c.cc.Invoke(ctx, TicketService_UploadTicketAttachmentContent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) DownloadTicketAttachment(ctx context.Context, in *DownloadTicketAttachmentRequest, opts ...grpc.CallOption) (*DownloadTicketAttachmentResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DownloadTicketAttachmentResponse)
-	err := c.cc.Invoke(ctx, TicketService_DownloadTicketAttachment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) ListTicketAttachments(ctx context.Context, in *ListTicketAttachmentsRequest, opts ...grpc.CallOption) (*ListTicketAttachmentsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListTicketAttachmentsResponse)
-	err := c.cc.Invoke(ctx, TicketService_ListTicketAttachments_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) DeleteTicketAttachment(ctx context.Context, in *DeleteTicketAttachmentRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_DeleteTicketAttachment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) CreateTicketTemplate(ctx context.Context, in *CreateTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TicketTemplate)
-	err := c.cc.Invoke(ctx, TicketService_CreateTicketTemplate_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) UpdateTicketTemplate(ctx context.Context, in *UpdateTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TicketTemplate)
-	err := c.cc.Invoke(ctx, TicketService_UpdateTicketTemplate_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) GetTicketTemplate(ctx context.Context, in *GetTicketTemplateRequest, opts ...grpc.CallOption) (*TicketTemplate, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TicketTemplate)
-	err := c.cc.Invoke(ctx, TicketService_GetTicketTemplate_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) ListTicketTemplates(ctx context.Context, in *ListTicketTemplatesRequest, opts ...grpc.CallOption) (*ListTicketTemplatesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListTicketTemplatesResponse)
-	err := c.cc.Invoke(ctx, TicketService_ListTicketTemplates_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ticketServiceClient) DeleteTicketTemplate(ctx context.Context, in *DeleteTicketTemplateRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, TicketService_DeleteTicketTemplate_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -976,25 +407,7 @@ func (c *ticketServiceClient) DeleteTicketTemplate(ctx context.Context, in *Dele
 type TicketServiceServer interface {
 	CreateTicket(context.Context, *CreateTicketRequest) (*CreateTicketResponse, error)
 	GetTicket(context.Context, *GetTicketRequest) (*GetTicketResponse, error)
-	DeleteTicket(context.Context, *DeleteTicketRequest) (*SuccessResponse, error)
 	ListTickets(context.Context, *ListTicketsRequest) (*ListTicketsResponse, error)
-	SearchTickets(context.Context, *SearchTicketsRequest) (*SearchTicketsResponse, error)
-	AddReplyToTicket(context.Context, *AddReplyToTicketRequest) (*SuccessResponse, error)
-	SetTicketPriority(context.Context, *SetTicketPriorityRequest) (*SuccessResponse, error)
-	SetTicketStatus(context.Context, *SetTicketStatusRequest) (*SuccessResponse, error)
-	AddInternalComment(context.Context, *AddInternalCommentRequest) (*AddInternalCommentResponse, error)
-	ListInternalComments(context.Context, *ListInternalCommentsRequest) (*ListInternalCommentsResponse, error)
-	CreateTicketAttachmentUpload(context.Context, *CreateTicketAttachmentUploadRequest) (*CreateTicketAttachmentUploadResponse, error)
-	ConfirmTicketAttachmentUpload(context.Context, *ConfirmTicketAttachmentUploadRequest) (*TicketAttachment, error)
-	UploadTicketAttachmentContent(context.Context, *UploadTicketAttachmentContentRequest) (*TicketAttachment, error)
-	DownloadTicketAttachment(context.Context, *DownloadTicketAttachmentRequest) (*DownloadTicketAttachmentResponse, error)
-	ListTicketAttachments(context.Context, *ListTicketAttachmentsRequest) (*ListTicketAttachmentsResponse, error)
-	DeleteTicketAttachment(context.Context, *DeleteTicketAttachmentRequest) (*SuccessResponse, error)
-	CreateTicketTemplate(context.Context, *CreateTicketTemplateRequest) (*TicketTemplate, error)
-	UpdateTicketTemplate(context.Context, *UpdateTicketTemplateRequest) (*TicketTemplate, error)
-	GetTicketTemplate(context.Context, *GetTicketTemplateRequest) (*TicketTemplate, error)
-	ListTicketTemplates(context.Context, *ListTicketTemplatesRequest) (*ListTicketTemplatesResponse, error)
-	DeleteTicketTemplate(context.Context, *DeleteTicketTemplateRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedTicketServiceServer()
 }
 
@@ -1011,62 +424,8 @@ func (UnimplementedTicketServiceServer) CreateTicket(context.Context, *CreateTic
 func (UnimplementedTicketServiceServer) GetTicket(context.Context, *GetTicketRequest) (*GetTicketResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTicket not implemented")
 }
-func (UnimplementedTicketServiceServer) DeleteTicket(context.Context, *DeleteTicketRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteTicket not implemented")
-}
 func (UnimplementedTicketServiceServer) ListTickets(context.Context, *ListTicketsRequest) (*ListTicketsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTickets not implemented")
-}
-func (UnimplementedTicketServiceServer) SearchTickets(context.Context, *SearchTicketsRequest) (*SearchTicketsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method SearchTickets not implemented")
-}
-func (UnimplementedTicketServiceServer) AddReplyToTicket(context.Context, *AddReplyToTicketRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddReplyToTicket not implemented")
-}
-func (UnimplementedTicketServiceServer) SetTicketPriority(context.Context, *SetTicketPriorityRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTicketPriority not implemented")
-}
-func (UnimplementedTicketServiceServer) SetTicketStatus(context.Context, *SetTicketStatusRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTicketStatus not implemented")
-}
-func (UnimplementedTicketServiceServer) AddInternalComment(context.Context, *AddInternalCommentRequest) (*AddInternalCommentResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddInternalComment not implemented")
-}
-func (UnimplementedTicketServiceServer) ListInternalComments(context.Context, *ListInternalCommentsRequest) (*ListInternalCommentsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListInternalComments not implemented")
-}
-func (UnimplementedTicketServiceServer) CreateTicketAttachmentUpload(context.Context, *CreateTicketAttachmentUploadRequest) (*CreateTicketAttachmentUploadResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateTicketAttachmentUpload not implemented")
-}
-func (UnimplementedTicketServiceServer) ConfirmTicketAttachmentUpload(context.Context, *ConfirmTicketAttachmentUploadRequest) (*TicketAttachment, error) {
-	return nil, status.Error(codes.Unimplemented, "method ConfirmTicketAttachmentUpload not implemented")
-}
-func (UnimplementedTicketServiceServer) UploadTicketAttachmentContent(context.Context, *UploadTicketAttachmentContentRequest) (*TicketAttachment, error) {
-	return nil, status.Error(codes.Unimplemented, "method UploadTicketAttachmentContent not implemented")
-}
-func (UnimplementedTicketServiceServer) DownloadTicketAttachment(context.Context, *DownloadTicketAttachmentRequest) (*DownloadTicketAttachmentResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DownloadTicketAttachment not implemented")
-}
-func (UnimplementedTicketServiceServer) ListTicketAttachments(context.Context, *ListTicketAttachmentsRequest) (*ListTicketAttachmentsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTicketAttachments not implemented")
-}
-func (UnimplementedTicketServiceServer) DeleteTicketAttachment(context.Context, *DeleteTicketAttachmentRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteTicketAttachment not implemented")
-}
-func (UnimplementedTicketServiceServer) CreateTicketTemplate(context.Context, *CreateTicketTemplateRequest) (*TicketTemplate, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateTicketTemplate not implemented")
-}
-func (UnimplementedTicketServiceServer) UpdateTicketTemplate(context.Context, *UpdateTicketTemplateRequest) (*TicketTemplate, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateTicketTemplate not implemented")
-}
-func (UnimplementedTicketServiceServer) GetTicketTemplate(context.Context, *GetTicketTemplateRequest) (*TicketTemplate, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTicketTemplate not implemented")
-}
-func (UnimplementedTicketServiceServer) ListTicketTemplates(context.Context, *ListTicketTemplatesRequest) (*ListTicketTemplatesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTicketTemplates not implemented")
-}
-func (UnimplementedTicketServiceServer) DeleteTicketTemplate(context.Context, *DeleteTicketTemplateRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteTicketTemplate not implemented")
 }
 func (UnimplementedTicketServiceServer) mustEmbedUnimplementedTicketServiceServer() {}
 func (UnimplementedTicketServiceServer) testEmbeddedByValue()                       {}
@@ -1125,24 +484,6 @@ func _TicketService_GetTicket_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TicketService_DeleteTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteTicketRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).DeleteTicket(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_DeleteTicket_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).DeleteTicket(ctx, req.(*DeleteTicketRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _TicketService_ListTickets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListTicketsRequest)
 	if err := dec(in); err != nil {
@@ -1157,312 +498,6 @@ func _TicketService_ListTickets_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TicketServiceServer).ListTickets(ctx, req.(*ListTicketsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_SearchTickets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SearchTicketsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).SearchTickets(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_SearchTickets_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).SearchTickets(ctx, req.(*SearchTicketsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_AddReplyToTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddReplyToTicketRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).AddReplyToTicket(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_AddReplyToTicket_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).AddReplyToTicket(ctx, req.(*AddReplyToTicketRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_SetTicketPriority_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetTicketPriorityRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).SetTicketPriority(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_SetTicketPriority_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).SetTicketPriority(ctx, req.(*SetTicketPriorityRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_SetTicketStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetTicketStatusRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).SetTicketStatus(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_SetTicketStatus_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).SetTicketStatus(ctx, req.(*SetTicketStatusRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_AddInternalComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddInternalCommentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).AddInternalComment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_AddInternalComment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).AddInternalComment(ctx, req.(*AddInternalCommentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_ListInternalComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListInternalCommentsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).ListInternalComments(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_ListInternalComments_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).ListInternalComments(ctx, req.(*ListInternalCommentsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_CreateTicketAttachmentUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateTicketAttachmentUploadRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).CreateTicketAttachmentUpload(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_CreateTicketAttachmentUpload_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).CreateTicketAttachmentUpload(ctx, req.(*CreateTicketAttachmentUploadRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_ConfirmTicketAttachmentUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConfirmTicketAttachmentUploadRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).ConfirmTicketAttachmentUpload(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_ConfirmTicketAttachmentUpload_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).ConfirmTicketAttachmentUpload(ctx, req.(*ConfirmTicketAttachmentUploadRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_UploadTicketAttachmentContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UploadTicketAttachmentContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).UploadTicketAttachmentContent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_UploadTicketAttachmentContent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).UploadTicketAttachmentContent(ctx, req.(*UploadTicketAttachmentContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_DownloadTicketAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DownloadTicketAttachmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).DownloadTicketAttachment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_DownloadTicketAttachment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).DownloadTicketAttachment(ctx, req.(*DownloadTicketAttachmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_ListTicketAttachments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTicketAttachmentsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).ListTicketAttachments(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_ListTicketAttachments_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).ListTicketAttachments(ctx, req.(*ListTicketAttachmentsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_DeleteTicketAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteTicketAttachmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).DeleteTicketAttachment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_DeleteTicketAttachment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).DeleteTicketAttachment(ctx, req.(*DeleteTicketAttachmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_CreateTicketTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateTicketTemplateRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).CreateTicketTemplate(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_CreateTicketTemplate_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).CreateTicketTemplate(ctx, req.(*CreateTicketTemplateRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_UpdateTicketTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateTicketTemplateRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).UpdateTicketTemplate(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_UpdateTicketTemplate_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).UpdateTicketTemplate(ctx, req.(*UpdateTicketTemplateRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_GetTicketTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetTicketTemplateRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).GetTicketTemplate(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_GetTicketTemplate_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).GetTicketTemplate(ctx, req.(*GetTicketTemplateRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_ListTicketTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTicketTemplatesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).ListTicketTemplates(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_ListTicketTemplates_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).ListTicketTemplates(ctx, req.(*ListTicketTemplatesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TicketService_DeleteTicketTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteTicketTemplateRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TicketServiceServer).DeleteTicketTemplate(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TicketService_DeleteTicketTemplate_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TicketServiceServer).DeleteTicketTemplate(ctx, req.(*DeleteTicketTemplateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1483,80 +518,8 @@ var TicketService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _TicketService_GetTicket_Handler,
 		},
 		{
-			MethodName: "DeleteTicket",
-			Handler:    _TicketService_DeleteTicket_Handler,
-		},
-		{
 			MethodName: "ListTickets",
 			Handler:    _TicketService_ListTickets_Handler,
-		},
-		{
-			MethodName: "SearchTickets",
-			Handler:    _TicketService_SearchTickets_Handler,
-		},
-		{
-			MethodName: "AddReplyToTicket",
-			Handler:    _TicketService_AddReplyToTicket_Handler,
-		},
-		{
-			MethodName: "SetTicketPriority",
-			Handler:    _TicketService_SetTicketPriority_Handler,
-		},
-		{
-			MethodName: "SetTicketStatus",
-			Handler:    _TicketService_SetTicketStatus_Handler,
-		},
-		{
-			MethodName: "AddInternalComment",
-			Handler:    _TicketService_AddInternalComment_Handler,
-		},
-		{
-			MethodName: "ListInternalComments",
-			Handler:    _TicketService_ListInternalComments_Handler,
-		},
-		{
-			MethodName: "CreateTicketAttachmentUpload",
-			Handler:    _TicketService_CreateTicketAttachmentUpload_Handler,
-		},
-		{
-			MethodName: "ConfirmTicketAttachmentUpload",
-			Handler:    _TicketService_ConfirmTicketAttachmentUpload_Handler,
-		},
-		{
-			MethodName: "UploadTicketAttachmentContent",
-			Handler:    _TicketService_UploadTicketAttachmentContent_Handler,
-		},
-		{
-			MethodName: "DownloadTicketAttachment",
-			Handler:    _TicketService_DownloadTicketAttachment_Handler,
-		},
-		{
-			MethodName: "ListTicketAttachments",
-			Handler:    _TicketService_ListTicketAttachments_Handler,
-		},
-		{
-			MethodName: "DeleteTicketAttachment",
-			Handler:    _TicketService_DeleteTicketAttachment_Handler,
-		},
-		{
-			MethodName: "CreateTicketTemplate",
-			Handler:    _TicketService_CreateTicketTemplate_Handler,
-		},
-		{
-			MethodName: "UpdateTicketTemplate",
-			Handler:    _TicketService_UpdateTicketTemplate_Handler,
-		},
-		{
-			MethodName: "GetTicketTemplate",
-			Handler:    _TicketService_GetTicketTemplate_Handler,
-		},
-		{
-			MethodName: "ListTicketTemplates",
-			Handler:    _TicketService_ListTicketTemplates_Handler,
-		},
-		{
-			MethodName: "DeleteTicketTemplate",
-			Handler:    _TicketService_DeleteTicketTemplate_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -1564,34 +527,16 @@ var TicketService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	MarketplaceService_ListProviders_FullMethodName                    = "/proto.v1.MarketplaceService/ListProviders"
-	MarketplaceService_ListMarketplaceProviderDirectory_FullMethodName = "/proto.v1.MarketplaceService/ListMarketplaceProviderDirectory"
-	MarketplaceService_GetProvider_FullMethodName                      = "/proto.v1.MarketplaceService/GetProvider"
-	MarketplaceService_ListAvailableRegions_FullMethodName             = "/proto.v1.MarketplaceService/ListAvailableRegions"
-	MarketplaceService_ListAvailablePlans_FullMethodName               = "/proto.v1.MarketplaceService/ListAvailablePlans"
-	MarketplaceService_GetMarketplacePlan_FullMethodName               = "/proto.v1.MarketplaceService/GetMarketplacePlan"
-	MarketplaceService_ListAvailableAddons_FullMethodName              = "/proto.v1.MarketplaceService/ListAvailableAddons"
-	MarketplaceService_SearchMarketplace_FullMethodName                = "/proto.v1.MarketplaceService/SearchMarketplace"
-	MarketplaceService_GetPublicStorefront_FullMethodName              = "/proto.v1.MarketplaceService/GetPublicStorefront"
-	MarketplaceService_GetPublicStorefrontByID_FullMethodName          = "/proto.v1.MarketplaceService/GetPublicStorefrontByID"
-	MarketplaceService_ListPublicStorefronts_FullMethodName            = "/proto.v1.MarketplaceService/ListPublicStorefronts"
+	MarketplaceService_GetMarketplacePlan_FullMethodName = "/proto.v1.MarketplaceService/GetMarketplacePlan"
+	MarketplaceService_SearchMarketplace_FullMethodName  = "/proto.v1.MarketplaceService/SearchMarketplace"
 )
 
 // MarketplaceServiceClient is the client API for MarketplaceService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MarketplaceServiceClient interface {
-	ListProviders(ctx context.Context, in *ListProvidersRequest, opts ...grpc.CallOption) (*ListProvidersResponse, error)
-	ListMarketplaceProviderDirectory(ctx context.Context, in *ListMarketplaceProviderDirectoryRequest, opts ...grpc.CallOption) (*ListMarketplaceProviderDirectoryResponse, error)
-	GetProvider(ctx context.Context, in *GetProviderRequest, opts ...grpc.CallOption) (*GetProviderResponse, error)
-	ListAvailableRegions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListAvailableRegionsResponse, error)
-	ListAvailablePlans(ctx context.Context, in *ListAvailablePlansRequest, opts ...grpc.CallOption) (*ListAvailablePlansResponse, error)
 	GetMarketplacePlan(ctx context.Context, in *GetMarketplacePlanRequest, opts ...grpc.CallOption) (*GetMarketplacePlanResponse, error)
-	ListAvailableAddons(ctx context.Context, in *ListAvailableAddonsRequest, opts ...grpc.CallOption) (*ListAvailableAddonsResponse, error)
 	SearchMarketplace(ctx context.Context, in *SearchMarketplaceRequest, opts ...grpc.CallOption) (*SearchMarketplaceResponse, error)
-	GetPublicStorefront(ctx context.Context, in *GetPublicStorefrontRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error)
-	GetPublicStorefrontByID(ctx context.Context, in *GetPublicStorefrontByIDRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error)
-	ListPublicStorefronts(ctx context.Context, in *ListPublicStorefrontsRequest, opts ...grpc.CallOption) (*ListPublicStorefrontsResponse, error)
 }
 
 type marketplaceServiceClient struct {
@@ -1602,70 +547,10 @@ func NewMarketplaceServiceClient(cc grpc.ClientConnInterface) MarketplaceService
 	return &marketplaceServiceClient{cc}
 }
 
-func (c *marketplaceServiceClient) ListProviders(ctx context.Context, in *ListProvidersRequest, opts ...grpc.CallOption) (*ListProvidersResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListProvidersResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListProviders_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) ListMarketplaceProviderDirectory(ctx context.Context, in *ListMarketplaceProviderDirectoryRequest, opts ...grpc.CallOption) (*ListMarketplaceProviderDirectoryResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListMarketplaceProviderDirectoryResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListMarketplaceProviderDirectory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) GetProvider(ctx context.Context, in *GetProviderRequest, opts ...grpc.CallOption) (*GetProviderResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetProviderResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_GetProvider_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) ListAvailableRegions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListAvailableRegionsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListAvailableRegionsResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListAvailableRegions_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) ListAvailablePlans(ctx context.Context, in *ListAvailablePlansRequest, opts ...grpc.CallOption) (*ListAvailablePlansResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListAvailablePlansResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListAvailablePlans_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *marketplaceServiceClient) GetMarketplacePlan(ctx context.Context, in *GetMarketplacePlanRequest, opts ...grpc.CallOption) (*GetMarketplacePlanResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetMarketplacePlanResponse)
 	err := c.cc.Invoke(ctx, MarketplaceService_GetMarketplacePlan_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) ListAvailableAddons(ctx context.Context, in *ListAvailableAddonsRequest, opts ...grpc.CallOption) (*ListAvailableAddonsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListAvailableAddonsResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListAvailableAddons_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1682,51 +567,12 @@ func (c *marketplaceServiceClient) SearchMarketplace(ctx context.Context, in *Se
 	return out, nil
 }
 
-func (c *marketplaceServiceClient) GetPublicStorefront(ctx context.Context, in *GetPublicStorefrontRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetPublicStorefrontResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_GetPublicStorefront_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) GetPublicStorefrontByID(ctx context.Context, in *GetPublicStorefrontByIDRequest, opts ...grpc.CallOption) (*GetPublicStorefrontResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetPublicStorefrontResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_GetPublicStorefrontByID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *marketplaceServiceClient) ListPublicStorefronts(ctx context.Context, in *ListPublicStorefrontsRequest, opts ...grpc.CallOption) (*ListPublicStorefrontsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListPublicStorefrontsResponse)
-	err := c.cc.Invoke(ctx, MarketplaceService_ListPublicStorefronts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // MarketplaceServiceServer is the server API for MarketplaceService service.
 // All implementations must embed UnimplementedMarketplaceServiceServer
 // for forward compatibility.
 type MarketplaceServiceServer interface {
-	ListProviders(context.Context, *ListProvidersRequest) (*ListProvidersResponse, error)
-	ListMarketplaceProviderDirectory(context.Context, *ListMarketplaceProviderDirectoryRequest) (*ListMarketplaceProviderDirectoryResponse, error)
-	GetProvider(context.Context, *GetProviderRequest) (*GetProviderResponse, error)
-	ListAvailableRegions(context.Context, *emptypb.Empty) (*ListAvailableRegionsResponse, error)
-	ListAvailablePlans(context.Context, *ListAvailablePlansRequest) (*ListAvailablePlansResponse, error)
 	GetMarketplacePlan(context.Context, *GetMarketplacePlanRequest) (*GetMarketplacePlanResponse, error)
-	ListAvailableAddons(context.Context, *ListAvailableAddonsRequest) (*ListAvailableAddonsResponse, error)
 	SearchMarketplace(context.Context, *SearchMarketplaceRequest) (*SearchMarketplaceResponse, error)
-	GetPublicStorefront(context.Context, *GetPublicStorefrontRequest) (*GetPublicStorefrontResponse, error)
-	GetPublicStorefrontByID(context.Context, *GetPublicStorefrontByIDRequest) (*GetPublicStorefrontResponse, error)
-	ListPublicStorefronts(context.Context, *ListPublicStorefrontsRequest) (*ListPublicStorefrontsResponse, error)
 	mustEmbedUnimplementedMarketplaceServiceServer()
 }
 
@@ -1737,38 +583,11 @@ type MarketplaceServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedMarketplaceServiceServer struct{}
 
-func (UnimplementedMarketplaceServiceServer) ListProviders(context.Context, *ListProvidersRequest) (*ListProvidersResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListProviders not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) ListMarketplaceProviderDirectory(context.Context, *ListMarketplaceProviderDirectoryRequest) (*ListMarketplaceProviderDirectoryResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMarketplaceProviderDirectory not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) GetProvider(context.Context, *GetProviderRequest) (*GetProviderResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetProvider not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) ListAvailableRegions(context.Context, *emptypb.Empty) (*ListAvailableRegionsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAvailableRegions not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) ListAvailablePlans(context.Context, *ListAvailablePlansRequest) (*ListAvailablePlansResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAvailablePlans not implemented")
-}
 func (UnimplementedMarketplaceServiceServer) GetMarketplacePlan(context.Context, *GetMarketplacePlanRequest) (*GetMarketplacePlanResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMarketplacePlan not implemented")
 }
-func (UnimplementedMarketplaceServiceServer) ListAvailableAddons(context.Context, *ListAvailableAddonsRequest) (*ListAvailableAddonsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAvailableAddons not implemented")
-}
 func (UnimplementedMarketplaceServiceServer) SearchMarketplace(context.Context, *SearchMarketplaceRequest) (*SearchMarketplaceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchMarketplace not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) GetPublicStorefront(context.Context, *GetPublicStorefrontRequest) (*GetPublicStorefrontResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPublicStorefront not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) GetPublicStorefrontByID(context.Context, *GetPublicStorefrontByIDRequest) (*GetPublicStorefrontResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPublicStorefrontByID not implemented")
-}
-func (UnimplementedMarketplaceServiceServer) ListPublicStorefronts(context.Context, *ListPublicStorefrontsRequest) (*ListPublicStorefrontsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListPublicStorefronts not implemented")
 }
 func (UnimplementedMarketplaceServiceServer) mustEmbedUnimplementedMarketplaceServiceServer() {}
 func (UnimplementedMarketplaceServiceServer) testEmbeddedByValue()                            {}
@@ -1791,96 +610,6 @@ func RegisterMarketplaceServiceServer(s grpc.ServiceRegistrar, srv MarketplaceSe
 	s.RegisterService(&MarketplaceService_ServiceDesc, srv)
 }
 
-func _MarketplaceService_ListProviders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListProvidersRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListProviders(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListProviders_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListProviders(ctx, req.(*ListProvidersRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_ListMarketplaceProviderDirectory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListMarketplaceProviderDirectoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListMarketplaceProviderDirectory(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListMarketplaceProviderDirectory_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListMarketplaceProviderDirectory(ctx, req.(*ListMarketplaceProviderDirectoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_GetProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetProviderRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).GetProvider(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_GetProvider_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).GetProvider(ctx, req.(*GetProviderRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_ListAvailableRegions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListAvailableRegions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListAvailableRegions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListAvailableRegions(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_ListAvailablePlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListAvailablePlansRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListAvailablePlans(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListAvailablePlans_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListAvailablePlans(ctx, req.(*ListAvailablePlansRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _MarketplaceService_GetMarketplacePlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetMarketplacePlanRequest)
 	if err := dec(in); err != nil {
@@ -1895,24 +624,6 @@ func _MarketplaceService_GetMarketplacePlan_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MarketplaceServiceServer).GetMarketplacePlan(ctx, req.(*GetMarketplacePlanRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_ListAvailableAddons_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListAvailableAddonsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListAvailableAddons(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListAvailableAddons_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListAvailableAddons(ctx, req.(*ListAvailableAddonsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1935,60 +646,6 @@ func _MarketplaceService_SearchMarketplace_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MarketplaceService_GetPublicStorefront_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetPublicStorefrontRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).GetPublicStorefront(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_GetPublicStorefront_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).GetPublicStorefront(ctx, req.(*GetPublicStorefrontRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_GetPublicStorefrontByID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetPublicStorefrontByIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).GetPublicStorefrontByID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_GetPublicStorefrontByID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).GetPublicStorefrontByID(ctx, req.(*GetPublicStorefrontByIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _MarketplaceService_ListPublicStorefronts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListPublicStorefrontsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MarketplaceServiceServer).ListPublicStorefronts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: MarketplaceService_ListPublicStorefronts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MarketplaceServiceServer).ListPublicStorefronts(ctx, req.(*ListPublicStorefrontsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // MarketplaceService_ServiceDesc is the grpc.ServiceDesc for MarketplaceService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1997,48 +654,12 @@ var MarketplaceService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*MarketplaceServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "ListProviders",
-			Handler:    _MarketplaceService_ListProviders_Handler,
-		},
-		{
-			MethodName: "ListMarketplaceProviderDirectory",
-			Handler:    _MarketplaceService_ListMarketplaceProviderDirectory_Handler,
-		},
-		{
-			MethodName: "GetProvider",
-			Handler:    _MarketplaceService_GetProvider_Handler,
-		},
-		{
-			MethodName: "ListAvailableRegions",
-			Handler:    _MarketplaceService_ListAvailableRegions_Handler,
-		},
-		{
-			MethodName: "ListAvailablePlans",
-			Handler:    _MarketplaceService_ListAvailablePlans_Handler,
-		},
-		{
 			MethodName: "GetMarketplacePlan",
 			Handler:    _MarketplaceService_GetMarketplacePlan_Handler,
 		},
 		{
-			MethodName: "ListAvailableAddons",
-			Handler:    _MarketplaceService_ListAvailableAddons_Handler,
-		},
-		{
 			MethodName: "SearchMarketplace",
 			Handler:    _MarketplaceService_SearchMarketplace_Handler,
-		},
-		{
-			MethodName: "GetPublicStorefront",
-			Handler:    _MarketplaceService_GetPublicStorefront_Handler,
-		},
-		{
-			MethodName: "GetPublicStorefrontByID",
-			Handler:    _MarketplaceService_GetPublicStorefrontByID_Handler,
-		},
-		{
-			MethodName: "ListPublicStorefronts",
-			Handler:    _MarketplaceService_ListPublicStorefronts_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -2046,44 +667,16 @@ var MarketplaceService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	FirewallService_CreateFirewallAddressGroup_FullMethodName = "/proto.v1.FirewallService/CreateFirewallAddressGroup"
-	FirewallService_GetFirewallAddressGroup_FullMethodName    = "/proto.v1.FirewallService/GetFirewallAddressGroup"
-	FirewallService_ListFirewallAddressGroups_FullMethodName  = "/proto.v1.FirewallService/ListFirewallAddressGroups"
-	FirewallService_UpdateFirewallAddressGroup_FullMethodName = "/proto.v1.FirewallService/UpdateFirewallAddressGroup"
-	FirewallService_DeleteFirewallAddressGroup_FullMethodName = "/proto.v1.FirewallService/DeleteFirewallAddressGroup"
-	FirewallService_CreateFirewallRuleSet_FullMethodName      = "/proto.v1.FirewallService/CreateFirewallRuleSet"
-	FirewallService_CreateFirewallRule_FullMethodName         = "/proto.v1.FirewallService/CreateFirewallRule"
-	FirewallService_GetFirewallRule_FullMethodName            = "/proto.v1.FirewallService/GetFirewallRule"
-	FirewallService_ListFirewallRules_FullMethodName          = "/proto.v1.FirewallService/ListFirewallRules"
-	FirewallService_UpdateFirewallRule_FullMethodName         = "/proto.v1.FirewallService/UpdateFirewallRule"
-	FirewallService_DeleteFirewallRule_FullMethodName         = "/proto.v1.FirewallService/DeleteFirewallRule"
-	FirewallService_MoveFirewallRule_FullMethodName           = "/proto.v1.FirewallService/MoveFirewallRule"
-	FirewallService_GetFirewallRuleSet_FullMethodName         = "/proto.v1.FirewallService/GetFirewallRuleSet"
-	FirewallService_ListFirewallRuleSets_FullMethodName       = "/proto.v1.FirewallService/ListFirewallRuleSets"
-	FirewallService_UpdateFirewallRuleSet_FullMethodName      = "/proto.v1.FirewallService/UpdateFirewallRuleSet"
-	FirewallService_DeleteFirewallRuleSet_FullMethodName      = "/proto.v1.FirewallService/DeleteFirewallRuleSet"
+	FirewallService_GetFirewallRuleSet_FullMethodName   = "/proto.v1.FirewallService/GetFirewallRuleSet"
+	FirewallService_ListFirewallRuleSets_FullMethodName = "/proto.v1.FirewallService/ListFirewallRuleSets"
 )
 
 // FirewallServiceClient is the client API for FirewallService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FirewallServiceClient interface {
-	CreateFirewallAddressGroup(ctx context.Context, in *CreateFirewallAddressGroupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	GetFirewallAddressGroup(ctx context.Context, in *GetFirewallAddressGroupRequest, opts ...grpc.CallOption) (*FirewallAddressGroup, error)
-	ListFirewallAddressGroups(ctx context.Context, in *ListFirewallAddressGroupsRequest, opts ...grpc.CallOption) (*ListFirewallAddressGroupsResponse, error)
-	UpdateFirewallAddressGroup(ctx context.Context, in *UpdateFirewallAddressGroupRequest, opts ...grpc.CallOption) (*FirewallAddressGroup, error)
-	DeleteFirewallAddressGroup(ctx context.Context, in *DeleteFirewallAddressGroupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	CreateFirewallRuleSet(ctx context.Context, in *CreateFirewallRuleSetRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	CreateFirewallRule(ctx context.Context, in *CreateFirewallRuleRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	GetFirewallRule(ctx context.Context, in *GetFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error)
-	ListFirewallRules(ctx context.Context, in *ListFirewallRulesRequest, opts ...grpc.CallOption) (*ListFirewallRulesResponse, error)
-	UpdateFirewallRule(ctx context.Context, in *UpdateFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error)
-	DeleteFirewallRule(ctx context.Context, in *DeleteFirewallRuleRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	MoveFirewallRule(ctx context.Context, in *MoveFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error)
 	GetFirewallRuleSet(ctx context.Context, in *GetFirewallRuleSetRequest, opts ...grpc.CallOption) (*FirewallRuleSet, error)
 	ListFirewallRuleSets(ctx context.Context, in *ListFirewallRuleSetsRequest, opts ...grpc.CallOption) (*ListFirewallRuleSetsResponse, error)
-	UpdateFirewallRuleSet(ctx context.Context, in *UpdateFirewallRuleSetRequest, opts ...grpc.CallOption) (*FirewallRuleSet, error)
-	DeleteFirewallRuleSet(ctx context.Context, in *DeleteFirewallRuleSetRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type firewallServiceClient struct {
@@ -2092,126 +685,6 @@ type firewallServiceClient struct {
 
 func NewFirewallServiceClient(cc grpc.ClientConnInterface) FirewallServiceClient {
 	return &firewallServiceClient{cc}
-}
-
-func (c *firewallServiceClient) CreateFirewallAddressGroup(ctx context.Context, in *CreateFirewallAddressGroupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_CreateFirewallAddressGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) GetFirewallAddressGroup(ctx context.Context, in *GetFirewallAddressGroupRequest, opts ...grpc.CallOption) (*FirewallAddressGroup, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallAddressGroup)
-	err := c.cc.Invoke(ctx, FirewallService_GetFirewallAddressGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) ListFirewallAddressGroups(ctx context.Context, in *ListFirewallAddressGroupsRequest, opts ...grpc.CallOption) (*ListFirewallAddressGroupsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListFirewallAddressGroupsResponse)
-	err := c.cc.Invoke(ctx, FirewallService_ListFirewallAddressGroups_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) UpdateFirewallAddressGroup(ctx context.Context, in *UpdateFirewallAddressGroupRequest, opts ...grpc.CallOption) (*FirewallAddressGroup, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallAddressGroup)
-	err := c.cc.Invoke(ctx, FirewallService_UpdateFirewallAddressGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) DeleteFirewallAddressGroup(ctx context.Context, in *DeleteFirewallAddressGroupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_DeleteFirewallAddressGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) CreateFirewallRuleSet(ctx context.Context, in *CreateFirewallRuleSetRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_CreateFirewallRuleSet_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) CreateFirewallRule(ctx context.Context, in *CreateFirewallRuleRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_CreateFirewallRule_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) GetFirewallRule(ctx context.Context, in *GetFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallRuleResource)
-	err := c.cc.Invoke(ctx, FirewallService_GetFirewallRule_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) ListFirewallRules(ctx context.Context, in *ListFirewallRulesRequest, opts ...grpc.CallOption) (*ListFirewallRulesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListFirewallRulesResponse)
-	err := c.cc.Invoke(ctx, FirewallService_ListFirewallRules_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) UpdateFirewallRule(ctx context.Context, in *UpdateFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallRuleResource)
-	err := c.cc.Invoke(ctx, FirewallService_UpdateFirewallRule_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) DeleteFirewallRule(ctx context.Context, in *DeleteFirewallRuleRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_DeleteFirewallRule_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) MoveFirewallRule(ctx context.Context, in *MoveFirewallRuleRequest, opts ...grpc.CallOption) (*FirewallRuleResource, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallRuleResource)
-	err := c.cc.Invoke(ctx, FirewallService_MoveFirewallRule_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *firewallServiceClient) GetFirewallRuleSet(ctx context.Context, in *GetFirewallRuleSetRequest, opts ...grpc.CallOption) (*FirewallRuleSet, error) {
@@ -2234,46 +707,12 @@ func (c *firewallServiceClient) ListFirewallRuleSets(ctx context.Context, in *Li
 	return out, nil
 }
 
-func (c *firewallServiceClient) UpdateFirewallRuleSet(ctx context.Context, in *UpdateFirewallRuleSetRequest, opts ...grpc.CallOption) (*FirewallRuleSet, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FirewallRuleSet)
-	err := c.cc.Invoke(ctx, FirewallService_UpdateFirewallRuleSet_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *firewallServiceClient) DeleteFirewallRuleSet(ctx context.Context, in *DeleteFirewallRuleSetRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, FirewallService_DeleteFirewallRuleSet_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // FirewallServiceServer is the server API for FirewallService service.
 // All implementations must embed UnimplementedFirewallServiceServer
 // for forward compatibility.
 type FirewallServiceServer interface {
-	CreateFirewallAddressGroup(context.Context, *CreateFirewallAddressGroupRequest) (*SuccessResponse, error)
-	GetFirewallAddressGroup(context.Context, *GetFirewallAddressGroupRequest) (*FirewallAddressGroup, error)
-	ListFirewallAddressGroups(context.Context, *ListFirewallAddressGroupsRequest) (*ListFirewallAddressGroupsResponse, error)
-	UpdateFirewallAddressGroup(context.Context, *UpdateFirewallAddressGroupRequest) (*FirewallAddressGroup, error)
-	DeleteFirewallAddressGroup(context.Context, *DeleteFirewallAddressGroupRequest) (*SuccessResponse, error)
-	CreateFirewallRuleSet(context.Context, *CreateFirewallRuleSetRequest) (*SuccessResponse, error)
-	CreateFirewallRule(context.Context, *CreateFirewallRuleRequest) (*SuccessResponse, error)
-	GetFirewallRule(context.Context, *GetFirewallRuleRequest) (*FirewallRuleResource, error)
-	ListFirewallRules(context.Context, *ListFirewallRulesRequest) (*ListFirewallRulesResponse, error)
-	UpdateFirewallRule(context.Context, *UpdateFirewallRuleRequest) (*FirewallRuleResource, error)
-	DeleteFirewallRule(context.Context, *DeleteFirewallRuleRequest) (*SuccessResponse, error)
-	MoveFirewallRule(context.Context, *MoveFirewallRuleRequest) (*FirewallRuleResource, error)
 	GetFirewallRuleSet(context.Context, *GetFirewallRuleSetRequest) (*FirewallRuleSet, error)
 	ListFirewallRuleSets(context.Context, *ListFirewallRuleSetsRequest) (*ListFirewallRuleSetsResponse, error)
-	UpdateFirewallRuleSet(context.Context, *UpdateFirewallRuleSetRequest) (*FirewallRuleSet, error)
-	DeleteFirewallRuleSet(context.Context, *DeleteFirewallRuleSetRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedFirewallServiceServer()
 }
 
@@ -2284,53 +723,11 @@ type FirewallServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedFirewallServiceServer struct{}
 
-func (UnimplementedFirewallServiceServer) CreateFirewallAddressGroup(context.Context, *CreateFirewallAddressGroupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateFirewallAddressGroup not implemented")
-}
-func (UnimplementedFirewallServiceServer) GetFirewallAddressGroup(context.Context, *GetFirewallAddressGroupRequest) (*FirewallAddressGroup, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFirewallAddressGroup not implemented")
-}
-func (UnimplementedFirewallServiceServer) ListFirewallAddressGroups(context.Context, *ListFirewallAddressGroupsRequest) (*ListFirewallAddressGroupsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListFirewallAddressGroups not implemented")
-}
-func (UnimplementedFirewallServiceServer) UpdateFirewallAddressGroup(context.Context, *UpdateFirewallAddressGroupRequest) (*FirewallAddressGroup, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateFirewallAddressGroup not implemented")
-}
-func (UnimplementedFirewallServiceServer) DeleteFirewallAddressGroup(context.Context, *DeleteFirewallAddressGroupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteFirewallAddressGroup not implemented")
-}
-func (UnimplementedFirewallServiceServer) CreateFirewallRuleSet(context.Context, *CreateFirewallRuleSetRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateFirewallRuleSet not implemented")
-}
-func (UnimplementedFirewallServiceServer) CreateFirewallRule(context.Context, *CreateFirewallRuleRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateFirewallRule not implemented")
-}
-func (UnimplementedFirewallServiceServer) GetFirewallRule(context.Context, *GetFirewallRuleRequest) (*FirewallRuleResource, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFirewallRule not implemented")
-}
-func (UnimplementedFirewallServiceServer) ListFirewallRules(context.Context, *ListFirewallRulesRequest) (*ListFirewallRulesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListFirewallRules not implemented")
-}
-func (UnimplementedFirewallServiceServer) UpdateFirewallRule(context.Context, *UpdateFirewallRuleRequest) (*FirewallRuleResource, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateFirewallRule not implemented")
-}
-func (UnimplementedFirewallServiceServer) DeleteFirewallRule(context.Context, *DeleteFirewallRuleRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteFirewallRule not implemented")
-}
-func (UnimplementedFirewallServiceServer) MoveFirewallRule(context.Context, *MoveFirewallRuleRequest) (*FirewallRuleResource, error) {
-	return nil, status.Error(codes.Unimplemented, "method MoveFirewallRule not implemented")
-}
 func (UnimplementedFirewallServiceServer) GetFirewallRuleSet(context.Context, *GetFirewallRuleSetRequest) (*FirewallRuleSet, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetFirewallRuleSet not implemented")
 }
 func (UnimplementedFirewallServiceServer) ListFirewallRuleSets(context.Context, *ListFirewallRuleSetsRequest) (*ListFirewallRuleSetsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListFirewallRuleSets not implemented")
-}
-func (UnimplementedFirewallServiceServer) UpdateFirewallRuleSet(context.Context, *UpdateFirewallRuleSetRequest) (*FirewallRuleSet, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateFirewallRuleSet not implemented")
-}
-func (UnimplementedFirewallServiceServer) DeleteFirewallRuleSet(context.Context, *DeleteFirewallRuleSetRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteFirewallRuleSet not implemented")
 }
 func (UnimplementedFirewallServiceServer) mustEmbedUnimplementedFirewallServiceServer() {}
 func (UnimplementedFirewallServiceServer) testEmbeddedByValue()                         {}
@@ -2351,222 +748,6 @@ func RegisterFirewallServiceServer(s grpc.ServiceRegistrar, srv FirewallServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&FirewallService_ServiceDesc, srv)
-}
-
-func _FirewallService_CreateFirewallAddressGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateFirewallAddressGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).CreateFirewallAddressGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_CreateFirewallAddressGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).CreateFirewallAddressGroup(ctx, req.(*CreateFirewallAddressGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_GetFirewallAddressGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetFirewallAddressGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).GetFirewallAddressGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_GetFirewallAddressGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).GetFirewallAddressGroup(ctx, req.(*GetFirewallAddressGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_ListFirewallAddressGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListFirewallAddressGroupsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).ListFirewallAddressGroups(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_ListFirewallAddressGroups_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).ListFirewallAddressGroups(ctx, req.(*ListFirewallAddressGroupsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_UpdateFirewallAddressGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateFirewallAddressGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).UpdateFirewallAddressGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_UpdateFirewallAddressGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).UpdateFirewallAddressGroup(ctx, req.(*UpdateFirewallAddressGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_DeleteFirewallAddressGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteFirewallAddressGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).DeleteFirewallAddressGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_DeleteFirewallAddressGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).DeleteFirewallAddressGroup(ctx, req.(*DeleteFirewallAddressGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_CreateFirewallRuleSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateFirewallRuleSetRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).CreateFirewallRuleSet(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_CreateFirewallRuleSet_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).CreateFirewallRuleSet(ctx, req.(*CreateFirewallRuleSetRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_CreateFirewallRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateFirewallRuleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).CreateFirewallRule(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_CreateFirewallRule_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).CreateFirewallRule(ctx, req.(*CreateFirewallRuleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_GetFirewallRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetFirewallRuleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).GetFirewallRule(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_GetFirewallRule_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).GetFirewallRule(ctx, req.(*GetFirewallRuleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_ListFirewallRules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListFirewallRulesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).ListFirewallRules(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_ListFirewallRules_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).ListFirewallRules(ctx, req.(*ListFirewallRulesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_UpdateFirewallRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateFirewallRuleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).UpdateFirewallRule(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_UpdateFirewallRule_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).UpdateFirewallRule(ctx, req.(*UpdateFirewallRuleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_DeleteFirewallRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteFirewallRuleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).DeleteFirewallRule(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_DeleteFirewallRule_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).DeleteFirewallRule(ctx, req.(*DeleteFirewallRuleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_MoveFirewallRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MoveFirewallRuleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).MoveFirewallRule(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_MoveFirewallRule_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).MoveFirewallRule(ctx, req.(*MoveFirewallRuleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _FirewallService_GetFirewallRuleSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2605,42 +786,6 @@ func _FirewallService_ListFirewallRuleSets_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
-func _FirewallService_UpdateFirewallRuleSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateFirewallRuleSetRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).UpdateFirewallRuleSet(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_UpdateFirewallRuleSet_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).UpdateFirewallRuleSet(ctx, req.(*UpdateFirewallRuleSetRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FirewallService_DeleteFirewallRuleSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteFirewallRuleSetRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FirewallServiceServer).DeleteFirewallRuleSet(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FirewallService_DeleteFirewallRuleSet_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FirewallServiceServer).DeleteFirewallRuleSet(ctx, req.(*DeleteFirewallRuleSetRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // FirewallService_ServiceDesc is the grpc.ServiceDesc for FirewallService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2649,54 +794,6 @@ var FirewallService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*FirewallServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "CreateFirewallAddressGroup",
-			Handler:    _FirewallService_CreateFirewallAddressGroup_Handler,
-		},
-		{
-			MethodName: "GetFirewallAddressGroup",
-			Handler:    _FirewallService_GetFirewallAddressGroup_Handler,
-		},
-		{
-			MethodName: "ListFirewallAddressGroups",
-			Handler:    _FirewallService_ListFirewallAddressGroups_Handler,
-		},
-		{
-			MethodName: "UpdateFirewallAddressGroup",
-			Handler:    _FirewallService_UpdateFirewallAddressGroup_Handler,
-		},
-		{
-			MethodName: "DeleteFirewallAddressGroup",
-			Handler:    _FirewallService_DeleteFirewallAddressGroup_Handler,
-		},
-		{
-			MethodName: "CreateFirewallRuleSet",
-			Handler:    _FirewallService_CreateFirewallRuleSet_Handler,
-		},
-		{
-			MethodName: "CreateFirewallRule",
-			Handler:    _FirewallService_CreateFirewallRule_Handler,
-		},
-		{
-			MethodName: "GetFirewallRule",
-			Handler:    _FirewallService_GetFirewallRule_Handler,
-		},
-		{
-			MethodName: "ListFirewallRules",
-			Handler:    _FirewallService_ListFirewallRules_Handler,
-		},
-		{
-			MethodName: "UpdateFirewallRule",
-			Handler:    _FirewallService_UpdateFirewallRule_Handler,
-		},
-		{
-			MethodName: "DeleteFirewallRule",
-			Handler:    _FirewallService_DeleteFirewallRule_Handler,
-		},
-		{
-			MethodName: "MoveFirewallRule",
-			Handler:    _FirewallService_MoveFirewallRule_Handler,
-		},
-		{
 			MethodName: "GetFirewallRuleSet",
 			Handler:    _FirewallService_GetFirewallRuleSet_Handler,
 		},
@@ -2704,36 +801,20 @@ var FirewallService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "ListFirewallRuleSets",
 			Handler:    _FirewallService_ListFirewallRuleSets_Handler,
 		},
-		{
-			MethodName: "UpdateFirewallRuleSet",
-			Handler:    _FirewallService_UpdateFirewallRuleSet_Handler,
-		},
-		{
-			MethodName: "DeleteFirewallRuleSet",
-			Handler:    _FirewallService_DeleteFirewallRuleSet_Handler,
-		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/client_services.proto",
 }
 
 const (
-	BackupService_ListBackups_FullMethodName   = "/proto.v1.BackupService/ListBackups"
-	BackupService_GetBackup_FullMethodName     = "/proto.v1.BackupService/GetBackup"
-	BackupService_DeleteBackup_FullMethodName  = "/proto.v1.BackupService/DeleteBackup"
-	BackupService_RestoreBackup_FullMethodName = "/proto.v1.BackupService/RestoreBackup"
+	BackupService_ListBackups_FullMethodName = "/proto.v1.BackupService/ListBackups"
 )
 
 // BackupServiceClient is the client API for BackupService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// BackupService provides backup management APIs
 type BackupServiceClient interface {
 	ListBackups(ctx context.Context, in *ListBackupsRequest, opts ...grpc.CallOption) (*ListBackupsResponse, error)
-	GetBackup(ctx context.Context, in *GetBackupRequest, opts ...grpc.CallOption) (*GetBackupResponse, error)
-	DeleteBackup(ctx context.Context, in *DeleteBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	RestoreBackup(ctx context.Context, in *RestoreBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type backupServiceClient struct {
@@ -2754,46 +835,11 @@ func (c *backupServiceClient) ListBackups(ctx context.Context, in *ListBackupsRe
 	return out, nil
 }
 
-func (c *backupServiceClient) GetBackup(ctx context.Context, in *GetBackupRequest, opts ...grpc.CallOption) (*GetBackupResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetBackupResponse)
-	err := c.cc.Invoke(ctx, BackupService_GetBackup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *backupServiceClient) DeleteBackup(ctx context.Context, in *DeleteBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, BackupService_DeleteBackup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *backupServiceClient) RestoreBackup(ctx context.Context, in *RestoreBackupRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, BackupService_RestoreBackup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BackupServiceServer is the server API for BackupService service.
 // All implementations must embed UnimplementedBackupServiceServer
 // for forward compatibility.
-//
-// BackupService provides backup management APIs
 type BackupServiceServer interface {
 	ListBackups(context.Context, *ListBackupsRequest) (*ListBackupsResponse, error)
-	GetBackup(context.Context, *GetBackupRequest) (*GetBackupResponse, error)
-	DeleteBackup(context.Context, *DeleteBackupRequest) (*SuccessResponse, error)
-	RestoreBackup(context.Context, *RestoreBackupRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedBackupServiceServer()
 }
 
@@ -2806,15 +852,6 @@ type UnimplementedBackupServiceServer struct{}
 
 func (UnimplementedBackupServiceServer) ListBackups(context.Context, *ListBackupsRequest) (*ListBackupsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBackups not implemented")
-}
-func (UnimplementedBackupServiceServer) GetBackup(context.Context, *GetBackupRequest) (*GetBackupResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetBackup not implemented")
-}
-func (UnimplementedBackupServiceServer) DeleteBackup(context.Context, *DeleteBackupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteBackup not implemented")
-}
-func (UnimplementedBackupServiceServer) RestoreBackup(context.Context, *RestoreBackupRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreBackup not implemented")
 }
 func (UnimplementedBackupServiceServer) mustEmbedUnimplementedBackupServiceServer() {}
 func (UnimplementedBackupServiceServer) testEmbeddedByValue()                       {}
@@ -2855,60 +892,6 @@ func _BackupService_ListBackups_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BackupService_GetBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetBackupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BackupServiceServer).GetBackup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BackupService_GetBackup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BackupServiceServer).GetBackup(ctx, req.(*GetBackupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BackupService_DeleteBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteBackupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BackupServiceServer).DeleteBackup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BackupService_DeleteBackup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BackupServiceServer).DeleteBackup(ctx, req.(*DeleteBackupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BackupService_RestoreBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreBackupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BackupServiceServer).RestoreBackup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BackupService_RestoreBackup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BackupServiceServer).RestoreBackup(ctx, req.(*RestoreBackupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BackupService_ServiceDesc is the grpc.ServiceDesc for BackupService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2920,42 +903,22 @@ var BackupService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "ListBackups",
 			Handler:    _BackupService_ListBackups_Handler,
 		},
-		{
-			MethodName: "GetBackup",
-			Handler:    _BackupService_GetBackup_Handler,
-		},
-		{
-			MethodName: "DeleteBackup",
-			Handler:    _BackupService_DeleteBackup_Handler,
-		},
-		{
-			MethodName: "RestoreBackup",
-			Handler:    _BackupService_RestoreBackup_Handler,
-		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/client_services.proto",
 }
 
 const (
-	SnapshotService_ListSnapshots_FullMethodName   = "/proto.v1.SnapshotService/ListSnapshots"
-	SnapshotService_GetSnapshot_FullMethodName     = "/proto.v1.SnapshotService/GetSnapshot"
-	SnapshotService_CreateSnapshot_FullMethodName  = "/proto.v1.SnapshotService/CreateSnapshot"
-	SnapshotService_DeleteSnapshot_FullMethodName  = "/proto.v1.SnapshotService/DeleteSnapshot"
-	SnapshotService_RestoreSnapshot_FullMethodName = "/proto.v1.SnapshotService/RestoreSnapshot"
+	SnapshotService_ListSnapshots_FullMethodName  = "/proto.v1.SnapshotService/ListSnapshots"
+	SnapshotService_CreateSnapshot_FullMethodName = "/proto.v1.SnapshotService/CreateSnapshot"
 )
 
 // SnapshotServiceClient is the client API for SnapshotService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// SnapshotService provides snapshot management APIs
 type SnapshotServiceClient interface {
 	ListSnapshots(ctx context.Context, in *ListSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error)
-	GetSnapshot(ctx context.Context, in *GetSnapshotRequest, opts ...grpc.CallOption) (*GetSnapshotResponse, error)
 	CreateSnapshot(ctx context.Context, in *CreateSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	DeleteSnapshot(ctx context.Context, in *DeleteSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	RestoreSnapshot(ctx context.Context, in *RestoreSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type snapshotServiceClient struct {
@@ -2976,16 +939,6 @@ func (c *snapshotServiceClient) ListSnapshots(ctx context.Context, in *ListSnaps
 	return out, nil
 }
 
-func (c *snapshotServiceClient) GetSnapshot(ctx context.Context, in *GetSnapshotRequest, opts ...grpc.CallOption) (*GetSnapshotResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetSnapshotResponse)
-	err := c.cc.Invoke(ctx, SnapshotService_GetSnapshot_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *snapshotServiceClient) CreateSnapshot(ctx context.Context, in *CreateSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SuccessResponse)
@@ -2996,37 +949,12 @@ func (c *snapshotServiceClient) CreateSnapshot(ctx context.Context, in *CreateSn
 	return out, nil
 }
 
-func (c *snapshotServiceClient) DeleteSnapshot(ctx context.Context, in *DeleteSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, SnapshotService_DeleteSnapshot_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *snapshotServiceClient) RestoreSnapshot(ctx context.Context, in *RestoreSnapshotRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, SnapshotService_RestoreSnapshot_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // SnapshotServiceServer is the server API for SnapshotService service.
 // All implementations must embed UnimplementedSnapshotServiceServer
 // for forward compatibility.
-//
-// SnapshotService provides snapshot management APIs
 type SnapshotServiceServer interface {
 	ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error)
-	GetSnapshot(context.Context, *GetSnapshotRequest) (*GetSnapshotResponse, error)
 	CreateSnapshot(context.Context, *CreateSnapshotRequest) (*SuccessResponse, error)
-	DeleteSnapshot(context.Context, *DeleteSnapshotRequest) (*SuccessResponse, error)
-	RestoreSnapshot(context.Context, *RestoreSnapshotRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedSnapshotServiceServer()
 }
 
@@ -3040,17 +968,8 @@ type UnimplementedSnapshotServiceServer struct{}
 func (UnimplementedSnapshotServiceServer) ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSnapshots not implemented")
 }
-func (UnimplementedSnapshotServiceServer) GetSnapshot(context.Context, *GetSnapshotRequest) (*GetSnapshotResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetSnapshot not implemented")
-}
 func (UnimplementedSnapshotServiceServer) CreateSnapshot(context.Context, *CreateSnapshotRequest) (*SuccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateSnapshot not implemented")
-}
-func (UnimplementedSnapshotServiceServer) DeleteSnapshot(context.Context, *DeleteSnapshotRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteSnapshot not implemented")
-}
-func (UnimplementedSnapshotServiceServer) RestoreSnapshot(context.Context, *RestoreSnapshotRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreSnapshot not implemented")
 }
 func (UnimplementedSnapshotServiceServer) mustEmbedUnimplementedSnapshotServiceServer() {}
 func (UnimplementedSnapshotServiceServer) testEmbeddedByValue()                         {}
@@ -3091,24 +1010,6 @@ func _SnapshotService_ListSnapshots_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SnapshotService_GetSnapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetSnapshotRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SnapshotServiceServer).GetSnapshot(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SnapshotService_GetSnapshot_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SnapshotServiceServer).GetSnapshot(ctx, req.(*GetSnapshotRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SnapshotService_CreateSnapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateSnapshotRequest)
 	if err := dec(in); err != nil {
@@ -3127,42 +1028,6 @@ func _SnapshotService_CreateSnapshot_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SnapshotService_DeleteSnapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteSnapshotRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SnapshotServiceServer).DeleteSnapshot(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SnapshotService_DeleteSnapshot_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SnapshotServiceServer).DeleteSnapshot(ctx, req.(*DeleteSnapshotRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SnapshotService_RestoreSnapshot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreSnapshotRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SnapshotServiceServer).RestoreSnapshot(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SnapshotService_RestoreSnapshot_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SnapshotServiceServer).RestoreSnapshot(ctx, req.(*RestoreSnapshotRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // SnapshotService_ServiceDesc is the grpc.ServiceDesc for SnapshotService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3175,831 +1040,18 @@ var SnapshotService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SnapshotService_ListSnapshots_Handler,
 		},
 		{
-			MethodName: "GetSnapshot",
-			Handler:    _SnapshotService_GetSnapshot_Handler,
-		},
-		{
 			MethodName: "CreateSnapshot",
 			Handler:    _SnapshotService_CreateSnapshot_Handler,
 		},
-		{
-			MethodName: "DeleteSnapshot",
-			Handler:    _SnapshotService_DeleteSnapshot_Handler,
-		},
-		{
-			MethodName: "RestoreSnapshot",
-			Handler:    _SnapshotService_RestoreSnapshot_Handler,
-		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/client_services.proto",
 }
 
 const (
-	ClientDashboardService_GetClientDashboardSummary_FullMethodName = "/proto.v1.ClientDashboardService/GetClientDashboardSummary"
-	ClientDashboardService_GetClientDashboardBilling_FullMethodName = "/proto.v1.ClientDashboardService/GetClientDashboardBilling"
-)
-
-// ClientDashboardServiceClient is the client API for ClientDashboardService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// ClientDashboardService aggregates read-only data for the client organization home (Summary + Billing tabs).
-type ClientDashboardServiceClient interface {
-	GetClientDashboardSummary(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetClientDashboardSummaryResponse, error)
-	GetClientDashboardBilling(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetClientDashboardBillingResponse, error)
-}
-
-type clientDashboardServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewClientDashboardServiceClient(cc grpc.ClientConnInterface) ClientDashboardServiceClient {
-	return &clientDashboardServiceClient{cc}
-}
-
-func (c *clientDashboardServiceClient) GetClientDashboardSummary(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetClientDashboardSummaryResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetClientDashboardSummaryResponse)
-	err := c.cc.Invoke(ctx, ClientDashboardService_GetClientDashboardSummary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clientDashboardServiceClient) GetClientDashboardBilling(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetClientDashboardBillingResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetClientDashboardBillingResponse)
-	err := c.cc.Invoke(ctx, ClientDashboardService_GetClientDashboardBilling_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ClientDashboardServiceServer is the server API for ClientDashboardService service.
-// All implementations must embed UnimplementedClientDashboardServiceServer
-// for forward compatibility.
-//
-// ClientDashboardService aggregates read-only data for the client organization home (Summary + Billing tabs).
-type ClientDashboardServiceServer interface {
-	GetClientDashboardSummary(context.Context, *emptypb.Empty) (*GetClientDashboardSummaryResponse, error)
-	GetClientDashboardBilling(context.Context, *emptypb.Empty) (*GetClientDashboardBillingResponse, error)
-	mustEmbedUnimplementedClientDashboardServiceServer()
-}
-
-// UnimplementedClientDashboardServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedClientDashboardServiceServer struct{}
-
-func (UnimplementedClientDashboardServiceServer) GetClientDashboardSummary(context.Context, *emptypb.Empty) (*GetClientDashboardSummaryResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetClientDashboardSummary not implemented")
-}
-func (UnimplementedClientDashboardServiceServer) GetClientDashboardBilling(context.Context, *emptypb.Empty) (*GetClientDashboardBillingResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetClientDashboardBilling not implemented")
-}
-func (UnimplementedClientDashboardServiceServer) mustEmbedUnimplementedClientDashboardServiceServer() {
-}
-func (UnimplementedClientDashboardServiceServer) testEmbeddedByValue() {}
-
-// UnsafeClientDashboardServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ClientDashboardServiceServer will
-// result in compilation errors.
-type UnsafeClientDashboardServiceServer interface {
-	mustEmbedUnimplementedClientDashboardServiceServer()
-}
-
-func RegisterClientDashboardServiceServer(s grpc.ServiceRegistrar, srv ClientDashboardServiceServer) {
-	// If the following call panics, it indicates UnimplementedClientDashboardServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&ClientDashboardService_ServiceDesc, srv)
-}
-
-func _ClientDashboardService_GetClientDashboardSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientDashboardServiceServer).GetClientDashboardSummary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientDashboardService_GetClientDashboardSummary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientDashboardServiceServer).GetClientDashboardSummary(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClientDashboardService_GetClientDashboardBilling_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientDashboardServiceServer).GetClientDashboardBilling(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientDashboardService_GetClientDashboardBilling_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientDashboardServiceServer).GetClientDashboardBilling(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// ClientDashboardService_ServiceDesc is the grpc.ServiceDesc for ClientDashboardService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var ClientDashboardService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.ClientDashboardService",
-	HandlerType: (*ClientDashboardServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "GetClientDashboardSummary",
-			Handler:    _ClientDashboardService_GetClientDashboardSummary_Handler,
-		},
-		{
-			MethodName: "GetClientDashboardBilling",
-			Handler:    _ClientDashboardService_GetClientDashboardBilling_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	ClientProviderReviewService_ListClientProviderReviewAssets_FullMethodName   = "/proto.v1.ClientProviderReviewService/ListClientProviderReviewAssets"
-	ClientProviderReviewService_GetClientReviewForVirtualMachine_FullMethodName = "/proto.v1.ClientProviderReviewService/GetClientReviewForVirtualMachine"
-	ClientProviderReviewService_CreateClientReview_FullMethodName               = "/proto.v1.ClientProviderReviewService/CreateClientReview"
-	ClientProviderReviewService_UpdateClientReview_FullMethodName               = "/proto.v1.ClientProviderReviewService/UpdateClientReview"
-	ClientProviderReviewService_DeleteClientReview_FullMethodName               = "/proto.v1.ClientProviderReviewService/DeleteClientReview"
-)
-
-// ClientProviderReviewServiceClient is the client API for ClientProviderReviewService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ClientProviderReviewServiceClient interface {
-	ListClientProviderReviewAssets(ctx context.Context, in *ListClientProviderReviewAssetsRequest, opts ...grpc.CallOption) (*ListClientProviderReviewAssetsResponse, error)
-	GetClientReviewForVirtualMachine(ctx context.Context, in *GetClientReviewForVirtualMachineRequest, opts ...grpc.CallOption) (*GetClientReviewForVirtualMachineResponse, error)
-	CreateClientReview(ctx context.Context, in *CreateClientReviewRequest, opts ...grpc.CallOption) (*CreateClientReviewResponse, error)
-	UpdateClientReview(ctx context.Context, in *UpdateClientReviewRequest, opts ...grpc.CallOption) (*UpdateClientReviewResponse, error)
-	DeleteClientReview(ctx context.Context, in *DeleteClientReviewRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-}
-
-type clientProviderReviewServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewClientProviderReviewServiceClient(cc grpc.ClientConnInterface) ClientProviderReviewServiceClient {
-	return &clientProviderReviewServiceClient{cc}
-}
-
-func (c *clientProviderReviewServiceClient) ListClientProviderReviewAssets(ctx context.Context, in *ListClientProviderReviewAssetsRequest, opts ...grpc.CallOption) (*ListClientProviderReviewAssetsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListClientProviderReviewAssetsResponse)
-	err := c.cc.Invoke(ctx, ClientProviderReviewService_ListClientProviderReviewAssets_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clientProviderReviewServiceClient) GetClientReviewForVirtualMachine(ctx context.Context, in *GetClientReviewForVirtualMachineRequest, opts ...grpc.CallOption) (*GetClientReviewForVirtualMachineResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetClientReviewForVirtualMachineResponse)
-	err := c.cc.Invoke(ctx, ClientProviderReviewService_GetClientReviewForVirtualMachine_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clientProviderReviewServiceClient) CreateClientReview(ctx context.Context, in *CreateClientReviewRequest, opts ...grpc.CallOption) (*CreateClientReviewResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateClientReviewResponse)
-	err := c.cc.Invoke(ctx, ClientProviderReviewService_CreateClientReview_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clientProviderReviewServiceClient) UpdateClientReview(ctx context.Context, in *UpdateClientReviewRequest, opts ...grpc.CallOption) (*UpdateClientReviewResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UpdateClientReviewResponse)
-	err := c.cc.Invoke(ctx, ClientProviderReviewService_UpdateClientReview_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *clientProviderReviewServiceClient) DeleteClientReview(ctx context.Context, in *DeleteClientReviewRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, ClientProviderReviewService_DeleteClientReview_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ClientProviderReviewServiceServer is the server API for ClientProviderReviewService service.
-// All implementations must embed UnimplementedClientProviderReviewServiceServer
-// for forward compatibility.
-type ClientProviderReviewServiceServer interface {
-	ListClientProviderReviewAssets(context.Context, *ListClientProviderReviewAssetsRequest) (*ListClientProviderReviewAssetsResponse, error)
-	GetClientReviewForVirtualMachine(context.Context, *GetClientReviewForVirtualMachineRequest) (*GetClientReviewForVirtualMachineResponse, error)
-	CreateClientReview(context.Context, *CreateClientReviewRequest) (*CreateClientReviewResponse, error)
-	UpdateClientReview(context.Context, *UpdateClientReviewRequest) (*UpdateClientReviewResponse, error)
-	DeleteClientReview(context.Context, *DeleteClientReviewRequest) (*SuccessResponse, error)
-	mustEmbedUnimplementedClientProviderReviewServiceServer()
-}
-
-// UnimplementedClientProviderReviewServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedClientProviderReviewServiceServer struct{}
-
-func (UnimplementedClientProviderReviewServiceServer) ListClientProviderReviewAssets(context.Context, *ListClientProviderReviewAssetsRequest) (*ListClientProviderReviewAssetsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListClientProviderReviewAssets not implemented")
-}
-func (UnimplementedClientProviderReviewServiceServer) GetClientReviewForVirtualMachine(context.Context, *GetClientReviewForVirtualMachineRequest) (*GetClientReviewForVirtualMachineResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetClientReviewForVirtualMachine not implemented")
-}
-func (UnimplementedClientProviderReviewServiceServer) CreateClientReview(context.Context, *CreateClientReviewRequest) (*CreateClientReviewResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateClientReview not implemented")
-}
-func (UnimplementedClientProviderReviewServiceServer) UpdateClientReview(context.Context, *UpdateClientReviewRequest) (*UpdateClientReviewResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateClientReview not implemented")
-}
-func (UnimplementedClientProviderReviewServiceServer) DeleteClientReview(context.Context, *DeleteClientReviewRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteClientReview not implemented")
-}
-func (UnimplementedClientProviderReviewServiceServer) mustEmbedUnimplementedClientProviderReviewServiceServer() {
-}
-func (UnimplementedClientProviderReviewServiceServer) testEmbeddedByValue() {}
-
-// UnsafeClientProviderReviewServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ClientProviderReviewServiceServer will
-// result in compilation errors.
-type UnsafeClientProviderReviewServiceServer interface {
-	mustEmbedUnimplementedClientProviderReviewServiceServer()
-}
-
-func RegisterClientProviderReviewServiceServer(s grpc.ServiceRegistrar, srv ClientProviderReviewServiceServer) {
-	// If the following call panics, it indicates UnimplementedClientProviderReviewServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&ClientProviderReviewService_ServiceDesc, srv)
-}
-
-func _ClientProviderReviewService_ListClientProviderReviewAssets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListClientProviderReviewAssetsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientProviderReviewServiceServer).ListClientProviderReviewAssets(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientProviderReviewService_ListClientProviderReviewAssets_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientProviderReviewServiceServer).ListClientProviderReviewAssets(ctx, req.(*ListClientProviderReviewAssetsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClientProviderReviewService_GetClientReviewForVirtualMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetClientReviewForVirtualMachineRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientProviderReviewServiceServer).GetClientReviewForVirtualMachine(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientProviderReviewService_GetClientReviewForVirtualMachine_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientProviderReviewServiceServer).GetClientReviewForVirtualMachine(ctx, req.(*GetClientReviewForVirtualMachineRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClientProviderReviewService_CreateClientReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateClientReviewRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientProviderReviewServiceServer).CreateClientReview(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientProviderReviewService_CreateClientReview_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientProviderReviewServiceServer).CreateClientReview(ctx, req.(*CreateClientReviewRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClientProviderReviewService_UpdateClientReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateClientReviewRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientProviderReviewServiceServer).UpdateClientReview(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientProviderReviewService_UpdateClientReview_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientProviderReviewServiceServer).UpdateClientReview(ctx, req.(*UpdateClientReviewRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ClientProviderReviewService_DeleteClientReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteClientReviewRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ClientProviderReviewServiceServer).DeleteClientReview(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ClientProviderReviewService_DeleteClientReview_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ClientProviderReviewServiceServer).DeleteClientReview(ctx, req.(*DeleteClientReviewRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// ClientProviderReviewService_ServiceDesc is the grpc.ServiceDesc for ClientProviderReviewService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var ClientProviderReviewService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.ClientProviderReviewService",
-	HandlerType: (*ClientProviderReviewServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "ListClientProviderReviewAssets",
-			Handler:    _ClientProviderReviewService_ListClientProviderReviewAssets_Handler,
-		},
-		{
-			MethodName: "GetClientReviewForVirtualMachine",
-			Handler:    _ClientProviderReviewService_GetClientReviewForVirtualMachine_Handler,
-		},
-		{
-			MethodName: "CreateClientReview",
-			Handler:    _ClientProviderReviewService_CreateClientReview_Handler,
-		},
-		{
-			MethodName: "UpdateClientReview",
-			Handler:    _ClientProviderReviewService_UpdateClientReview_Handler,
-		},
-		{
-			MethodName: "DeleteClientReview",
-			Handler:    _ClientProviderReviewService_DeleteClientReview_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	CloudInitUserDataService_CreateCloudInitUserData_FullMethodName = "/proto.v1.CloudInitUserDataService/CreateCloudInitUserData"
-	CloudInitUserDataService_GetCloudInitUserData_FullMethodName    = "/proto.v1.CloudInitUserDataService/GetCloudInitUserData"
-	CloudInitUserDataService_UpdateCloudInitUserData_FullMethodName = "/proto.v1.CloudInitUserDataService/UpdateCloudInitUserData"
-	CloudInitUserDataService_DeleteCloudInitUserData_FullMethodName = "/proto.v1.CloudInitUserDataService/DeleteCloudInitUserData"
-	CloudInitUserDataService_ListCloudInitUserData_FullMethodName   = "/proto.v1.CloudInitUserDataService/ListCloudInitUserData"
-)
-
-// CloudInitUserDataServiceClient is the client API for CloudInitUserDataService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type CloudInitUserDataServiceClient interface {
-	CreateCloudInitUserData(ctx context.Context, in *CreateCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error)
-	GetCloudInitUserData(ctx context.Context, in *GetCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error)
-	UpdateCloudInitUserData(ctx context.Context, in *UpdateCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error)
-	DeleteCloudInitUserData(ctx context.Context, in *DeleteCloudInitUserDataRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ListCloudInitUserData(ctx context.Context, in *ListCloudInitUserDataRequest, opts ...grpc.CallOption) (*ListCloudInitUserDataResponse, error)
-}
-
-type cloudInitUserDataServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewCloudInitUserDataServiceClient(cc grpc.ClientConnInterface) CloudInitUserDataServiceClient {
-	return &cloudInitUserDataServiceClient{cc}
-}
-
-func (c *cloudInitUserDataServiceClient) CreateCloudInitUserData(ctx context.Context, in *CreateCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CloudInitUserData)
-	err := c.cc.Invoke(ctx, CloudInitUserDataService_CreateCloudInitUserData_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *cloudInitUserDataServiceClient) GetCloudInitUserData(ctx context.Context, in *GetCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CloudInitUserData)
-	err := c.cc.Invoke(ctx, CloudInitUserDataService_GetCloudInitUserData_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *cloudInitUserDataServiceClient) UpdateCloudInitUserData(ctx context.Context, in *UpdateCloudInitUserDataRequest, opts ...grpc.CallOption) (*CloudInitUserData, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CloudInitUserData)
-	err := c.cc.Invoke(ctx, CloudInitUserDataService_UpdateCloudInitUserData_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *cloudInitUserDataServiceClient) DeleteCloudInitUserData(ctx context.Context, in *DeleteCloudInitUserDataRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, CloudInitUserDataService_DeleteCloudInitUserData_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *cloudInitUserDataServiceClient) ListCloudInitUserData(ctx context.Context, in *ListCloudInitUserDataRequest, opts ...grpc.CallOption) (*ListCloudInitUserDataResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListCloudInitUserDataResponse)
-	err := c.cc.Invoke(ctx, CloudInitUserDataService_ListCloudInitUserData_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CloudInitUserDataServiceServer is the server API for CloudInitUserDataService service.
-// All implementations must embed UnimplementedCloudInitUserDataServiceServer
-// for forward compatibility.
-type CloudInitUserDataServiceServer interface {
-	CreateCloudInitUserData(context.Context, *CreateCloudInitUserDataRequest) (*CloudInitUserData, error)
-	GetCloudInitUserData(context.Context, *GetCloudInitUserDataRequest) (*CloudInitUserData, error)
-	UpdateCloudInitUserData(context.Context, *UpdateCloudInitUserDataRequest) (*CloudInitUserData, error)
-	DeleteCloudInitUserData(context.Context, *DeleteCloudInitUserDataRequest) (*SuccessResponse, error)
-	ListCloudInitUserData(context.Context, *ListCloudInitUserDataRequest) (*ListCloudInitUserDataResponse, error)
-	mustEmbedUnimplementedCloudInitUserDataServiceServer()
-}
-
-// UnimplementedCloudInitUserDataServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedCloudInitUserDataServiceServer struct{}
-
-func (UnimplementedCloudInitUserDataServiceServer) CreateCloudInitUserData(context.Context, *CreateCloudInitUserDataRequest) (*CloudInitUserData, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateCloudInitUserData not implemented")
-}
-func (UnimplementedCloudInitUserDataServiceServer) GetCloudInitUserData(context.Context, *GetCloudInitUserDataRequest) (*CloudInitUserData, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetCloudInitUserData not implemented")
-}
-func (UnimplementedCloudInitUserDataServiceServer) UpdateCloudInitUserData(context.Context, *UpdateCloudInitUserDataRequest) (*CloudInitUserData, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateCloudInitUserData not implemented")
-}
-func (UnimplementedCloudInitUserDataServiceServer) DeleteCloudInitUserData(context.Context, *DeleteCloudInitUserDataRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteCloudInitUserData not implemented")
-}
-func (UnimplementedCloudInitUserDataServiceServer) ListCloudInitUserData(context.Context, *ListCloudInitUserDataRequest) (*ListCloudInitUserDataResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListCloudInitUserData not implemented")
-}
-func (UnimplementedCloudInitUserDataServiceServer) mustEmbedUnimplementedCloudInitUserDataServiceServer() {
-}
-func (UnimplementedCloudInitUserDataServiceServer) testEmbeddedByValue() {}
-
-// UnsafeCloudInitUserDataServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to CloudInitUserDataServiceServer will
-// result in compilation errors.
-type UnsafeCloudInitUserDataServiceServer interface {
-	mustEmbedUnimplementedCloudInitUserDataServiceServer()
-}
-
-func RegisterCloudInitUserDataServiceServer(s grpc.ServiceRegistrar, srv CloudInitUserDataServiceServer) {
-	// If the following call panics, it indicates UnimplementedCloudInitUserDataServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&CloudInitUserDataService_ServiceDesc, srv)
-}
-
-func _CloudInitUserDataService_CreateCloudInitUserData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateCloudInitUserDataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CloudInitUserDataServiceServer).CreateCloudInitUserData(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CloudInitUserDataService_CreateCloudInitUserData_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CloudInitUserDataServiceServer).CreateCloudInitUserData(ctx, req.(*CreateCloudInitUserDataRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _CloudInitUserDataService_GetCloudInitUserData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetCloudInitUserDataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CloudInitUserDataServiceServer).GetCloudInitUserData(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CloudInitUserDataService_GetCloudInitUserData_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CloudInitUserDataServiceServer).GetCloudInitUserData(ctx, req.(*GetCloudInitUserDataRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _CloudInitUserDataService_UpdateCloudInitUserData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateCloudInitUserDataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CloudInitUserDataServiceServer).UpdateCloudInitUserData(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CloudInitUserDataService_UpdateCloudInitUserData_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CloudInitUserDataServiceServer).UpdateCloudInitUserData(ctx, req.(*UpdateCloudInitUserDataRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _CloudInitUserDataService_DeleteCloudInitUserData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteCloudInitUserDataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CloudInitUserDataServiceServer).DeleteCloudInitUserData(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CloudInitUserDataService_DeleteCloudInitUserData_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CloudInitUserDataServiceServer).DeleteCloudInitUserData(ctx, req.(*DeleteCloudInitUserDataRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _CloudInitUserDataService_ListCloudInitUserData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListCloudInitUserDataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CloudInitUserDataServiceServer).ListCloudInitUserData(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CloudInitUserDataService_ListCloudInitUserData_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CloudInitUserDataServiceServer).ListCloudInitUserData(ctx, req.(*ListCloudInitUserDataRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// CloudInitUserDataService_ServiceDesc is the grpc.ServiceDesc for CloudInitUserDataService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var CloudInitUserDataService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.CloudInitUserDataService",
-	HandlerType: (*CloudInitUserDataServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "CreateCloudInitUserData",
-			Handler:    _CloudInitUserDataService_CreateCloudInitUserData_Handler,
-		},
-		{
-			MethodName: "GetCloudInitUserData",
-			Handler:    _CloudInitUserDataService_GetCloudInitUserData_Handler,
-		},
-		{
-			MethodName: "UpdateCloudInitUserData",
-			Handler:    _CloudInitUserDataService_UpdateCloudInitUserData_Handler,
-		},
-		{
-			MethodName: "DeleteCloudInitUserData",
-			Handler:    _CloudInitUserDataService_DeleteCloudInitUserData_Handler,
-		},
-		{
-			MethodName: "ListCloudInitUserData",
-			Handler:    _CloudInitUserDataService_ListCloudInitUserData_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	InstantAppService_ListInstantApps_FullMethodName = "/proto.v1.InstantAppService/ListInstantApps"
-	InstantAppService_GetInstantApp_FullMethodName   = "/proto.v1.InstantAppService/GetInstantApp"
-)
-
-// InstantAppServiceClient is the client API for InstantAppService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type InstantAppServiceClient interface {
-	ListInstantApps(ctx context.Context, in *ListInstantAppsRequest, opts ...grpc.CallOption) (*ListInstantAppsResponse, error)
-	GetInstantApp(ctx context.Context, in *GetInstantAppRequest, opts ...grpc.CallOption) (*InstantApp, error)
-}
-
-type instantAppServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewInstantAppServiceClient(cc grpc.ClientConnInterface) InstantAppServiceClient {
-	return &instantAppServiceClient{cc}
-}
-
-func (c *instantAppServiceClient) ListInstantApps(ctx context.Context, in *ListInstantAppsRequest, opts ...grpc.CallOption) (*ListInstantAppsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListInstantAppsResponse)
-	err := c.cc.Invoke(ctx, InstantAppService_ListInstantApps_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *instantAppServiceClient) GetInstantApp(ctx context.Context, in *GetInstantAppRequest, opts ...grpc.CallOption) (*InstantApp, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(InstantApp)
-	err := c.cc.Invoke(ctx, InstantAppService_GetInstantApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// InstantAppServiceServer is the server API for InstantAppService service.
-// All implementations must embed UnimplementedInstantAppServiceServer
-// for forward compatibility.
-type InstantAppServiceServer interface {
-	ListInstantApps(context.Context, *ListInstantAppsRequest) (*ListInstantAppsResponse, error)
-	GetInstantApp(context.Context, *GetInstantAppRequest) (*InstantApp, error)
-	mustEmbedUnimplementedInstantAppServiceServer()
-}
-
-// UnimplementedInstantAppServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedInstantAppServiceServer struct{}
-
-func (UnimplementedInstantAppServiceServer) ListInstantApps(context.Context, *ListInstantAppsRequest) (*ListInstantAppsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListInstantApps not implemented")
-}
-func (UnimplementedInstantAppServiceServer) GetInstantApp(context.Context, *GetInstantAppRequest) (*InstantApp, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetInstantApp not implemented")
-}
-func (UnimplementedInstantAppServiceServer) mustEmbedUnimplementedInstantAppServiceServer() {}
-func (UnimplementedInstantAppServiceServer) testEmbeddedByValue()                           {}
-
-// UnsafeInstantAppServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to InstantAppServiceServer will
-// result in compilation errors.
-type UnsafeInstantAppServiceServer interface {
-	mustEmbedUnimplementedInstantAppServiceServer()
-}
-
-func RegisterInstantAppServiceServer(s grpc.ServiceRegistrar, srv InstantAppServiceServer) {
-	// If the following call panics, it indicates UnimplementedInstantAppServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&InstantAppService_ServiceDesc, srv)
-}
-
-func _InstantAppService_ListInstantApps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListInstantAppsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(InstantAppServiceServer).ListInstantApps(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: InstantAppService_ListInstantApps_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(InstantAppServiceServer).ListInstantApps(ctx, req.(*ListInstantAppsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _InstantAppService_GetInstantApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetInstantAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(InstantAppServiceServer).GetInstantApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: InstantAppService_GetInstantApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(InstantAppServiceServer).GetInstantApp(ctx, req.(*GetInstantAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// InstantAppService_ServiceDesc is the grpc.ServiceDesc for InstantAppService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var InstantAppService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.InstantAppService",
-	HandlerType: (*InstantAppServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "ListInstantApps",
-			Handler:    _InstantAppService_ListInstantApps_Handler,
-		},
-		{
-			MethodName: "GetInstantApp",
-			Handler:    _InstantAppService_GetInstantApp_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	DnsZoneService_CreateDnsZone_FullMethodName          = "/proto.v1.DnsZoneService/CreateDnsZone"
-	DnsZoneService_GetDnsZone_FullMethodName             = "/proto.v1.DnsZoneService/GetDnsZone"
-	DnsZoneService_ListDnsZones_FullMethodName           = "/proto.v1.DnsZoneService/ListDnsZones"
-	DnsZoneService_DeleteDnsZone_FullMethodName          = "/proto.v1.DnsZoneService/DeleteDnsZone"
-	DnsZoneService_CheckDnsZoneDelegation_FullMethodName = "/proto.v1.DnsZoneService/CheckDnsZoneDelegation"
-	DnsZoneService_ExportDnsZone_FullMethodName          = "/proto.v1.DnsZoneService/ExportDnsZone"
-	DnsZoneService_ImportDnsZone_FullMethodName          = "/proto.v1.DnsZoneService/ImportDnsZone"
-	DnsZoneService_ScanDnsZoneRecords_FullMethodName     = "/proto.v1.DnsZoneService/ScanDnsZoneRecords"
-	DnsZoneService_ImportDnsRecords_FullMethodName       = "/proto.v1.DnsZoneService/ImportDnsRecords"
+	DnsZoneService_CreateDnsZone_FullMethodName = "/proto.v1.DnsZoneService/CreateDnsZone"
+	DnsZoneService_GetDnsZone_FullMethodName    = "/proto.v1.DnsZoneService/GetDnsZone"
+	DnsZoneService_ListDnsZones_FullMethodName  = "/proto.v1.DnsZoneService/ListDnsZones"
 )
 
 // DnsZoneServiceClient is the client API for DnsZoneService service.
@@ -4009,12 +1061,6 @@ type DnsZoneServiceClient interface {
 	CreateDnsZone(ctx context.Context, in *CreateDnsZoneRequest, opts ...grpc.CallOption) (*CreateDnsZoneResponse, error)
 	GetDnsZone(ctx context.Context, in *GetDnsZoneRequest, opts ...grpc.CallOption) (*GetDnsZoneResponse, error)
 	ListDnsZones(ctx context.Context, in *ListDnsZonesRequest, opts ...grpc.CallOption) (*ListDnsZonesResponse, error)
-	DeleteDnsZone(ctx context.Context, in *DeleteDnsZoneRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	CheckDnsZoneDelegation(ctx context.Context, in *CheckDnsZoneDelegationRequest, opts ...grpc.CallOption) (*GetDnsZoneResponse, error)
-	ExportDnsZone(ctx context.Context, in *ExportDnsZoneRequest, opts ...grpc.CallOption) (*ExportDnsZoneResponse, error)
-	ImportDnsZone(ctx context.Context, in *ImportDnsZoneRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ScanDnsZoneRecords(ctx context.Context, in *ScanDnsZoneRecordsRequest, opts ...grpc.CallOption) (*ScanDnsZoneRecordsResponse, error)
-	ImportDnsRecords(ctx context.Context, in *ImportDnsRecordsRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
 
 type dnsZoneServiceClient struct {
@@ -4055,66 +1101,6 @@ func (c *dnsZoneServiceClient) ListDnsZones(ctx context.Context, in *ListDnsZone
 	return out, nil
 }
 
-func (c *dnsZoneServiceClient) DeleteDnsZone(ctx context.Context, in *DeleteDnsZoneRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_DeleteDnsZone_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsZoneServiceClient) CheckDnsZoneDelegation(ctx context.Context, in *CheckDnsZoneDelegationRequest, opts ...grpc.CallOption) (*GetDnsZoneResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetDnsZoneResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_CheckDnsZoneDelegation_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsZoneServiceClient) ExportDnsZone(ctx context.Context, in *ExportDnsZoneRequest, opts ...grpc.CallOption) (*ExportDnsZoneResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ExportDnsZoneResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_ExportDnsZone_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsZoneServiceClient) ImportDnsZone(ctx context.Context, in *ImportDnsZoneRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_ImportDnsZone_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsZoneServiceClient) ScanDnsZoneRecords(ctx context.Context, in *ScanDnsZoneRecordsRequest, opts ...grpc.CallOption) (*ScanDnsZoneRecordsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ScanDnsZoneRecordsResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_ScanDnsZoneRecords_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsZoneServiceClient) ImportDnsRecords(ctx context.Context, in *ImportDnsRecordsRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, DnsZoneService_ImportDnsRecords_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // DnsZoneServiceServer is the server API for DnsZoneService service.
 // All implementations must embed UnimplementedDnsZoneServiceServer
 // for forward compatibility.
@@ -4122,12 +1108,6 @@ type DnsZoneServiceServer interface {
 	CreateDnsZone(context.Context, *CreateDnsZoneRequest) (*CreateDnsZoneResponse, error)
 	GetDnsZone(context.Context, *GetDnsZoneRequest) (*GetDnsZoneResponse, error)
 	ListDnsZones(context.Context, *ListDnsZonesRequest) (*ListDnsZonesResponse, error)
-	DeleteDnsZone(context.Context, *DeleteDnsZoneRequest) (*SuccessResponse, error)
-	CheckDnsZoneDelegation(context.Context, *CheckDnsZoneDelegationRequest) (*GetDnsZoneResponse, error)
-	ExportDnsZone(context.Context, *ExportDnsZoneRequest) (*ExportDnsZoneResponse, error)
-	ImportDnsZone(context.Context, *ImportDnsZoneRequest) (*SuccessResponse, error)
-	ScanDnsZoneRecords(context.Context, *ScanDnsZoneRecordsRequest) (*ScanDnsZoneRecordsResponse, error)
-	ImportDnsRecords(context.Context, *ImportDnsRecordsRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedDnsZoneServiceServer()
 }
 
@@ -4146,24 +1126,6 @@ func (UnimplementedDnsZoneServiceServer) GetDnsZone(context.Context, *GetDnsZone
 }
 func (UnimplementedDnsZoneServiceServer) ListDnsZones(context.Context, *ListDnsZonesRequest) (*ListDnsZonesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDnsZones not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) DeleteDnsZone(context.Context, *DeleteDnsZoneRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteDnsZone not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) CheckDnsZoneDelegation(context.Context, *CheckDnsZoneDelegationRequest) (*GetDnsZoneResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckDnsZoneDelegation not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) ExportDnsZone(context.Context, *ExportDnsZoneRequest) (*ExportDnsZoneResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ExportDnsZone not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) ImportDnsZone(context.Context, *ImportDnsZoneRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ImportDnsZone not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) ScanDnsZoneRecords(context.Context, *ScanDnsZoneRecordsRequest) (*ScanDnsZoneRecordsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ScanDnsZoneRecords not implemented")
-}
-func (UnimplementedDnsZoneServiceServer) ImportDnsRecords(context.Context, *ImportDnsRecordsRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ImportDnsRecords not implemented")
 }
 func (UnimplementedDnsZoneServiceServer) mustEmbedUnimplementedDnsZoneServiceServer() {}
 func (UnimplementedDnsZoneServiceServer) testEmbeddedByValue()                        {}
@@ -4240,114 +1202,6 @@ func _DnsZoneService_ListDnsZones_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _DnsZoneService_DeleteDnsZone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteDnsZoneRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).DeleteDnsZone(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_DeleteDnsZone_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).DeleteDnsZone(ctx, req.(*DeleteDnsZoneRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsZoneService_CheckDnsZoneDelegation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckDnsZoneDelegationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).CheckDnsZoneDelegation(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_CheckDnsZoneDelegation_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).CheckDnsZoneDelegation(ctx, req.(*CheckDnsZoneDelegationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsZoneService_ExportDnsZone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ExportDnsZoneRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).ExportDnsZone(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_ExportDnsZone_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).ExportDnsZone(ctx, req.(*ExportDnsZoneRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsZoneService_ImportDnsZone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ImportDnsZoneRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).ImportDnsZone(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_ImportDnsZone_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).ImportDnsZone(ctx, req.(*ImportDnsZoneRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsZoneService_ScanDnsZoneRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ScanDnsZoneRecordsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).ScanDnsZoneRecords(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_ScanDnsZoneRecords_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).ScanDnsZoneRecords(ctx, req.(*ScanDnsZoneRecordsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsZoneService_ImportDnsRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ImportDnsRecordsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsZoneServiceServer).ImportDnsRecords(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsZoneService_ImportDnsRecords_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsZoneServiceServer).ImportDnsRecords(ctx, req.(*ImportDnsRecordsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // DnsZoneService_ServiceDesc is the grpc.ServiceDesc for DnsZoneService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -4367,45 +1221,14 @@ var DnsZoneService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "ListDnsZones",
 			Handler:    _DnsZoneService_ListDnsZones_Handler,
 		},
-		{
-			MethodName: "DeleteDnsZone",
-			Handler:    _DnsZoneService_DeleteDnsZone_Handler,
-		},
-		{
-			MethodName: "CheckDnsZoneDelegation",
-			Handler:    _DnsZoneService_CheckDnsZoneDelegation_Handler,
-		},
-		{
-			MethodName: "ExportDnsZone",
-			Handler:    _DnsZoneService_ExportDnsZone_Handler,
-		},
-		{
-			MethodName: "ImportDnsZone",
-			Handler:    _DnsZoneService_ImportDnsZone_Handler,
-		},
-		{
-			MethodName: "ScanDnsZoneRecords",
-			Handler:    _DnsZoneService_ScanDnsZoneRecords_Handler,
-		},
-		{
-			MethodName: "ImportDnsRecords",
-			Handler:    _DnsZoneService_ImportDnsRecords_Handler,
-		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "proto/v1/client_services.proto",
 }
 
 const (
-	DnsRecordService_ListDnsRecords_FullMethodName      = "/proto.v1.DnsRecordService/ListDnsRecords"
-	DnsRecordService_UpsertDnsRecord_FullMethodName     = "/proto.v1.DnsRecordService/UpsertDnsRecord"
-	DnsRecordService_DeleteDnsRecord_FullMethodName     = "/proto.v1.DnsRecordService/DeleteDnsRecord"
-	DnsRecordService_ListDnsGeoRecords_FullMethodName   = "/proto.v1.DnsRecordService/ListDnsGeoRecords"
-	DnsRecordService_UpsertDnsGeoRecord_FullMethodName  = "/proto.v1.DnsRecordService/UpsertDnsGeoRecord"
-	DnsRecordService_GetDnsGeoRecord_FullMethodName     = "/proto.v1.DnsRecordService/GetDnsGeoRecord"
-	DnsRecordService_DeleteDnsGeoRecord_FullMethodName  = "/proto.v1.DnsRecordService/DeleteDnsGeoRecord"
-	DnsRecordService_ListDnsGeoLocations_FullMethodName = "/proto.v1.DnsRecordService/ListDnsGeoLocations"
-	DnsRecordService_CheckDnsGeoRecord_FullMethodName   = "/proto.v1.DnsRecordService/CheckDnsGeoRecord"
+	DnsRecordService_ListDnsRecords_FullMethodName  = "/proto.v1.DnsRecordService/ListDnsRecords"
+	DnsRecordService_UpsertDnsRecord_FullMethodName = "/proto.v1.DnsRecordService/UpsertDnsRecord"
 )
 
 // DnsRecordServiceClient is the client API for DnsRecordService service.
@@ -4414,13 +1237,6 @@ const (
 type DnsRecordServiceClient interface {
 	ListDnsRecords(ctx context.Context, in *ListDnsRecordsRequest, opts ...grpc.CallOption) (*ListDnsRecordsResponse, error)
 	UpsertDnsRecord(ctx context.Context, in *UpsertDnsRecordRequest, opts ...grpc.CallOption) (*DnsRecord, error)
-	DeleteDnsRecord(ctx context.Context, in *DeleteDnsRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ListDnsGeoRecords(ctx context.Context, in *ListDnsGeoRecordsRequest, opts ...grpc.CallOption) (*ListDnsGeoRecordsResponse, error)
-	UpsertDnsGeoRecord(ctx context.Context, in *UpsertDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error)
-	GetDnsGeoRecord(ctx context.Context, in *GetDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error)
-	DeleteDnsGeoRecord(ctx context.Context, in *DeleteDnsGeoRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ListDnsGeoLocations(ctx context.Context, in *ListDnsGeoLocationsRequest, opts ...grpc.CallOption) (*ListDnsGeoLocationsResponse, error)
-	CheckDnsGeoRecord(ctx context.Context, in *CheckDnsGeoRecordRequest, opts ...grpc.CallOption) (*CheckDnsGeoRecordResponse, error)
 }
 
 type dnsRecordServiceClient struct {
@@ -4451,89 +1267,12 @@ func (c *dnsRecordServiceClient) UpsertDnsRecord(ctx context.Context, in *Upsert
 	return out, nil
 }
 
-func (c *dnsRecordServiceClient) DeleteDnsRecord(ctx context.Context, in *DeleteDnsRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, DnsRecordService_DeleteDnsRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) ListDnsGeoRecords(ctx context.Context, in *ListDnsGeoRecordsRequest, opts ...grpc.CallOption) (*ListDnsGeoRecordsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListDnsGeoRecordsResponse)
-	err := c.cc.Invoke(ctx, DnsRecordService_ListDnsGeoRecords_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) UpsertDnsGeoRecord(ctx context.Context, in *UpsertDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnsGeoRecord)
-	err := c.cc.Invoke(ctx, DnsRecordService_UpsertDnsGeoRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) GetDnsGeoRecord(ctx context.Context, in *GetDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnsGeoRecord)
-	err := c.cc.Invoke(ctx, DnsRecordService_GetDnsGeoRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) DeleteDnsGeoRecord(ctx context.Context, in *DeleteDnsGeoRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, DnsRecordService_DeleteDnsGeoRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) ListDnsGeoLocations(ctx context.Context, in *ListDnsGeoLocationsRequest, opts ...grpc.CallOption) (*ListDnsGeoLocationsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListDnsGeoLocationsResponse)
-	err := c.cc.Invoke(ctx, DnsRecordService_ListDnsGeoLocations_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnsRecordServiceClient) CheckDnsGeoRecord(ctx context.Context, in *CheckDnsGeoRecordRequest, opts ...grpc.CallOption) (*CheckDnsGeoRecordResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CheckDnsGeoRecordResponse)
-	err := c.cc.Invoke(ctx, DnsRecordService_CheckDnsGeoRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // DnsRecordServiceServer is the server API for DnsRecordService service.
 // All implementations must embed UnimplementedDnsRecordServiceServer
 // for forward compatibility.
 type DnsRecordServiceServer interface {
 	ListDnsRecords(context.Context, *ListDnsRecordsRequest) (*ListDnsRecordsResponse, error)
 	UpsertDnsRecord(context.Context, *UpsertDnsRecordRequest) (*DnsRecord, error)
-	DeleteDnsRecord(context.Context, *DeleteDnsRecordRequest) (*SuccessResponse, error)
-	ListDnsGeoRecords(context.Context, *ListDnsGeoRecordsRequest) (*ListDnsGeoRecordsResponse, error)
-	UpsertDnsGeoRecord(context.Context, *UpsertDnsGeoRecordRequest) (*DnsGeoRecord, error)
-	GetDnsGeoRecord(context.Context, *GetDnsGeoRecordRequest) (*DnsGeoRecord, error)
-	DeleteDnsGeoRecord(context.Context, *DeleteDnsGeoRecordRequest) (*SuccessResponse, error)
-	ListDnsGeoLocations(context.Context, *ListDnsGeoLocationsRequest) (*ListDnsGeoLocationsResponse, error)
-	CheckDnsGeoRecord(context.Context, *CheckDnsGeoRecordRequest) (*CheckDnsGeoRecordResponse, error)
 	mustEmbedUnimplementedDnsRecordServiceServer()
 }
 
@@ -4549,27 +1288,6 @@ func (UnimplementedDnsRecordServiceServer) ListDnsRecords(context.Context, *List
 }
 func (UnimplementedDnsRecordServiceServer) UpsertDnsRecord(context.Context, *UpsertDnsRecordRequest) (*DnsRecord, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertDnsRecord not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) DeleteDnsRecord(context.Context, *DeleteDnsRecordRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteDnsRecord not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) ListDnsGeoRecords(context.Context, *ListDnsGeoRecordsRequest) (*ListDnsGeoRecordsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListDnsGeoRecords not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) UpsertDnsGeoRecord(context.Context, *UpsertDnsGeoRecordRequest) (*DnsGeoRecord, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpsertDnsGeoRecord not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) GetDnsGeoRecord(context.Context, *GetDnsGeoRecordRequest) (*DnsGeoRecord, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDnsGeoRecord not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) DeleteDnsGeoRecord(context.Context, *DeleteDnsGeoRecordRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteDnsGeoRecord not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) ListDnsGeoLocations(context.Context, *ListDnsGeoLocationsRequest) (*ListDnsGeoLocationsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListDnsGeoLocations not implemented")
-}
-func (UnimplementedDnsRecordServiceServer) CheckDnsGeoRecord(context.Context, *CheckDnsGeoRecordRequest) (*CheckDnsGeoRecordResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckDnsGeoRecord not implemented")
 }
 func (UnimplementedDnsRecordServiceServer) mustEmbedUnimplementedDnsRecordServiceServer() {}
 func (UnimplementedDnsRecordServiceServer) testEmbeddedByValue()                          {}
@@ -4628,132 +1346,6 @@ func _DnsRecordService_UpsertDnsRecord_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _DnsRecordService_DeleteDnsRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteDnsRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).DeleteDnsRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_DeleteDnsRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).DeleteDnsRecord(ctx, req.(*DeleteDnsRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_ListDnsGeoRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListDnsGeoRecordsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).ListDnsGeoRecords(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_ListDnsGeoRecords_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).ListDnsGeoRecords(ctx, req.(*ListDnsGeoRecordsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_UpsertDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpsertDnsGeoRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).UpsertDnsGeoRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_UpsertDnsGeoRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).UpsertDnsGeoRecord(ctx, req.(*UpsertDnsGeoRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_GetDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetDnsGeoRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).GetDnsGeoRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_GetDnsGeoRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).GetDnsGeoRecord(ctx, req.(*GetDnsGeoRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_DeleteDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteDnsGeoRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).DeleteDnsGeoRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_DeleteDnsGeoRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).DeleteDnsGeoRecord(ctx, req.(*DeleteDnsGeoRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_ListDnsGeoLocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListDnsGeoLocationsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).ListDnsGeoLocations(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_ListDnsGeoLocations_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).ListDnsGeoLocations(ctx, req.(*ListDnsGeoLocationsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnsRecordService_CheckDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckDnsGeoRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnsRecordServiceServer).CheckDnsGeoRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnsRecordService_CheckDnsGeoRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnsRecordServiceServer).CheckDnsGeoRecord(ctx, req.(*CheckDnsGeoRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // DnsRecordService_ServiceDesc is the grpc.ServiceDesc for DnsRecordService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -4768,250 +1360,6 @@ var DnsRecordService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertDnsRecord",
 			Handler:    _DnsRecordService_UpsertDnsRecord_Handler,
-		},
-		{
-			MethodName: "DeleteDnsRecord",
-			Handler:    _DnsRecordService_DeleteDnsRecord_Handler,
-		},
-		{
-			MethodName: "ListDnsGeoRecords",
-			Handler:    _DnsRecordService_ListDnsGeoRecords_Handler,
-		},
-		{
-			MethodName: "UpsertDnsGeoRecord",
-			Handler:    _DnsRecordService_UpsertDnsGeoRecord_Handler,
-		},
-		{
-			MethodName: "GetDnsGeoRecord",
-			Handler:    _DnsRecordService_GetDnsGeoRecord_Handler,
-		},
-		{
-			MethodName: "DeleteDnsGeoRecord",
-			Handler:    _DnsRecordService_DeleteDnsGeoRecord_Handler,
-		},
-		{
-			MethodName: "ListDnsGeoLocations",
-			Handler:    _DnsRecordService_ListDnsGeoLocations_Handler,
-		},
-		{
-			MethodName: "CheckDnsGeoRecord",
-			Handler:    _DnsRecordService_CheckDnsGeoRecord_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	DnssecService_GetDnssec_FullMethodName     = "/proto.v1.DnssecService/GetDnssec"
-	DnssecService_EnableDnssec_FullMethodName  = "/proto.v1.DnssecService/EnableDnssec"
-	DnssecService_DisableDnssec_FullMethodName = "/proto.v1.DnssecService/DisableDnssec"
-	DnssecService_CheckDnssecDs_FullMethodName = "/proto.v1.DnssecService/CheckDnssecDs"
-)
-
-// DnssecServiceClient is the client API for DnssecService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type DnssecServiceClient interface {
-	GetDnssec(ctx context.Context, in *GetDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error)
-	EnableDnssec(ctx context.Context, in *EnableDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error)
-	DisableDnssec(ctx context.Context, in *DisableDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error)
-	CheckDnssecDs(ctx context.Context, in *CheckDnssecDsRequest, opts ...grpc.CallOption) (*DnssecInfo, error)
-}
-
-type dnssecServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewDnssecServiceClient(cc grpc.ClientConnInterface) DnssecServiceClient {
-	return &dnssecServiceClient{cc}
-}
-
-func (c *dnssecServiceClient) GetDnssec(ctx context.Context, in *GetDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnssecInfo)
-	err := c.cc.Invoke(ctx, DnssecService_GetDnssec_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnssecServiceClient) EnableDnssec(ctx context.Context, in *EnableDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnssecInfo)
-	err := c.cc.Invoke(ctx, DnssecService_EnableDnssec_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnssecServiceClient) DisableDnssec(ctx context.Context, in *DisableDnssecRequest, opts ...grpc.CallOption) (*DnssecInfo, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnssecInfo)
-	err := c.cc.Invoke(ctx, DnssecService_DisableDnssec_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *dnssecServiceClient) CheckDnssecDs(ctx context.Context, in *CheckDnssecDsRequest, opts ...grpc.CallOption) (*DnssecInfo, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DnssecInfo)
-	err := c.cc.Invoke(ctx, DnssecService_CheckDnssecDs_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// DnssecServiceServer is the server API for DnssecService service.
-// All implementations must embed UnimplementedDnssecServiceServer
-// for forward compatibility.
-type DnssecServiceServer interface {
-	GetDnssec(context.Context, *GetDnssecRequest) (*DnssecInfo, error)
-	EnableDnssec(context.Context, *EnableDnssecRequest) (*DnssecInfo, error)
-	DisableDnssec(context.Context, *DisableDnssecRequest) (*DnssecInfo, error)
-	CheckDnssecDs(context.Context, *CheckDnssecDsRequest) (*DnssecInfo, error)
-	mustEmbedUnimplementedDnssecServiceServer()
-}
-
-// UnimplementedDnssecServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedDnssecServiceServer struct{}
-
-func (UnimplementedDnssecServiceServer) GetDnssec(context.Context, *GetDnssecRequest) (*DnssecInfo, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDnssec not implemented")
-}
-func (UnimplementedDnssecServiceServer) EnableDnssec(context.Context, *EnableDnssecRequest) (*DnssecInfo, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableDnssec not implemented")
-}
-func (UnimplementedDnssecServiceServer) DisableDnssec(context.Context, *DisableDnssecRequest) (*DnssecInfo, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableDnssec not implemented")
-}
-func (UnimplementedDnssecServiceServer) CheckDnssecDs(context.Context, *CheckDnssecDsRequest) (*DnssecInfo, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckDnssecDs not implemented")
-}
-func (UnimplementedDnssecServiceServer) mustEmbedUnimplementedDnssecServiceServer() {}
-func (UnimplementedDnssecServiceServer) testEmbeddedByValue()                       {}
-
-// UnsafeDnssecServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to DnssecServiceServer will
-// result in compilation errors.
-type UnsafeDnssecServiceServer interface {
-	mustEmbedUnimplementedDnssecServiceServer()
-}
-
-func RegisterDnssecServiceServer(s grpc.ServiceRegistrar, srv DnssecServiceServer) {
-	// If the following call panics, it indicates UnimplementedDnssecServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&DnssecService_ServiceDesc, srv)
-}
-
-func _DnssecService_GetDnssec_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetDnssecRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnssecServiceServer).GetDnssec(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnssecService_GetDnssec_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnssecServiceServer).GetDnssec(ctx, req.(*GetDnssecRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnssecService_EnableDnssec_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EnableDnssecRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnssecServiceServer).EnableDnssec(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnssecService_EnableDnssec_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnssecServiceServer).EnableDnssec(ctx, req.(*EnableDnssecRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnssecService_DisableDnssec_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DisableDnssecRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnssecServiceServer).DisableDnssec(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnssecService_DisableDnssec_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnssecServiceServer).DisableDnssec(ctx, req.(*DisableDnssecRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _DnssecService_CheckDnssecDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckDnssecDsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(DnssecServiceServer).CheckDnssecDs(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: DnssecService_CheckDnssecDs_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DnssecServiceServer).CheckDnssecDs(ctx, req.(*CheckDnssecDsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// DnssecService_ServiceDesc is the grpc.ServiceDesc for DnssecService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var DnssecService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.DnssecService",
-	HandlerType: (*DnssecServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "GetDnssec",
-			Handler:    _DnssecService_GetDnssec_Handler,
-		},
-		{
-			MethodName: "EnableDnssec",
-			Handler:    _DnssecService_EnableDnssec_Handler,
-		},
-		{
-			MethodName: "DisableDnssec",
-			Handler:    _DnssecService_DisableDnssec_Handler,
-		},
-		{
-			MethodName: "CheckDnssecDs",
-			Handler:    _DnssecService_CheckDnssecDs_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

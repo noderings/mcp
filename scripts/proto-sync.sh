@@ -43,6 +43,10 @@ find "${DST}" -name '*.proto' -print0 | while IFS= read -r -d '' f; do
   rm -f "${f}.bak"
 done
 
+# Keep only the RPCs the MCP server calls (scripts/proto-allowlist.txt), the
+# types they reach, and no comments. Then strip credential fields from what is
+# left. scripts/generate.sh runs scripts/proto-leak-check.sh afterwards.
+python3 "${ROOT}/scripts/proto-allowlist.py" "${ROOT}/scripts/proto-allowlist.txt" "${DST}"
 python3 "${ROOT}/scripts/proto-public-surface.py" "${DST}"
 
 # Mirror buf module config (deps) from backend when present.

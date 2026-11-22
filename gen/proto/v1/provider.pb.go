@@ -23,104 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type VerificationType int32
-
-const (
-	VerificationType_VERIFICATION_TYPE_UNSPECIFIED VerificationType = 0
-	VerificationType_VERIFICATION_TYPE_DNS         VerificationType = 1
-	VerificationType_VERIFICATION_TYPE_HTTPS       VerificationType = 2
-)
-
-// Enum value maps for VerificationType.
-var (
-	VerificationType_name = map[int32]string{
-		0: "VERIFICATION_TYPE_UNSPECIFIED",
-		1: "VERIFICATION_TYPE_DNS",
-		2: "VERIFICATION_TYPE_HTTPS",
-	}
-	VerificationType_value = map[string]int32{
-		"VERIFICATION_TYPE_UNSPECIFIED": 0,
-		"VERIFICATION_TYPE_DNS":         1,
-		"VERIFICATION_TYPE_HTTPS":       2,
-	}
-)
-
-func (x VerificationType) Enum() *VerificationType {
-	p := new(VerificationType)
-	*p = x
-	return p
-}
-
-func (x VerificationType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (VerificationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[0].Descriptor()
-}
-
-func (VerificationType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[0]
-}
-
-func (x VerificationType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use VerificationType.Descriptor instead.
-func (VerificationType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{0}
-}
-
-type AgentType int32
-
-const (
-	AgentType_AGENT_TYPE_UNSPECIFIED AgentType = 0
-	AgentType_AGENT_TYPE_INTERNAL    AgentType = 1
-	AgentType_AGENT_TYPE_EXTERNAL    AgentType = 2
-)
-
-// Enum value maps for AgentType.
-var (
-	AgentType_name = map[int32]string{
-		0: "AGENT_TYPE_UNSPECIFIED",
-		1: "AGENT_TYPE_INTERNAL",
-		2: "AGENT_TYPE_EXTERNAL",
-	}
-	AgentType_value = map[string]int32{
-		"AGENT_TYPE_UNSPECIFIED": 0,
-		"AGENT_TYPE_INTERNAL":    1,
-		"AGENT_TYPE_EXTERNAL":    2,
-	}
-)
-
-func (x AgentType) Enum() *AgentType {
-	p := new(AgentType)
-	*p = x
-	return p
-}
-
-func (x AgentType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (AgentType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[1].Descriptor()
-}
-
-func (AgentType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[1]
-}
-
-func (x AgentType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use AgentType.Descriptor instead.
-func (AgentType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{1}
-}
-
 type AgentGatewayRegion int32
 
 const (
@@ -151,11 +53,11 @@ func (x AgentGatewayRegion) String() string {
 }
 
 func (AgentGatewayRegion) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[2].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[0].Descriptor()
 }
 
 func (AgentGatewayRegion) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[2]
+	return &file_proto_v1_provider_proto_enumTypes[0]
 }
 
 func (x AgentGatewayRegion) Number() protoreflect.EnumNumber {
@@ -164,7 +66,7 @@ func (x AgentGatewayRegion) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AgentGatewayRegion.Descriptor instead.
 func (AgentGatewayRegion) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{2}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{0}
 }
 
 type InboundPeeringState int32
@@ -206,11 +108,11 @@ func (x InboundPeeringState) String() string {
 }
 
 func (InboundPeeringState) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[3].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[1].Descriptor()
 }
 
 func (InboundPeeringState) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[3]
+	return &file_proto_v1_provider_proto_enumTypes[1]
 }
 
 func (x InboundPeeringState) Number() protoreflect.EnumNumber {
@@ -219,59 +121,7 @@ func (x InboundPeeringState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use InboundPeeringState.Descriptor instead.
 func (InboundPeeringState) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{3}
-}
-
-type NodeStatus int32
-
-const (
-	NodeStatus_NODE_STATUS_UNSPECIFIED NodeStatus = 0
-	NodeStatus_NODE_STATUS_ACTIVE      NodeStatus = 1
-	NodeStatus_NODE_STATUS_INACTIVE    NodeStatus = 2
-	NodeStatus_NODE_STATUS_MAINTENANCE NodeStatus = 3
-)
-
-// Enum value maps for NodeStatus.
-var (
-	NodeStatus_name = map[int32]string{
-		0: "NODE_STATUS_UNSPECIFIED",
-		1: "NODE_STATUS_ACTIVE",
-		2: "NODE_STATUS_INACTIVE",
-		3: "NODE_STATUS_MAINTENANCE",
-	}
-	NodeStatus_value = map[string]int32{
-		"NODE_STATUS_UNSPECIFIED": 0,
-		"NODE_STATUS_ACTIVE":      1,
-		"NODE_STATUS_INACTIVE":    2,
-		"NODE_STATUS_MAINTENANCE": 3,
-	}
-)
-
-func (x NodeStatus) Enum() *NodeStatus {
-	p := new(NodeStatus)
-	*p = x
-	return p
-}
-
-func (x NodeStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (NodeStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[4].Descriptor()
-}
-
-func (NodeStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[4]
-}
-
-func (x NodeStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use NodeStatus.Descriptor instead.
-func (NodeStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{1}
 }
 
 type CPUType int32
@@ -310,11 +160,11 @@ func (x CPUType) String() string {
 }
 
 func (CPUType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[5].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[2].Descriptor()
 }
 
 func (CPUType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[5]
+	return &file_proto_v1_provider_proto_enumTypes[2]
 }
 
 func (x CPUType) Number() protoreflect.EnumNumber {
@@ -323,19 +173,15 @@ func (x CPUType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CPUType.Descriptor instead.
 func (CPUType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{2}
 }
 
-// Compute product hosted by a node. Exclusive: a node is shared XOR dedicated
-// (docs/README-DEDICATED-CPU-CORES.md, design decision D1).
 type NodeComputeType int32
 
 const (
 	NodeComputeType_NODE_COMPUTE_TYPE_UNSPECIFIED NodeComputeType = 0
-	// Shared vCPU hosting (CPU oversubscription allowed). Default.
-	NodeComputeType_NODE_COMPUTE_TYPE_SHARED NodeComputeType = 1
-	// Dedicated pinned CPU cores (no CPU overallocation).
-	NodeComputeType_NODE_COMPUTE_TYPE_DEDICATED NodeComputeType = 2
+	NodeComputeType_NODE_COMPUTE_TYPE_SHARED      NodeComputeType = 1
+	NodeComputeType_NODE_COMPUTE_TYPE_DEDICATED   NodeComputeType = 2
 )
 
 // Enum value maps for NodeComputeType.
@@ -363,11 +209,11 @@ func (x NodeComputeType) String() string {
 }
 
 func (NodeComputeType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[6].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[3].Descriptor()
 }
 
 func (NodeComputeType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[6]
+	return &file_proto_v1_provider_proto_enumTypes[3]
 }
 
 func (x NodeComputeType) Number() protoreflect.EnumNumber {
@@ -376,7 +222,7 @@ func (x NodeComputeType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NodeComputeType.Descriptor instead.
 func (NodeComputeType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{6}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{3}
 }
 
 type PlatformDriver int32
@@ -386,7 +232,6 @@ const (
 	PlatformDriver_PLATFORM_DRIVER_PROXMOX     PlatformDriver = 1
 	PlatformDriver_PLATFORM_DRIVER_VIRTFUSION  PlatformDriver = 2
 	PlatformDriver_PLATFORM_DRIVER_SOLUSVM     PlatformDriver = 3
-	// Game-server platform. Not a value of the organization hypervisor driver.
 	PlatformDriver_PLATFORM_DRIVER_PTERODACTYL PlatformDriver = 4
 )
 
@@ -419,11 +264,11 @@ func (x PlatformDriver) String() string {
 }
 
 func (PlatformDriver) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[7].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[4].Descriptor()
 }
 
 func (PlatformDriver) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[7]
+	return &file_proto_v1_provider_proto_enumTypes[4]
 }
 
 func (x PlatformDriver) Number() protoreflect.EnumNumber {
@@ -432,7 +277,7 @@ func (x PlatformDriver) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PlatformDriver.Descriptor instead.
 func (PlatformDriver) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{7}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{4}
 }
 
 type PlatformKind int32
@@ -468,11 +313,11 @@ func (x PlatformKind) String() string {
 }
 
 func (PlatformKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[8].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[5].Descriptor()
 }
 
 func (PlatformKind) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[8]
+	return &file_proto_v1_provider_proto_enumTypes[5]
 }
 
 func (x PlatformKind) Number() protoreflect.EnumNumber {
@@ -481,10 +326,9 @@ func (x PlatformKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PlatformKind.Descriptor instead.
 func (PlatformKind) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{5}
 }
 
-// Proxmox vzdump --compress (must not be UNSPECIFIED on create/update node).
 type BackupStorageCompression int32
 
 const (
@@ -524,11 +368,11 @@ func (x BackupStorageCompression) String() string {
 }
 
 func (BackupStorageCompression) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[9].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[6].Descriptor()
 }
 
 func (BackupStorageCompression) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[9]
+	return &file_proto_v1_provider_proto_enumTypes[6]
 }
 
 func (x BackupStorageCompression) Number() protoreflect.EnumNumber {
@@ -537,56 +381,7 @@ func (x BackupStorageCompression) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BackupStorageCompression.Descriptor instead.
 func (BackupStorageCompression) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{9}
-}
-
-type IPVersion int32
-
-const (
-	IPVersion_IP_VERSION_UNSPECIFIED IPVersion = 0
-	IPVersion_IP_VERSION_IPV4        IPVersion = 1
-	IPVersion_IP_VERSION_IPV6        IPVersion = 2
-)
-
-// Enum value maps for IPVersion.
-var (
-	IPVersion_name = map[int32]string{
-		0: "IP_VERSION_UNSPECIFIED",
-		1: "IP_VERSION_IPV4",
-		2: "IP_VERSION_IPV6",
-	}
-	IPVersion_value = map[string]int32{
-		"IP_VERSION_UNSPECIFIED": 0,
-		"IP_VERSION_IPV4":        1,
-		"IP_VERSION_IPV6":        2,
-	}
-)
-
-func (x IPVersion) Enum() *IPVersion {
-	p := new(IPVersion)
-	*p = x
-	return p
-}
-
-func (x IPVersion) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (IPVersion) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[10].Descriptor()
-}
-
-func (IPVersion) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[10]
-}
-
-func (x IPVersion) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use IPVersion.Descriptor instead.
-func (IPVersion) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{6}
 }
 
 type AllocationStrategy int32
@@ -628,11 +423,11 @@ func (x AllocationStrategy) String() string {
 }
 
 func (AllocationStrategy) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[11].Descriptor()
+	return file_proto_v1_provider_proto_enumTypes[7].Descriptor()
 }
 
 func (AllocationStrategy) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[11]
+	return &file_proto_v1_provider_proto_enumTypes[7]
 }
 
 func (x AllocationStrategy) Number() protoreflect.EnumNumber {
@@ -641,188 +436,33 @@ func (x AllocationStrategy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AllocationStrategy.Descriptor instead.
 func (AllocationStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{11}
-}
-
-type IPAllocationStatus int32
-
-const (
-	IPAllocationStatus_IP_ALLOCATION_STATUS_UNSPECIFIED IPAllocationStatus = 0
-	IPAllocationStatus_IP_ALLOCATION_STATUS_ACTIVE      IPAllocationStatus = 1
-	IPAllocationStatus_IP_ALLOCATION_STATUS_RELEASED    IPAllocationStatus = 2
-)
-
-// Enum value maps for IPAllocationStatus.
-var (
-	IPAllocationStatus_name = map[int32]string{
-		0: "IP_ALLOCATION_STATUS_UNSPECIFIED",
-		1: "IP_ALLOCATION_STATUS_ACTIVE",
-		2: "IP_ALLOCATION_STATUS_RELEASED",
-	}
-	IPAllocationStatus_value = map[string]int32{
-		"IP_ALLOCATION_STATUS_UNSPECIFIED": 0,
-		"IP_ALLOCATION_STATUS_ACTIVE":      1,
-		"IP_ALLOCATION_STATUS_RELEASED":    2,
-	}
-)
-
-func (x IPAllocationStatus) Enum() *IPAllocationStatus {
-	p := new(IPAllocationStatus)
-	*p = x
-	return p
-}
-
-func (x IPAllocationStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (IPAllocationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[12].Descriptor()
-}
-
-func (IPAllocationStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[12]
-}
-
-func (x IPAllocationStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use IPAllocationStatus.Descriptor instead.
-func (IPAllocationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{12}
-}
-
-type Domain struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id               string           `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name             string           `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	IsVerified       bool             `protobuf:"varint,3,opt,name=is_verified,json=isVerified,proto3" json:"is_verified,omitempty"`
-	VerificationType VerificationType `protobuf:"varint,4,opt,name=verification_type,json=verificationType,proto3,enum=proto.v1.VerificationType" json:"verification_type,omitempty"`
-	// Relations
-	OrganizationId string `protobuf:"bytes,5,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Metadata
-	Metadata      *structpb.Struct `protobuf:"bytes,6,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status        Status           `protobuf:"varint,7,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps    *Timestamps      `protobuf:"bytes,8,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Domain) Reset() {
-	*x = Domain{}
-	mi := &file_proto_v1_provider_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Domain) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Domain) ProtoMessage() {}
-
-func (x *Domain) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Domain.ProtoReflect.Descriptor instead.
-func (*Domain) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *Domain) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Domain) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Domain) GetIsVerified() bool {
-	if x != nil {
-		return x.IsVerified
-	}
-	return false
-}
-
-func (x *Domain) GetVerificationType() VerificationType {
-	if x != nil {
-		return x.VerificationType
-	}
-	return VerificationType_VERIFICATION_TYPE_UNSPECIFIED
-}
-
-func (x *Domain) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *Domain) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *Domain) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *Domain) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{7}
 }
 
 type Agent struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id                  string             `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name                string             `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description         string             `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	GatewayRegion       AgentGatewayRegion `protobuf:"varint,4,opt,name=gateway_region,json=gatewayRegion,proto3,enum=proto.v1.AgentGatewayRegion" json:"gateway_region,omitempty"`
-	AgentPublicIp       string             `protobuf:"bytes,7,opt,name=agent_public_ip,json=agentPublicIp,proto3" json:"agent_public_ip,omitempty"`
-	GwServerServicePort int32              `protobuf:"varint,8,opt,name=gw_server_service_port,json=gwServerServicePort,proto3" json:"gw_server_service_port,omitempty"`
-	// Relations
-	OrganizationId      string              `protobuf:"bytes,10,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	Metadata            *structpb.Struct    `protobuf:"bytes,12,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status              Status              `protobuf:"varint,13,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps          *Timestamps         `protobuf:"bytes,14,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	Provisioned         bool                `protobuf:"varint,15,opt,name=provisioned,proto3" json:"provisioned,omitempty"`
-	InboundPeeringState InboundPeeringState `protobuf:"varint,16,opt,name=inbound_peering_state,json=inboundPeeringState,proto3,enum=proto.v1.InboundPeeringState" json:"inbound_peering_state,omitempty"`
-	InboundPeeringError string              `protobuf:"bytes,17,opt,name=inbound_peering_error,json=inboundPeeringError,proto3" json:"inbound_peering_error,omitempty"`
-	ServiceStatus       ServiceStatus       `protobuf:"varint,18,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
-	// Set when this agent is registered via CLI. Empty/UNSPECIFIED until then.
-	HypervisorDriver PlatformDriver `protobuf:"varint,19,opt,name=hypervisor_driver,json=hypervisorDriver,proto3,enum=proto.v1.PlatformDriver" json:"hypervisor_driver,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description         string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	GatewayRegion       AgentGatewayRegion     `protobuf:"varint,4,opt,name=gateway_region,json=gatewayRegion,proto3,enum=proto.v1.AgentGatewayRegion" json:"gateway_region,omitempty"`
+	AgentPublicIp       string                 `protobuf:"bytes,7,opt,name=agent_public_ip,json=agentPublicIp,proto3" json:"agent_public_ip,omitempty"`
+	GwServerServicePort int32                  `protobuf:"varint,8,opt,name=gw_server_service_port,json=gwServerServicePort,proto3" json:"gw_server_service_port,omitempty"`
+	OrganizationId      string                 `protobuf:"bytes,10,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Metadata            *structpb.Struct       `protobuf:"bytes,12,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status              Status                 `protobuf:"varint,13,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps          *Timestamps            `protobuf:"bytes,14,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	Provisioned         bool                   `protobuf:"varint,15,opt,name=provisioned,proto3" json:"provisioned,omitempty"`
+	InboundPeeringState InboundPeeringState    `protobuf:"varint,16,opt,name=inbound_peering_state,json=inboundPeeringState,proto3,enum=proto.v1.InboundPeeringState" json:"inbound_peering_state,omitempty"`
+	InboundPeeringError string                 `protobuf:"bytes,17,opt,name=inbound_peering_error,json=inboundPeeringError,proto3" json:"inbound_peering_error,omitempty"`
+	ServiceStatus       ServiceStatus          `protobuf:"varint,18,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
+	HypervisorDriver    PlatformDriver         `protobuf:"varint,19,opt,name=hypervisor_driver,json=hypervisorDriver,proto3,enum=proto.v1.PlatformDriver" json:"hypervisor_driver,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Agent) Reset() {
 	*x = Agent{}
-	mi := &file_proto_v1_provider_proto_msgTypes[1]
+	mi := &file_proto_v1_provider_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -834,7 +474,7 @@ func (x *Agent) String() string {
 func (*Agent) ProtoMessage() {}
 
 func (x *Agent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[1]
+	mi := &file_proto_v1_provider_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -847,7 +487,7 @@ func (x *Agent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Agent.ProtoReflect.Descriptor instead.
 func (*Agent) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{1}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Agent) GetId() string {
@@ -956,30 +596,26 @@ func (x *Agent) GetHypervisorDriver() PlatformDriver {
 }
 
 type Platform struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Echo of the organization hypervisor driver (derived from registered agents).
-	Driver         PlatformDriver   `protobuf:"varint,2,opt,name=driver,proto3,enum=proto.v1.PlatformDriver" json:"driver,omitempty"`
-	Name           string           `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	EndpointUrl    string           `protobuf:"bytes,4,opt,name=endpoint_url,json=endpointUrl,proto3" json:"endpoint_url,omitempty"`
-	ServiceStatus  ServiceStatus    `protobuf:"varint,6,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
-	OrganizationId string           `protobuf:"bytes,8,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	AgentId        string           `protobuf:"bytes,9,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
-	Metadata       *structpb.Struct `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status         Status           `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps     *Timestamps      `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// VirtFusion/SolusVM: guests on this platform are offered panel-assigned IPv6.
-	// Ignored for Proxmox (IPv6 is prefix-derived). Default false.
-	AssignCustomerIpv6 bool         `protobuf:"varint,13,opt,name=assign_customer_ipv6,json=assignCustomerIpv6,proto3" json:"assign_customer_ipv6,omitempty"`
-	Kind               PlatformKind `protobuf:"varint,14,opt,name=kind,proto3,enum=proto.v1.PlatformKind" json:"kind,omitempty"`
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Driver             PlatformDriver         `protobuf:"varint,2,opt,name=driver,proto3,enum=proto.v1.PlatformDriver" json:"driver,omitempty"`
+	Name               string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	EndpointUrl        string                 `protobuf:"bytes,4,opt,name=endpoint_url,json=endpointUrl,proto3" json:"endpoint_url,omitempty"`
+	ServiceStatus      ServiceStatus          `protobuf:"varint,6,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
+	OrganizationId     string                 `protobuf:"bytes,8,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	AgentId            string                 `protobuf:"bytes,9,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
+	Metadata           *structpb.Struct       `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status             Status                 `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps         *Timestamps            `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	AssignCustomerIpv6 bool                   `protobuf:"varint,13,opt,name=assign_customer_ipv6,json=assignCustomerIpv6,proto3" json:"assign_customer_ipv6,omitempty"`
+	Kind               PlatformKind           `protobuf:"varint,14,opt,name=kind,proto3,enum=proto.v1.PlatformKind" json:"kind,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Platform) Reset() {
 	*x = Platform{}
-	mi := &file_proto_v1_provider_proto_msgTypes[2]
+	mi := &file_proto_v1_provider_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -991,7 +627,7 @@ func (x *Platform) String() string {
 func (*Platform) ProtoMessage() {}
 
 func (x *Platform) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[2]
+	mi := &file_proto_v1_provider_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1004,7 +640,7 @@ func (x *Platform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Platform.ProtoReflect.Descriptor instead.
 func (*Platform) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{2}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Platform) GetId() string {
@@ -1102,7 +738,7 @@ type StoragePool struct {
 
 func (x *StoragePool) Reset() {
 	*x = StoragePool{}
-	mi := &file_proto_v1_provider_proto_msgTypes[3]
+	mi := &file_proto_v1_provider_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1114,7 +750,7 @@ func (x *StoragePool) String() string {
 func (*StoragePool) ProtoMessage() {}
 
 func (x *StoragePool) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[3]
+	mi := &file_proto_v1_provider_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1127,7 +763,7 @@ func (x *StoragePool) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoragePool.ProtoReflect.Descriptor instead.
 func (*StoragePool) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{3}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *StoragePool) GetName() string {
@@ -1165,7 +801,7 @@ type NodeInventory struct {
 
 func (x *NodeInventory) Reset() {
 	*x = NodeInventory{}
-	mi := &file_proto_v1_provider_proto_msgTypes[4]
+	mi := &file_proto_v1_provider_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +813,7 @@ func (x *NodeInventory) String() string {
 func (*NodeInventory) ProtoMessage() {}
 
 func (x *NodeInventory) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[4]
+	mi := &file_proto_v1_provider_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +826,7 @@ func (x *NodeInventory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeInventory.ProtoReflect.Descriptor instead.
 func (*NodeInventory) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *NodeInventory) GetCpuType() CPUType {
@@ -1236,64 +872,43 @@ func (x *NodeInventory) GetMemoryAllocated() int32 {
 }
 
 type Node struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Identification
-	Id            string        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string        `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ServiceStatus ServiceStatus `protobuf:"varint,3,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
-	// Relations
-	Platform       string `protobuf:"bytes,4,opt,name=platform,proto3" json:"platform,omitempty"`
-	Region         string `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
-	OrganizationId string `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Hardware
-	Inventory *NodeInventory `protobuf:"bytes,7,opt,name=inventory,proto3" json:"inventory,omitempty"`
-	// Overallocation
-	CpuOverallocatePercent     int32 `protobuf:"varint,8,opt,name=cpu_overallocate_percent,json=cpuOverallocatePercent,proto3" json:"cpu_overallocate_percent,omitempty"`
-	MemoryOverallocatePercent  int32 `protobuf:"varint,9,opt,name=memory_overallocate_percent,json=memoryOverallocatePercent,proto3" json:"memory_overallocate_percent,omitempty"`
-	StorageOverallocatePercent int32 `protobuf:"varint,10,opt,name=storage_overallocate_percent,json=storageOverallocatePercent,proto3" json:"storage_overallocate_percent,omitempty"`
-	// Network assignment (IPAM)
-	NetworkId string `protobuf:"bytes,11,opt,name=network_id,json=networkId,proto3" json:"network_id,omitempty"` // Network ID this node is assigned to (optional)
-	// Metadata
-	Metadata   *structpb.Struct `protobuf:"bytes,12,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status     Status           `protobuf:"varint,13,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps *Timestamps      `protobuf:"bytes,14,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// Maintenance mode - when enabled, reconciliation loop skips Proxmox state checks
-	MaintenanceMode bool `protobuf:"varint,15,opt,name=maintenance_mode,json=maintenanceMode,proto3" json:"maintenance_mode,omitempty"`
-	// VM ID seed - starting point for VM ID generation on this node
-	VmidSeed int32 `protobuf:"varint,16,opt,name=vmid_seed,json=vmidSeed,proto3" json:"vmid_seed,omitempty"`
-	// Proxmox storage ID for new VM root disks (e.g. local-lvm).
-	VmStorageDestination     string                   `protobuf:"bytes,17,opt,name=vm_storage_destination,json=vmStorageDestination,proto3" json:"vm_storage_destination,omitempty"`
-	BackupStorageDestination string                   `protobuf:"bytes,18,opt,name=backup_storage_destination,json=backupStorageDestination,proto3" json:"backup_storage_destination,omitempty"`
-	BackupStorageCompression BackupStorageCompression `protobuf:"varint,19,opt,name=backup_storage_compression,json=backupStorageCompression,proto3,enum=proto.v1.BackupStorageCompression" json:"backup_storage_compression,omitempty"`
-	// Node provisioning settings (copied into ProxmoxVM CR at generation time)
-	// Proxmox Linux bridge for VM primary NIC (e.g. vmbr0). Default: vmbr0.
-	NetworkBridge string `protobuf:"bytes,20,opt,name=network_bridge,json=networkBridge,proto3" json:"network_bridge,omitempty"`
-	// Proxmox net device key for primary NIC (e.g. net0). Default: net0.
-	NetworkName string `protobuf:"bytes,21,opt,name=network_name,json=networkName,proto3" json:"network_name,omitempty"`
-	// 802.1Q VLAN tag on primary NIC (Proxmox tag=); 0 = untagged.
-	NetworkVlanId int32 `protobuf:"varint,22,opt,name=network_vlan_id,json=networkVlanId,proto3" json:"network_vlan_id,omitempty"`
-	// Proxmox NIC model for primary NIC (virtio, e1000, ...). Default: virtio.
-	NetworkModel string `protobuf:"bytes,23,opt,name=network_model,json=networkModel,proto3" json:"network_model,omitempty"`
-	// Compute product hosted by this node (shared vCPU or dedicated pinned
-	// cores). Immutable while the node hosts VMs.
-	ComputeType NodeComputeType `protobuf:"varint,24,opt,name=compute_type,json=computeType,proto3,enum=proto.v1.NodeComputeType" json:"compute_type,omitempty"`
-	// True when a dedicated node has a parsed CPU topology document stored
-	// (required before dedicated preflight can pass).
-	HasCpuTopology bool `protobuf:"varint,25,opt,name=has_cpu_topology,json=hasCpuTopology,proto3" json:"has_cpu_topology,omitempty"`
-	// True when the host CPU model matches a cpu_catalog row with is_supported.
-	// False when the model is missing, unmatched, or matched but not supported.
-	CpuCatalogSupported bool `protobuf:"varint,26,opt,name=cpu_catalog_supported,json=cpuCatalogSupported,proto3" json:"cpu_catalog_supported,omitempty"`
-	// Wings node name on a Pterodactyl platform. Empty on a hypervisor node.
-	WingsNodeName         string `protobuf:"bytes,27,opt,name=wings_node_name,json=wingsNodeName,proto3" json:"wings_node_name,omitempty"`
-	PterodactylLocationId int32  `protobuf:"varint,28,opt,name=pterodactyl_location_id,json=pterodactylLocationId,proto3" json:"pterodactyl_location_id,omitempty"`
-	PanelNodeId           int32  `protobuf:"varint,29,opt,name=panel_node_id,json=panelNodeId,proto3" json:"panel_node_id,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	state                      protoimpl.MessageState   `protogen:"open.v1"`
+	Id                         string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                       string                   `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ServiceStatus              ServiceStatus            `protobuf:"varint,3,opt,name=service_status,json=serviceStatus,proto3,enum=proto.v1.ServiceStatus" json:"service_status,omitempty"`
+	Platform                   string                   `protobuf:"bytes,4,opt,name=platform,proto3" json:"platform,omitempty"`
+	Region                     string                   `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	OrganizationId             string                   `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Inventory                  *NodeInventory           `protobuf:"bytes,7,opt,name=inventory,proto3" json:"inventory,omitempty"`
+	CpuOverallocatePercent     int32                    `protobuf:"varint,8,opt,name=cpu_overallocate_percent,json=cpuOverallocatePercent,proto3" json:"cpu_overallocate_percent,omitempty"`
+	MemoryOverallocatePercent  int32                    `protobuf:"varint,9,opt,name=memory_overallocate_percent,json=memoryOverallocatePercent,proto3" json:"memory_overallocate_percent,omitempty"`
+	StorageOverallocatePercent int32                    `protobuf:"varint,10,opt,name=storage_overallocate_percent,json=storageOverallocatePercent,proto3" json:"storage_overallocate_percent,omitempty"`
+	NetworkId                  string                   `protobuf:"bytes,11,opt,name=network_id,json=networkId,proto3" json:"network_id,omitempty"`
+	Metadata                   *structpb.Struct         `protobuf:"bytes,12,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status                     Status                   `protobuf:"varint,13,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps                 *Timestamps              `protobuf:"bytes,14,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	MaintenanceMode            bool                     `protobuf:"varint,15,opt,name=maintenance_mode,json=maintenanceMode,proto3" json:"maintenance_mode,omitempty"`
+	VmidSeed                   int32                    `protobuf:"varint,16,opt,name=vmid_seed,json=vmidSeed,proto3" json:"vmid_seed,omitempty"`
+	VmStorageDestination       string                   `protobuf:"bytes,17,opt,name=vm_storage_destination,json=vmStorageDestination,proto3" json:"vm_storage_destination,omitempty"`
+	BackupStorageDestination   string                   `protobuf:"bytes,18,opt,name=backup_storage_destination,json=backupStorageDestination,proto3" json:"backup_storage_destination,omitempty"`
+	BackupStorageCompression   BackupStorageCompression `protobuf:"varint,19,opt,name=backup_storage_compression,json=backupStorageCompression,proto3,enum=proto.v1.BackupStorageCompression" json:"backup_storage_compression,omitempty"`
+	NetworkBridge              string                   `protobuf:"bytes,20,opt,name=network_bridge,json=networkBridge,proto3" json:"network_bridge,omitempty"`
+	NetworkName                string                   `protobuf:"bytes,21,opt,name=network_name,json=networkName,proto3" json:"network_name,omitempty"`
+	NetworkVlanId              int32                    `protobuf:"varint,22,opt,name=network_vlan_id,json=networkVlanId,proto3" json:"network_vlan_id,omitempty"`
+	NetworkModel               string                   `protobuf:"bytes,23,opt,name=network_model,json=networkModel,proto3" json:"network_model,omitempty"`
+	ComputeType                NodeComputeType          `protobuf:"varint,24,opt,name=compute_type,json=computeType,proto3,enum=proto.v1.NodeComputeType" json:"compute_type,omitempty"`
+	HasCpuTopology             bool                     `protobuf:"varint,25,opt,name=has_cpu_topology,json=hasCpuTopology,proto3" json:"has_cpu_topology,omitempty"`
+	CpuCatalogSupported        bool                     `protobuf:"varint,26,opt,name=cpu_catalog_supported,json=cpuCatalogSupported,proto3" json:"cpu_catalog_supported,omitempty"`
+	WingsNodeName              string                   `protobuf:"bytes,27,opt,name=wings_node_name,json=wingsNodeName,proto3" json:"wings_node_name,omitempty"`
+	PterodactylLocationId      int32                    `protobuf:"varint,28,opt,name=pterodactyl_location_id,json=pterodactylLocationId,proto3" json:"pterodactyl_location_id,omitempty"`
+	PanelNodeId                int32                    `protobuf:"varint,29,opt,name=panel_node_id,json=panelNodeId,proto3" json:"panel_node_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *Node) Reset() {
 	*x = Node{}
-	mi := &file_proto_v1_provider_proto_msgTypes[5]
+	mi := &file_proto_v1_provider_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1305,7 +920,7 @@ func (x *Node) String() string {
 func (*Node) ProtoMessage() {}
 
 func (x *Node) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[5]
+	mi := &file_proto_v1_provider_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1318,7 +933,7 @@ func (x *Node) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Node.ProtoReflect.Descriptor instead.
 func (*Node) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Node) GetId() string {
@@ -1535,7 +1150,7 @@ type CityCountry struct {
 
 func (x *CityCountry) Reset() {
 	*x = CityCountry{}
-	mi := &file_proto_v1_provider_proto_msgTypes[6]
+	mi := &file_proto_v1_provider_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1547,7 +1162,7 @@ func (x *CityCountry) String() string {
 func (*CityCountry) ProtoMessage() {}
 
 func (x *CityCountry) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[6]
+	mi := &file_proto_v1_provider_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1560,7 +1175,7 @@ func (x *CityCountry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CityCountry.ProtoReflect.Descriptor instead.
 func (*CityCountry) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{6}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CityCountry) GetId() string {
@@ -1594,7 +1209,7 @@ type Datacenter struct {
 
 func (x *Datacenter) Reset() {
 	*x = Datacenter{}
-	mi := &file_proto_v1_provider_proto_msgTypes[7]
+	mi := &file_proto_v1_provider_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1606,7 +1221,7 @@ func (x *Datacenter) String() string {
 func (*Datacenter) ProtoMessage() {}
 
 func (x *Datacenter) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[7]
+	mi := &file_proto_v1_provider_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1619,7 +1234,7 @@ func (x *Datacenter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Datacenter.ProtoReflect.Descriptor instead.
 func (*Datacenter) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{7}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Datacenter) GetId() string {
@@ -1637,20 +1252,19 @@ func (x *Datacenter) GetName() string {
 }
 
 type Region struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id             string       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	OrganizationId string       `protobuf:"bytes,2,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	Timestamps     *Timestamps  `protobuf:"bytes,3,opt,name=timestamps,proto3,oneof" json:"timestamps,omitempty"`
-	CityCountry    *CityCountry `protobuf:"bytes,4,opt,name=city_country,json=cityCountry,proto3,oneof" json:"city_country,omitempty"`
-	Datacenter     *Datacenter  `protobuf:"bytes,5,opt,name=datacenter,proto3,oneof" json:"datacenter,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	OrganizationId string                 `protobuf:"bytes,2,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Timestamps     *Timestamps            `protobuf:"bytes,3,opt,name=timestamps,proto3,oneof" json:"timestamps,omitempty"`
+	CityCountry    *CityCountry           `protobuf:"bytes,4,opt,name=city_country,json=cityCountry,proto3,oneof" json:"city_country,omitempty"`
+	Datacenter     *Datacenter            `protobuf:"bytes,5,opt,name=datacenter,proto3,oneof" json:"datacenter,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Region) Reset() {
 	*x = Region{}
-	mi := &file_proto_v1_provider_proto_msgTypes[8]
+	mi := &file_proto_v1_provider_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1662,7 +1276,7 @@ func (x *Region) String() string {
 func (*Region) ProtoMessage() {}
 
 func (x *Region) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[8]
+	mi := &file_proto_v1_provider_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1675,7 +1289,7 @@ func (x *Region) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Region.ProtoReflect.Descriptor instead.
 func (*Region) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Region) GetId() string {
@@ -1713,148 +1327,27 @@ func (x *Region) GetDatacenter() *Datacenter {
 	return nil
 }
 
-type CloudInitTemplate struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id          string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name        string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	VendorData  string `protobuf:"bytes,4,opt,name=vendor_data,json=vendorData,proto3" json:"vendor_data,omitempty"`
-	NetworkData string `protobuf:"bytes,5,opt,name=network_data,json=networkData,proto3" json:"network_data,omitempty"`
-	Storage     string `protobuf:"bytes,10,opt,name=storage,proto3" json:"storage,omitempty"` // Default: "local"
-	// Relations
-	OrganizationId string `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Metadata
-	Metadata      *structpb.Struct `protobuf:"bytes,7,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status        Status           `protobuf:"varint,8,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps    *Timestamps      `protobuf:"bytes,9,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	IsTemplate    bool             `protobuf:"varint,11,opt,name=is_template,json=isTemplate,proto3" json:"is_template,omitempty"` // If true, this is a template cloudinit that users can copy from but cannot use directly
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CloudInitTemplate) Reset() {
-	*x = CloudInitTemplate{}
-	mi := &file_proto_v1_provider_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CloudInitTemplate) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CloudInitTemplate) ProtoMessage() {}
-
-func (x *CloudInitTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CloudInitTemplate.ProtoReflect.Descriptor instead.
-func (*CloudInitTemplate) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *CloudInitTemplate) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetVendorData() string {
-	if x != nil {
-		return x.VendorData
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetNetworkData() string {
-	if x != nil {
-		return x.NetworkData
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetStorage() string {
-	if x != nil {
-		return x.Storage
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *CloudInitTemplate) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *CloudInitTemplate) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-func (x *CloudInitTemplate) GetIsTemplate() bool {
-	if x != nil {
-		return x.IsTemplate
-	}
-	return false
-}
-
 type VMTemplate struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id                    string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name                  string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Distro                Distro `protobuf:"varint,3,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
-	TemplateId            int32  `protobuf:"varint,4,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
-	NodeId                string `protobuf:"bytes,5,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	CloudInitTemplateId   string `protobuf:"bytes,6,opt,name=cloud_init_template_id,json=cloudInitTemplateId,proto3" json:"cloud_init_template_id,omitempty"`
-	NodeName              string `protobuf:"bytes,7,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
-	CloudInitTemplateName string `protobuf:"bytes,8,opt,name=cloud_init_template_name,json=cloudInitTemplateName,proto3" json:"cloud_init_template_name,omitempty"`
-	PlatformName          string `protobuf:"bytes,9,opt,name=platform_name,json=platformName,proto3" json:"platform_name,omitempty"`
-	// Metadata
-	Metadata      *structpb.Struct `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status        Status           `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps    *Timestamps      `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Id                    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Distro                Distro                 `protobuf:"varint,3,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
+	TemplateId            int32                  `protobuf:"varint,4,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
+	NodeId                string                 `protobuf:"bytes,5,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	CloudInitTemplateId   string                 `protobuf:"bytes,6,opt,name=cloud_init_template_id,json=cloudInitTemplateId,proto3" json:"cloud_init_template_id,omitempty"`
+	NodeName              string                 `protobuf:"bytes,7,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	CloudInitTemplateName string                 `protobuf:"bytes,8,opt,name=cloud_init_template_name,json=cloudInitTemplateName,proto3" json:"cloud_init_template_name,omitempty"`
+	PlatformName          string                 `protobuf:"bytes,9,opt,name=platform_name,json=platformName,proto3" json:"platform_name,omitempty"`
+	Metadata              *structpb.Struct       `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status                Status                 `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps            *Timestamps            `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *VMTemplate) Reset() {
 	*x = VMTemplate{}
-	mi := &file_proto_v1_provider_proto_msgTypes[10]
+	mi := &file_proto_v1_provider_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1866,7 +1359,7 @@ func (x *VMTemplate) String() string {
 func (*VMTemplate) ProtoMessage() {}
 
 func (x *VMTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[10]
+	mi := &file_proto_v1_provider_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1879,7 +1372,7 @@ func (x *VMTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VMTemplate.ProtoReflect.Descriptor instead.
 func (*VMTemplate) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *VMTemplate) GetId() string {
@@ -1967,29 +1460,24 @@ func (x *VMTemplate) GetTimestamps() *Timestamps {
 }
 
 type Network struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id          string   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	DnsServers  []string `protobuf:"bytes,2,rep,name=dns_servers,json=dnsServers,proto3" json:"dns_servers,omitempty"` // DNS server IP addresses (e.g., ["8.8.8.8", "1.1.1.1"])
-	Name        string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description string   `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	// Relations
-	OrganizationId string `protobuf:"bytes,5,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Metadata
-	Metadata   *structpb.Struct `protobuf:"bytes,6,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status     Status           `protobuf:"varint,7,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps *Timestamps      `protobuf:"bytes,8,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// Nodes connected to this network (only populated in ListNetworks response)
-	Nodes []*NetworkNode `protobuf:"bytes,9,rep,name=nodes,proto3" json:"nodes,omitempty"`
-	// First 3 octets for MAC allocation within this network (e.g. BC:24:11). Default: BC:24:11.
-	MacAddressPrefix string `protobuf:"bytes,10,opt,name=mac_address_prefix,json=macAddressPrefix,proto3" json:"mac_address_prefix,omitempty"`
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DnsServers       []string               `protobuf:"bytes,2,rep,name=dns_servers,json=dnsServers,proto3" json:"dns_servers,omitempty"`
+	Name             string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description      string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	OrganizationId   string                 `protobuf:"bytes,5,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Metadata         *structpb.Struct       `protobuf:"bytes,6,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status           Status                 `protobuf:"varint,7,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps       *Timestamps            `protobuf:"bytes,8,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	Nodes            []*NetworkNode         `protobuf:"bytes,9,rep,name=nodes,proto3" json:"nodes,omitempty"`
+	MacAddressPrefix string                 `protobuf:"bytes,10,opt,name=mac_address_prefix,json=macAddressPrefix,proto3" json:"mac_address_prefix,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Network) Reset() {
 	*x = Network{}
-	mi := &file_proto_v1_provider_proto_msgTypes[11]
+	mi := &file_proto_v1_provider_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2001,7 +1489,7 @@ func (x *Network) String() string {
 func (*Network) ProtoMessage() {}
 
 func (x *Network) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[11]
+	mi := &file_proto_v1_provider_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2014,7 +1502,7 @@ func (x *Network) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Network.ProtoReflect.Descriptor instead.
 func (*Network) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Network) GetId() string {
@@ -2087,7 +1575,6 @@ func (x *Network) GetMacAddressPrefix() string {
 	return ""
 }
 
-// NetworkNode represents a node connected to a network (simplified info)
 type NetworkNode struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2098,7 +1585,7 @@ type NetworkNode struct {
 
 func (x *NetworkNode) Reset() {
 	*x = NetworkNode{}
-	mi := &file_proto_v1_provider_proto_msgTypes[12]
+	mi := &file_proto_v1_provider_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2110,7 +1597,7 @@ func (x *NetworkNode) String() string {
 func (*NetworkNode) ProtoMessage() {}
 
 func (x *NetworkNode) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[12]
+	mi := &file_proto_v1_provider_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2123,7 +1610,7 @@ func (x *NetworkNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkNode.ProtoReflect.Descriptor instead.
 func (*NetworkNode) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{12}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *NetworkNode) GetId() string {
@@ -2141,29 +1628,26 @@ func (x *NetworkNode) GetName() string {
 }
 
 type Prefix struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id                 string             `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Cidr               string             `protobuf:"bytes,2,opt,name=cidr,proto3" json:"cidr,omitempty"`                                                                                         // Network prefix in CIDR notation (e.g., 10.0.0.0/24, 2001:db8::/64)
-	Gateway            string             `protobuf:"bytes,3,opt,name=gateway,proto3" json:"gateway,omitempty"`                                                                                   // Default gateway IP (e.g., 10.0.0.1). Must be within the prefix CIDR.
-	ReservedIps        []string           `protobuf:"bytes,4,rep,name=reserved_ips,json=reservedIps,proto3" json:"reserved_ips,omitempty"`                                                        // List of reserved IP addresses (e.g., ["10.0.0.1", "10.0.0.100"])
-	AllocationStrategy AllocationStrategy `protobuf:"varint,5,opt,name=allocation_strategy,json=allocationStrategy,proto3,enum=proto.v1.AllocationStrategy" json:"allocation_strategy,omitempty"` // Strategy for allocating IPs from this prefix
-	Description        string             `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
-	// Relations
-	NetworkId      string `protobuf:"bytes,7,opt,name=network_id,json=networkId,proto3" json:"network_id,omitempty"` // Network this prefix belongs to (for DNS servers). Optional.
-	OrganizationId string `protobuf:"bytes,8,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Metadata
-	Metadata                 *structpb.Struct `protobuf:"bytes,9,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Timestamps               *Timestamps      `protobuf:"bytes,10,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	VmAssignmentPrefixLength int32            `protobuf:"varint,11,opt,name=vm_assignment_prefix_length,json=vmAssignmentPrefixLength,proto3" json:"vm_assignment_prefix_length,omitempty"` // IPv6 only: VM assignment length (64, 128, …)
-	ReservedPrefixes         []string         `protobuf:"bytes,12,rep,name=reserved_prefixes,json=reservedPrefixes,proto3" json:"reserved_prefixes,omitempty"`                              // Reserved sub-prefix CIDRs at assignment length
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Id                       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Cidr                     string                 `protobuf:"bytes,2,opt,name=cidr,proto3" json:"cidr,omitempty"`
+	Gateway                  string                 `protobuf:"bytes,3,opt,name=gateway,proto3" json:"gateway,omitempty"`
+	ReservedIps              []string               `protobuf:"bytes,4,rep,name=reserved_ips,json=reservedIps,proto3" json:"reserved_ips,omitempty"`
+	AllocationStrategy       AllocationStrategy     `protobuf:"varint,5,opt,name=allocation_strategy,json=allocationStrategy,proto3,enum=proto.v1.AllocationStrategy" json:"allocation_strategy,omitempty"`
+	Description              string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	NetworkId                string                 `protobuf:"bytes,7,opt,name=network_id,json=networkId,proto3" json:"network_id,omitempty"`
+	OrganizationId           string                 `protobuf:"bytes,8,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Metadata                 *structpb.Struct       `protobuf:"bytes,9,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Timestamps               *Timestamps            `protobuf:"bytes,10,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	VmAssignmentPrefixLength int32                  `protobuf:"varint,11,opt,name=vm_assignment_prefix_length,json=vmAssignmentPrefixLength,proto3" json:"vm_assignment_prefix_length,omitempty"`
+	ReservedPrefixes         []string               `protobuf:"bytes,12,rep,name=reserved_prefixes,json=reservedPrefixes,proto3" json:"reserved_prefixes,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
 
 func (x *Prefix) Reset() {
 	*x = Prefix{}
-	mi := &file_proto_v1_provider_proto_msgTypes[13]
+	mi := &file_proto_v1_provider_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2175,7 +1659,7 @@ func (x *Prefix) String() string {
 func (*Prefix) ProtoMessage() {}
 
 func (x *Prefix) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[13]
+	mi := &file_proto_v1_provider_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2188,7 +1672,7 @@ func (x *Prefix) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Prefix.ProtoReflect.Descriptor instead.
 func (*Prefix) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{13}
+	return file_proto_v1_provider_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Prefix) GetId() string {
@@ -2275,134 +1759,11 @@ func (x *Prefix) GetReservedPrefixes() []string {
 	return nil
 }
 
-type IPAllocation struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id        string             `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	IpAddress string             `protobuf:"bytes,2,opt,name=ip_address,json=ipAddress,proto3" json:"ip_address,omitempty"`            // IP address allocated (e.g., 10.0.0.5, 2001:db8::1)
-	Status    IPAllocationStatus `protobuf:"varint,3,opt,name=status,proto3,enum=proto.v1.IPAllocationStatus" json:"status,omitempty"` // Allocation status: active (in use), released (no longer in use)
-	// Relations
-	PrefixId         string `protobuf:"bytes,4,opt,name=prefix_id,json=prefixId,proto3" json:"prefix_id,omitempty"`                           // Prefix this IP allocation is from
-	VirtualMachineId string `protobuf:"bytes,5,opt,name=virtual_machine_id,json=virtualMachineId,proto3" json:"virtual_machine_id,omitempty"` // Virtual machine this IP is allocated to
-	OrganizationId   string `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`         // Organization that owns this allocation
-	// Metadata
-	Timestamps     *Timestamps `protobuf:"bytes,7,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	AllocatedCidr  string      `protobuf:"bytes,8,opt,name=allocated_cidr,json=allocatedCidr,proto3" json:"allocated_cidr,omitempty"`    // Allocated CIDR (host or delegated block)
-	AllocationKind string      `protobuf:"bytes,9,opt,name=allocation_kind,json=allocationKind,proto3" json:"allocation_kind,omitempty"` // ipv4_host, ipv6_host, ipv6_prefix
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *IPAllocation) Reset() {
-	*x = IPAllocation{}
-	mi := &file_proto_v1_provider_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IPAllocation) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IPAllocation) ProtoMessage() {}
-
-func (x *IPAllocation) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IPAllocation.ProtoReflect.Descriptor instead.
-func (*IPAllocation) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *IPAllocation) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetIpAddress() string {
-	if x != nil {
-		return x.IpAddress
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetStatus() IPAllocationStatus {
-	if x != nil {
-		return x.Status
-	}
-	return IPAllocationStatus_IP_ALLOCATION_STATUS_UNSPECIFIED
-}
-
-func (x *IPAllocation) GetPrefixId() string {
-	if x != nil {
-		return x.PrefixId
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetVirtualMachineId() string {
-	if x != nil {
-		return x.VirtualMachineId
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-func (x *IPAllocation) GetAllocatedCidr() string {
-	if x != nil {
-		return x.AllocatedCidr
-	}
-	return ""
-}
-
-func (x *IPAllocation) GetAllocationKind() string {
-	if x != nil {
-		return x.AllocationKind
-	}
-	return ""
-}
-
 var File_proto_v1_provider_proto protoreflect.FileDescriptor
 
 const file_proto_v1_provider_proto_rawDesc = "" +
 	"\n" +
-	"\x17proto/v1/provider.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x15proto/v1/common.proto\"\xf4\x03\n" +
-	"\x06Domain\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12C\n" +
-	"\x04name\x18\x02 \x01(\tB/\xbaH,\xc8\x01\x01r'\x10\x03\x18\xfd\x012 ^(?:www\\.)?[^.]+\\.[a-zA-Z]{2,3}$R\x04name\x12'\n" +
-	"\vis_verified\x18\x03 \x01(\bB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"isVerified\x12T\n" +
-	"\x11verification_type\x18\x04 \x01(\x0e2\x1a.proto.v1.VerificationTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x10verificationType\x12\x80\x01\n" +
-	"\x0forganization_id\x18\x05 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x0eorganizationId\x123\n" +
-	"\bmetadata\x18\x06 \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12(\n" +
-	"\x06status\x18\a \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
-	"\n" +
-	"timestamps\x18\b \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\"\xef\x06\n" +
+	"\x17proto/v1/provider.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x15proto/v1/common.proto\"\xef\x06\n" +
 	"\x05Agent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\r\xbaH\n" +
@@ -2515,26 +1876,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"datacenter\x88\x01\x01B\r\n" +
 	"\v_timestampsB\x0f\n" +
 	"\r_city_countryB\r\n" +
-	"\v_datacenter\"\x88\x04\n" +
-	"\x11CloudInitTemplate\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12+\n" +
-	"\vvendor_data\x18\x04 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\n" +
-	"vendorData\x12-\n" +
-	"\fnetwork_data\x18\x05 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\vnetworkData\x12%\n" +
-	"\astorage\x18\n" +
-	" \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\astorage\x12\x80\x01\n" +
-	"\x0forganization_id\x18\x06 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x0eorganizationId\x123\n" +
-	"\bmetadata\x18\a \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12(\n" +
-	"\x06status\x18\b \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
-	"\n" +
-	"timestamps\x18\t \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\x12\x1f\n" +
-	"\vis_template\x18\v \x01(\bR\n" +
-	"isTemplateJ\x04\b\x03\x10\x04\"\xea\x05\n" +
+	"\v_datacenter\"\xea\x05\n" +
 	"\n" +
 	"VMTemplate\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
@@ -2590,29 +1932,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	" \x01(\v2\x14.proto.v1.TimestampsR\n" +
 	"timestamps\x12=\n" +
 	"\x1bvm_assignment_prefix_length\x18\v \x01(\x05R\x18vmAssignmentPrefixLength\x12+\n" +
-	"\x11reserved_prefixes\x18\f \x03(\tR\x10reservedPrefixes\"\x93\x05\n" +
-	"\fIPAllocation\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
-	"\n" +
-	"ip_address\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x182R\tipAddress\x12A\n" +
-	"\x06status\x18\x03 \x01(\x0e2\x1c.proto.v1.IPAllocationStatusB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06status\x12t\n" +
-	"\tprefix_id\x18\x04 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\bprefixId\x12\x85\x01\n" +
-	"\x12virtual_machine_id\x18\x05 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x10virtualMachineId\x12\x80\x01\n" +
-	"\x0forganization_id\x18\x06 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x0eorganizationId\x124\n" +
-	"\n" +
-	"timestamps\x18\a \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\x12%\n" +
-	"\x0eallocated_cidr\x18\b \x01(\tR\rallocatedCidr\x12'\n" +
-	"\x0fallocation_kind\x18\t \x01(\tR\x0eallocationKind*m\n" +
-	"\x10VerificationType\x12!\n" +
-	"\x1dVERIFICATION_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
-	"\x15VERIFICATION_TYPE_DNS\x10\x01\x12\x1b\n" +
-	"\x17VERIFICATION_TYPE_HTTPS\x10\x02*Y\n" +
-	"\tAgentType\x12\x1a\n" +
-	"\x16AGENT_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
-	"\x13AGENT_TYPE_INTERNAL\x10\x01\x12\x17\n" +
-	"\x13AGENT_TYPE_EXTERNAL\x10\x02*Z\n" +
+	"\x11reserved_prefixes\x18\f \x03(\tR\x10reservedPrefixes*Z\n" +
 	"\x12AgentGatewayRegion\x12$\n" +
 	" AGENT_GATEWAY_REGION_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aAGENT_GATEWAY_REGION_AMS01\x10\x01*\xc5\x01\n" +
@@ -2621,13 +1941,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"\x1dINBOUND_PEERING_STATE_PENDING\x10\x01\x12!\n" +
 	"\x1dINBOUND_PEERING_STATE_PEERING\x10\x02\x12\x1f\n" +
 	"\x1bINBOUND_PEERING_STATE_READY\x10\x03\x12 \n" +
-	"\x1cINBOUND_PEERING_STATE_FAILED\x10\x04*x\n" +
-	"\n" +
-	"NodeStatus\x12\x1b\n" +
-	"\x17NODE_STATUS_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12NODE_STATUS_ACTIVE\x10\x01\x12\x18\n" +
-	"\x14NODE_STATUS_INACTIVE\x10\x02\x12\x1b\n" +
-	"\x17NODE_STATUS_MAINTENANCE\x10\x03*[\n" +
+	"\x1cINBOUND_PEERING_STATE_FAILED\x10\x04*[\n" +
 	"\aCPUType\x12\x18\n" +
 	"\x14CPU_TYPE_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eCPU_TYPE_INTEL\x10\x01\x12\x10\n" +
@@ -2652,21 +1966,13 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"\x1fBACKUP_STORAGE_COMPRESSION_NONE\x10\x01\x12\"\n" +
 	"\x1eBACKUP_STORAGE_COMPRESSION_LZO\x10\x02\x12#\n" +
 	"\x1fBACKUP_STORAGE_COMPRESSION_GZIP\x10\x03\x12#\n" +
-	"\x1fBACKUP_STORAGE_COMPRESSION_ZSTD\x10\x04*Q\n" +
-	"\tIPVersion\x12\x1a\n" +
-	"\x16IP_VERSION_UNSPECIFIED\x10\x00\x12\x13\n" +
-	"\x0fIP_VERSION_IPV4\x10\x01\x12\x13\n" +
-	"\x0fIP_VERSION_IPV6\x10\x02*\xce\x01\n" +
+	"\x1fBACKUP_STORAGE_COMPRESSION_ZSTD\x10\x04*\xce\x01\n" +
 	"\x12AllocationStrategy\x12#\n" +
 	"\x1fALLOCATION_STRATEGY_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1eALLOCATION_STRATEGY_SEQUENTIAL\x10\x01\x12\x1e\n" +
 	"\x1aALLOCATION_STRATEGY_RANDOM\x10\x02\x12'\n" +
 	"#ALLOCATION_STRATEGY_FIRST_AVAILABLE\x10\x03\x12&\n" +
-	"\"ALLOCATION_STRATEGY_LAST_AVAILABLE\x10\x04*~\n" +
-	"\x12IPAllocationStatus\x12$\n" +
-	" IP_ALLOCATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
-	"\x1bIP_ALLOCATION_STATUS_ACTIVE\x10\x01\x12!\n" +
-	"\x1dIP_ALLOCATION_STATUS_RELEASED\x10\x02B\x8d\x01\n" +
+	"\"ALLOCATION_STRATEGY_LAST_AVAILABLE\x10\x04B\x8d\x01\n" +
 	"\fcom.proto.v1B\rProviderProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var (
@@ -2681,94 +1987,77 @@ func file_proto_v1_provider_proto_rawDescGZIP() []byte {
 	return file_proto_v1_provider_proto_rawDescData
 }
 
-var file_proto_v1_provider_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
-var file_proto_v1_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_proto_v1_provider_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
+var file_proto_v1_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_proto_v1_provider_proto_goTypes = []any{
-	(VerificationType)(0),         // 0: proto.v1.VerificationType
-	(AgentType)(0),                // 1: proto.v1.AgentType
-	(AgentGatewayRegion)(0),       // 2: proto.v1.AgentGatewayRegion
-	(InboundPeeringState)(0),      // 3: proto.v1.InboundPeeringState
-	(NodeStatus)(0),               // 4: proto.v1.NodeStatus
-	(CPUType)(0),                  // 5: proto.v1.CPUType
-	(NodeComputeType)(0),          // 6: proto.v1.NodeComputeType
-	(PlatformDriver)(0),           // 7: proto.v1.PlatformDriver
-	(PlatformKind)(0),             // 8: proto.v1.PlatformKind
-	(BackupStorageCompression)(0), // 9: proto.v1.BackupStorageCompression
-	(IPVersion)(0),                // 10: proto.v1.IPVersion
-	(AllocationStrategy)(0),       // 11: proto.v1.AllocationStrategy
-	(IPAllocationStatus)(0),       // 12: proto.v1.IPAllocationStatus
-	(*Domain)(nil),                // 13: proto.v1.Domain
-	(*Agent)(nil),                 // 14: proto.v1.Agent
-	(*Platform)(nil),              // 15: proto.v1.Platform
-	(*StoragePool)(nil),           // 16: proto.v1.StoragePool
-	(*NodeInventory)(nil),         // 17: proto.v1.NodeInventory
-	(*Node)(nil),                  // 18: proto.v1.Node
-	(*CityCountry)(nil),           // 19: proto.v1.CityCountry
-	(*Datacenter)(nil),            // 20: proto.v1.Datacenter
-	(*Region)(nil),                // 21: proto.v1.Region
-	(*CloudInitTemplate)(nil),     // 22: proto.v1.CloudInitTemplate
-	(*VMTemplate)(nil),            // 23: proto.v1.VMTemplate
-	(*Network)(nil),               // 24: proto.v1.Network
-	(*NetworkNode)(nil),           // 25: proto.v1.NetworkNode
-	(*Prefix)(nil),                // 26: proto.v1.Prefix
-	(*IPAllocation)(nil),          // 27: proto.v1.IPAllocation
-	(*structpb.Struct)(nil),       // 28: google.protobuf.Struct
-	(Status)(0),                   // 29: proto.v1.Status
-	(*Timestamps)(nil),            // 30: proto.v1.Timestamps
-	(ServiceStatus)(0),            // 31: proto.v1.ServiceStatus
-	(Distro)(0),                   // 32: proto.v1.Distro
+	(AgentGatewayRegion)(0),       // 0: proto.v1.AgentGatewayRegion
+	(InboundPeeringState)(0),      // 1: proto.v1.InboundPeeringState
+	(CPUType)(0),                  // 2: proto.v1.CPUType
+	(NodeComputeType)(0),          // 3: proto.v1.NodeComputeType
+	(PlatformDriver)(0),           // 4: proto.v1.PlatformDriver
+	(PlatformKind)(0),             // 5: proto.v1.PlatformKind
+	(BackupStorageCompression)(0), // 6: proto.v1.BackupStorageCompression
+	(AllocationStrategy)(0),       // 7: proto.v1.AllocationStrategy
+	(*Agent)(nil),                 // 8: proto.v1.Agent
+	(*Platform)(nil),              // 9: proto.v1.Platform
+	(*StoragePool)(nil),           // 10: proto.v1.StoragePool
+	(*NodeInventory)(nil),         // 11: proto.v1.NodeInventory
+	(*Node)(nil),                  // 12: proto.v1.Node
+	(*CityCountry)(nil),           // 13: proto.v1.CityCountry
+	(*Datacenter)(nil),            // 14: proto.v1.Datacenter
+	(*Region)(nil),                // 15: proto.v1.Region
+	(*VMTemplate)(nil),            // 16: proto.v1.VMTemplate
+	(*Network)(nil),               // 17: proto.v1.Network
+	(*NetworkNode)(nil),           // 18: proto.v1.NetworkNode
+	(*Prefix)(nil),                // 19: proto.v1.Prefix
+	(*structpb.Struct)(nil),       // 20: google.protobuf.Struct
+	(Status)(0),                   // 21: proto.v1.Status
+	(*Timestamps)(nil),            // 22: proto.v1.Timestamps
+	(ServiceStatus)(0),            // 23: proto.v1.ServiceStatus
+	(Distro)(0),                   // 24: proto.v1.Distro
 }
 var file_proto_v1_provider_proto_depIdxs = []int32{
-	0,  // 0: proto.v1.Domain.verification_type:type_name -> proto.v1.VerificationType
-	28, // 1: proto.v1.Domain.metadata:type_name -> google.protobuf.Struct
-	29, // 2: proto.v1.Domain.status:type_name -> proto.v1.Status
-	30, // 3: proto.v1.Domain.timestamps:type_name -> proto.v1.Timestamps
-	2,  // 4: proto.v1.Agent.gateway_region:type_name -> proto.v1.AgentGatewayRegion
-	28, // 5: proto.v1.Agent.metadata:type_name -> google.protobuf.Struct
-	29, // 6: proto.v1.Agent.status:type_name -> proto.v1.Status
-	30, // 7: proto.v1.Agent.timestamps:type_name -> proto.v1.Timestamps
-	3,  // 8: proto.v1.Agent.inbound_peering_state:type_name -> proto.v1.InboundPeeringState
-	31, // 9: proto.v1.Agent.service_status:type_name -> proto.v1.ServiceStatus
-	7,  // 10: proto.v1.Agent.hypervisor_driver:type_name -> proto.v1.PlatformDriver
-	7,  // 11: proto.v1.Platform.driver:type_name -> proto.v1.PlatformDriver
-	31, // 12: proto.v1.Platform.service_status:type_name -> proto.v1.ServiceStatus
-	28, // 13: proto.v1.Platform.metadata:type_name -> google.protobuf.Struct
-	29, // 14: proto.v1.Platform.status:type_name -> proto.v1.Status
-	30, // 15: proto.v1.Platform.timestamps:type_name -> proto.v1.Timestamps
-	8,  // 16: proto.v1.Platform.kind:type_name -> proto.v1.PlatformKind
-	5,  // 17: proto.v1.NodeInventory.cpu_type:type_name -> proto.v1.CPUType
-	16, // 18: proto.v1.NodeInventory.storage_pools:type_name -> proto.v1.StoragePool
-	31, // 19: proto.v1.Node.service_status:type_name -> proto.v1.ServiceStatus
-	17, // 20: proto.v1.Node.inventory:type_name -> proto.v1.NodeInventory
-	28, // 21: proto.v1.Node.metadata:type_name -> google.protobuf.Struct
-	29, // 22: proto.v1.Node.status:type_name -> proto.v1.Status
-	30, // 23: proto.v1.Node.timestamps:type_name -> proto.v1.Timestamps
-	9,  // 24: proto.v1.Node.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
-	6,  // 25: proto.v1.Node.compute_type:type_name -> proto.v1.NodeComputeType
-	30, // 26: proto.v1.Region.timestamps:type_name -> proto.v1.Timestamps
-	19, // 27: proto.v1.Region.city_country:type_name -> proto.v1.CityCountry
-	20, // 28: proto.v1.Region.datacenter:type_name -> proto.v1.Datacenter
-	28, // 29: proto.v1.CloudInitTemplate.metadata:type_name -> google.protobuf.Struct
-	29, // 30: proto.v1.CloudInitTemplate.status:type_name -> proto.v1.Status
-	30, // 31: proto.v1.CloudInitTemplate.timestamps:type_name -> proto.v1.Timestamps
-	32, // 32: proto.v1.VMTemplate.distro:type_name -> proto.v1.Distro
-	28, // 33: proto.v1.VMTemplate.metadata:type_name -> google.protobuf.Struct
-	29, // 34: proto.v1.VMTemplate.status:type_name -> proto.v1.Status
-	30, // 35: proto.v1.VMTemplate.timestamps:type_name -> proto.v1.Timestamps
-	28, // 36: proto.v1.Network.metadata:type_name -> google.protobuf.Struct
-	29, // 37: proto.v1.Network.status:type_name -> proto.v1.Status
-	30, // 38: proto.v1.Network.timestamps:type_name -> proto.v1.Timestamps
-	25, // 39: proto.v1.Network.nodes:type_name -> proto.v1.NetworkNode
-	11, // 40: proto.v1.Prefix.allocation_strategy:type_name -> proto.v1.AllocationStrategy
-	28, // 41: proto.v1.Prefix.metadata:type_name -> google.protobuf.Struct
-	30, // 42: proto.v1.Prefix.timestamps:type_name -> proto.v1.Timestamps
-	12, // 43: proto.v1.IPAllocation.status:type_name -> proto.v1.IPAllocationStatus
-	30, // 44: proto.v1.IPAllocation.timestamps:type_name -> proto.v1.Timestamps
-	45, // [45:45] is the sub-list for method output_type
-	45, // [45:45] is the sub-list for method input_type
-	45, // [45:45] is the sub-list for extension type_name
-	45, // [45:45] is the sub-list for extension extendee
-	0,  // [0:45] is the sub-list for field type_name
+	0,  // 0: proto.v1.Agent.gateway_region:type_name -> proto.v1.AgentGatewayRegion
+	20, // 1: proto.v1.Agent.metadata:type_name -> google.protobuf.Struct
+	21, // 2: proto.v1.Agent.status:type_name -> proto.v1.Status
+	22, // 3: proto.v1.Agent.timestamps:type_name -> proto.v1.Timestamps
+	1,  // 4: proto.v1.Agent.inbound_peering_state:type_name -> proto.v1.InboundPeeringState
+	23, // 5: proto.v1.Agent.service_status:type_name -> proto.v1.ServiceStatus
+	4,  // 6: proto.v1.Agent.hypervisor_driver:type_name -> proto.v1.PlatformDriver
+	4,  // 7: proto.v1.Platform.driver:type_name -> proto.v1.PlatformDriver
+	23, // 8: proto.v1.Platform.service_status:type_name -> proto.v1.ServiceStatus
+	20, // 9: proto.v1.Platform.metadata:type_name -> google.protobuf.Struct
+	21, // 10: proto.v1.Platform.status:type_name -> proto.v1.Status
+	22, // 11: proto.v1.Platform.timestamps:type_name -> proto.v1.Timestamps
+	5,  // 12: proto.v1.Platform.kind:type_name -> proto.v1.PlatformKind
+	2,  // 13: proto.v1.NodeInventory.cpu_type:type_name -> proto.v1.CPUType
+	10, // 14: proto.v1.NodeInventory.storage_pools:type_name -> proto.v1.StoragePool
+	23, // 15: proto.v1.Node.service_status:type_name -> proto.v1.ServiceStatus
+	11, // 16: proto.v1.Node.inventory:type_name -> proto.v1.NodeInventory
+	20, // 17: proto.v1.Node.metadata:type_name -> google.protobuf.Struct
+	21, // 18: proto.v1.Node.status:type_name -> proto.v1.Status
+	22, // 19: proto.v1.Node.timestamps:type_name -> proto.v1.Timestamps
+	6,  // 20: proto.v1.Node.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
+	3,  // 21: proto.v1.Node.compute_type:type_name -> proto.v1.NodeComputeType
+	22, // 22: proto.v1.Region.timestamps:type_name -> proto.v1.Timestamps
+	13, // 23: proto.v1.Region.city_country:type_name -> proto.v1.CityCountry
+	14, // 24: proto.v1.Region.datacenter:type_name -> proto.v1.Datacenter
+	24, // 25: proto.v1.VMTemplate.distro:type_name -> proto.v1.Distro
+	20, // 26: proto.v1.VMTemplate.metadata:type_name -> google.protobuf.Struct
+	21, // 27: proto.v1.VMTemplate.status:type_name -> proto.v1.Status
+	22, // 28: proto.v1.VMTemplate.timestamps:type_name -> proto.v1.Timestamps
+	20, // 29: proto.v1.Network.metadata:type_name -> google.protobuf.Struct
+	21, // 30: proto.v1.Network.status:type_name -> proto.v1.Status
+	22, // 31: proto.v1.Network.timestamps:type_name -> proto.v1.Timestamps
+	18, // 32: proto.v1.Network.nodes:type_name -> proto.v1.NetworkNode
+	7,  // 33: proto.v1.Prefix.allocation_strategy:type_name -> proto.v1.AllocationStrategy
+	20, // 34: proto.v1.Prefix.metadata:type_name -> google.protobuf.Struct
+	22, // 35: proto.v1.Prefix.timestamps:type_name -> proto.v1.Timestamps
+	36, // [36:36] is the sub-list for method output_type
+	36, // [36:36] is the sub-list for method input_type
+	36, // [36:36] is the sub-list for extension type_name
+	36, // [36:36] is the sub-list for extension extendee
+	0,  // [0:36] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_provider_proto_init() }
@@ -2777,14 +2066,14 @@ func file_proto_v1_provider_proto_init() {
 		return
 	}
 	file_proto_v1_common_proto_init()
-	file_proto_v1_provider_proto_msgTypes[8].OneofWrappers = []any{}
+	file_proto_v1_provider_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_provider_proto_rawDesc), len(file_proto_v1_provider_proto_rawDesc)),
-			NumEnums:      13,
-			NumMessages:   15,
+			NumEnums:      8,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

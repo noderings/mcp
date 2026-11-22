@@ -130,6 +130,9 @@ DROP_FIELDS = {
     "payment_method_token",
     "kubeconfig",
     "login_session_id",
+    # Customer card details on provider customer records.
+    "payment_method_brand",
+    "payment_method_last4",
 }
 
 BLOCK_RE = re.compile(r"(?m)^(message|service|enum) ([A-Za-z0-9_]+) \{")

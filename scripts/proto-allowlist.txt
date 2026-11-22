@@ -1,0 +1,69 @@
+# RPCs the MCP server calls. scripts/proto-allowlist.py keeps only these RPCs,
+# their services, and the messages and enums they reach. Everything else in the
+# backend protos is dropped before the protos are committed here.
+#
+# Add an RPC here before writing a tool that calls it, then run
+# `make proto-sync generate`.
+#
+# Format: Service.Rpc, one per line.
+
+# Client
+BackupService.ListBackups
+DnsRecordService.ListDnsRecords
+DnsRecordService.UpsertDnsRecord
+DnsZoneService.CreateDnsZone
+DnsZoneService.GetDnsZone
+DnsZoneService.ListDnsZones
+FirewallService.GetFirewallRuleSet
+FirewallService.ListFirewallRuleSets
+MarketplaceService.GetMarketplacePlan
+MarketplaceService.SearchMarketplace
+SnapshotService.CreateSnapshot
+SnapshotService.ListSnapshots
+TicketService.CreateTicket
+TicketService.GetTicket
+TicketService.ListTickets
+VirtualMachineService.CreateVirtualMachine
+VirtualMachineService.DeleteVirtualMachine
+VirtualMachineService.GetVirtualMachine
+VirtualMachineService.ListVirtualMachines
+VirtualMachineService.RestartVirtualMachine
+VirtualMachineService.StartVirtualMachine
+VirtualMachineService.StopVirtualMachine
+
+# Shared
+MetadataService.HealthCheck
+MetadataService.ListDistros
+OrganizationService.GetOrganization
+OrganizationService.ListOrganizations
+PlanService.ListPlans
+SSHKeyService.ListSSHKeys
+
+# Provider
+AgentService.GetAgent
+AgentService.ListAgents
+IPAMService.AddReservedIP
+IPAMService.CreateNetwork
+IPAMService.CreatePrefix
+IPAMService.GetPrefix
+IPAMService.GetPrefixUtilization
+IPAMService.ListNetworks
+IPAMService.ListPrefixes
+IPAMService.RemoveReservedIP
+NodePlacementService.GetNodePlacementPolicy
+NodePlacementService.UpdateNodePlacementPolicy
+NodeService.GetNode
+NodeService.ListNodes
+PlatformService.GetPlatform
+PlatformService.ListPlatforms
+PreflightService.ListPreflightChecks
+ProviderCustomerService.GetProviderCustomer
+ProviderCustomerService.ListProviderCustomers
+ProviderDashboardService.GetDashboardSummary
+ProviderDashboardService.ListDashboardVirtualMachines
+ProviderOnboardingService.GetProviderOnboardingChecklist
+ProviderPlanService.CreatePlan
+RegionService.GetRegion
+RegionService.ListRegions
+VMTemplateService.CreateVMTemplate
+VMTemplateService.ListVMTemplates

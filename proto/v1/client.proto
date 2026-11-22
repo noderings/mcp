@@ -32,111 +32,74 @@ enum ReinstallStatus {
   REINSTALL_STATUS_FAILED = 6;
 }
 
-enum CRStatus {
-  CR_STATUS_UNSPECIFIED = 0;
-  CR_STATUS_PENDING = 1;
-  CR_STATUS_PROCESSING = 2;
-  CR_STATUS_APPLIED = 3;
-  CR_STATUS_FAILED = 4;
-}
-
-// VirtualMachine represents a managed virtual machine resource.
 message VirtualMachine {
-  // The unique identifier for the virtual machine. This is a read-only field.
+
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The name of the virtual machine.
   string hostname = 3;
 
-  // The current operational status of the virtual machine.
   OperationStatus operation_status = 2;
 
-  // The number of CPU cores allocated to the virtual machine.
   int32 cpu = 4;
 
-  // The amount of memory in MB allocated to the virtual machine.
   int32 memory = 5;
 
-  // Target storage for full clone.
   int32 storage = 6;
 
-  // The ID of the service provider organization for the virtual machine.
   string provider_organization_id = 7;
 
-  // Primary IPv4 from active IPAM allocations (when available).
   string ipv4 = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Primary IPv6 from active IPAM allocations (when available).
   string ipv6 = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The operating system distribution of the virtual machine.
   Distro distro = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The creation timestamp of the virtual machine.
   google.protobuf.Timestamp create_time = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The last update timestamp of the virtual machine.
   google.protobuf.Timestamp update_time = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The country of the region where the virtual machine is located.
   string region_country = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The city of the region where the virtual machine is located.
   string region_city = 20 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // The name of the provider organization that owns the node where the virtual machine is located.
   string provider_name = 21 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Tags for categorizing the virtual machine (e.g., "database", "webserver")
   repeated string tags = 22;
 
-  // Firewall ruleset attached to this VM (contains both ingress and egress rules).
-  // Managed via attach/detach firewall endpoints.
   string firewall_ruleset_id = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Active addon subscriptions for this VM (backup, etc.)
   repeated AddonSubscription addon_subscriptions = 23 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // True when this VM has an active backup-class addon subscription (derived from subscription add-ons).
   bool has_active_backup_subscription = 24 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Display name of the active backup addon (empty when has_active_backup_subscription is false).
   string active_backup_subscription_name = 25 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Billing model of the plan tied to this VM's subscription (fixed/subscription vs usage-based).
   BillingType plan_billing_type = 26 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Extra IPv4 addresses purchased via the ADDITIONAL-IP addon (same prefix as primary).
   repeated AdditionalIPAddress additional_ipv4 = 27 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Outbound (egress) bandwidth allowance, live usage, and block overage markers for the current billing period.
   VirtualMachineBandwidthQuota bandwidth_egress = 28 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Inbound (ingress) bandwidth allowance and usage. Populated when ingress is metered or monitored.
+
   VirtualMachineBandwidthQuota bandwidth_ingress = 29 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Reinstall progress (none when idle).
   ReinstallStatus reinstall_status = 30 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp reinstalled_at = 31 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Platform Instant App used when this VM was created/reinstalled (empty when OS-only).
   string instant_app_id = 32 [(google.api.field_behavior) = OUTPUT_ONLY];
   string instant_app_slug = 33 [(google.api.field_behavior) = OUTPUT_ONLY];
   string instant_app_name = 34 [(google.api.field_behavior) = OUTPUT_ONLY];
   string instant_app_version = 35 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Family key used for icons under /icons/instant-apps/{family}.svg (e.g. portainer).
+
   string instant_app_family = 36 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Optional override; when empty, clients fall back to the family icon path.
+
   string instant_app_icon_url = 37 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Marketplace plan code for this VM's subscription (e.g. "DC-CPU-4C-4G-160").
   string plan_code = 38 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Hypervisor of the provider organization that hosts this VM.
   PlatformDriver platform_driver = 39 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Features that hypervisor supports (same strings as marketplace ProviderInfo).
+
   repeated string capabilities = 40 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // True when the VM is seized for fraud, abuse, copyright, or related reasons.
   bool compliance_held = 41 [(google.api.field_behavior) = OUTPUT_ONLY];
   ComplianceReason compliance_reason = 42 [(google.api.field_behavior) = OUTPUT_ONLY];
   string compliance_message = 43 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -144,7 +107,6 @@ message VirtualMachine {
   ComplianceActor compliance_actor = 45 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-// Why a VM or purchase was seized/blocked.
 enum ComplianceReason {
   COMPLIANCE_REASON_UNSPECIFIED = 0;
   COMPLIANCE_REASON_FRAUD = 1;
@@ -153,42 +115,38 @@ enum ComplianceReason {
   COMPLIANCE_REASON_OTHER = 4;
 }
 
-// Who placed a compliance hold or purchase block.
 enum ComplianceActor {
   COMPLIANCE_ACTOR_UNSPECIFIED = 0;
   COMPLIANCE_ACTOR_PROVIDER = 1;
   COMPLIANCE_ACTOR_PLATFORM = 2;
 }
 
-// VirtualMachineBandwidthQuota summarizes plan bandwidth allowance and metered usage for graphs/billing UX.
-// Shared by both bandwidth_egress and bandwidth_ingress on VirtualMachine.
 message VirtualMachineBandwidthQuota {
-  // Total bandwidth used this billing period (decimal GB, 1000^3 bytes).
+
   double used_gb = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Included free bandwidth per period (GB). Zero when unlimited or not configured.
+
   int32 free_units_gb = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Overage block size (GB). Zero when unlimited or linear pricing.
+
   int32 block_size_gb = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Price per overage block (decimal string, e.g. "2.00").
+
   string block_price = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
   string currency = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // True when bandwidth is effectively unlimited ($0 overage) for this direction.
+
   bool unlimited = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp period_start = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp period_end = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // GB above the free allowance (0 when within free tier).
+
   double overage_gb = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Whole overage blocks currently billable (ceil(overage_gb / block_size_gb)).
+
   int32 billable_blocks = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Total usage GB at which the next overage block would begin (0 when unlimited).
+
   double next_block_gb = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Estimated overage charge for the current period (decimal string).
+
   string estimated_overage_amount = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // False when usage is shown for visibility only (e.g. ingress not billed on this plan).
+
   bool billing_enabled = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-// AdditionalIPAddress is an extra IPv4 allocated from the VM's primary prefix.
 message AdditionalIPAddress {
   string ip_address = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string gateway = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -227,7 +185,7 @@ enum CaseType {
 }
 
 message Ticket {
-  // Fields
+
   string id = 1;
   int64 ticket_id = 2;
   string title = 3 [
@@ -244,7 +202,6 @@ message Ticket {
   CaseType case_type = 6;
   repeated string tags = 7;
 
-  // Relations
   string replies = 8;
   string from_organization = 9;
   string from_user = 10;
@@ -252,7 +209,6 @@ message Ticket {
   string to_user = 12;
   string virtual_machines = 13;
 
-  // Metadata
   google.protobuf.Struct metadata = 14;
   Status status = 15;
   Timestamps timestamps = 16;
@@ -267,7 +223,6 @@ message Ticket {
   google.protobuf.Timestamp locked_at = 25;
 }
 
-// BackupStatus represents the status of a backup
 enum BackupStatus {
   BACKUP_STATUS_UNSPECIFIED = 0;
   BACKUP_STATUS_ACTIVE = 1;
@@ -276,7 +231,6 @@ enum BackupStatus {
   BACKUP_STATUS_UNKNOWN = 4;
 }
 
-// RestoreStatus represents the restore status of a backup or snapshot
 enum RestoreStatus {
   RESTORE_STATUS_UNSPECIFIED = 0;
   RESTORE_STATUS_NONE = 1;
@@ -286,7 +240,6 @@ enum RestoreStatus {
   RESTORE_STATUS_FAILED = 6;
 }
 
-// SnapshotStatus represents the status of a snapshot
 enum SnapshotStatus {
   SNAPSHOT_STATUS_UNSPECIFIED = 0;
   SNAPSHOT_STATUS_ACTIVE = 1;
@@ -295,7 +248,6 @@ enum SnapshotStatus {
   SNAPSHOT_STATUS_UNKNOWN = 4;
 }
 
-// SnapshotOperationStatus represents the status of snapshot creation operation
 enum SnapshotOperationStatus {
   SNAPSHOT_OPERATION_STATUS_UNSPECIFIED = 0;
   SNAPSHOT_OPERATION_STATUS_PENDING = 1;
@@ -304,7 +256,6 @@ enum SnapshotOperationStatus {
   SNAPSHOT_OPERATION_STATUS_FAILED = 4;
 }
 
-// BackupOperationStatus represents the status of backup run (same structure as SnapshotOperationStatus)
 enum BackupOperationStatus {
   BACKUP_OPERATION_STATUS_UNSPECIFIED = 0;
   BACKUP_OPERATION_STATUS_PENDING = 1;
@@ -313,7 +264,6 @@ enum BackupOperationStatus {
   BACKUP_OPERATION_STATUS_FAILED = 4;
 }
 
-// Backup represents a backup of a virtual machine
 message Backup {
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string name = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -331,14 +281,12 @@ message Backup {
   Timestamps timestamps = 12;
 }
 
-// LastRestore represents the last restore operation for a snapshot
 message LastRestore {
   string snapshot_name = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp restored_at = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
   string restored_by = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-// Snapshot represents a snapshot of a virtual machine
 message Snapshot {
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string name = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -356,54 +304,6 @@ message Snapshot {
   Timestamps timestamps = 15;
 }
 
-// CloudInitValidationWarning is a non-blocking issue found when saving a user_data profile.
-message CloudInitValidationWarning {
-  string code = 1;
-  string message = 2;
-  int32 line = 3;
-  string key = 4;
-}
-
-// CloudInitUserData is a client-scoped saved cloud-init user_data Jinja profile.
-message CloudInitUserData {
-  reserved 3;
-  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string name = 2;
-
-  string description = 4;
-  repeated CloudInitValidationWarning validation_warnings = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string organization_id = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
-  Status status = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
-  Timestamps timestamps = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-// InstantApp is a platform-owned curated app install (Jinja user_data bound to a Distro).
-// user_data is returned on Get for catalog preview; List omits it to keep responses small.
-// Create/reinstall always load user_data server-side from storage.
-message InstantApp {
-  reserved 18;
-  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string slug = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string name = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string description = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string version = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string family = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
-  Distro distro = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string icon_url = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-  repeated string categories = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Recommended minimums (plan specifications units); not enforced at create.
-  int32 min_vcpus = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int32 min_ram_gb = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int32 min_disk_gb = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int32 sort_order = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string documentation_url = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Includes ports (e.g. [22,80,443]), credentials_path, estimated_ready_minutes.
-  google.protobuf.Struct metadata = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
-  Status status = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
-  Timestamps timestamps = 17 [(google.api.field_behavior) = OUTPUT_ONLY];
-
-}
-
 enum DnsZoneState {
   DNS_ZONE_STATE_UNSPECIFIED = 0;
   DNS_ZONE_STATE_PENDING_NS = 1;
@@ -419,7 +319,6 @@ enum DnssecMode {
   DNSSEC_MODE_SIGNED_ACTIVE = 3;
 }
 
-// DnsZone is a hosted authoritative zone. Vanilla records live in PowerDNS, not Ent.
 message DnsZone {
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string name = 2;
@@ -435,31 +334,10 @@ message DnsZone {
 
 message DnsRecord {
   string name = 1;
-  // A, AAAA, CNAME, ALIAS, MX, TXT, SRV, CAA, NS, HTTPS, SVCB, SSHFP, DNAME,
-  // PTR, RP, NAPTR, TLSA, SMIMEA, OPENPGPKEY, CERT, DS (non-apex), HINFO, LOC
+
   string type = 2;
   uint32 ttl = 3;
   repeated string rdata = 4;
   bool system = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-message DnsGeoRecord {
-  string name = 1;
-  string type = 2;
-  uint32 ttl = 3;
-  string default_rdata = 4;
-  map<string, string> continents = 5;
-  map<string, string> countries = 6;
-  map<string, string> regions = 7;
-}
-
-message DnssecInfo {
-  DnssecMode mode = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string algorithm = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
-  uint32 key_tag = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
-  uint32 digest_type = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string ds = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string dnskey = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
-  bool ds_at_parent = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string nsec_mode = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-}

@@ -30,6 +30,8 @@ jobs:
         run: go mod download
       - name: Check module tidiness
         run: go mod tidy -diff
+      - name: Check vendored protos for internal details
+        run: ./scripts/proto-leak-check.sh
       - name: Vet
         run: go vet ./...
       - name: Build

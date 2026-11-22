@@ -170,14 +170,6 @@ func (s stubMetadata) ListDistros(context.Context, *emptypb.Empty, ...grpc.CallO
 	return &protov1.ListDistrosResponse{Distros: s.distros}, nil
 }
 
-func (s stubMetadata) GetVersion(context.Context, *emptypb.Empty, ...grpc.CallOption) (*protov1.Metadata, error) {
-	return nil, status.Error(codes.Unimplemented, "not used")
-}
-
-func (s stubMetadata) GetPlatformVersions(context.Context, *emptypb.Empty, ...grpc.CallOption) (*protov1.PlatformVersions, error) {
-	return nil, status.Error(codes.Unimplemented, "not used")
-}
-
 func (s stubMetadata) HealthCheck(context.Context, *emptypb.Empty, ...grpc.CallOption) (*protov1.HealthCheckResponse, error) {
 	if s.err != nil {
 		return nil, s.err
