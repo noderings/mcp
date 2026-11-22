@@ -130,7 +130,7 @@ config:
       issuer: ""
       resource: ""
       jwksURL: ""
-      # Tilt-only (self-signed in-cluster gateway). Helm always fails if true.
+      # Loopback https only. Helm always fails if true.
       jwksInsecureSkipVerify: false
   backend:
     grpcAddress: "api.example:10000"

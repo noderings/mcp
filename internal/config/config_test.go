@@ -335,6 +335,26 @@ func TestValidateOAuthRequiresGRPCAddress(t *testing.T) {
 	require.Contains(t, err.Error(), "grpcAddress")
 }
 
+func TestValidateOAuthRejectsCleartextOffLoopback(t *testing.T) {
+	cfg := oauthHTTPConfig()
+	cfg.HTTP.OAuth.Issuer = "http://issuer.example"
+	err := cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "https")
+
+	cfg = oauthHTTPConfig()
+	cfg.HTTP.OAuth.Resource = "http://mcp.example/mcp"
+	err = cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "https")
+
+	cfg = oauthHTTPConfig()
+	cfg.HTTP.OAuth.JWKSInsecureSkipVerify = true
+	err = cfg.Validate()
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "loopback")
+}
+
 func TestValidateOAuthRejectsPinnedOrganization(t *testing.T) {
 	cfg := oauthHTTPConfig()
 	cfg.Backend.OrganizationID = "11111111-1111-4111-8111-111111111111"

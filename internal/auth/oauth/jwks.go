@@ -59,7 +59,9 @@ func newJWKSClient(jwksURL string, insecureSkipVerify bool) (*jwksClient, error)
 	}
 	switch u.Scheme {
 	case "https":
-		// ok
+		if insecureSkipVerify && !isLoopbackHost(u.Hostname()) {
+			return nil, fmt.Errorf("jwksInsecureSkipVerify is only allowed when the jwksURL host is loopback")
+		}
 	case "http":
 		if !isLoopbackHost(u.Hostname()) {
 			return nil, fmt.Errorf("jwksURL must be https unless host is loopback")

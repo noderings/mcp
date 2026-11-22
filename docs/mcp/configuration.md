@@ -99,7 +99,9 @@ document does not list tools.
 `x-acting-user-id` / `x-organization-id` taken from token claims. Shared-bearer
 stays the default and the two modes are mutually exclusive. In Helm, oauth
 requires empty `secrets.callerTokenSecretName`, and the production overlay
-requires `https://` issuer and resource.
+requires `https://` issuer and resource. The binary accepts `http://` for
+issuer, resource, and `jwksURL` only when that host is loopback.
+`jwksInsecureSkipVerify` is allowed only for a loopback `https` JWKS URL.
 
 In oauth mode the catalog is public: `initialize`, `notifications/initialized`,
 `ping`, `tools/list`, `prompts/list`, `resources/list`, and

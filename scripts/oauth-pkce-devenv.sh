@@ -9,7 +9,8 @@
 # ISSUER must match the gateway auth.mcpOAuth.issuer byte-for-byte:
 #   make dev:  http://127.0.0.1:20000   (this script's default)
 #   Tilt/VM:   https://<public-host>:20000
-# An https issuer uses curl --insecure: the devenv gateway cert is self-signed.
+# A self-signed Tilt issuer needs OAUTH_CURL_INSECURE=1. Leave it unset for
+# any issuer with a publicly trusted certificate.
 #
 # Prerequisites:
 #   - MCP at RESOURCE (default http://127.0.0.1:8000/mcp)
@@ -18,7 +19,8 @@
 # Usage:
 #   AUTH_TOKEN=<jwt> ORG_ID=<uuid> ./scripts/oauth-pkce-devenv.sh
 #   AUTH_TOKEN=... ORG_ID=... EXPECT_ORG_TYPE=provider ./scripts/oauth-pkce-devenv.sh
-#   ISSUER=https://<vm-ip>:20000 RESOURCE=http://<vm-ip>:8000/mcp \
+#   OAUTH_CURL_INSECURE=1 ISSUER=https://<vm-ip>:20000 \
+#     RESOURCE=https://<vm-ip>:8000/mcp \
 #     AUTH_TOKEN=... ORG_ID=... ./scripts/oauth-pkce-devenv.sh
 #
 # Optional: CLIENT_ID (default noderings-mcp), ISSUER, RESOURCE, REDIRECT_URI
@@ -40,9 +42,9 @@ fi
 RESP_BODY="$(mktemp)"
 trap 'rm -f "${RESP_BODY}"' EXIT
 
-# issuer_curl adds --insecure only for the Tilt https issuer.
+# issuer_curl skips TLS verification only when OAUTH_CURL_INSECURE=1.
 issuer_curl() {
-  if [[ "${ISSUER}" == https://* ]]; then
+  if [[ "${OAUTH_CURL_INSECURE:-}" == "1" ]]; then
     curl -sS --insecure "$@"
   else
     curl -sS "$@"

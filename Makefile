@@ -107,8 +107,9 @@ run-streamable-http-oauth:
 	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/mcp-noderings -t streamable-http --address 127.0.0.1:8000 --endpoint-path /mcp
 
 # make dev uses the script default issuer (http://127.0.0.1:20000).
-# Tilt: ISSUER=https://<public-host>:20000 RESOURCE=http://<public-host>:8000/mcp
-# AUTH_TOKEN=... ORG_ID=... [EXPECT_ORG_TYPE=client|provider] make oauth-pkce
+# Tilt self-signed issuer: OAUTH_CURL_INSECURE=1 ISSUER=https://<public-host>:20000
+# RESOURCE=https://<public-host>:8000/mcp AUTH_TOKEN=... ORG_ID=...
+# [EXPECT_ORG_TYPE=client|provider] make oauth-pkce
 oauth-pkce:
 	bash ./scripts/oauth-pkce-devenv.sh
 

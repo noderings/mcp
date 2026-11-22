@@ -66,8 +66,7 @@ type OAuthConfig struct {
 	Resource string `config:"resource"`
 	JWKSURL  string `config:"jwksURL"`
 	// JWKSInsecureSkipVerify skips TLS verification when fetching JWKS.
-	// Tilt-only: the in-cluster gateway uses a self-signed cert. Production
-	// Helm forbids this flag.
+	// Allowed only for a loopback https jwksURL. Helm always refuses it.
 	JWKSInsecureSkipVerify bool `config:"jwksInsecureSkipVerify"`
 }
 
@@ -402,6 +401,9 @@ func (c *Config) validateOAuthAuth() error {
 		if u.Scheme != "http" && u.Scheme != "https" {
 			return fmt.Errorf("%s must be an http(s) URL", pair.name)
 		}
+		if u.Scheme == "http" && !loopbackHost(u.Hostname()) {
+			return fmt.Errorf("%s must be https unless the host is loopback", pair.name)
+		}
 	}
 	if _, err := auth.NewTokenSource(c.Backend.Token, c.Backend.TokenFile).Get(); err != nil {
 		return fmt.Errorf("backend token: %w", err)
@@ -515,6 +517,15 @@ func (c *Config) IsHTTPTransport() bool {
 	return c.Transport == "streamable-http" || c.Transport == "sse"
 }
 
+func loopbackHost(host string) bool {
+	host = strings.TrimSpace(host)
+	if host == "localhost" || host == "127.0.0.1" || host == "::1" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
 func (h HTTPConfig) IsLoopback() bool {
 	host, _, err := net.SplitHostPort(h.Address)
 	if err != nil {
@@ -528,11 +539,7 @@ func (h HTTPConfig) IsLoopback() bool {
 	if host == "" {
 		return false
 	}
-	if host == "localhost" || host == "127.0.0.1" || host == "::1" {
-		return true
-	}
-	ip := net.ParseIP(host)
-	return ip != nil && ip.IsLoopback()
+	return loopbackHost(host)
 }
 
 // CategoryEnabled reports whether a tool category is enabled.

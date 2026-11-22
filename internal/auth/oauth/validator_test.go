@@ -184,8 +184,14 @@ func TestNewJWKSClientRejectsInsecureSkipOnHTTP(t *testing.T) {
 	require.Contains(t, err.Error(), "https")
 }
 
-func TestNewJWKSClientAllowsInsecureSkipOnHTTPS(t *testing.T) {
+func TestNewJWKSClientRejectsInsecureSkipOffLoopback(t *testing.T) {
 	_, err := newJWKSClient("https://grpc-gateway:20000/oauth/jwks", true)
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "loopback")
+}
+
+func TestNewJWKSClientAllowsInsecureSkipOnLoopbackHTTPS(t *testing.T) {
+	_, err := newJWKSClient("https://127.0.0.1:20000/oauth/jwks", true)
 	require.NoError(t, err)
 }
 
