@@ -19,11 +19,10 @@ Summarized mitigations. Full narrative is in the architecture plan.
 | K8s escape | Non-root, drop caps, read-only root FS, NetworkPolicy | Helm chart |
 | Supply chain | Pinned modules, `govulncheck` in CI | Makefile / CI |
 
-Opt-in OAuth (`http.authMode: oauth`, plan Q2): short-lived Noderings-issued
+Opt-in OAuth (`http.authMode: oauth`): short-lived Noderings-issued
 JWTs verified via JWKS (`iss`, RFC 8707 `aud`, `exp`) replace the shared secret
 and narrow replay (threat 12). The SA impersonates the verified user via
 `x-acting-user-id` / `x-organization-id` (claims only, never tool arguments);
 inbound access tokens are never forwarded. Shared-bearer remains the default.
 
-Phase J review (threat-by-threat verdicts, DoD, residuals):
-[`security-review.md`](security-review.md).
+Threat-by-threat verdicts: [`security-review.md`](security-review.md).

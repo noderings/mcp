@@ -113,20 +113,17 @@ enabled catalog. Unauthenticated `GET` of the MCP endpoint returns 405 with
 document. Shared-bearer does not open this
 catalog; every request still needs the caller secret.
 
-`backend.httpURL` is the Q10 HTTP-gateway fallback. `Dial` uses gRPC whenever
+`backend.httpURL` is the HTTP-gateway fallback. `Dial` uses gRPC whenever
 `grpcAddress` is set. The URL must be `http` or `https` and must not contain
 userinfo. Both transports send the process-owned SA token only.
 
 See [`config.example.yaml`](../../config.example.yaml).
 
-### Local OAuth loop (`make dev`)
+### Local OAuth
 
-1. Backend: `make apply-migrations` (MCP OAuth tables) and seed (`mcpOAuth.enabled`); mint a runtime SA JWT for `noderings-mcp-runtime`.
-2. MCP: `make run-streamable-http-oauth` with `NRMCP_BACKEND_TOKENFILE` pointing at that JWT (and gRPC `127.0.0.1:10000`).
-3. PKCE: `AUTH_TOKEN=<session> ORG_ID=<uuid> EXPECT_ORG_TYPE=client make oauth-pkce` (repeat with a provider org / user). The script posts `/oauth/authorize/decision` with the session cookie. See `scripts/oauth-pkce-devenv.sh`. The `make dev` issuer is `http://127.0.0.1:20000`.
-4. Cursor (optional): `url: http://127.0.0.1:8000/mcp` plus seeded `client_id` `noderings-mcp` until CIMD hosts are configured.
+`make run-streamable-http-oauth` defaults to issuer and JWKS `http://127.0.0.1:20000` and resource `http://127.0.0.1:8000/mcp`. Point `NRMCP_BACKEND_TOKENFILE` at the runtime service-account JWT and `NRMCP_BACKEND_GRPCADDRESS` at the API. The issuer URL must match the access token `iss` exactly.
 
-Tilt: resource `mcp` port-forwards `:8000`. The Tilt issuer is `https://<public-host>:20000`; pass that as `ISSUER` so it matches the token `iss`. Multipass: use the VM IP for issuer, resource, and `allowedHosts` ([backend/docs/multipass-mothership-devenv.md](../../../backend/docs/multipass-mothership-devenv.md)).
+`AUTH_TOKEN=<session> ORG_ID=<uuid> make oauth-pkce` runs `scripts/oauth-pkce-devenv.sh`, which completes the PKCE login against that issuer. Set `EXPECT_ORG_TYPE=client` or `provider` when you want the script to check the organization type.
 
 ## Caller secrets and rotation
 

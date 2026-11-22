@@ -92,14 +92,15 @@ CMD binds `:8000`) a caller token. Health is `GET /healthz` on `:8081`.
 
 ## Generate protobuf clients
 
+Public builds use the vendored protos in `proto/v1` and the committed stubs in
+`gen/proto/v1`. Regenerate the stubs from that tree with:
+
 ```bash
-make proto-sync BACKEND_DIR=../backend
 make generate
 ```
 
-Stubs land in `gen/proto/v1` (committed). `make proto-sync && make generate` has
-been run; the gRPC client in `internal/backend` calls the generated services
-directly. Re-run when backend RPCs used by tools change.
+`make proto-sync` is a maintainer command. It needs a Noderings backend
+checkout and is documented in [generate.md](docs/mcp/generate.md).
 
 ## Build / test
 
@@ -110,8 +111,7 @@ make build
 
 ## Deploy
 
-See `Dockerfile` and `deploy/helm/noderings-mcp`. The production copy lives in
-[`helm-charts/apps/noderings-mcp`](../helm-charts/apps/noderings-mcp) (Q4).
+See `Dockerfile` and `deploy/helm/noderings-mcp`.
 
 Helm **fails closed** until you set `config.backend.organizationID`,
 `secrets.backendTokenSecretName`, `secrets.callerTokenSecretName`,
@@ -130,8 +130,8 @@ healthz port. Optional Ingress also requires TLS and `networkPolicy.enabled`.
 `podSelector: {}`). Multi-replica or HPA requires `sessionAffinity.enabled`
 (in-process sessions). PDB is rendered when `replicaCount >= 2` or HPA
 `maxReplicas >= 2` and uses `IfHealthyBudget`.
-Production overlay `values-production.yaml` requires `image.digest` (`sha256:…`)
-before render.
+Set `production: true` only with `image.digest` (`sha256:…`); the chart
+refuses to render a production release without it.
 
 ## Docs
 
@@ -140,5 +140,12 @@ before render.
 - [SA permission matrix](docs/mcp/permissions.md)
 - [Generate](docs/mcp/generate.md)
 - [Threat model](docs/mcp/threat-model.md)
-- [Phase J security review](docs/mcp/security-review.md)
-- Full plan: [`.cursor/plans/noderings-mcp-server.md`](.cursor/plans/noderings-mcp-server.md)
+- [Security review](docs/mcp/security-review.md)
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
+
+## Security
+
+Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).

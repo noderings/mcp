@@ -29,19 +29,20 @@ authenticated `context.Context` only; they do not implement transport auth.
 | Q1 | `github.com/mark3labs/mcp-go` | Matches Grafana MCP; stdio + streamable-http + SSE |
 | Q2 | Shared bearer is the **default** HTTP caller auth (`server-auth-token`); OAuth 2.1 (`http.authMode: oauth`) is **opt-in** | OAuth verifies Noderings-issued JWTs (JWKS, `iss`, RFC 8707 `aud`, `exp`) and the SA impersonates the user. Modes are mutually exclusive |
 | Q3 | v1 read-only tools; writes gated by `--disable-write` (default on) | Least privilege / context window |
-| Q4 | Develop in `deploy/helm/noderings-mcp`; prod copy in `helm-charts/apps/noderings-mcp` | Digest-pinned `values-production.yaml`; Argo app-of-apps not wired until image + SA secret exist |
+| Q4 | Chart is `deploy/helm/noderings-mcp` | `production: true` requires `image.digest` (`sha256:…`) |
 | Q5 | Module `github.com/noderings/mcp` | Public path; not `module backend` |
 | Q6 | Default replicaCount=1, HPA off; multi-replica requires `sessionAffinity.enabled` | SessionBinder is process-local; not official-SDK stateless |
 | Q7 | Env prefix `NRMCP_` | Avoid collision with backend `NR_` |
-| Q8 | Opt-in OTLP HTTP traces; Prometheus remains the metrics path | Phase 28. Default off. No secrets in spans |
+| Q8 | Opt-in OTLP HTTP traces; Prometheus remains the metrics path | Default off. No secrets in spans |
 | Q9 | `GET /.well-known/oauth-protected-resource` is **404** in shared-bearer; RFC 9728 metadata in oauth mode | 401s in oauth mode carry `WWW-Authenticate: Bearer resource_metadata=…` |
 | Q11 | `GET /.well-known/mcp.json` is public discovery metadata (name, endpoint, icon). No token and no tool list. Host and Origin checks still apply | Directories fetch this path before connecting. The endpoint is `http.oauth.resource` when set, so the document does not echo the request Host |
 | Q10 | gRPC when `grpcAddress` is set; HTTP gateway only if that address is empty | Proto is the contract; HTTP uses proto `google.api.http` paths, not frontend OpenAPI |
 
 ## API contract
 
-- **Source of truth:** backend `proto/v1/*.proto` via Buf.
-- **MCP generation:** `make proto-sync` then `make generate` → `gen/proto/v1`.
+- **Public contract:** vendored `proto/v1`, generated with Buf into `gen/proto/v1`.
+- **Maintainer sync:** `make proto-sync` from a backend checkout, then `make generate`. See [generate.md](generate.md).
+- **Vendored surface:** client, provider, IAM, and subscription. Gameserver, notification, and roadmap are dropped. The four kept domains stay because their files import each other; see [generate.md](generate.md).
 - **Do not** use frontend `npm run api:update` / `openapi.v3.json` for Go types.
 - **Do not** `import backend/...`.
 
@@ -91,16 +92,13 @@ unless `allow_overwrite` is true.
 HTTP Host/Origin allowlists must not contain `*`. Tool concurrency is capped by
 `limits.maxConcurrentTools`.
 
-Phase J review: [`security-review.md`](security-review.md).
+Security review: [`security-review.md`](security-review.md).
 
-## Implementation status
+## Status
 
-v1 is **phases 1–22** (complete). Post-v1 phases 23–29 are done; OAuth (26) is
-implemented as an opt-in mode (shared-bearer remains the default). Optional live gRPC tests run only with `NRMCP_IT=1`. Full table:
-[section O](../../.cursor/plans/noderings-mcp-server.md).
+Writes default off. OAuth is opt-in; shared-bearer remains the default. Optional live gRPC tests run only with `NRMCP_IT=1`.
 
 ## References
 
-- Full plan: [`.cursor/plans/noderings-mcp-server.md`](../../.cursor/plans/noderings-mcp-server.md)
 - Grafana reference: https://github.com/grafana/mcp-grafana
 - MCP transports: https://modelcontextprotocol.io/specification/2025-06-18/basic/transports

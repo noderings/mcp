@@ -13,9 +13,27 @@ if [[ ! -d "${SRC}" ]]; then
   exit 1
 fi
 
+# MCP does not call these domains. Drop them so a full backend sync cannot
+# publish gameserver, notification, or roadmap into this module.
+# client, provider, iam, and subscription stay. client.proto and
+# provider_msgs.proto import subscription, and iam imports provider, so those
+# files cannot be removed without a protobuf split in the backend.
+EXCLUDE=(
+  gameserver.proto
+  gameserver_msgs.proto
+  notification.proto
+  notification_msgs.proto
+  notification_services.proto
+  roadmap.proto
+  roadmap_services.proto
+)
+
 mkdir -p "${DST}"
 rm -f "${DST}"/*.proto
 cp -f "${SRC}"/*.proto "${DST}/"
+for name in "${EXCLUDE[@]}"; do
+  rm -f "${DST}/${name}"
+done
 
 # Rewrite go_package so generated code lives in this module.
 # managed mode in buf.gen.yaml also sets the package; sed keeps source files consistent.

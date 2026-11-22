@@ -165,6 +165,8 @@ func TestHelmTemplateDefaultOmitsIngressAndPDB(t *testing.T) {
 	require.Contains(t, out, "name: ingress")
 	require.NotContains(t, out, "podSelector: {}")
 	require.Contains(t, out, "noderings-mcp.default.svc.cluster.local")
+	require.Contains(t, out, "ghcr.io/noderings/mcp:0.1.0")
+	require.Contains(t, out, "grpcAddress: api.example:10000")
 	require.Contains(t, out, "noderings-mcp-sa-token")
 	require.Contains(t, out, "noderings-mcp-caller-token")
 	require.Contains(t, out, "TOKEN_FILE")
@@ -288,7 +290,6 @@ func TestHelmTemplateIngressWithTLSAndCallerAuth(t *testing.T) {
 	out, err := helmTemplate(t, append([]string{
 		"--set", "ingress.enabled=true",
 		"--set", "secrets.callerTokenSecretName=noderings-mcp-caller-token",
-		"--set", "ingress.ingressClassName=traefik-public",
 		"--set", "ingress.hosts[0].host=mcp.example.com",
 		"--set", "ingress.hosts[0].paths[0].path=/mcp",
 		"--set", "ingress.hosts[0].paths[0].pathType=Prefix",
@@ -297,7 +298,7 @@ func TestHelmTemplateIngressWithTLSAndCallerAuth(t *testing.T) {
 	}, helmIngressIsolation()...)...)
 	require.NoError(t, err, out)
 	require.Contains(t, out, "kind: Ingress")
-	require.Contains(t, out, "ingressClassName: traefik-public")
+	require.Contains(t, out, "ingressClassName: nginx")
 	require.Contains(t, out, "mcp.example.com")
 	require.Contains(t, out, "secretName: noderings-mcp-tls")
 	require.Contains(t, out, "noderings-mcp-caller-token")
@@ -309,7 +310,6 @@ func TestHelmTemplateIngressStickyWhenAffinityEnabled(t *testing.T) {
 	out, err := helmTemplate(t, append([]string{
 		"--set", "ingress.enabled=true",
 		"--set", "secrets.callerTokenSecretName=noderings-mcp-caller-token",
-		"--set", "ingress.ingressClassName=traefik-public",
 		"--set", "ingress.hosts[0].host=mcp.example.com",
 		"--set", "ingress.hosts[0].paths[0].path=/mcp",
 		"--set", "ingress.hosts[0].paths[0].pathType=Prefix",
@@ -317,11 +317,12 @@ func TestHelmTemplateIngressStickyWhenAffinityEnabled(t *testing.T) {
 		"--set", "ingress.tls[0].secretName=noderings-mcp-tls",
 		"--set", "replicaCount=2",
 		"--set", "sessionAffinity.enabled=true",
+		"--set-json", `sessionAffinity.ingressAnnotations={"example.com/session-affinity":"client-affinity"}`,
 	}, helmIngressIsolation()...)...)
 	require.NoError(t, err, out)
 	require.Contains(t, out, "kind: Ingress")
-	require.Contains(t, out, "service.sticky.cookie")
-	require.Contains(t, out, "mcp-affinity")
+	require.Contains(t, out, "example.com/session-affinity")
+	require.Contains(t, out, "client-affinity")
 	require.Contains(t, out, "sessionAffinity: ClientIP")
 	require.Contains(t, out, "kind: PodDisruptionBudget")
 }
@@ -336,21 +337,20 @@ func TestPromotedHelmChartRendersAndPinsDigest(t *testing.T) {
 	out, err = helmTemplateChart(t, dir, append(helmCISets(), helmNetworkPolicySets()...)...)
 	require.NoError(t, err, out)
 	require.Contains(t, out, "kind: Deployment")
-	require.Contains(t, out, "ghcr.io/noderings/mcp:0.1.0")
 	require.Contains(t, out, "noderings-mcp.default.svc.cluster.local")
 	require.NotContains(t, out, "Bearer")
+}
 
-	prod := filepath.Join(dir, "values-production.yaml")
-	out, err = helmTemplateChart(t, dir, append([]string{"-f", prod}, helmCISets()...)...)
+func TestHelmTemplateProductionPinsDigest(t *testing.T) {
+	digest := "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+	out, err := helmTemplate(t, "--set", "production=true")
 	require.Error(t, err, out)
 	require.Contains(t, out, "image.digest")
 
-	digest := "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-	out, err = helmTemplateChart(t, dir, append([]string{"-f", prod, "--set", "image.digest=" + digest}, helmCISets()...)...)
+	out, err = helmTemplate(t, "--set", "production=true", "--set", "image.digest="+digest)
 	require.NoError(t, err, out)
 	require.Contains(t, out, "ghcr.io/noderings/mcp@"+digest)
-	require.NotContains(t, out, "mcp-noderings:0.1.0")
-	require.Contains(t, out, "registry-pull-secret")
-	require.Contains(t, out, "api.example:10000")
+	require.NotContains(t, out, "ghcr.io/noderings/mcp:0.1.0")
+	require.Contains(t, out, "grpcAddress: api.example:10000")
 	require.NotContains(t, out, "Bearer")
 }

@@ -61,13 +61,11 @@ strategy:
 # be exposed without caller auth.
 ingress:
   enabled: false
-  ingressClassName: traefik-public
+  ingressClassName: nginx
   annotations: {}
-    # cert-manager.io/cluster-issuer: letsencrypt-production-cluster-issuer
-    # traefik.ingress.kubernetes.io/router.entrypoints: websecure
-    # traefik.ingress.kubernetes.io/router.tls: "true"
+    # cert-manager.io/cluster-issuer: letsencrypt-production
   hosts: []
-    # - host: mcp.noderings.com
+    # - host: mcp.example.com
     #   paths:
     #     - path: /mcp
     #       pathType: Prefix
@@ -77,7 +75,7 @@ ingress:
     #       pathType: Exact
   tls: []
     # - hosts:
-    #     - mcp.noderings.com
+    #     - mcp.example.com
     #   secretName: noderings-mcp-tls
 
 # SessionBinder and mcp-go keep sessions in-process. replicaCount>1 or
@@ -85,12 +83,11 @@ ingress:
 sessionAffinity:
   enabled: false
   timeoutSeconds: 1800 # ClientIP; match session.idleTimeout (30m)
-  ingressAnnotations:
-    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
-    traefik.ingress.kubernetes.io/service.sticky.cookie.name: mcp-affinity
+  # Set when the ingress controller needs its own sticky-cookie annotations.
+  ingressAnnotations: {}
 
 # Off by default. Enabling with maxReplicas>1 requires sessionAffinity.enabled.
-# Matches api HPA (autoscaling/v1, CPU target).
+# autoscaling/v1, CPU target.
 autoscaling:
   enabled: false
   minReplicas: 1
@@ -101,7 +98,7 @@ autoscaling:
 podDisruptionBudget:
   minAvailable: 1
 
-# Same hostname skew as api / frontend.
+# Spread pods across nodes.
 topologySpreadConstraints:
   maxSkew: 1
   topologyKey: kubernetes.io/hostname

@@ -43,7 +43,6 @@ generate:
 
 HELM_CI_VALUES := ./deploy/helm/noderings-mcp/values-ci.yaml
 HELM_CHART := ./deploy/helm/noderings-mcp
-HELM_TEST_DIGEST := sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 # OAuth render overrides: empty caller secret and org ID, https OAuth URLs.
 HELM_OAUTH_SET := --set config.http.authMode=oauth \
 	--set secrets.callerTokenSecretName= \
@@ -82,26 +81,6 @@ helm-template:
 	fi
 	@if helm template noderings-mcp $(HELM_CHART) -f $(HELM_CI_VALUES) $(HELM_OAUTH_SET) --set config.http.oauth.jwksInsecureSkipVerify=true >/dev/null 2>&1; then \
 		echo "expected helm template to fail: oauth with jwksInsecureSkipVerify"; exit 1; \
-	fi
-	@if [ -f ../helm-charts/apps/noderings-mcp/Chart.yaml ]; then \
-		helm template noderings-mcp ../helm-charts/apps/noderings-mcp -f $(HELM_CI_VALUES) >/dev/null; \
-		helm template noderings-mcp ../helm-charts/apps/noderings-mcp \
-			-f ../helm-charts/apps/noderings-mcp/values-production.yaml \
-			-f $(HELM_CI_VALUES) \
-			--set image.digest=$(HELM_TEST_DIGEST) >/dev/null; \
-		helm template noderings-mcp ../helm-charts/apps/noderings-mcp \
-			-f ../helm-charts/apps/noderings-mcp/values-production.yaml \
-			-f $(HELM_CI_VALUES) $(HELM_OAUTH_SET) \
-			--set config.http.oauth.issuer=https://api.example.com \
-			--set config.http.oauth.resource=https://mcp.example.com/mcp \
-			--set image.digest=$(HELM_TEST_DIGEST) >/dev/null; \
-		if helm template noderings-mcp ../helm-charts/apps/noderings-mcp \
-			-f ../helm-charts/apps/noderings-mcp/values-production.yaml \
-			-f $(HELM_CI_VALUES) $(HELM_OAUTH_SET) \
-			--set config.http.oauth.issuer=http://api.example.com \
-			--set image.digest=$(HELM_TEST_DIGEST) >/dev/null 2>&1; then \
-			echo "expected production oauth with http issuer to fail"; exit 1; \
-		fi; \
 	fi
 
 helm-kubeconform: helm-template

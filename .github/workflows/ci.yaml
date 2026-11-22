@@ -11,78 +11,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 4 CPU / 32Gi persistent runner. Go build and module caches stay on its
-  # disk. Do not use actions/cache: uploading those directories to GitHub
-  # blob storage stalled and dropped logs on this runner.
   test:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # -race requires cgo.
+      # -race requires cgo. ubuntu-latest provides gcc.
       CGO_ENABLED: "1"
     steps:
       - uses: actions/checkout@v6
-      # gcc is installed once on the VM. The runner user has no passwordless sudo.
-      - name: Check CGO toolchain
-        run: |
-          if ! command -v gcc >/dev/null; then
-            echo "On ci-runner, as a user who can sudo, run:"
-            echo "  sudo apt-get install -y --no-install-recommends build-essential"
-            exit 1
-          fi
       - uses: actions/setup-go@v6
         with:
           go-version: "1.26.11"
-          cache: false
       - name: Download modules
         run: go mod download
       - name: Vet
         run: go vet ./...
       - name: Test
-        # NRMCP_IT is unset so live gRPC tests skip (Phase 23).
-        run: |
-          set -o pipefail
-          mkdir -p "$HOME/actions-runner/_diag"
-          go test -race ./... 2>&1 | tee "$HOME/actions-runner/_diag/go-test-mcp-last.log"
+        # NRMCP_IT is unset so live gRPC tests skip.
+        run: go test -race ./...
       - name: govulncheck
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
 
   lint:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with:
           go-version: "1.26.11"
-          cache: false
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15.0
           install-mode: binary
-          # Runner disk keeps ~/.cache/golangci-lint. The action cache would
-          # tar it and upload it to GitHub.
-          skip-cache: true
-          skip-save-cache: true
           args: --config .golangci.yml --timeout=10m
 
   helm:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with:
           go-version: "1.26.11"
-          cache: false
       - uses: azure/setup-helm@v5
-      - name: Check make
-        run: |
-          if ! command -v make >/dev/null; then
-            echo "On ci-runner, as a user who can sudo, run:"
-            echo "  sudo apt-get install -y --no-install-recommends make"
-            exit 1
-          fi
       - name: helm template
         run: make helm-template
       - name: kubeconform
