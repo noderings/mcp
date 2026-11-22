@@ -20,31 +20,36 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VirtualMachineService_CreateVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
-	VirtualMachineService_GetVirtualMachine_FullMethodName        = "/proto.v1.VirtualMachineService/GetVirtualMachine"
-	VirtualMachineService_DeleteVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
-	VirtualMachineService_ListVirtualMachines_FullMethodName      = "/proto.v1.VirtualMachineService/ListVirtualMachines"
-	VirtualMachineService_StartVirtualMachine_FullMethodName      = "/proto.v1.VirtualMachineService/StartVirtualMachine"
-	VirtualMachineService_RestartVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
-	VirtualMachineService_StopVirtualMachine_FullMethodName       = "/proto.v1.VirtualMachineService/StopVirtualMachine"
-	VirtualMachineService_ReinstallVirtualMachine_FullMethodName  = "/proto.v1.VirtualMachineService/ReinstallVirtualMachine"
-	VirtualMachineService_UpdateVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/UpdateVirtualMachine"
-	VirtualMachineService_AttachVMFirewall_FullMethodName         = "/proto.v1.VirtualMachineService/AttachVMFirewall"
-	VirtualMachineService_DetachVMFirewall_FullMethodName         = "/proto.v1.VirtualMachineService/DetachVMFirewall"
-	VirtualMachineService_ListVMTags_FullMethodName               = "/proto.v1.VirtualMachineService/ListVMTags"
-	VirtualMachineService_EnableBackup_FullMethodName             = "/proto.v1.VirtualMachineService/EnableBackup"
-	VirtualMachineService_DisableBackup_FullMethodName            = "/proto.v1.VirtualMachineService/DisableBackup"
-	VirtualMachineService_EnableAdditionalIP_FullMethodName       = "/proto.v1.VirtualMachineService/EnableAdditionalIP"
-	VirtualMachineService_DisableAdditionalIP_FullMethodName      = "/proto.v1.VirtualMachineService/DisableAdditionalIP"
-	VirtualMachineService_GetRemovedConsole_FullMethodName            = "/proto.v1.VirtualMachineService/GetRemovedConsole"
-	VirtualMachineService_ConsumeRemovedSession_FullMethodName = "/proto.v1.VirtualMachineService/ConsumeRemovedSession"
+	VirtualMachineService_CreateVirtualMachine_FullMethodName                  = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
+	VirtualMachineService_GetVirtualMachinePurchaseConfirmation_FullMethodName = "/proto.v1.VirtualMachineService/GetVirtualMachinePurchaseConfirmation"
+	VirtualMachineService_GetVirtualMachine_FullMethodName                     = "/proto.v1.VirtualMachineService/GetVirtualMachine"
+	VirtualMachineService_DeleteVirtualMachine_FullMethodName                  = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
+	VirtualMachineService_ListVirtualMachines_FullMethodName                   = "/proto.v1.VirtualMachineService/ListVirtualMachines"
+	VirtualMachineService_StartVirtualMachine_FullMethodName                   = "/proto.v1.VirtualMachineService/StartVirtualMachine"
+	VirtualMachineService_RestartVirtualMachine_FullMethodName                 = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
+	VirtualMachineService_StopVirtualMachine_FullMethodName                    = "/proto.v1.VirtualMachineService/StopVirtualMachine"
+	VirtualMachineService_ReinstallVirtualMachine_FullMethodName               = "/proto.v1.VirtualMachineService/ReinstallVirtualMachine"
+	VirtualMachineService_UpdateVirtualMachine_FullMethodName                  = "/proto.v1.VirtualMachineService/UpdateVirtualMachine"
+	VirtualMachineService_AttachVMFirewall_FullMethodName                      = "/proto.v1.VirtualMachineService/AttachVMFirewall"
+	VirtualMachineService_DetachVMFirewall_FullMethodName                      = "/proto.v1.VirtualMachineService/DetachVMFirewall"
+	VirtualMachineService_ListVMTags_FullMethodName                            = "/proto.v1.VirtualMachineService/ListVMTags"
+	VirtualMachineService_EnableBackup_FullMethodName                          = "/proto.v1.VirtualMachineService/EnableBackup"
+	VirtualMachineService_DisableBackup_FullMethodName                         = "/proto.v1.VirtualMachineService/DisableBackup"
+	VirtualMachineService_EnableAdditionalIP_FullMethodName                    = "/proto.v1.VirtualMachineService/EnableAdditionalIP"
+	VirtualMachineService_DisableAdditionalIP_FullMethodName                   = "/proto.v1.VirtualMachineService/DisableAdditionalIP"
+	VirtualMachineService_GetRemovedConsole_FullMethodName                         = "/proto.v1.VirtualMachineService/GetRemovedConsole"
+	VirtualMachineService_ConsumeRemovedSession_FullMethodName              = "/proto.v1.VirtualMachineService/ConsumeRemovedSession"
 )
 
 // VirtualMachineServiceClient is the client API for VirtualMachineService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type VirtualMachineServiceClient interface {
-	CreateVirtualMachine(ctx context.Context, in *CreateVirtualMachineRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	CreateVirtualMachine(ctx context.Context, in *CreateVirtualMachineRequest, opts ...grpc.CallOption) (*CreateVirtualMachineResponse, error)
+	// GetVirtualMachinePurchaseConfirmation loads the card secret for a fixed-price
+	// purchase that is waiting on the cardholder's bank. The secret is not part of
+	// CreateVirtualMachine.
+	GetVirtualMachinePurchaseConfirmation(ctx context.Context, in *GetVirtualMachinePurchaseConfirmationRequest, opts ...grpc.CallOption) (*GetVirtualMachinePurchaseConfirmationResponse, error)
 	GetVirtualMachine(ctx context.Context, in *GetVirtualMachineRequest, opts ...grpc.CallOption) (*VirtualMachine, error)
 	DeleteVirtualMachine(ctx context.Context, in *DeleteVirtualMachineRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	ListVirtualMachines(ctx context.Context, in *ListVirtualMachinesRequest, opts ...grpc.CallOption) (*ListVirtualMachinesResponse, error)
@@ -80,10 +85,20 @@ func NewVirtualMachineServiceClient(cc grpc.ClientConnInterface) VirtualMachineS
 	return &virtualMachineServiceClient{cc}
 }
 
-func (c *virtualMachineServiceClient) CreateVirtualMachine(ctx context.Context, in *CreateVirtualMachineRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+func (c *virtualMachineServiceClient) CreateVirtualMachine(ctx context.Context, in *CreateVirtualMachineRequest, opts ...grpc.CallOption) (*CreateVirtualMachineResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
+	out := new(CreateVirtualMachineResponse)
 	err := c.cc.Invoke(ctx, VirtualMachineService_CreateVirtualMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *virtualMachineServiceClient) GetVirtualMachinePurchaseConfirmation(ctx context.Context, in *GetVirtualMachinePurchaseConfirmationRequest, opts ...grpc.CallOption) (*GetVirtualMachinePurchaseConfirmationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetVirtualMachinePurchaseConfirmationResponse)
+	err := c.cc.Invoke(ctx, VirtualMachineService_GetVirtualMachinePurchaseConfirmation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -264,7 +279,11 @@ func (c *virtualMachineServiceClient) ConsumeRemovedSession(ctx context.Context,
 // All implementations must embed UnimplementedVirtualMachineServiceServer
 // for forward compatibility.
 type VirtualMachineServiceServer interface {
-	CreateVirtualMachine(context.Context, *CreateVirtualMachineRequest) (*SuccessResponse, error)
+	CreateVirtualMachine(context.Context, *CreateVirtualMachineRequest) (*CreateVirtualMachineResponse, error)
+	// GetVirtualMachinePurchaseConfirmation loads the card secret for a fixed-price
+	// purchase that is waiting on the cardholder's bank. The secret is not part of
+	// CreateVirtualMachine.
+	GetVirtualMachinePurchaseConfirmation(context.Context, *GetVirtualMachinePurchaseConfirmationRequest) (*GetVirtualMachinePurchaseConfirmationResponse, error)
 	GetVirtualMachine(context.Context, *GetVirtualMachineRequest) (*VirtualMachine, error)
 	DeleteVirtualMachine(context.Context, *DeleteVirtualMachineRequest) (*SuccessResponse, error)
 	ListVirtualMachines(context.Context, *ListVirtualMachinesRequest) (*ListVirtualMachinesResponse, error)
@@ -300,8 +319,11 @@ type VirtualMachineServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedVirtualMachineServiceServer struct{}
 
-func (UnimplementedVirtualMachineServiceServer) CreateVirtualMachine(context.Context, *CreateVirtualMachineRequest) (*SuccessResponse, error) {
+func (UnimplementedVirtualMachineServiceServer) CreateVirtualMachine(context.Context, *CreateVirtualMachineRequest) (*CreateVirtualMachineResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateVirtualMachine not implemented")
+}
+func (UnimplementedVirtualMachineServiceServer) GetVirtualMachinePurchaseConfirmation(context.Context, *GetVirtualMachinePurchaseConfirmationRequest) (*GetVirtualMachinePurchaseConfirmationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetVirtualMachinePurchaseConfirmation not implemented")
 }
 func (UnimplementedVirtualMachineServiceServer) GetVirtualMachine(context.Context, *GetVirtualMachineRequest) (*VirtualMachine, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetVirtualMachine not implemented")
@@ -389,6 +411,24 @@ func _VirtualMachineService_CreateVirtualMachine_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(VirtualMachineServiceServer).CreateVirtualMachine(ctx, req.(*CreateVirtualMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _VirtualMachineService_GetVirtualMachinePurchaseConfirmation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetVirtualMachinePurchaseConfirmationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VirtualMachineServiceServer).GetVirtualMachinePurchaseConfirmation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VirtualMachineService_GetVirtualMachinePurchaseConfirmation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VirtualMachineServiceServer).GetVirtualMachinePurchaseConfirmation(ctx, req.(*GetVirtualMachinePurchaseConfirmationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -709,6 +749,10 @@ var VirtualMachineService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateVirtualMachine",
 			Handler:    _VirtualMachineService_CreateVirtualMachine_Handler,
+		},
+		{
+			MethodName: "GetVirtualMachinePurchaseConfirmation",
+			Handler:    _VirtualMachineService_GetVirtualMachinePurchaseConfirmation_Handler,
 		},
 		{
 			MethodName: "GetVirtualMachine",

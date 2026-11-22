@@ -59,7 +59,7 @@ type Client interface {
 	GetProviderOnboardingChecklist(ctx context.Context) (*OnboardingChecklist, error)
 	GetNodePlacementPolicy(ctx context.Context) (*NodePlacementPolicy, error)
 
-	CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error)
+	CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*CreateVirtualMachineResult, error)
 	UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error)
 	DeleteVirtualMachine(ctx context.Context, id string) (*WriteResult, error)
 	CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error)
@@ -170,14 +170,18 @@ type TemplatePlanSummary struct {
 // MarketplaceOfferingSummary is one marketplace search hit. ID is the plan_id
 // and RegionID the region_id to pass to create_virtual_machine.
 type MarketplaceOfferingSummary struct {
-	ID       string `json:"id"`
-	Name     string `json:"name"`
-	Provider string `json:"provider,omitempty"`
-	RegionID string `json:"region_id,omitempty"`
-	Region   string `json:"region,omitempty"`
-	VCPUs    int32  `json:"vcpus,omitempty"`
-	RAMGB    int32  `json:"ram_gb,omitempty"`
-	DiskGB   int32  `json:"disk_gb,omitempty"`
+	ID            string `json:"id"`
+	Name          string `json:"name"`
+	Provider      string `json:"provider,omitempty"`
+	RegionID      string `json:"region_id,omitempty"`
+	Region        string `json:"region,omitempty"`
+	VCPUs         int32  `json:"vcpus,omitempty"`
+	RAMGB         int32  `json:"ram_gb,omitempty"`
+	DiskGB        int32  `json:"disk_gb,omitempty"`
+	BillingType   string `json:"billing_type,omitempty"`
+	Price         string `json:"price,omitempty"`
+	Currency      string `json:"currency,omitempty"`
+	BillingPeriod string `json:"billing_period,omitempty"`
 }
 
 // PlanRegionSummary is a region in which a marketplace plan can be deployed.
@@ -387,6 +391,17 @@ type NodePlacementPolicy struct {
 // WriteResult is the compact outcome of a mutating RPC that returns SuccessResponse.
 type WriteResult struct {
 	Success bool `json:"success"`
+}
+
+// CreateVirtualMachineResult is the create-VM outcome. A fixed-price plan that
+// needs bank approval sets Status to requires_action and ConfirmationURL.
+// The result never includes a client secret, payment method, or idempotency key.
+type CreateVirtualMachineResult struct {
+	Success         bool   `json:"success"`
+	Status          string `json:"status,omitempty"`
+	Amount          string `json:"amount,omitempty"`
+	Currency        string `json:"currency,omitempty"`
+	ConfirmationURL string `json:"confirmation_url,omitempty"`
 }
 
 // CreateVirtualMachineParams is the constrained create-VM input (no passwords).

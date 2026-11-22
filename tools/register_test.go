@@ -2,6 +2,7 @@ package tools_test
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/google/uuid"
@@ -236,6 +237,9 @@ func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 			}
 		}
 		require.Equal(t, "create_virtual_machine", create.Name)
+		require.Contains(t, create.Description, "price and billing period")
+		require.Contains(t, create.Description, "only after the user explicitly asked to buy that plan")
+		require.Contains(t, create.Description, "tell the user to open the URL and approve in their bank app, then call create_virtual_machine again with the same arguments")
 		require.Equal(t, "object", create.InputSchema.Type)
 		require.Equal(t, "object", create.OutputSchema.Type)
 		require.Contains(t, create.InputSchema.Properties, "ssh_key_ids")
@@ -432,6 +436,83 @@ func TestCallCreateVirtualMachineOmitsIdempotencyKey(t *testing.T) {
 	require.False(t, res.IsError)
 	require.Equal(t, minted, fake.LastCreateVM.IdempotencyKey)
 	require.Equal(t, 2, fake.CreateVirtualMachineCalls)
+}
+
+func TestCallCreateVirtualMachineRequiresActionKeepsIdempotencyKey(t *testing.T) {
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"vms"}
+	cfg.Tools.DisableWrite = false
+	planID := "11111111-1111-1111-1111-111111111111"
+	regionID := "22222222-2222-2222-2222-222222222222"
+	keyID := "33333333-3333-3333-3333-333333333333"
+	confirmURL := "https://app.noderings.com/billing/confirm-vm-purchase/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+	fake := &backend.Fake{
+		MarketplacePlans: []backend.MarketplacePlanSummary{{
+			ID:      planID,
+			Regions: []backend.PlanRegionSummary{{RegionID: regionID, City: "Frankfurt", Country: "Germany"}},
+		}},
+		SSHKeys: []backend.SSHKeySummary{{ID: keyID, Name: "laptop"}},
+		CreateVMResults: []backend.CreateVirtualMachineResult{
+			{Status: "requires_action", Amount: "12.00", Currency: "EUR", ConfirmationURL: confirmURL},
+			{Success: true},
+		},
+	}
+	s := mcpserver.NewServer(mcpserver.Options{
+		Name: "t", Version: "0.0.1", Logger: zerolog.Nop(), StdioIdentity: true,
+	})
+	tools.Register(s, service.New(fake), &cfg, backend.OrgTypeClient)
+
+	c, err := client.NewInProcessClient(s)
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+	ctx := context.Background()
+	require.NoError(t, c.Start(ctx))
+
+	initReq := mcp.InitializeRequest{}
+	initReq.Params.ProtocolVersion = mcp.LATEST_PROTOCOL_VERSION
+	initReq.Params.ClientInfo = mcp.Implementation{Name: "test-client", Version: "0.0.1"}
+	_, err = c.Initialize(ctx, initReq)
+	require.NoError(t, err)
+
+	args := map[string]any{
+		"hostname":    "web-1",
+		"plan_id":     planID,
+		"region_id":   regionID,
+		"distro":      "DISTRO_UBUNTU_24_04",
+		"ssh_key_ids": []string{keyID},
+	}
+	res, err := c.CallTool(ctx, mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "create_virtual_machine", Arguments: args}})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	waiting := decodeCreateVMResult(t, res)
+	require.Equal(t, "requires_action", waiting.Status)
+	require.Equal(t, "12.00", waiting.Amount)
+	require.Equal(t, "EUR", waiting.Currency)
+	require.Equal(t, confirmURL, waiting.ConfirmationURL)
+	require.NotContains(t, waiting.ConfirmationURL, "secret")
+	encoded, err := json.Marshal(res)
+	require.NoError(t, err)
+	require.NotContains(t, string(encoded), "client_secret")
+	require.NotContains(t, string(encoded), "idempotency")
+	minted := fake.LastCreateVM.IdempotencyKey
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "create_virtual_machine", Arguments: args}})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	done := decodeCreateVMResult(t, res)
+	require.True(t, done.Success)
+	require.Empty(t, done.Status)
+	require.Equal(t, minted, fake.LastCreateVM.IdempotencyKey)
+	require.Equal(t, 2, fake.CreateVirtualMachineCalls)
+}
+
+func decodeCreateVMResult(t *testing.T, res *mcp.CallToolResult) backend.CreateVirtualMachineResult {
+	t.Helper()
+	raw, err := json.Marshal(res.StructuredContent)
+	require.NoError(t, err)
+	var out backend.CreateVirtualMachineResult
+	require.NoError(t, json.Unmarshal(raw, &out))
+	return out
 }
 
 func TestCallWriteToolWhenDisabled(t *testing.T) {

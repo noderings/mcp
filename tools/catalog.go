@@ -45,7 +45,7 @@ func RegisterDistros(s *server.MCPServer, svc *service.Service) {
 // RegisterMarketplace registers marketplace search (client organizations only:
 // the backend refuses marketplace reads for provider organizations).
 func RegisterMarketplace(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("list_marketplace_offerings", "Search marketplace offerings with a natural-language query. Each result carries the plan_id (id) and region_id for create_virtual_machine.",
+	noderingsmcp.MustTool("list_marketplace_offerings", "Search marketplace offerings with a natural-language query. Returns both usage-based and fixed-price plans. Each row includes the plan_id (id), region_id, billing_type, price, currency, and billing_period for create_virtual_machine. A billing_type of subscription is a fixed price charged up front for that billing_period.",
 		func(ctx context.Context, args marketplaceArgs) ([]backend.MarketplaceOfferingSummary, error) {
 			return svc.ListMarketplaceOfferings(ctx, args.Query)
 		},

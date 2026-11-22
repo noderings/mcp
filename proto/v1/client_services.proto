@@ -12,11 +12,17 @@ import "proto/v1/common.proto";
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 service VirtualMachineService {
-  rpc CreateVirtualMachine(CreateVirtualMachineRequest) returns (SuccessResponse) {
+  rpc CreateVirtualMachine(CreateVirtualMachineRequest) returns (CreateVirtualMachineResponse) {
     option (google.api.http) = {
       post: "/v1/virtual-machines"
       body: "*"
     };
+  }
+  // GetVirtualMachinePurchaseConfirmation loads the card secret for a fixed-price
+  // purchase that is waiting on the cardholder's bank. The secret is not part of
+  // CreateVirtualMachine.
+  rpc GetVirtualMachinePurchaseConfirmation(GetVirtualMachinePurchaseConfirmationRequest) returns (GetVirtualMachinePurchaseConfirmationResponse) {
+    option (google.api.http) = {get: "/v1/virtual-machines/purchase-confirmations/{purchase_attempt_id}"};
   }
   rpc GetVirtualMachine(GetVirtualMachineRequest) returns (VirtualMachine) {
     option (google.api.http) = {get: "/v1/virtual-machines/{id}"};

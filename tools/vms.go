@@ -80,8 +80,8 @@ type createSnapshotArgs struct {
 }
 
 func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords).",
-		func(ctx context.Context, args createVMArgs) (*backend.WriteResult, error) {
+	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords). State the price and billing period from the list_marketplace_offerings row and call this only after the user explicitly asked to buy that plan. A fixed-price plan charges the organization's saved default card. If the result status is requires_action, tell the user to open the URL and approve in their bank app, then call create_virtual_machine again with the same arguments. Do not poll or wait.",
+		func(ctx context.Context, args createVMArgs) (*backend.CreateVirtualMachineResult, error) {
 			return svc.CreateVirtualMachine(ctx, backend.CreateVirtualMachineParams{
 				Hostname:  args.Hostname,
 				PlanID:    args.PlanID,

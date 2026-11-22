@@ -10,6 +10,7 @@ import (
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 func TestGRPCListDistrosMapsEnumNames(t *testing.T) {
@@ -148,17 +149,36 @@ func TestHTTPGetMarketplacePlan(t *testing.T) {
 }
 
 func TestHTTPListMarketplaceOfferingsCarriesRegionID(t *testing.T) {
+	var filters []string
 	c := newCatalogHTTPClient(t, func(w http.ResponseWriter, r *http.Request) {
 		require.Equal(t, http.MethodPost, r.Method)
 		require.Equal(t, "/v1/marketplace/search", r.URL.Path)
+		body, err := io.ReadAll(r.Body)
+		require.NoError(t, err)
+		var req protov1.SearchMarketplaceRequest
+		require.NoError(t, protojson.Unmarshal(body, &req))
+		filters = append(filters, req.GetFilterBillingType().String())
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = io.WriteString(w, `{"results":[{"planId":"plan-1","planCode":"SC-GC-2C-4G-40","organizationName":"Acme Cloud","regionId":"region-1","regionCity":"Frankfurt","regionCountry":"Germany","vcpus":2,"ramGb":4,"diskGb":40}],"totalCount":1}`)
+		switch req.GetFilterBillingType() {
+		case protov1.BillingType_BILLING_TYPE_USAGE:
+			_, _ = io.WriteString(w, `{"results":[{"planId":"plan-usage","planCode":"usage-2c","organizationName":"Acme Cloud","regionId":"region-1","regionCity":"Frankfurt","regionCountry":"Germany","vcpus":2,"ramGb":4,"diskGb":40,"billingType":"BILLING_TYPE_USAGE","planPrice":{"currency":"USD","unitAmount":"0.02","billingPeriod":"BILLING_PERIOD_HOUR"}}],"totalCount":1}`)
+		case protov1.BillingType_BILLING_TYPE_SUBSCRIPTION:
+			_, _ = io.WriteString(w, `{"results":[{"planId":"plan-fixed","planCode":"fixed-2c","organizationName":"Acme Cloud","regionId":"region-1","regionCity":"Frankfurt","regionCountry":"Germany","vcpus":2,"ramGb":4,"diskGb":40,"billingType":"BILLING_TYPE_SUBSCRIPTION","planPrice":{"currency":"EUR","unitAmount":"12.00","billingPeriod":"BILLING_PERIOD_MONTH"}}],"totalCount":1}`)
+		default:
+			t.Fatalf("missing billing filter: %s", req.GetFilterBillingType())
+		}
 	})
 
 	got, err := c.ListMarketplaceOfferings(context.Background(), "vps")
 	require.NoError(t, err)
+	require.Equal(t, []string{"BILLING_TYPE_USAGE", "BILLING_TYPE_SUBSCRIPTION"}, filters)
 	require.Equal(t, []MarketplaceOfferingSummary{{
-		ID: "plan-1", Name: "SC-GC-2C-4G-40", Provider: "Acme Cloud",
+		ID: "plan-usage", Name: "usage-2c", Provider: "Acme Cloud",
 		RegionID: "region-1", Region: "Frankfurt, Germany", VCPUs: 2, RAMGB: 4, DiskGB: 40,
+		BillingType: "usage", Price: "0.02", Currency: "USD", BillingPeriod: "hour",
+	}, {
+		ID: "plan-fixed", Name: "fixed-2c", Provider: "Acme Cloud",
+		RegionID: "region-1", Region: "Frankfurt, Germany", VCPUs: 2, RAMGB: 4, DiskGB: 40,
+		BillingType: "subscription", Price: "12.00", Currency: "EUR", BillingPeriod: "month",
 	}}, got)
 }

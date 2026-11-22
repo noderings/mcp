@@ -69,6 +69,42 @@ message CreateVirtualMachineRequest {
   ];
 }
 
+// Card outcome for a fixed-price virtual machine purchase.
+// Usage-based creates leave this unset and set success.
+enum VirtualMachinePurchasePaymentStatus {
+  VIRTUAL_MACHINE_PURCHASE_PAYMENT_STATUS_UNSPECIFIED = 0;
+  VIRTUAL_MACHINE_PURCHASE_PAYMENT_STATUS_REQUIRES_ACTION = 1;
+}
+
+message VirtualMachinePurchasePayment {
+  VirtualMachinePurchasePaymentStatus status = 1;
+  // Major-unit amount, for example "12.00".
+  string amount = 2;
+  string currency = 3;
+  // Absolute URL on the NodeRings site. Set only when the bank must approve
+  // the charge. Does not contain a client secret, payment method, or idempotency key.
+  string confirmation_url = 4;
+}
+
+message CreateVirtualMachineResponse {
+  bool success = 1;
+  VirtualMachinePurchasePayment payment = 2;
+}
+
+message GetVirtualMachinePurchaseConfirmationRequest {
+  string purchase_attempt_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.uuid = true
+  ];
+}
+
+message GetVirtualMachinePurchaseConfirmationResponse {
+  reserved 1;
+  string amount = 2;
+  string currency = 3;
+  VirtualMachinePurchasePaymentStatus status = 4;
+}
+
 message GetVirtualMachineRequest {
   string id = 1 [
     (buf.validate.field).required = true,

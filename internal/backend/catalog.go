@@ -11,15 +11,68 @@ func mapMarketplaceResult(r *protov1.MarketplaceSearchResult) MarketplaceOfferin
 	if name == "" {
 		name = r.GetOrganizationName()
 	}
+	price := r.GetPlanPrice()
 	return MarketplaceOfferingSummary{
-		ID:       r.GetPlanId(),
-		Name:     name,
-		Provider: r.GetOrganizationName(),
-		RegionID: r.GetRegionId(),
-		Region:   formatLocation(r.GetRegionCity(), r.GetRegionCountry()),
-		VCPUs:    r.GetVcpus(),
-		RAMGB:    r.GetRamGb(),
-		DiskGB:   r.GetDiskGb(),
+		ID:            r.GetPlanId(),
+		Name:          name,
+		Provider:      r.GetOrganizationName(),
+		RegionID:      r.GetRegionId(),
+		Region:        formatLocation(r.GetRegionCity(), r.GetRegionCountry()),
+		VCPUs:         r.GetVcpus(),
+		RAMGB:         r.GetRamGb(),
+		DiskGB:        r.GetDiskGb(),
+		BillingType:   billingTypeLabel(r.GetBillingType()),
+		Price:         price.GetUnitAmount(),
+		Currency:      price.GetCurrency(),
+		BillingPeriod: billingPeriodLabel(price.GetBillingPeriod()),
+	}
+}
+
+func mapCreateVirtualMachine(resp *protov1.CreateVirtualMachineResponse) *CreateVirtualMachineResult {
+	if resp == nil {
+		return &CreateVirtualMachineResult{}
+	}
+	out := &CreateVirtualMachineResult{Success: resp.GetSuccess()}
+	pay := resp.GetPayment()
+	if pay.GetStatus() != protov1.VirtualMachinePurchasePaymentStatus_VIRTUAL_MACHINE_PURCHASE_PAYMENT_STATUS_REQUIRES_ACTION {
+		return out
+	}
+	out.Status = "requires_action"
+	out.Amount = pay.GetAmount()
+	out.Currency = pay.GetCurrency()
+	out.ConfirmationURL = pay.GetConfirmationUrl()
+	return out
+}
+
+func billingTypeLabel(bt protov1.BillingType) string {
+	switch bt {
+	case protov1.BillingType_BILLING_TYPE_USAGE:
+		return "usage"
+	case protov1.BillingType_BILLING_TYPE_SUBSCRIPTION:
+		return "subscription"
+	case protov1.BillingType_BILLING_TYPE_FREE:
+		return "free"
+	default:
+		return ""
+	}
+}
+
+func billingPeriodLabel(period protov1.BillingPeriod) string {
+	switch period {
+	case protov1.BillingPeriod_BILLING_PERIOD_HOUR:
+		return "hour"
+	case protov1.BillingPeriod_BILLING_PERIOD_DAY:
+		return "day"
+	case protov1.BillingPeriod_BILLING_PERIOD_WEEK:
+		return "week"
+	case protov1.BillingPeriod_BILLING_PERIOD_MONTH:
+		return "month"
+	case protov1.BillingPeriod_BILLING_PERIOD_QUARTER:
+		return "quarter"
+	case protov1.BillingPeriod_BILLING_PERIOD_YEAR:
+		return "year"
+	default:
+		return ""
 	}
 }
 

@@ -367,14 +367,14 @@ func (c *httpClient) GetVirtualMachine(ctx context.Context, id string) (*VMSumma
 	return &summary, nil
 }
 
-func (c *httpClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error) {
+func (c *httpClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*CreateVirtualMachineResult, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
 	distroName, ok := CanonicalDistro(in.Distro)
 	if !ok {
 		return nil, errInvalid("distro is invalid", "use a Distro enum name such as DISTRO_UBUNTU_24_04")
 	}
-	var resp protov1.SuccessResponse
+	var resp protov1.CreateVirtualMachineResponse
 	err := c.do(ctx, http.MethodPost, pathVMs, &protov1.CreateVirtualMachineRequest{
 		Hostname:       in.Hostname,
 		PlanId:         in.PlanID,
@@ -386,7 +386,7 @@ func (c *httpClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualM
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return mapCreateVirtualMachine(&resp), nil
 }
 
 func (c *httpClient) UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error) {
@@ -686,12 +686,25 @@ func (c *httpClient) CreatePlan(ctx context.Context, in CreatePlanParams) (*Writ
 func (c *httpClient) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
+	usage, err := c.searchMarketplaceOfferings(ctx, query, protov1.BillingType_BILLING_TYPE_USAGE)
+	if err != nil {
+		return nil, err
+	}
+	fixed, err := c.searchMarketplaceOfferings(ctx, query, protov1.BillingType_BILLING_TYPE_SUBSCRIPTION)
+	if err != nil {
+		return nil, err
+	}
+	return append(usage, fixed...), nil
+}
+
+func (c *httpClient) searchMarketplaceOfferings(ctx context.Context, query string, billing protov1.BillingType) ([]MarketplaceOfferingSummary, error) {
 	return collectPaged(defaultListPageSize, func(page int32) ([]MarketplaceOfferingSummary, int32, error) {
 		var resp protov1.SearchMarketplaceResponse
 		err := c.do(ctx, http.MethodPost, pathMarketplaceSearch, &protov1.SearchMarketplaceRequest{
-			Query:    query,
-			Page:     page,
-			PageSize: defaultListPageSize,
+			Query:             query,
+			Page:              page,
+			PageSize:          defaultListPageSize,
+			FilterBillingType: billing,
 		}, &resp)
 		if err != nil {
 			return nil, 0, err

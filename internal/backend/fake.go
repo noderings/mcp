@@ -48,6 +48,8 @@ type Fake struct {
 	GetTicketCalls            int
 	GetNodeCalls              int
 	CreateVirtualMachineCalls int
+	CreateVMResult            *CreateVirtualMachineResult
+	CreateVMResults           []CreateVirtualMachineResult
 	UpdatePowerCalls          int
 	DeleteVirtualMachineCalls int
 	LastDeleteVMID            string
@@ -302,7 +304,7 @@ func (f *Fake) GetRegion(ctx context.Context, id string) (*RegionSummary, error)
 	return nil, errNotFound("region")
 }
 
-func (f *Fake) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error) {
+func (f *Fake) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*CreateVirtualMachineResult, error) {
 	f.mu.Lock()
 	f.CreateVirtualMachineCalls++
 	f.mu.Unlock()
@@ -317,7 +319,16 @@ func (f *Fake) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachine
 	}
 	f.LastCreateVM = &cp
 	f.VMs = append(f.VMs, VMSummary{ID: in.IdempotencyKey, Name: in.Hostname, Status: "PENDING"})
-	return &WriteResult{Success: true}, nil
+	if len(f.CreateVMResults) > 0 {
+		next := f.CreateVMResults[0]
+		f.CreateVMResults = f.CreateVMResults[1:]
+		return &next, nil
+	}
+	if f.CreateVMResult != nil {
+		copied := *f.CreateVMResult
+		return &copied, nil
+	}
+	return &CreateVirtualMachineResult{Success: true}, nil
 }
 
 func (f *Fake) UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error) {

@@ -36,7 +36,7 @@ func validateRuneRange(name, value string, min, max int) error {
 	return nil
 }
 
-func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVirtualMachineParams) (*backend.WriteResult, error) {
+func (s *Service) CreateVirtualMachine(ctx context.Context, in backend.CreateVirtualMachineParams) (*backend.CreateVirtualMachineResult, error) {
 	if err := s.authorize(ctx); err != nil {
 		return nil, err
 	}

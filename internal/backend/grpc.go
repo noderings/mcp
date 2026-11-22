@@ -340,7 +340,7 @@ func (c *grpcClient) GetVirtualMachine(ctx context.Context, id string) (*VMSumma
 	return &summary, nil
 }
 
-func (c *grpcClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*WriteResult, error) {
+func (c *grpcClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachineParams) (*CreateVirtualMachineResult, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
 
@@ -359,7 +359,7 @@ func (c *grpcClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualM
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return mapCreateVirtualMachine(resp), nil
 }
 
 func (c *grpcClient) UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error) {
@@ -705,11 +705,24 @@ func (c *grpcClient) ListMarketplaceOfferings(ctx context.Context, query string)
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
 
+	usage, err := c.searchMarketplaceOfferings(ctx, query, protov1.BillingType_BILLING_TYPE_USAGE)
+	if err != nil {
+		return nil, err
+	}
+	fixed, err := c.searchMarketplaceOfferings(ctx, query, protov1.BillingType_BILLING_TYPE_SUBSCRIPTION)
+	if err != nil {
+		return nil, err
+	}
+	return append(usage, fixed...), nil
+}
+
+func (c *grpcClient) searchMarketplaceOfferings(ctx context.Context, query string, billing protov1.BillingType) ([]MarketplaceOfferingSummary, error) {
 	return collectPaged(defaultListPageSize, func(page int32) ([]MarketplaceOfferingSummary, int32, error) {
 		resp, err := c.marketplace.SearchMarketplace(ctx, &protov1.SearchMarketplaceRequest{
-			Query:    query,
-			Page:     page,
-			PageSize: defaultListPageSize,
+			Query:             query,
+			Page:              page,
+			PageSize:          defaultListPageSize,
+			FilterBillingType: billing,
 		})
 		if err != nil {
 			return nil, 0, err

@@ -27,9 +27,10 @@ var File_proto_v1_client_services_proto protoreflect.FileDescriptor
 
 const file_proto_v1_client_services_proto_rawDesc = "" +
 	"\n" +
-	"\x1eproto/v1/client_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/api/visibility.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15proto/v1/client.proto\x1a\x1aproto/v1/client_msgs.proto\x1a\x15proto/v1/common.proto2\xeb\x12\n" +
-	"\x15VirtualMachineService\x12y\n" +
-	"\x14CreateVirtualMachine\x12%.proto.v1.CreateVirtualMachineRequest\x1a\x19.proto.v1.SuccessResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/virtual-machines\x12t\n" +
+	"\x1eproto/v1/client_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/api/visibility.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15proto/v1/client.proto\x1a\x1aproto/v1/client_msgs.proto\x1a\x15proto/v1/common.proto2\xdf\x14\n" +
+	"\x15VirtualMachineService\x12\x86\x01\n" +
+	"\x14CreateVirtualMachine\x12%.proto.v1.CreateVirtualMachineRequest\x1a&.proto.v1.CreateVirtualMachineResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/virtual-machines\x12\xe3\x01\n" +
+	"%GetVirtualMachinePurchaseConfirmation\x126.proto.v1.GetVirtualMachinePurchaseConfirmationRequest\x1a7.proto.v1.GetVirtualMachinePurchaseConfirmationResponse\"I\x82\xd3\xe4\x93\x02C\x12A/v1/virtual-machines/purchase-confirmations/{purchase_attempt_id}\x12t\n" +
 	"\x11GetVirtualMachine\x12\".proto.v1.GetVirtualMachineRequest\x1a\x18.proto.v1.VirtualMachine\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/v1/virtual-machines/{id}\x12{\n" +
 	"\x14DeleteVirtualMachine\x12%.proto.v1.DeleteVirtualMachineRequest\x1a\x19.proto.v1.SuccessResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/v1/virtual-machines/{id}\x12\x80\x01\n" +
 	"\x13ListVirtualMachines\x12$.proto.v1.ListVirtualMachinesRequest\x1a%.proto.v1.ListVirtualMachinesResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/virtual-machines\x12\x85\x01\n" +
@@ -164,415 +165,420 @@ const file_proto_v1_client_services_proto_rawDesc = "" +
 	"\fcom.proto.v1B\x13ClientServicesProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var file_proto_v1_client_services_proto_goTypes = []any{
-	(*CreateVirtualMachineRequest)(nil),              // 0: proto.v1.CreateVirtualMachineRequest
-	(*GetVirtualMachineRequest)(nil),                 // 1: proto.v1.GetVirtualMachineRequest
-	(*DeleteVirtualMachineRequest)(nil),              // 2: proto.v1.DeleteVirtualMachineRequest
-	(*ListVirtualMachinesRequest)(nil),               // 3: proto.v1.ListVirtualMachinesRequest
-	(*UpdateVMOperationStatusRequest)(nil),           // 4: proto.v1.UpdateVMOperationStatusRequest
-	(*ReinstallVirtualMachineRequest)(nil),           // 5: proto.v1.ReinstallVirtualMachineRequest
-	(*UpdateVirtualMachineRequest)(nil),              // 6: proto.v1.UpdateVirtualMachineRequest
-	(*AttachVMFirewallRequest)(nil),                  // 7: proto.v1.AttachVMFirewallRequest
-	(*DetachVMFirewallRequest)(nil),                  // 8: proto.v1.DetachVMFirewallRequest
-	(*emptypb.Empty)(nil),                            // 9: google.protobuf.Empty
-	(*EnableBackupRequest)(nil),                      // 10: proto.v1.EnableBackupRequest
-	(*DisableBackupRequest)(nil),                     // 11: proto.v1.DisableBackupRequest
-	(*EnableAdditionalIPRequest)(nil),                // 12: proto.v1.EnableAdditionalIPRequest
-	(*DisableAdditionalIPRequest)(nil),               // 13: proto.v1.DisableAdditionalIPRequest
-	(*GetRemovedConsoleRequest)(nil),                     // 14: proto.v1.GetRemovedConsoleRequest
-	(*ConsumeRemovedSessionRequest)(nil),          // 15: proto.v1.ConsumeRemovedSessionRequest
-	(*CreateTicketRequest)(nil),                      // 16: proto.v1.CreateTicketRequest
-	(*GetTicketRequest)(nil),                         // 17: proto.v1.GetTicketRequest
-	(*DeleteTicketRequest)(nil),                      // 18: proto.v1.DeleteTicketRequest
-	(*ListTicketsRequest)(nil),                       // 19: proto.v1.ListTicketsRequest
-	(*SearchTicketsRequest)(nil),                     // 20: proto.v1.SearchTicketsRequest
-	(*AddReplyToTicketRequest)(nil),                  // 21: proto.v1.AddReplyToTicketRequest
-	(*SetTicketPriorityRequest)(nil),                 // 22: proto.v1.SetTicketPriorityRequest
-	(*SetTicketStatusRequest)(nil),                   // 23: proto.v1.SetTicketStatusRequest
-	(*AddInternalCommentRequest)(nil),                // 24: proto.v1.AddInternalCommentRequest
-	(*ListInternalCommentsRequest)(nil),              // 25: proto.v1.ListInternalCommentsRequest
-	(*CreateTicketAttachmentUploadRequest)(nil),      // 26: proto.v1.CreateTicketAttachmentUploadRequest
-	(*ConfirmTicketAttachmentUploadRequest)(nil),     // 27: proto.v1.ConfirmTicketAttachmentUploadRequest
-	(*UploadTicketAttachmentContentRequest)(nil),     // 28: proto.v1.UploadTicketAttachmentContentRequest
-	(*DownloadTicketAttachmentRequest)(nil),          // 29: proto.v1.DownloadTicketAttachmentRequest
-	(*ListTicketAttachmentsRequest)(nil),             // 30: proto.v1.ListTicketAttachmentsRequest
-	(*DeleteTicketAttachmentRequest)(nil),            // 31: proto.v1.DeleteTicketAttachmentRequest
-	(*CreateTicketTemplateRequest)(nil),              // 32: proto.v1.CreateTicketTemplateRequest
-	(*UpdateTicketTemplateRequest)(nil),              // 33: proto.v1.UpdateTicketTemplateRequest
-	(*GetTicketTemplateRequest)(nil),                 // 34: proto.v1.GetTicketTemplateRequest
-	(*ListTicketTemplatesRequest)(nil),               // 35: proto.v1.ListTicketTemplatesRequest
-	(*DeleteTicketTemplateRequest)(nil),              // 36: proto.v1.DeleteTicketTemplateRequest
-	(*ListProvidersRequest)(nil),                     // 37: proto.v1.ListProvidersRequest
-	(*ListMarketplaceProviderDirectoryRequest)(nil),  // 38: proto.v1.ListMarketplaceProviderDirectoryRequest
-	(*GetProviderRequest)(nil),                       // 39: proto.v1.GetProviderRequest
-	(*ListAvailablePlansRequest)(nil),                // 40: proto.v1.ListAvailablePlansRequest
-	(*GetMarketplacePlanRequest)(nil),                // 41: proto.v1.GetMarketplacePlanRequest
-	(*ListAvailableAddonsRequest)(nil),               // 42: proto.v1.ListAvailableAddonsRequest
-	(*SearchMarketplaceRequest)(nil),                 // 43: proto.v1.SearchMarketplaceRequest
-	(*GetPublicStorefrontRequest)(nil),               // 44: proto.v1.GetPublicStorefrontRequest
-	(*GetPublicStorefrontByIDRequest)(nil),           // 45: proto.v1.GetPublicStorefrontByIDRequest
-	(*ListPublicStorefrontsRequest)(nil),             // 46: proto.v1.ListPublicStorefrontsRequest
-	(*CreateFirewallAddressGroupRequest)(nil),        // 47: proto.v1.CreateFirewallAddressGroupRequest
-	(*GetFirewallAddressGroupRequest)(nil),           // 48: proto.v1.GetFirewallAddressGroupRequest
-	(*ListFirewallAddressGroupsRequest)(nil),         // 49: proto.v1.ListFirewallAddressGroupsRequest
-	(*UpdateFirewallAddressGroupRequest)(nil),        // 50: proto.v1.UpdateFirewallAddressGroupRequest
-	(*DeleteFirewallAddressGroupRequest)(nil),        // 51: proto.v1.DeleteFirewallAddressGroupRequest
-	(*CreateFirewallRuleSetRequest)(nil),             // 52: proto.v1.CreateFirewallRuleSetRequest
-	(*CreateFirewallRuleRequest)(nil),                // 53: proto.v1.CreateFirewallRuleRequest
-	(*GetFirewallRuleRequest)(nil),                   // 54: proto.v1.GetFirewallRuleRequest
-	(*ListFirewallRulesRequest)(nil),                 // 55: proto.v1.ListFirewallRulesRequest
-	(*UpdateFirewallRuleRequest)(nil),                // 56: proto.v1.UpdateFirewallRuleRequest
-	(*DeleteFirewallRuleRequest)(nil),                // 57: proto.v1.DeleteFirewallRuleRequest
-	(*MoveFirewallRuleRequest)(nil),                  // 58: proto.v1.MoveFirewallRuleRequest
-	(*GetFirewallRuleSetRequest)(nil),                // 59: proto.v1.GetFirewallRuleSetRequest
-	(*ListFirewallRuleSetsRequest)(nil),              // 60: proto.v1.ListFirewallRuleSetsRequest
-	(*UpdateFirewallRuleSetRequest)(nil),             // 61: proto.v1.UpdateFirewallRuleSetRequest
-	(*DeleteFirewallRuleSetRequest)(nil),             // 62: proto.v1.DeleteFirewallRuleSetRequest
-	(*ChatRequest)(nil),                              // 63: proto.v1.ChatRequest
-	(*GetConversationHistoryRequest)(nil),            // 64: proto.v1.GetConversationHistoryRequest
-	(*DeleteConversationRequest)(nil),                // 65: proto.v1.DeleteConversationRequest
-	(*ListBackupsRequest)(nil),                       // 66: proto.v1.ListBackupsRequest
-	(*GetBackupRequest)(nil),                         // 67: proto.v1.GetBackupRequest
-	(*DeleteBackupRequest)(nil),                      // 68: proto.v1.DeleteBackupRequest
-	(*RestoreBackupRequest)(nil),                     // 69: proto.v1.RestoreBackupRequest
-	(*ListSnapshotsRequest)(nil),                     // 70: proto.v1.ListSnapshotsRequest
-	(*GetSnapshotRequest)(nil),                       // 71: proto.v1.GetSnapshotRequest
-	(*CreateSnapshotRequest)(nil),                    // 72: proto.v1.CreateSnapshotRequest
-	(*DeleteSnapshotRequest)(nil),                    // 73: proto.v1.DeleteSnapshotRequest
-	(*RestoreSnapshotRequest)(nil),                   // 74: proto.v1.RestoreSnapshotRequest
-	(*ListClientProviderReviewAssetsRequest)(nil),    // 75: proto.v1.ListClientProviderReviewAssetsRequest
-	(*GetClientReviewForVirtualMachineRequest)(nil),  // 76: proto.v1.GetClientReviewForVirtualMachineRequest
-	(*CreateClientReviewRequest)(nil),                // 77: proto.v1.CreateClientReviewRequest
-	(*UpdateClientReviewRequest)(nil),                // 78: proto.v1.UpdateClientReviewRequest
-	(*DeleteClientReviewRequest)(nil),                // 79: proto.v1.DeleteClientReviewRequest
-	(*CreateCloudInitUserDataRequest)(nil),           // 80: proto.v1.CreateCloudInitUserDataRequest
-	(*GetCloudInitUserDataRequest)(nil),              // 81: proto.v1.GetCloudInitUserDataRequest
-	(*UpdateCloudInitUserDataRequest)(nil),           // 82: proto.v1.UpdateCloudInitUserDataRequest
-	(*DeleteCloudInitUserDataRequest)(nil),           // 83: proto.v1.DeleteCloudInitUserDataRequest
-	(*ListCloudInitUserDataRequest)(nil),             // 84: proto.v1.ListCloudInitUserDataRequest
-	(*ListInstantAppsRequest)(nil),                   // 85: proto.v1.ListInstantAppsRequest
-	(*GetInstantAppRequest)(nil),                     // 86: proto.v1.GetInstantAppRequest
-	(*CreateDnsZoneRequest)(nil),                     // 87: proto.v1.CreateDnsZoneRequest
-	(*GetDnsZoneRequest)(nil),                        // 88: proto.v1.GetDnsZoneRequest
-	(*ListDnsZonesRequest)(nil),                      // 89: proto.v1.ListDnsZonesRequest
-	(*DeleteDnsZoneRequest)(nil),                     // 90: proto.v1.DeleteDnsZoneRequest
-	(*CheckDnsZoneDelegationRequest)(nil),            // 91: proto.v1.CheckDnsZoneDelegationRequest
-	(*ExportDnsZoneRequest)(nil),                     // 92: proto.v1.ExportDnsZoneRequest
-	(*ImportDnsZoneRequest)(nil),                     // 93: proto.v1.ImportDnsZoneRequest
-	(*ScanDnsZoneRecordsRequest)(nil),                // 94: proto.v1.ScanDnsZoneRecordsRequest
-	(*ImportDnsRecordsRequest)(nil),                  // 95: proto.v1.ImportDnsRecordsRequest
-	(*ListDnsRecordsRequest)(nil),                    // 96: proto.v1.ListDnsRecordsRequest
-	(*UpsertDnsRecordRequest)(nil),                   // 97: proto.v1.UpsertDnsRecordRequest
-	(*DeleteDnsRecordRequest)(nil),                   // 98: proto.v1.DeleteDnsRecordRequest
-	(*ListDnsGeoRecordsRequest)(nil),                 // 99: proto.v1.ListDnsGeoRecordsRequest
-	(*UpsertDnsGeoRecordRequest)(nil),                // 100: proto.v1.UpsertDnsGeoRecordRequest
-	(*GetDnsGeoRecordRequest)(nil),                   // 101: proto.v1.GetDnsGeoRecordRequest
-	(*DeleteDnsGeoRecordRequest)(nil),                // 102: proto.v1.DeleteDnsGeoRecordRequest
-	(*ListDnsGeoLocationsRequest)(nil),               // 103: proto.v1.ListDnsGeoLocationsRequest
-	(*CheckDnsGeoRecordRequest)(nil),                 // 104: proto.v1.CheckDnsGeoRecordRequest
-	(*GetDnssecRequest)(nil),                         // 105: proto.v1.GetDnssecRequest
-	(*EnableDnssecRequest)(nil),                      // 106: proto.v1.EnableDnssecRequest
-	(*DisableDnssecRequest)(nil),                     // 107: proto.v1.DisableDnssecRequest
-	(*CheckDnssecDsRequest)(nil),                     // 108: proto.v1.CheckDnssecDsRequest
-	(*SuccessResponse)(nil),                          // 109: proto.v1.SuccessResponse
-	(*VirtualMachine)(nil),                           // 110: proto.v1.VirtualMachine
-	(*ListVirtualMachinesResponse)(nil),              // 111: proto.v1.ListVirtualMachinesResponse
-	(*ListVMTagsResponse)(nil),                       // 112: proto.v1.ListVMTagsResponse
-	(*EnableAdditionalIPResponse)(nil),               // 113: proto.v1.EnableAdditionalIPResponse
-	(*GetRemovedConsoleResponse)(nil),                    // 114: proto.v1.GetRemovedConsoleResponse
-	(*ConsumeRemovedSessionResponse)(nil),         // 115: proto.v1.ConsumeRemovedSessionResponse
-	(*CreateTicketResponse)(nil),                     // 116: proto.v1.CreateTicketResponse
-	(*GetTicketResponse)(nil),                        // 117: proto.v1.GetTicketResponse
-	(*ListTicketsResponse)(nil),                      // 118: proto.v1.ListTicketsResponse
-	(*SearchTicketsResponse)(nil),                    // 119: proto.v1.SearchTicketsResponse
-	(*AddInternalCommentResponse)(nil),               // 120: proto.v1.AddInternalCommentResponse
-	(*ListInternalCommentsResponse)(nil),             // 121: proto.v1.ListInternalCommentsResponse
-	(*CreateTicketAttachmentUploadResponse)(nil),     // 122: proto.v1.CreateTicketAttachmentUploadResponse
-	(*TicketAttachment)(nil),                         // 123: proto.v1.TicketAttachment
-	(*DownloadTicketAttachmentResponse)(nil),         // 124: proto.v1.DownloadTicketAttachmentResponse
-	(*ListTicketAttachmentsResponse)(nil),            // 125: proto.v1.ListTicketAttachmentsResponse
-	(*TicketTemplate)(nil),                           // 126: proto.v1.TicketTemplate
-	(*ListTicketTemplatesResponse)(nil),              // 127: proto.v1.ListTicketTemplatesResponse
-	(*ListProvidersResponse)(nil),                    // 128: proto.v1.ListProvidersResponse
-	(*ListMarketplaceProviderDirectoryResponse)(nil), // 129: proto.v1.ListMarketplaceProviderDirectoryResponse
-	(*GetProviderResponse)(nil),                      // 130: proto.v1.GetProviderResponse
-	(*ListAvailableRegionsResponse)(nil),             // 131: proto.v1.ListAvailableRegionsResponse
-	(*ListAvailablePlansResponse)(nil),               // 132: proto.v1.ListAvailablePlansResponse
-	(*GetMarketplacePlanResponse)(nil),               // 133: proto.v1.GetMarketplacePlanResponse
-	(*ListAvailableAddonsResponse)(nil),              // 134: proto.v1.ListAvailableAddonsResponse
-	(*SearchMarketplaceResponse)(nil),                // 135: proto.v1.SearchMarketplaceResponse
-	(*GetPublicStorefrontResponse)(nil),              // 136: proto.v1.GetPublicStorefrontResponse
-	(*ListPublicStorefrontsResponse)(nil),            // 137: proto.v1.ListPublicStorefrontsResponse
-	(*FirewallAddressGroup)(nil),                     // 138: proto.v1.FirewallAddressGroup
-	(*ListFirewallAddressGroupsResponse)(nil),        // 139: proto.v1.ListFirewallAddressGroupsResponse
-	(*FirewallRuleResource)(nil),                     // 140: proto.v1.FirewallRuleResource
-	(*ListFirewallRulesResponse)(nil),                // 141: proto.v1.ListFirewallRulesResponse
-	(*FirewallRuleSet)(nil),                          // 142: proto.v1.FirewallRuleSet
-	(*ListFirewallRuleSetsResponse)(nil),             // 143: proto.v1.ListFirewallRuleSetsResponse
-	(*ChatResponse)(nil),                             // 144: proto.v1.ChatResponse
-	(*ListConversationsResponse)(nil),                // 145: proto.v1.ListConversationsResponse
-	(*GetConversationHistoryResponse)(nil),           // 146: proto.v1.GetConversationHistoryResponse
-	(*ListBackupsResponse)(nil),                      // 147: proto.v1.ListBackupsResponse
-	(*GetBackupResponse)(nil),                        // 148: proto.v1.GetBackupResponse
-	(*ListSnapshotsResponse)(nil),                    // 149: proto.v1.ListSnapshotsResponse
-	(*GetSnapshotResponse)(nil),                      // 150: proto.v1.GetSnapshotResponse
-	(*GetClientDashboardSummaryResponse)(nil),        // 151: proto.v1.GetClientDashboardSummaryResponse
-	(*GetClientDashboardBillingResponse)(nil),        // 152: proto.v1.GetClientDashboardBillingResponse
-	(*ListClientProviderReviewAssetsResponse)(nil),   // 153: proto.v1.ListClientProviderReviewAssetsResponse
-	(*GetClientReviewForVirtualMachineResponse)(nil), // 154: proto.v1.GetClientReviewForVirtualMachineResponse
-	(*CreateClientReviewResponse)(nil),               // 155: proto.v1.CreateClientReviewResponse
-	(*UpdateClientReviewResponse)(nil),               // 156: proto.v1.UpdateClientReviewResponse
-	(*CloudInitUserData)(nil),                        // 157: proto.v1.CloudInitUserData
-	(*ListCloudInitUserDataResponse)(nil),            // 158: proto.v1.ListCloudInitUserDataResponse
-	(*ListInstantAppsResponse)(nil),                  // 159: proto.v1.ListInstantAppsResponse
-	(*InstantApp)(nil),                               // 160: proto.v1.InstantApp
-	(*CreateDnsZoneResponse)(nil),                    // 161: proto.v1.CreateDnsZoneResponse
-	(*GetDnsZoneResponse)(nil),                       // 162: proto.v1.GetDnsZoneResponse
-	(*ListDnsZonesResponse)(nil),                     // 163: proto.v1.ListDnsZonesResponse
-	(*ExportDnsZoneResponse)(nil),                    // 164: proto.v1.ExportDnsZoneResponse
-	(*ScanDnsZoneRecordsResponse)(nil),               // 165: proto.v1.ScanDnsZoneRecordsResponse
-	(*ListDnsRecordsResponse)(nil),                   // 166: proto.v1.ListDnsRecordsResponse
-	(*DnsRecord)(nil),                                // 167: proto.v1.DnsRecord
-	(*ListDnsGeoRecordsResponse)(nil),                // 168: proto.v1.ListDnsGeoRecordsResponse
-	(*DnsGeoRecord)(nil),                             // 169: proto.v1.DnsGeoRecord
-	(*ListDnsGeoLocationsResponse)(nil),              // 170: proto.v1.ListDnsGeoLocationsResponse
-	(*CheckDnsGeoRecordResponse)(nil),                // 171: proto.v1.CheckDnsGeoRecordResponse
-	(*DnssecInfo)(nil),                               // 172: proto.v1.DnssecInfo
+	(*CreateVirtualMachineRequest)(nil),                   // 0: proto.v1.CreateVirtualMachineRequest
+	(*GetVirtualMachinePurchaseConfirmationRequest)(nil),  // 1: proto.v1.GetVirtualMachinePurchaseConfirmationRequest
+	(*GetVirtualMachineRequest)(nil),                      // 2: proto.v1.GetVirtualMachineRequest
+	(*DeleteVirtualMachineRequest)(nil),                   // 3: proto.v1.DeleteVirtualMachineRequest
+	(*ListVirtualMachinesRequest)(nil),                    // 4: proto.v1.ListVirtualMachinesRequest
+	(*UpdateVMOperationStatusRequest)(nil),                // 5: proto.v1.UpdateVMOperationStatusRequest
+	(*ReinstallVirtualMachineRequest)(nil),                // 6: proto.v1.ReinstallVirtualMachineRequest
+	(*UpdateVirtualMachineRequest)(nil),                   // 7: proto.v1.UpdateVirtualMachineRequest
+	(*AttachVMFirewallRequest)(nil),                       // 8: proto.v1.AttachVMFirewallRequest
+	(*DetachVMFirewallRequest)(nil),                       // 9: proto.v1.DetachVMFirewallRequest
+	(*emptypb.Empty)(nil),                                 // 10: google.protobuf.Empty
+	(*EnableBackupRequest)(nil),                           // 11: proto.v1.EnableBackupRequest
+	(*DisableBackupRequest)(nil),                          // 12: proto.v1.DisableBackupRequest
+	(*EnableAdditionalIPRequest)(nil),                     // 13: proto.v1.EnableAdditionalIPRequest
+	(*DisableAdditionalIPRequest)(nil),                    // 14: proto.v1.DisableAdditionalIPRequest
+	(*GetRemovedConsoleRequest)(nil),                          // 15: proto.v1.GetRemovedConsoleRequest
+	(*ConsumeRemovedSessionRequest)(nil),               // 16: proto.v1.ConsumeRemovedSessionRequest
+	(*CreateTicketRequest)(nil),                           // 17: proto.v1.CreateTicketRequest
+	(*GetTicketRequest)(nil),                              // 18: proto.v1.GetTicketRequest
+	(*DeleteTicketRequest)(nil),                           // 19: proto.v1.DeleteTicketRequest
+	(*ListTicketsRequest)(nil),                            // 20: proto.v1.ListTicketsRequest
+	(*SearchTicketsRequest)(nil),                          // 21: proto.v1.SearchTicketsRequest
+	(*AddReplyToTicketRequest)(nil),                       // 22: proto.v1.AddReplyToTicketRequest
+	(*SetTicketPriorityRequest)(nil),                      // 23: proto.v1.SetTicketPriorityRequest
+	(*SetTicketStatusRequest)(nil),                        // 24: proto.v1.SetTicketStatusRequest
+	(*AddInternalCommentRequest)(nil),                     // 25: proto.v1.AddInternalCommentRequest
+	(*ListInternalCommentsRequest)(nil),                   // 26: proto.v1.ListInternalCommentsRequest
+	(*CreateTicketAttachmentUploadRequest)(nil),           // 27: proto.v1.CreateTicketAttachmentUploadRequest
+	(*ConfirmTicketAttachmentUploadRequest)(nil),          // 28: proto.v1.ConfirmTicketAttachmentUploadRequest
+	(*UploadTicketAttachmentContentRequest)(nil),          // 29: proto.v1.UploadTicketAttachmentContentRequest
+	(*DownloadTicketAttachmentRequest)(nil),               // 30: proto.v1.DownloadTicketAttachmentRequest
+	(*ListTicketAttachmentsRequest)(nil),                  // 31: proto.v1.ListTicketAttachmentsRequest
+	(*DeleteTicketAttachmentRequest)(nil),                 // 32: proto.v1.DeleteTicketAttachmentRequest
+	(*CreateTicketTemplateRequest)(nil),                   // 33: proto.v1.CreateTicketTemplateRequest
+	(*UpdateTicketTemplateRequest)(nil),                   // 34: proto.v1.UpdateTicketTemplateRequest
+	(*GetTicketTemplateRequest)(nil),                      // 35: proto.v1.GetTicketTemplateRequest
+	(*ListTicketTemplatesRequest)(nil),                    // 36: proto.v1.ListTicketTemplatesRequest
+	(*DeleteTicketTemplateRequest)(nil),                   // 37: proto.v1.DeleteTicketTemplateRequest
+	(*ListProvidersRequest)(nil),                          // 38: proto.v1.ListProvidersRequest
+	(*ListMarketplaceProviderDirectoryRequest)(nil),       // 39: proto.v1.ListMarketplaceProviderDirectoryRequest
+	(*GetProviderRequest)(nil),                            // 40: proto.v1.GetProviderRequest
+	(*ListAvailablePlansRequest)(nil),                     // 41: proto.v1.ListAvailablePlansRequest
+	(*GetMarketplacePlanRequest)(nil),                     // 42: proto.v1.GetMarketplacePlanRequest
+	(*ListAvailableAddonsRequest)(nil),                    // 43: proto.v1.ListAvailableAddonsRequest
+	(*SearchMarketplaceRequest)(nil),                      // 44: proto.v1.SearchMarketplaceRequest
+	(*GetPublicStorefrontRequest)(nil),                    // 45: proto.v1.GetPublicStorefrontRequest
+	(*GetPublicStorefrontByIDRequest)(nil),                // 46: proto.v1.GetPublicStorefrontByIDRequest
+	(*ListPublicStorefrontsRequest)(nil),                  // 47: proto.v1.ListPublicStorefrontsRequest
+	(*CreateFirewallAddressGroupRequest)(nil),             // 48: proto.v1.CreateFirewallAddressGroupRequest
+	(*GetFirewallAddressGroupRequest)(nil),                // 49: proto.v1.GetFirewallAddressGroupRequest
+	(*ListFirewallAddressGroupsRequest)(nil),              // 50: proto.v1.ListFirewallAddressGroupsRequest
+	(*UpdateFirewallAddressGroupRequest)(nil),             // 51: proto.v1.UpdateFirewallAddressGroupRequest
+	(*DeleteFirewallAddressGroupRequest)(nil),             // 52: proto.v1.DeleteFirewallAddressGroupRequest
+	(*CreateFirewallRuleSetRequest)(nil),                  // 53: proto.v1.CreateFirewallRuleSetRequest
+	(*CreateFirewallRuleRequest)(nil),                     // 54: proto.v1.CreateFirewallRuleRequest
+	(*GetFirewallRuleRequest)(nil),                        // 55: proto.v1.GetFirewallRuleRequest
+	(*ListFirewallRulesRequest)(nil),                      // 56: proto.v1.ListFirewallRulesRequest
+	(*UpdateFirewallRuleRequest)(nil),                     // 57: proto.v1.UpdateFirewallRuleRequest
+	(*DeleteFirewallRuleRequest)(nil),                     // 58: proto.v1.DeleteFirewallRuleRequest
+	(*MoveFirewallRuleRequest)(nil),                       // 59: proto.v1.MoveFirewallRuleRequest
+	(*GetFirewallRuleSetRequest)(nil),                     // 60: proto.v1.GetFirewallRuleSetRequest
+	(*ListFirewallRuleSetsRequest)(nil),                   // 61: proto.v1.ListFirewallRuleSetsRequest
+	(*UpdateFirewallRuleSetRequest)(nil),                  // 62: proto.v1.UpdateFirewallRuleSetRequest
+	(*DeleteFirewallRuleSetRequest)(nil),                  // 63: proto.v1.DeleteFirewallRuleSetRequest
+	(*ChatRequest)(nil),                                   // 64: proto.v1.ChatRequest
+	(*GetConversationHistoryRequest)(nil),                 // 65: proto.v1.GetConversationHistoryRequest
+	(*DeleteConversationRequest)(nil),                     // 66: proto.v1.DeleteConversationRequest
+	(*ListBackupsRequest)(nil),                            // 67: proto.v1.ListBackupsRequest
+	(*GetBackupRequest)(nil),                              // 68: proto.v1.GetBackupRequest
+	(*DeleteBackupRequest)(nil),                           // 69: proto.v1.DeleteBackupRequest
+	(*RestoreBackupRequest)(nil),                          // 70: proto.v1.RestoreBackupRequest
+	(*ListSnapshotsRequest)(nil),                          // 71: proto.v1.ListSnapshotsRequest
+	(*GetSnapshotRequest)(nil),                            // 72: proto.v1.GetSnapshotRequest
+	(*CreateSnapshotRequest)(nil),                         // 73: proto.v1.CreateSnapshotRequest
+	(*DeleteSnapshotRequest)(nil),                         // 74: proto.v1.DeleteSnapshotRequest
+	(*RestoreSnapshotRequest)(nil),                        // 75: proto.v1.RestoreSnapshotRequest
+	(*ListClientProviderReviewAssetsRequest)(nil),         // 76: proto.v1.ListClientProviderReviewAssetsRequest
+	(*GetClientReviewForVirtualMachineRequest)(nil),       // 77: proto.v1.GetClientReviewForVirtualMachineRequest
+	(*CreateClientReviewRequest)(nil),                     // 78: proto.v1.CreateClientReviewRequest
+	(*UpdateClientReviewRequest)(nil),                     // 79: proto.v1.UpdateClientReviewRequest
+	(*DeleteClientReviewRequest)(nil),                     // 80: proto.v1.DeleteClientReviewRequest
+	(*CreateCloudInitUserDataRequest)(nil),                // 81: proto.v1.CreateCloudInitUserDataRequest
+	(*GetCloudInitUserDataRequest)(nil),                   // 82: proto.v1.GetCloudInitUserDataRequest
+	(*UpdateCloudInitUserDataRequest)(nil),                // 83: proto.v1.UpdateCloudInitUserDataRequest
+	(*DeleteCloudInitUserDataRequest)(nil),                // 84: proto.v1.DeleteCloudInitUserDataRequest
+	(*ListCloudInitUserDataRequest)(nil),                  // 85: proto.v1.ListCloudInitUserDataRequest
+	(*ListInstantAppsRequest)(nil),                        // 86: proto.v1.ListInstantAppsRequest
+	(*GetInstantAppRequest)(nil),                          // 87: proto.v1.GetInstantAppRequest
+	(*CreateDnsZoneRequest)(nil),                          // 88: proto.v1.CreateDnsZoneRequest
+	(*GetDnsZoneRequest)(nil),                             // 89: proto.v1.GetDnsZoneRequest
+	(*ListDnsZonesRequest)(nil),                           // 90: proto.v1.ListDnsZonesRequest
+	(*DeleteDnsZoneRequest)(nil),                          // 91: proto.v1.DeleteDnsZoneRequest
+	(*CheckDnsZoneDelegationRequest)(nil),                 // 92: proto.v1.CheckDnsZoneDelegationRequest
+	(*ExportDnsZoneRequest)(nil),                          // 93: proto.v1.ExportDnsZoneRequest
+	(*ImportDnsZoneRequest)(nil),                          // 94: proto.v1.ImportDnsZoneRequest
+	(*ScanDnsZoneRecordsRequest)(nil),                     // 95: proto.v1.ScanDnsZoneRecordsRequest
+	(*ImportDnsRecordsRequest)(nil),                       // 96: proto.v1.ImportDnsRecordsRequest
+	(*ListDnsRecordsRequest)(nil),                         // 97: proto.v1.ListDnsRecordsRequest
+	(*UpsertDnsRecordRequest)(nil),                        // 98: proto.v1.UpsertDnsRecordRequest
+	(*DeleteDnsRecordRequest)(nil),                        // 99: proto.v1.DeleteDnsRecordRequest
+	(*ListDnsGeoRecordsRequest)(nil),                      // 100: proto.v1.ListDnsGeoRecordsRequest
+	(*UpsertDnsGeoRecordRequest)(nil),                     // 101: proto.v1.UpsertDnsGeoRecordRequest
+	(*GetDnsGeoRecordRequest)(nil),                        // 102: proto.v1.GetDnsGeoRecordRequest
+	(*DeleteDnsGeoRecordRequest)(nil),                     // 103: proto.v1.DeleteDnsGeoRecordRequest
+	(*ListDnsGeoLocationsRequest)(nil),                    // 104: proto.v1.ListDnsGeoLocationsRequest
+	(*CheckDnsGeoRecordRequest)(nil),                      // 105: proto.v1.CheckDnsGeoRecordRequest
+	(*GetDnssecRequest)(nil),                              // 106: proto.v1.GetDnssecRequest
+	(*EnableDnssecRequest)(nil),                           // 107: proto.v1.EnableDnssecRequest
+	(*DisableDnssecRequest)(nil),                          // 108: proto.v1.DisableDnssecRequest
+	(*CheckDnssecDsRequest)(nil),                          // 109: proto.v1.CheckDnssecDsRequest
+	(*CreateVirtualMachineResponse)(nil),                  // 110: proto.v1.CreateVirtualMachineResponse
+	(*GetVirtualMachinePurchaseConfirmationResponse)(nil), // 111: proto.v1.GetVirtualMachinePurchaseConfirmationResponse
+	(*VirtualMachine)(nil),                                // 112: proto.v1.VirtualMachine
+	(*SuccessResponse)(nil),                               // 113: proto.v1.SuccessResponse
+	(*ListVirtualMachinesResponse)(nil),                   // 114: proto.v1.ListVirtualMachinesResponse
+	(*ListVMTagsResponse)(nil),                            // 115: proto.v1.ListVMTagsResponse
+	(*EnableAdditionalIPResponse)(nil),                    // 116: proto.v1.EnableAdditionalIPResponse
+	(*GetRemovedConsoleResponse)(nil),                         // 117: proto.v1.GetRemovedConsoleResponse
+	(*ConsumeRemovedSessionResponse)(nil),              // 118: proto.v1.ConsumeRemovedSessionResponse
+	(*CreateTicketResponse)(nil),                          // 119: proto.v1.CreateTicketResponse
+	(*GetTicketResponse)(nil),                             // 120: proto.v1.GetTicketResponse
+	(*ListTicketsResponse)(nil),                           // 121: proto.v1.ListTicketsResponse
+	(*SearchTicketsResponse)(nil),                         // 122: proto.v1.SearchTicketsResponse
+	(*AddInternalCommentResponse)(nil),                    // 123: proto.v1.AddInternalCommentResponse
+	(*ListInternalCommentsResponse)(nil),                  // 124: proto.v1.ListInternalCommentsResponse
+	(*CreateTicketAttachmentUploadResponse)(nil),          // 125: proto.v1.CreateTicketAttachmentUploadResponse
+	(*TicketAttachment)(nil),                              // 126: proto.v1.TicketAttachment
+	(*DownloadTicketAttachmentResponse)(nil),              // 127: proto.v1.DownloadTicketAttachmentResponse
+	(*ListTicketAttachmentsResponse)(nil),                 // 128: proto.v1.ListTicketAttachmentsResponse
+	(*TicketTemplate)(nil),                                // 129: proto.v1.TicketTemplate
+	(*ListTicketTemplatesResponse)(nil),                   // 130: proto.v1.ListTicketTemplatesResponse
+	(*ListProvidersResponse)(nil),                         // 131: proto.v1.ListProvidersResponse
+	(*ListMarketplaceProviderDirectoryResponse)(nil),      // 132: proto.v1.ListMarketplaceProviderDirectoryResponse
+	(*GetProviderResponse)(nil),                           // 133: proto.v1.GetProviderResponse
+	(*ListAvailableRegionsResponse)(nil),                  // 134: proto.v1.ListAvailableRegionsResponse
+	(*ListAvailablePlansResponse)(nil),                    // 135: proto.v1.ListAvailablePlansResponse
+	(*GetMarketplacePlanResponse)(nil),                    // 136: proto.v1.GetMarketplacePlanResponse
+	(*ListAvailableAddonsResponse)(nil),                   // 137: proto.v1.ListAvailableAddonsResponse
+	(*SearchMarketplaceResponse)(nil),                     // 138: proto.v1.SearchMarketplaceResponse
+	(*GetPublicStorefrontResponse)(nil),                   // 139: proto.v1.GetPublicStorefrontResponse
+	(*ListPublicStorefrontsResponse)(nil),                 // 140: proto.v1.ListPublicStorefrontsResponse
+	(*FirewallAddressGroup)(nil),                          // 141: proto.v1.FirewallAddressGroup
+	(*ListFirewallAddressGroupsResponse)(nil),             // 142: proto.v1.ListFirewallAddressGroupsResponse
+	(*FirewallRuleResource)(nil),                          // 143: proto.v1.FirewallRuleResource
+	(*ListFirewallRulesResponse)(nil),                     // 144: proto.v1.ListFirewallRulesResponse
+	(*FirewallRuleSet)(nil),                               // 145: proto.v1.FirewallRuleSet
+	(*ListFirewallRuleSetsResponse)(nil),                  // 146: proto.v1.ListFirewallRuleSetsResponse
+	(*ChatResponse)(nil),                                  // 147: proto.v1.ChatResponse
+	(*ListConversationsResponse)(nil),                     // 148: proto.v1.ListConversationsResponse
+	(*GetConversationHistoryResponse)(nil),                // 149: proto.v1.GetConversationHistoryResponse
+	(*ListBackupsResponse)(nil),                           // 150: proto.v1.ListBackupsResponse
+	(*GetBackupResponse)(nil),                             // 151: proto.v1.GetBackupResponse
+	(*ListSnapshotsResponse)(nil),                         // 152: proto.v1.ListSnapshotsResponse
+	(*GetSnapshotResponse)(nil),                           // 153: proto.v1.GetSnapshotResponse
+	(*GetClientDashboardSummaryResponse)(nil),             // 154: proto.v1.GetClientDashboardSummaryResponse
+	(*GetClientDashboardBillingResponse)(nil),             // 155: proto.v1.GetClientDashboardBillingResponse
+	(*ListClientProviderReviewAssetsResponse)(nil),        // 156: proto.v1.ListClientProviderReviewAssetsResponse
+	(*GetClientReviewForVirtualMachineResponse)(nil),      // 157: proto.v1.GetClientReviewForVirtualMachineResponse
+	(*CreateClientReviewResponse)(nil),                    // 158: proto.v1.CreateClientReviewResponse
+	(*UpdateClientReviewResponse)(nil),                    // 159: proto.v1.UpdateClientReviewResponse
+	(*CloudInitUserData)(nil),                             // 160: proto.v1.CloudInitUserData
+	(*ListCloudInitUserDataResponse)(nil),                 // 161: proto.v1.ListCloudInitUserDataResponse
+	(*ListInstantAppsResponse)(nil),                       // 162: proto.v1.ListInstantAppsResponse
+	(*InstantApp)(nil),                                    // 163: proto.v1.InstantApp
+	(*CreateDnsZoneResponse)(nil),                         // 164: proto.v1.CreateDnsZoneResponse
+	(*GetDnsZoneResponse)(nil),                            // 165: proto.v1.GetDnsZoneResponse
+	(*ListDnsZonesResponse)(nil),                          // 166: proto.v1.ListDnsZonesResponse
+	(*ExportDnsZoneResponse)(nil),                         // 167: proto.v1.ExportDnsZoneResponse
+	(*ScanDnsZoneRecordsResponse)(nil),                    // 168: proto.v1.ScanDnsZoneRecordsResponse
+	(*ListDnsRecordsResponse)(nil),                        // 169: proto.v1.ListDnsRecordsResponse
+	(*DnsRecord)(nil),                                     // 170: proto.v1.DnsRecord
+	(*ListDnsGeoRecordsResponse)(nil),                     // 171: proto.v1.ListDnsGeoRecordsResponse
+	(*DnsGeoRecord)(nil),                                  // 172: proto.v1.DnsGeoRecord
+	(*ListDnsGeoLocationsResponse)(nil),                   // 173: proto.v1.ListDnsGeoLocationsResponse
+	(*CheckDnsGeoRecordResponse)(nil),                     // 174: proto.v1.CheckDnsGeoRecordResponse
+	(*DnssecInfo)(nil),                                    // 175: proto.v1.DnssecInfo
 }
 var file_proto_v1_client_services_proto_depIdxs = []int32{
 	0,   // 0: proto.v1.VirtualMachineService.CreateVirtualMachine:input_type -> proto.v1.CreateVirtualMachineRequest
-	1,   // 1: proto.v1.VirtualMachineService.GetVirtualMachine:input_type -> proto.v1.GetVirtualMachineRequest
-	2,   // 2: proto.v1.VirtualMachineService.DeleteVirtualMachine:input_type -> proto.v1.DeleteVirtualMachineRequest
-	3,   // 3: proto.v1.VirtualMachineService.ListVirtualMachines:input_type -> proto.v1.ListVirtualMachinesRequest
-	4,   // 4: proto.v1.VirtualMachineService.StartVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
-	4,   // 5: proto.v1.VirtualMachineService.RestartVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
-	4,   // 6: proto.v1.VirtualMachineService.StopVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
-	5,   // 7: proto.v1.VirtualMachineService.ReinstallVirtualMachine:input_type -> proto.v1.ReinstallVirtualMachineRequest
-	6,   // 8: proto.v1.VirtualMachineService.UpdateVirtualMachine:input_type -> proto.v1.UpdateVirtualMachineRequest
-	7,   // 9: proto.v1.VirtualMachineService.AttachVMFirewall:input_type -> proto.v1.AttachVMFirewallRequest
-	8,   // 10: proto.v1.VirtualMachineService.DetachVMFirewall:input_type -> proto.v1.DetachVMFirewallRequest
-	9,   // 11: proto.v1.VirtualMachineService.ListVMTags:input_type -> google.protobuf.Empty
-	10,  // 12: proto.v1.VirtualMachineService.EnableBackup:input_type -> proto.v1.EnableBackupRequest
-	11,  // 13: proto.v1.VirtualMachineService.DisableBackup:input_type -> proto.v1.DisableBackupRequest
-	12,  // 14: proto.v1.VirtualMachineService.EnableAdditionalIP:input_type -> proto.v1.EnableAdditionalIPRequest
-	13,  // 15: proto.v1.VirtualMachineService.DisableAdditionalIP:input_type -> proto.v1.DisableAdditionalIPRequest
-	14,  // 16: proto.v1.VirtualMachineService.GetRemovedConsole:input_type -> proto.v1.GetRemovedConsoleRequest
-	15,  // 17: proto.v1.VirtualMachineService.ConsumeRemovedSession:input_type -> proto.v1.ConsumeRemovedSessionRequest
-	16,  // 18: proto.v1.TicketService.CreateTicket:input_type -> proto.v1.CreateTicketRequest
-	17,  // 19: proto.v1.TicketService.GetTicket:input_type -> proto.v1.GetTicketRequest
-	18,  // 20: proto.v1.TicketService.DeleteTicket:input_type -> proto.v1.DeleteTicketRequest
-	19,  // 21: proto.v1.TicketService.ListTickets:input_type -> proto.v1.ListTicketsRequest
-	20,  // 22: proto.v1.TicketService.SearchTickets:input_type -> proto.v1.SearchTicketsRequest
-	21,  // 23: proto.v1.TicketService.AddReplyToTicket:input_type -> proto.v1.AddReplyToTicketRequest
-	22,  // 24: proto.v1.TicketService.SetTicketPriority:input_type -> proto.v1.SetTicketPriorityRequest
-	23,  // 25: proto.v1.TicketService.SetTicketStatus:input_type -> proto.v1.SetTicketStatusRequest
-	24,  // 26: proto.v1.TicketService.AddInternalComment:input_type -> proto.v1.AddInternalCommentRequest
-	25,  // 27: proto.v1.TicketService.ListInternalComments:input_type -> proto.v1.ListInternalCommentsRequest
-	26,  // 28: proto.v1.TicketService.CreateTicketAttachmentUpload:input_type -> proto.v1.CreateTicketAttachmentUploadRequest
-	27,  // 29: proto.v1.TicketService.ConfirmTicketAttachmentUpload:input_type -> proto.v1.ConfirmTicketAttachmentUploadRequest
-	28,  // 30: proto.v1.TicketService.UploadTicketAttachmentContent:input_type -> proto.v1.UploadTicketAttachmentContentRequest
-	29,  // 31: proto.v1.TicketService.DownloadTicketAttachment:input_type -> proto.v1.DownloadTicketAttachmentRequest
-	30,  // 32: proto.v1.TicketService.ListTicketAttachments:input_type -> proto.v1.ListTicketAttachmentsRequest
-	31,  // 33: proto.v1.TicketService.DeleteTicketAttachment:input_type -> proto.v1.DeleteTicketAttachmentRequest
-	32,  // 34: proto.v1.TicketService.CreateTicketTemplate:input_type -> proto.v1.CreateTicketTemplateRequest
-	33,  // 35: proto.v1.TicketService.UpdateTicketTemplate:input_type -> proto.v1.UpdateTicketTemplateRequest
-	34,  // 36: proto.v1.TicketService.GetTicketTemplate:input_type -> proto.v1.GetTicketTemplateRequest
-	35,  // 37: proto.v1.TicketService.ListTicketTemplates:input_type -> proto.v1.ListTicketTemplatesRequest
-	36,  // 38: proto.v1.TicketService.DeleteTicketTemplate:input_type -> proto.v1.DeleteTicketTemplateRequest
-	37,  // 39: proto.v1.MarketplaceService.ListProviders:input_type -> proto.v1.ListProvidersRequest
-	38,  // 40: proto.v1.MarketplaceService.ListMarketplaceProviderDirectory:input_type -> proto.v1.ListMarketplaceProviderDirectoryRequest
-	39,  // 41: proto.v1.MarketplaceService.GetProvider:input_type -> proto.v1.GetProviderRequest
-	9,   // 42: proto.v1.MarketplaceService.ListAvailableRegions:input_type -> google.protobuf.Empty
-	40,  // 43: proto.v1.MarketplaceService.ListAvailablePlans:input_type -> proto.v1.ListAvailablePlansRequest
-	41,  // 44: proto.v1.MarketplaceService.GetMarketplacePlan:input_type -> proto.v1.GetMarketplacePlanRequest
-	42,  // 45: proto.v1.MarketplaceService.ListAvailableAddons:input_type -> proto.v1.ListAvailableAddonsRequest
-	43,  // 46: proto.v1.MarketplaceService.SearchMarketplace:input_type -> proto.v1.SearchMarketplaceRequest
-	44,  // 47: proto.v1.MarketplaceService.GetPublicStorefront:input_type -> proto.v1.GetPublicStorefrontRequest
-	45,  // 48: proto.v1.MarketplaceService.GetPublicStorefrontByID:input_type -> proto.v1.GetPublicStorefrontByIDRequest
-	46,  // 49: proto.v1.MarketplaceService.ListPublicStorefronts:input_type -> proto.v1.ListPublicStorefrontsRequest
-	47,  // 50: proto.v1.FirewallService.CreateFirewallAddressGroup:input_type -> proto.v1.CreateFirewallAddressGroupRequest
-	48,  // 51: proto.v1.FirewallService.GetFirewallAddressGroup:input_type -> proto.v1.GetFirewallAddressGroupRequest
-	49,  // 52: proto.v1.FirewallService.ListFirewallAddressGroups:input_type -> proto.v1.ListFirewallAddressGroupsRequest
-	50,  // 53: proto.v1.FirewallService.UpdateFirewallAddressGroup:input_type -> proto.v1.UpdateFirewallAddressGroupRequest
-	51,  // 54: proto.v1.FirewallService.DeleteFirewallAddressGroup:input_type -> proto.v1.DeleteFirewallAddressGroupRequest
-	52,  // 55: proto.v1.FirewallService.CreateFirewallRuleSet:input_type -> proto.v1.CreateFirewallRuleSetRequest
-	53,  // 56: proto.v1.FirewallService.CreateFirewallRule:input_type -> proto.v1.CreateFirewallRuleRequest
-	54,  // 57: proto.v1.FirewallService.GetFirewallRule:input_type -> proto.v1.GetFirewallRuleRequest
-	55,  // 58: proto.v1.FirewallService.ListFirewallRules:input_type -> proto.v1.ListFirewallRulesRequest
-	56,  // 59: proto.v1.FirewallService.UpdateFirewallRule:input_type -> proto.v1.UpdateFirewallRuleRequest
-	57,  // 60: proto.v1.FirewallService.DeleteFirewallRule:input_type -> proto.v1.DeleteFirewallRuleRequest
-	58,  // 61: proto.v1.FirewallService.MoveFirewallRule:input_type -> proto.v1.MoveFirewallRuleRequest
-	59,  // 62: proto.v1.FirewallService.GetFirewallRuleSet:input_type -> proto.v1.GetFirewallRuleSetRequest
-	60,  // 63: proto.v1.FirewallService.ListFirewallRuleSets:input_type -> proto.v1.ListFirewallRuleSetsRequest
-	61,  // 64: proto.v1.FirewallService.UpdateFirewallRuleSet:input_type -> proto.v1.UpdateFirewallRuleSetRequest
-	62,  // 65: proto.v1.FirewallService.DeleteFirewallRuleSet:input_type -> proto.v1.DeleteFirewallRuleSetRequest
-	63,  // 66: proto.v1.ChatService.Chat:input_type -> proto.v1.ChatRequest
-	63,  // 67: proto.v1.ChatService.ChatAnonymous:input_type -> proto.v1.ChatRequest
-	9,   // 68: proto.v1.ChatService.ListConversations:input_type -> google.protobuf.Empty
-	64,  // 69: proto.v1.ChatService.GetConversationHistory:input_type -> proto.v1.GetConversationHistoryRequest
-	65,  // 70: proto.v1.ChatService.DeleteConversation:input_type -> proto.v1.DeleteConversationRequest
-	66,  // 71: proto.v1.BackupService.ListBackups:input_type -> proto.v1.ListBackupsRequest
-	67,  // 72: proto.v1.BackupService.GetBackup:input_type -> proto.v1.GetBackupRequest
-	68,  // 73: proto.v1.BackupService.DeleteBackup:input_type -> proto.v1.DeleteBackupRequest
-	69,  // 74: proto.v1.BackupService.RestoreBackup:input_type -> proto.v1.RestoreBackupRequest
-	70,  // 75: proto.v1.SnapshotService.ListSnapshots:input_type -> proto.v1.ListSnapshotsRequest
-	71,  // 76: proto.v1.SnapshotService.GetSnapshot:input_type -> proto.v1.GetSnapshotRequest
-	72,  // 77: proto.v1.SnapshotService.CreateSnapshot:input_type -> proto.v1.CreateSnapshotRequest
-	73,  // 78: proto.v1.SnapshotService.DeleteSnapshot:input_type -> proto.v1.DeleteSnapshotRequest
-	74,  // 79: proto.v1.SnapshotService.RestoreSnapshot:input_type -> proto.v1.RestoreSnapshotRequest
-	9,   // 80: proto.v1.ClientDashboardService.GetClientDashboardSummary:input_type -> google.protobuf.Empty
-	9,   // 81: proto.v1.ClientDashboardService.GetClientDashboardBilling:input_type -> google.protobuf.Empty
-	75,  // 82: proto.v1.ClientProviderReviewService.ListClientProviderReviewAssets:input_type -> proto.v1.ListClientProviderReviewAssetsRequest
-	76,  // 83: proto.v1.ClientProviderReviewService.GetClientReviewForVirtualMachine:input_type -> proto.v1.GetClientReviewForVirtualMachineRequest
-	77,  // 84: proto.v1.ClientProviderReviewService.CreateClientReview:input_type -> proto.v1.CreateClientReviewRequest
-	78,  // 85: proto.v1.ClientProviderReviewService.UpdateClientReview:input_type -> proto.v1.UpdateClientReviewRequest
-	79,  // 86: proto.v1.ClientProviderReviewService.DeleteClientReview:input_type -> proto.v1.DeleteClientReviewRequest
-	80,  // 87: proto.v1.CloudInitUserDataService.CreateCloudInitUserData:input_type -> proto.v1.CreateCloudInitUserDataRequest
-	81,  // 88: proto.v1.CloudInitUserDataService.GetCloudInitUserData:input_type -> proto.v1.GetCloudInitUserDataRequest
-	82,  // 89: proto.v1.CloudInitUserDataService.UpdateCloudInitUserData:input_type -> proto.v1.UpdateCloudInitUserDataRequest
-	83,  // 90: proto.v1.CloudInitUserDataService.DeleteCloudInitUserData:input_type -> proto.v1.DeleteCloudInitUserDataRequest
-	84,  // 91: proto.v1.CloudInitUserDataService.ListCloudInitUserData:input_type -> proto.v1.ListCloudInitUserDataRequest
-	85,  // 92: proto.v1.InstantAppService.ListInstantApps:input_type -> proto.v1.ListInstantAppsRequest
-	86,  // 93: proto.v1.InstantAppService.GetInstantApp:input_type -> proto.v1.GetInstantAppRequest
-	87,  // 94: proto.v1.DnsZoneService.CreateDnsZone:input_type -> proto.v1.CreateDnsZoneRequest
-	88,  // 95: proto.v1.DnsZoneService.GetDnsZone:input_type -> proto.v1.GetDnsZoneRequest
-	89,  // 96: proto.v1.DnsZoneService.ListDnsZones:input_type -> proto.v1.ListDnsZonesRequest
-	90,  // 97: proto.v1.DnsZoneService.DeleteDnsZone:input_type -> proto.v1.DeleteDnsZoneRequest
-	91,  // 98: proto.v1.DnsZoneService.CheckDnsZoneDelegation:input_type -> proto.v1.CheckDnsZoneDelegationRequest
-	92,  // 99: proto.v1.DnsZoneService.ExportDnsZone:input_type -> proto.v1.ExportDnsZoneRequest
-	93,  // 100: proto.v1.DnsZoneService.ImportDnsZone:input_type -> proto.v1.ImportDnsZoneRequest
-	94,  // 101: proto.v1.DnsZoneService.ScanDnsZoneRecords:input_type -> proto.v1.ScanDnsZoneRecordsRequest
-	95,  // 102: proto.v1.DnsZoneService.ImportDnsRecords:input_type -> proto.v1.ImportDnsRecordsRequest
-	96,  // 103: proto.v1.DnsRecordService.ListDnsRecords:input_type -> proto.v1.ListDnsRecordsRequest
-	97,  // 104: proto.v1.DnsRecordService.UpsertDnsRecord:input_type -> proto.v1.UpsertDnsRecordRequest
-	98,  // 105: proto.v1.DnsRecordService.DeleteDnsRecord:input_type -> proto.v1.DeleteDnsRecordRequest
-	99,  // 106: proto.v1.DnsRecordService.ListDnsGeoRecords:input_type -> proto.v1.ListDnsGeoRecordsRequest
-	100, // 107: proto.v1.DnsRecordService.UpsertDnsGeoRecord:input_type -> proto.v1.UpsertDnsGeoRecordRequest
-	101, // 108: proto.v1.DnsRecordService.GetDnsGeoRecord:input_type -> proto.v1.GetDnsGeoRecordRequest
-	102, // 109: proto.v1.DnsRecordService.DeleteDnsGeoRecord:input_type -> proto.v1.DeleteDnsGeoRecordRequest
-	103, // 110: proto.v1.DnsRecordService.ListDnsGeoLocations:input_type -> proto.v1.ListDnsGeoLocationsRequest
-	104, // 111: proto.v1.DnsRecordService.CheckDnsGeoRecord:input_type -> proto.v1.CheckDnsGeoRecordRequest
-	105, // 112: proto.v1.DnssecService.GetDnssec:input_type -> proto.v1.GetDnssecRequest
-	106, // 113: proto.v1.DnssecService.EnableDnssec:input_type -> proto.v1.EnableDnssecRequest
-	107, // 114: proto.v1.DnssecService.DisableDnssec:input_type -> proto.v1.DisableDnssecRequest
-	108, // 115: proto.v1.DnssecService.CheckDnssecDs:input_type -> proto.v1.CheckDnssecDsRequest
-	109, // 116: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.SuccessResponse
-	110, // 117: proto.v1.VirtualMachineService.GetVirtualMachine:output_type -> proto.v1.VirtualMachine
-	109, // 118: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
-	111, // 119: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
-	110, // 120: proto.v1.VirtualMachineService.StartVirtualMachine:output_type -> proto.v1.VirtualMachine
-	110, // 121: proto.v1.VirtualMachineService.RestartVirtualMachine:output_type -> proto.v1.VirtualMachine
-	110, // 122: proto.v1.VirtualMachineService.StopVirtualMachine:output_type -> proto.v1.VirtualMachine
-	110, // 123: proto.v1.VirtualMachineService.ReinstallVirtualMachine:output_type -> proto.v1.VirtualMachine
-	110, // 124: proto.v1.VirtualMachineService.UpdateVirtualMachine:output_type -> proto.v1.VirtualMachine
-	109, // 125: proto.v1.VirtualMachineService.AttachVMFirewall:output_type -> proto.v1.SuccessResponse
-	109, // 126: proto.v1.VirtualMachineService.DetachVMFirewall:output_type -> proto.v1.SuccessResponse
-	112, // 127: proto.v1.VirtualMachineService.ListVMTags:output_type -> proto.v1.ListVMTagsResponse
-	109, // 128: proto.v1.VirtualMachineService.EnableBackup:output_type -> proto.v1.SuccessResponse
-	109, // 129: proto.v1.VirtualMachineService.DisableBackup:output_type -> proto.v1.SuccessResponse
-	113, // 130: proto.v1.VirtualMachineService.EnableAdditionalIP:output_type -> proto.v1.EnableAdditionalIPResponse
-	109, // 131: proto.v1.VirtualMachineService.DisableAdditionalIP:output_type -> proto.v1.SuccessResponse
-	114, // 132: proto.v1.VirtualMachineService.GetRemovedConsole:output_type -> proto.v1.GetRemovedConsoleResponse
-	115, // 133: proto.v1.VirtualMachineService.ConsumeRemovedSession:output_type -> proto.v1.ConsumeRemovedSessionResponse
-	116, // 134: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
-	117, // 135: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
-	109, // 136: proto.v1.TicketService.DeleteTicket:output_type -> proto.v1.SuccessResponse
-	118, // 137: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
-	119, // 138: proto.v1.TicketService.SearchTickets:output_type -> proto.v1.SearchTicketsResponse
-	109, // 139: proto.v1.TicketService.AddReplyToTicket:output_type -> proto.v1.SuccessResponse
-	109, // 140: proto.v1.TicketService.SetTicketPriority:output_type -> proto.v1.SuccessResponse
-	109, // 141: proto.v1.TicketService.SetTicketStatus:output_type -> proto.v1.SuccessResponse
-	120, // 142: proto.v1.TicketService.AddInternalComment:output_type -> proto.v1.AddInternalCommentResponse
-	121, // 143: proto.v1.TicketService.ListInternalComments:output_type -> proto.v1.ListInternalCommentsResponse
-	122, // 144: proto.v1.TicketService.CreateTicketAttachmentUpload:output_type -> proto.v1.CreateTicketAttachmentUploadResponse
-	123, // 145: proto.v1.TicketService.ConfirmTicketAttachmentUpload:output_type -> proto.v1.TicketAttachment
-	123, // 146: proto.v1.TicketService.UploadTicketAttachmentContent:output_type -> proto.v1.TicketAttachment
-	124, // 147: proto.v1.TicketService.DownloadTicketAttachment:output_type -> proto.v1.DownloadTicketAttachmentResponse
-	125, // 148: proto.v1.TicketService.ListTicketAttachments:output_type -> proto.v1.ListTicketAttachmentsResponse
-	109, // 149: proto.v1.TicketService.DeleteTicketAttachment:output_type -> proto.v1.SuccessResponse
-	126, // 150: proto.v1.TicketService.CreateTicketTemplate:output_type -> proto.v1.TicketTemplate
-	126, // 151: proto.v1.TicketService.UpdateTicketTemplate:output_type -> proto.v1.TicketTemplate
-	126, // 152: proto.v1.TicketService.GetTicketTemplate:output_type -> proto.v1.TicketTemplate
-	127, // 153: proto.v1.TicketService.ListTicketTemplates:output_type -> proto.v1.ListTicketTemplatesResponse
-	109, // 154: proto.v1.TicketService.DeleteTicketTemplate:output_type -> proto.v1.SuccessResponse
-	128, // 155: proto.v1.MarketplaceService.ListProviders:output_type -> proto.v1.ListProvidersResponse
-	129, // 156: proto.v1.MarketplaceService.ListMarketplaceProviderDirectory:output_type -> proto.v1.ListMarketplaceProviderDirectoryResponse
-	130, // 157: proto.v1.MarketplaceService.GetProvider:output_type -> proto.v1.GetProviderResponse
-	131, // 158: proto.v1.MarketplaceService.ListAvailableRegions:output_type -> proto.v1.ListAvailableRegionsResponse
-	132, // 159: proto.v1.MarketplaceService.ListAvailablePlans:output_type -> proto.v1.ListAvailablePlansResponse
-	133, // 160: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
-	134, // 161: proto.v1.MarketplaceService.ListAvailableAddons:output_type -> proto.v1.ListAvailableAddonsResponse
-	135, // 162: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
-	136, // 163: proto.v1.MarketplaceService.GetPublicStorefront:output_type -> proto.v1.GetPublicStorefrontResponse
-	136, // 164: proto.v1.MarketplaceService.GetPublicStorefrontByID:output_type -> proto.v1.GetPublicStorefrontResponse
-	137, // 165: proto.v1.MarketplaceService.ListPublicStorefronts:output_type -> proto.v1.ListPublicStorefrontsResponse
-	109, // 166: proto.v1.FirewallService.CreateFirewallAddressGroup:output_type -> proto.v1.SuccessResponse
-	138, // 167: proto.v1.FirewallService.GetFirewallAddressGroup:output_type -> proto.v1.FirewallAddressGroup
-	139, // 168: proto.v1.FirewallService.ListFirewallAddressGroups:output_type -> proto.v1.ListFirewallAddressGroupsResponse
-	138, // 169: proto.v1.FirewallService.UpdateFirewallAddressGroup:output_type -> proto.v1.FirewallAddressGroup
-	109, // 170: proto.v1.FirewallService.DeleteFirewallAddressGroup:output_type -> proto.v1.SuccessResponse
-	109, // 171: proto.v1.FirewallService.CreateFirewallRuleSet:output_type -> proto.v1.SuccessResponse
-	109, // 172: proto.v1.FirewallService.CreateFirewallRule:output_type -> proto.v1.SuccessResponse
-	140, // 173: proto.v1.FirewallService.GetFirewallRule:output_type -> proto.v1.FirewallRuleResource
-	141, // 174: proto.v1.FirewallService.ListFirewallRules:output_type -> proto.v1.ListFirewallRulesResponse
-	140, // 175: proto.v1.FirewallService.UpdateFirewallRule:output_type -> proto.v1.FirewallRuleResource
-	109, // 176: proto.v1.FirewallService.DeleteFirewallRule:output_type -> proto.v1.SuccessResponse
-	140, // 177: proto.v1.FirewallService.MoveFirewallRule:output_type -> proto.v1.FirewallRuleResource
-	142, // 178: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
-	143, // 179: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
-	142, // 180: proto.v1.FirewallService.UpdateFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
-	109, // 181: proto.v1.FirewallService.DeleteFirewallRuleSet:output_type -> proto.v1.SuccessResponse
-	144, // 182: proto.v1.ChatService.Chat:output_type -> proto.v1.ChatResponse
-	144, // 183: proto.v1.ChatService.ChatAnonymous:output_type -> proto.v1.ChatResponse
-	145, // 184: proto.v1.ChatService.ListConversations:output_type -> proto.v1.ListConversationsResponse
-	146, // 185: proto.v1.ChatService.GetConversationHistory:output_type -> proto.v1.GetConversationHistoryResponse
-	109, // 186: proto.v1.ChatService.DeleteConversation:output_type -> proto.v1.SuccessResponse
-	147, // 187: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
-	148, // 188: proto.v1.BackupService.GetBackup:output_type -> proto.v1.GetBackupResponse
-	109, // 189: proto.v1.BackupService.DeleteBackup:output_type -> proto.v1.SuccessResponse
-	109, // 190: proto.v1.BackupService.RestoreBackup:output_type -> proto.v1.SuccessResponse
-	149, // 191: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
-	150, // 192: proto.v1.SnapshotService.GetSnapshot:output_type -> proto.v1.GetSnapshotResponse
-	109, // 193: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.SuccessResponse
-	109, // 194: proto.v1.SnapshotService.DeleteSnapshot:output_type -> proto.v1.SuccessResponse
-	109, // 195: proto.v1.SnapshotService.RestoreSnapshot:output_type -> proto.v1.SuccessResponse
-	151, // 196: proto.v1.ClientDashboardService.GetClientDashboardSummary:output_type -> proto.v1.GetClientDashboardSummaryResponse
-	152, // 197: proto.v1.ClientDashboardService.GetClientDashboardBilling:output_type -> proto.v1.GetClientDashboardBillingResponse
-	153, // 198: proto.v1.ClientProviderReviewService.ListClientProviderReviewAssets:output_type -> proto.v1.ListClientProviderReviewAssetsResponse
-	154, // 199: proto.v1.ClientProviderReviewService.GetClientReviewForVirtualMachine:output_type -> proto.v1.GetClientReviewForVirtualMachineResponse
-	155, // 200: proto.v1.ClientProviderReviewService.CreateClientReview:output_type -> proto.v1.CreateClientReviewResponse
-	156, // 201: proto.v1.ClientProviderReviewService.UpdateClientReview:output_type -> proto.v1.UpdateClientReviewResponse
-	109, // 202: proto.v1.ClientProviderReviewService.DeleteClientReview:output_type -> proto.v1.SuccessResponse
-	157, // 203: proto.v1.CloudInitUserDataService.CreateCloudInitUserData:output_type -> proto.v1.CloudInitUserData
-	157, // 204: proto.v1.CloudInitUserDataService.GetCloudInitUserData:output_type -> proto.v1.CloudInitUserData
-	157, // 205: proto.v1.CloudInitUserDataService.UpdateCloudInitUserData:output_type -> proto.v1.CloudInitUserData
-	109, // 206: proto.v1.CloudInitUserDataService.DeleteCloudInitUserData:output_type -> proto.v1.SuccessResponse
-	158, // 207: proto.v1.CloudInitUserDataService.ListCloudInitUserData:output_type -> proto.v1.ListCloudInitUserDataResponse
-	159, // 208: proto.v1.InstantAppService.ListInstantApps:output_type -> proto.v1.ListInstantAppsResponse
-	160, // 209: proto.v1.InstantAppService.GetInstantApp:output_type -> proto.v1.InstantApp
-	161, // 210: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
-	162, // 211: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
-	163, // 212: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
-	109, // 213: proto.v1.DnsZoneService.DeleteDnsZone:output_type -> proto.v1.SuccessResponse
-	162, // 214: proto.v1.DnsZoneService.CheckDnsZoneDelegation:output_type -> proto.v1.GetDnsZoneResponse
-	164, // 215: proto.v1.DnsZoneService.ExportDnsZone:output_type -> proto.v1.ExportDnsZoneResponse
-	109, // 216: proto.v1.DnsZoneService.ImportDnsZone:output_type -> proto.v1.SuccessResponse
-	165, // 217: proto.v1.DnsZoneService.ScanDnsZoneRecords:output_type -> proto.v1.ScanDnsZoneRecordsResponse
-	109, // 218: proto.v1.DnsZoneService.ImportDnsRecords:output_type -> proto.v1.SuccessResponse
-	166, // 219: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
-	167, // 220: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
-	109, // 221: proto.v1.DnsRecordService.DeleteDnsRecord:output_type -> proto.v1.SuccessResponse
-	168, // 222: proto.v1.DnsRecordService.ListDnsGeoRecords:output_type -> proto.v1.ListDnsGeoRecordsResponse
-	169, // 223: proto.v1.DnsRecordService.UpsertDnsGeoRecord:output_type -> proto.v1.DnsGeoRecord
-	169, // 224: proto.v1.DnsRecordService.GetDnsGeoRecord:output_type -> proto.v1.DnsGeoRecord
-	109, // 225: proto.v1.DnsRecordService.DeleteDnsGeoRecord:output_type -> proto.v1.SuccessResponse
-	170, // 226: proto.v1.DnsRecordService.ListDnsGeoLocations:output_type -> proto.v1.ListDnsGeoLocationsResponse
-	171, // 227: proto.v1.DnsRecordService.CheckDnsGeoRecord:output_type -> proto.v1.CheckDnsGeoRecordResponse
-	172, // 228: proto.v1.DnssecService.GetDnssec:output_type -> proto.v1.DnssecInfo
-	172, // 229: proto.v1.DnssecService.EnableDnssec:output_type -> proto.v1.DnssecInfo
-	172, // 230: proto.v1.DnssecService.DisableDnssec:output_type -> proto.v1.DnssecInfo
-	172, // 231: proto.v1.DnssecService.CheckDnssecDs:output_type -> proto.v1.DnssecInfo
-	116, // [116:232] is the sub-list for method output_type
-	0,   // [0:116] is the sub-list for method input_type
+	1,   // 1: proto.v1.VirtualMachineService.GetVirtualMachinePurchaseConfirmation:input_type -> proto.v1.GetVirtualMachinePurchaseConfirmationRequest
+	2,   // 2: proto.v1.VirtualMachineService.GetVirtualMachine:input_type -> proto.v1.GetVirtualMachineRequest
+	3,   // 3: proto.v1.VirtualMachineService.DeleteVirtualMachine:input_type -> proto.v1.DeleteVirtualMachineRequest
+	4,   // 4: proto.v1.VirtualMachineService.ListVirtualMachines:input_type -> proto.v1.ListVirtualMachinesRequest
+	5,   // 5: proto.v1.VirtualMachineService.StartVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
+	5,   // 6: proto.v1.VirtualMachineService.RestartVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
+	5,   // 7: proto.v1.VirtualMachineService.StopVirtualMachine:input_type -> proto.v1.UpdateVMOperationStatusRequest
+	6,   // 8: proto.v1.VirtualMachineService.ReinstallVirtualMachine:input_type -> proto.v1.ReinstallVirtualMachineRequest
+	7,   // 9: proto.v1.VirtualMachineService.UpdateVirtualMachine:input_type -> proto.v1.UpdateVirtualMachineRequest
+	8,   // 10: proto.v1.VirtualMachineService.AttachVMFirewall:input_type -> proto.v1.AttachVMFirewallRequest
+	9,   // 11: proto.v1.VirtualMachineService.DetachVMFirewall:input_type -> proto.v1.DetachVMFirewallRequest
+	10,  // 12: proto.v1.VirtualMachineService.ListVMTags:input_type -> google.protobuf.Empty
+	11,  // 13: proto.v1.VirtualMachineService.EnableBackup:input_type -> proto.v1.EnableBackupRequest
+	12,  // 14: proto.v1.VirtualMachineService.DisableBackup:input_type -> proto.v1.DisableBackupRequest
+	13,  // 15: proto.v1.VirtualMachineService.EnableAdditionalIP:input_type -> proto.v1.EnableAdditionalIPRequest
+	14,  // 16: proto.v1.VirtualMachineService.DisableAdditionalIP:input_type -> proto.v1.DisableAdditionalIPRequest
+	15,  // 17: proto.v1.VirtualMachineService.GetRemovedConsole:input_type -> proto.v1.GetRemovedConsoleRequest
+	16,  // 18: proto.v1.VirtualMachineService.ConsumeRemovedSession:input_type -> proto.v1.ConsumeRemovedSessionRequest
+	17,  // 19: proto.v1.TicketService.CreateTicket:input_type -> proto.v1.CreateTicketRequest
+	18,  // 20: proto.v1.TicketService.GetTicket:input_type -> proto.v1.GetTicketRequest
+	19,  // 21: proto.v1.TicketService.DeleteTicket:input_type -> proto.v1.DeleteTicketRequest
+	20,  // 22: proto.v1.TicketService.ListTickets:input_type -> proto.v1.ListTicketsRequest
+	21,  // 23: proto.v1.TicketService.SearchTickets:input_type -> proto.v1.SearchTicketsRequest
+	22,  // 24: proto.v1.TicketService.AddReplyToTicket:input_type -> proto.v1.AddReplyToTicketRequest
+	23,  // 25: proto.v1.TicketService.SetTicketPriority:input_type -> proto.v1.SetTicketPriorityRequest
+	24,  // 26: proto.v1.TicketService.SetTicketStatus:input_type -> proto.v1.SetTicketStatusRequest
+	25,  // 27: proto.v1.TicketService.AddInternalComment:input_type -> proto.v1.AddInternalCommentRequest
+	26,  // 28: proto.v1.TicketService.ListInternalComments:input_type -> proto.v1.ListInternalCommentsRequest
+	27,  // 29: proto.v1.TicketService.CreateTicketAttachmentUpload:input_type -> proto.v1.CreateTicketAttachmentUploadRequest
+	28,  // 30: proto.v1.TicketService.ConfirmTicketAttachmentUpload:input_type -> proto.v1.ConfirmTicketAttachmentUploadRequest
+	29,  // 31: proto.v1.TicketService.UploadTicketAttachmentContent:input_type -> proto.v1.UploadTicketAttachmentContentRequest
+	30,  // 32: proto.v1.TicketService.DownloadTicketAttachment:input_type -> proto.v1.DownloadTicketAttachmentRequest
+	31,  // 33: proto.v1.TicketService.ListTicketAttachments:input_type -> proto.v1.ListTicketAttachmentsRequest
+	32,  // 34: proto.v1.TicketService.DeleteTicketAttachment:input_type -> proto.v1.DeleteTicketAttachmentRequest
+	33,  // 35: proto.v1.TicketService.CreateTicketTemplate:input_type -> proto.v1.CreateTicketTemplateRequest
+	34,  // 36: proto.v1.TicketService.UpdateTicketTemplate:input_type -> proto.v1.UpdateTicketTemplateRequest
+	35,  // 37: proto.v1.TicketService.GetTicketTemplate:input_type -> proto.v1.GetTicketTemplateRequest
+	36,  // 38: proto.v1.TicketService.ListTicketTemplates:input_type -> proto.v1.ListTicketTemplatesRequest
+	37,  // 39: proto.v1.TicketService.DeleteTicketTemplate:input_type -> proto.v1.DeleteTicketTemplateRequest
+	38,  // 40: proto.v1.MarketplaceService.ListProviders:input_type -> proto.v1.ListProvidersRequest
+	39,  // 41: proto.v1.MarketplaceService.ListMarketplaceProviderDirectory:input_type -> proto.v1.ListMarketplaceProviderDirectoryRequest
+	40,  // 42: proto.v1.MarketplaceService.GetProvider:input_type -> proto.v1.GetProviderRequest
+	10,  // 43: proto.v1.MarketplaceService.ListAvailableRegions:input_type -> google.protobuf.Empty
+	41,  // 44: proto.v1.MarketplaceService.ListAvailablePlans:input_type -> proto.v1.ListAvailablePlansRequest
+	42,  // 45: proto.v1.MarketplaceService.GetMarketplacePlan:input_type -> proto.v1.GetMarketplacePlanRequest
+	43,  // 46: proto.v1.MarketplaceService.ListAvailableAddons:input_type -> proto.v1.ListAvailableAddonsRequest
+	44,  // 47: proto.v1.MarketplaceService.SearchMarketplace:input_type -> proto.v1.SearchMarketplaceRequest
+	45,  // 48: proto.v1.MarketplaceService.GetPublicStorefront:input_type -> proto.v1.GetPublicStorefrontRequest
+	46,  // 49: proto.v1.MarketplaceService.GetPublicStorefrontByID:input_type -> proto.v1.GetPublicStorefrontByIDRequest
+	47,  // 50: proto.v1.MarketplaceService.ListPublicStorefronts:input_type -> proto.v1.ListPublicStorefrontsRequest
+	48,  // 51: proto.v1.FirewallService.CreateFirewallAddressGroup:input_type -> proto.v1.CreateFirewallAddressGroupRequest
+	49,  // 52: proto.v1.FirewallService.GetFirewallAddressGroup:input_type -> proto.v1.GetFirewallAddressGroupRequest
+	50,  // 53: proto.v1.FirewallService.ListFirewallAddressGroups:input_type -> proto.v1.ListFirewallAddressGroupsRequest
+	51,  // 54: proto.v1.FirewallService.UpdateFirewallAddressGroup:input_type -> proto.v1.UpdateFirewallAddressGroupRequest
+	52,  // 55: proto.v1.FirewallService.DeleteFirewallAddressGroup:input_type -> proto.v1.DeleteFirewallAddressGroupRequest
+	53,  // 56: proto.v1.FirewallService.CreateFirewallRuleSet:input_type -> proto.v1.CreateFirewallRuleSetRequest
+	54,  // 57: proto.v1.FirewallService.CreateFirewallRule:input_type -> proto.v1.CreateFirewallRuleRequest
+	55,  // 58: proto.v1.FirewallService.GetFirewallRule:input_type -> proto.v1.GetFirewallRuleRequest
+	56,  // 59: proto.v1.FirewallService.ListFirewallRules:input_type -> proto.v1.ListFirewallRulesRequest
+	57,  // 60: proto.v1.FirewallService.UpdateFirewallRule:input_type -> proto.v1.UpdateFirewallRuleRequest
+	58,  // 61: proto.v1.FirewallService.DeleteFirewallRule:input_type -> proto.v1.DeleteFirewallRuleRequest
+	59,  // 62: proto.v1.FirewallService.MoveFirewallRule:input_type -> proto.v1.MoveFirewallRuleRequest
+	60,  // 63: proto.v1.FirewallService.GetFirewallRuleSet:input_type -> proto.v1.GetFirewallRuleSetRequest
+	61,  // 64: proto.v1.FirewallService.ListFirewallRuleSets:input_type -> proto.v1.ListFirewallRuleSetsRequest
+	62,  // 65: proto.v1.FirewallService.UpdateFirewallRuleSet:input_type -> proto.v1.UpdateFirewallRuleSetRequest
+	63,  // 66: proto.v1.FirewallService.DeleteFirewallRuleSet:input_type -> proto.v1.DeleteFirewallRuleSetRequest
+	64,  // 67: proto.v1.ChatService.Chat:input_type -> proto.v1.ChatRequest
+	64,  // 68: proto.v1.ChatService.ChatAnonymous:input_type -> proto.v1.ChatRequest
+	10,  // 69: proto.v1.ChatService.ListConversations:input_type -> google.protobuf.Empty
+	65,  // 70: proto.v1.ChatService.GetConversationHistory:input_type -> proto.v1.GetConversationHistoryRequest
+	66,  // 71: proto.v1.ChatService.DeleteConversation:input_type -> proto.v1.DeleteConversationRequest
+	67,  // 72: proto.v1.BackupService.ListBackups:input_type -> proto.v1.ListBackupsRequest
+	68,  // 73: proto.v1.BackupService.GetBackup:input_type -> proto.v1.GetBackupRequest
+	69,  // 74: proto.v1.BackupService.DeleteBackup:input_type -> proto.v1.DeleteBackupRequest
+	70,  // 75: proto.v1.BackupService.RestoreBackup:input_type -> proto.v1.RestoreBackupRequest
+	71,  // 76: proto.v1.SnapshotService.ListSnapshots:input_type -> proto.v1.ListSnapshotsRequest
+	72,  // 77: proto.v1.SnapshotService.GetSnapshot:input_type -> proto.v1.GetSnapshotRequest
+	73,  // 78: proto.v1.SnapshotService.CreateSnapshot:input_type -> proto.v1.CreateSnapshotRequest
+	74,  // 79: proto.v1.SnapshotService.DeleteSnapshot:input_type -> proto.v1.DeleteSnapshotRequest
+	75,  // 80: proto.v1.SnapshotService.RestoreSnapshot:input_type -> proto.v1.RestoreSnapshotRequest
+	10,  // 81: proto.v1.ClientDashboardService.GetClientDashboardSummary:input_type -> google.protobuf.Empty
+	10,  // 82: proto.v1.ClientDashboardService.GetClientDashboardBilling:input_type -> google.protobuf.Empty
+	76,  // 83: proto.v1.ClientProviderReviewService.ListClientProviderReviewAssets:input_type -> proto.v1.ListClientProviderReviewAssetsRequest
+	77,  // 84: proto.v1.ClientProviderReviewService.GetClientReviewForVirtualMachine:input_type -> proto.v1.GetClientReviewForVirtualMachineRequest
+	78,  // 85: proto.v1.ClientProviderReviewService.CreateClientReview:input_type -> proto.v1.CreateClientReviewRequest
+	79,  // 86: proto.v1.ClientProviderReviewService.UpdateClientReview:input_type -> proto.v1.UpdateClientReviewRequest
+	80,  // 87: proto.v1.ClientProviderReviewService.DeleteClientReview:input_type -> proto.v1.DeleteClientReviewRequest
+	81,  // 88: proto.v1.CloudInitUserDataService.CreateCloudInitUserData:input_type -> proto.v1.CreateCloudInitUserDataRequest
+	82,  // 89: proto.v1.CloudInitUserDataService.GetCloudInitUserData:input_type -> proto.v1.GetCloudInitUserDataRequest
+	83,  // 90: proto.v1.CloudInitUserDataService.UpdateCloudInitUserData:input_type -> proto.v1.UpdateCloudInitUserDataRequest
+	84,  // 91: proto.v1.CloudInitUserDataService.DeleteCloudInitUserData:input_type -> proto.v1.DeleteCloudInitUserDataRequest
+	85,  // 92: proto.v1.CloudInitUserDataService.ListCloudInitUserData:input_type -> proto.v1.ListCloudInitUserDataRequest
+	86,  // 93: proto.v1.InstantAppService.ListInstantApps:input_type -> proto.v1.ListInstantAppsRequest
+	87,  // 94: proto.v1.InstantAppService.GetInstantApp:input_type -> proto.v1.GetInstantAppRequest
+	88,  // 95: proto.v1.DnsZoneService.CreateDnsZone:input_type -> proto.v1.CreateDnsZoneRequest
+	89,  // 96: proto.v1.DnsZoneService.GetDnsZone:input_type -> proto.v1.GetDnsZoneRequest
+	90,  // 97: proto.v1.DnsZoneService.ListDnsZones:input_type -> proto.v1.ListDnsZonesRequest
+	91,  // 98: proto.v1.DnsZoneService.DeleteDnsZone:input_type -> proto.v1.DeleteDnsZoneRequest
+	92,  // 99: proto.v1.DnsZoneService.CheckDnsZoneDelegation:input_type -> proto.v1.CheckDnsZoneDelegationRequest
+	93,  // 100: proto.v1.DnsZoneService.ExportDnsZone:input_type -> proto.v1.ExportDnsZoneRequest
+	94,  // 101: proto.v1.DnsZoneService.ImportDnsZone:input_type -> proto.v1.ImportDnsZoneRequest
+	95,  // 102: proto.v1.DnsZoneService.ScanDnsZoneRecords:input_type -> proto.v1.ScanDnsZoneRecordsRequest
+	96,  // 103: proto.v1.DnsZoneService.ImportDnsRecords:input_type -> proto.v1.ImportDnsRecordsRequest
+	97,  // 104: proto.v1.DnsRecordService.ListDnsRecords:input_type -> proto.v1.ListDnsRecordsRequest
+	98,  // 105: proto.v1.DnsRecordService.UpsertDnsRecord:input_type -> proto.v1.UpsertDnsRecordRequest
+	99,  // 106: proto.v1.DnsRecordService.DeleteDnsRecord:input_type -> proto.v1.DeleteDnsRecordRequest
+	100, // 107: proto.v1.DnsRecordService.ListDnsGeoRecords:input_type -> proto.v1.ListDnsGeoRecordsRequest
+	101, // 108: proto.v1.DnsRecordService.UpsertDnsGeoRecord:input_type -> proto.v1.UpsertDnsGeoRecordRequest
+	102, // 109: proto.v1.DnsRecordService.GetDnsGeoRecord:input_type -> proto.v1.GetDnsGeoRecordRequest
+	103, // 110: proto.v1.DnsRecordService.DeleteDnsGeoRecord:input_type -> proto.v1.DeleteDnsGeoRecordRequest
+	104, // 111: proto.v1.DnsRecordService.ListDnsGeoLocations:input_type -> proto.v1.ListDnsGeoLocationsRequest
+	105, // 112: proto.v1.DnsRecordService.CheckDnsGeoRecord:input_type -> proto.v1.CheckDnsGeoRecordRequest
+	106, // 113: proto.v1.DnssecService.GetDnssec:input_type -> proto.v1.GetDnssecRequest
+	107, // 114: proto.v1.DnssecService.EnableDnssec:input_type -> proto.v1.EnableDnssecRequest
+	108, // 115: proto.v1.DnssecService.DisableDnssec:input_type -> proto.v1.DisableDnssecRequest
+	109, // 116: proto.v1.DnssecService.CheckDnssecDs:input_type -> proto.v1.CheckDnssecDsRequest
+	110, // 117: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.CreateVirtualMachineResponse
+	111, // 118: proto.v1.VirtualMachineService.GetVirtualMachinePurchaseConfirmation:output_type -> proto.v1.GetVirtualMachinePurchaseConfirmationResponse
+	112, // 119: proto.v1.VirtualMachineService.GetVirtualMachine:output_type -> proto.v1.VirtualMachine
+	113, // 120: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
+	114, // 121: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
+	112, // 122: proto.v1.VirtualMachineService.StartVirtualMachine:output_type -> proto.v1.VirtualMachine
+	112, // 123: proto.v1.VirtualMachineService.RestartVirtualMachine:output_type -> proto.v1.VirtualMachine
+	112, // 124: proto.v1.VirtualMachineService.StopVirtualMachine:output_type -> proto.v1.VirtualMachine
+	112, // 125: proto.v1.VirtualMachineService.ReinstallVirtualMachine:output_type -> proto.v1.VirtualMachine
+	112, // 126: proto.v1.VirtualMachineService.UpdateVirtualMachine:output_type -> proto.v1.VirtualMachine
+	113, // 127: proto.v1.VirtualMachineService.AttachVMFirewall:output_type -> proto.v1.SuccessResponse
+	113, // 128: proto.v1.VirtualMachineService.DetachVMFirewall:output_type -> proto.v1.SuccessResponse
+	115, // 129: proto.v1.VirtualMachineService.ListVMTags:output_type -> proto.v1.ListVMTagsResponse
+	113, // 130: proto.v1.VirtualMachineService.EnableBackup:output_type -> proto.v1.SuccessResponse
+	113, // 131: proto.v1.VirtualMachineService.DisableBackup:output_type -> proto.v1.SuccessResponse
+	116, // 132: proto.v1.VirtualMachineService.EnableAdditionalIP:output_type -> proto.v1.EnableAdditionalIPResponse
+	113, // 133: proto.v1.VirtualMachineService.DisableAdditionalIP:output_type -> proto.v1.SuccessResponse
+	117, // 134: proto.v1.VirtualMachineService.GetRemovedConsole:output_type -> proto.v1.GetRemovedConsoleResponse
+	118, // 135: proto.v1.VirtualMachineService.ConsumeRemovedSession:output_type -> proto.v1.ConsumeRemovedSessionResponse
+	119, // 136: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
+	120, // 137: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
+	113, // 138: proto.v1.TicketService.DeleteTicket:output_type -> proto.v1.SuccessResponse
+	121, // 139: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
+	122, // 140: proto.v1.TicketService.SearchTickets:output_type -> proto.v1.SearchTicketsResponse
+	113, // 141: proto.v1.TicketService.AddReplyToTicket:output_type -> proto.v1.SuccessResponse
+	113, // 142: proto.v1.TicketService.SetTicketPriority:output_type -> proto.v1.SuccessResponse
+	113, // 143: proto.v1.TicketService.SetTicketStatus:output_type -> proto.v1.SuccessResponse
+	123, // 144: proto.v1.TicketService.AddInternalComment:output_type -> proto.v1.AddInternalCommentResponse
+	124, // 145: proto.v1.TicketService.ListInternalComments:output_type -> proto.v1.ListInternalCommentsResponse
+	125, // 146: proto.v1.TicketService.CreateTicketAttachmentUpload:output_type -> proto.v1.CreateTicketAttachmentUploadResponse
+	126, // 147: proto.v1.TicketService.ConfirmTicketAttachmentUpload:output_type -> proto.v1.TicketAttachment
+	126, // 148: proto.v1.TicketService.UploadTicketAttachmentContent:output_type -> proto.v1.TicketAttachment
+	127, // 149: proto.v1.TicketService.DownloadTicketAttachment:output_type -> proto.v1.DownloadTicketAttachmentResponse
+	128, // 150: proto.v1.TicketService.ListTicketAttachments:output_type -> proto.v1.ListTicketAttachmentsResponse
+	113, // 151: proto.v1.TicketService.DeleteTicketAttachment:output_type -> proto.v1.SuccessResponse
+	129, // 152: proto.v1.TicketService.CreateTicketTemplate:output_type -> proto.v1.TicketTemplate
+	129, // 153: proto.v1.TicketService.UpdateTicketTemplate:output_type -> proto.v1.TicketTemplate
+	129, // 154: proto.v1.TicketService.GetTicketTemplate:output_type -> proto.v1.TicketTemplate
+	130, // 155: proto.v1.TicketService.ListTicketTemplates:output_type -> proto.v1.ListTicketTemplatesResponse
+	113, // 156: proto.v1.TicketService.DeleteTicketTemplate:output_type -> proto.v1.SuccessResponse
+	131, // 157: proto.v1.MarketplaceService.ListProviders:output_type -> proto.v1.ListProvidersResponse
+	132, // 158: proto.v1.MarketplaceService.ListMarketplaceProviderDirectory:output_type -> proto.v1.ListMarketplaceProviderDirectoryResponse
+	133, // 159: proto.v1.MarketplaceService.GetProvider:output_type -> proto.v1.GetProviderResponse
+	134, // 160: proto.v1.MarketplaceService.ListAvailableRegions:output_type -> proto.v1.ListAvailableRegionsResponse
+	135, // 161: proto.v1.MarketplaceService.ListAvailablePlans:output_type -> proto.v1.ListAvailablePlansResponse
+	136, // 162: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
+	137, // 163: proto.v1.MarketplaceService.ListAvailableAddons:output_type -> proto.v1.ListAvailableAddonsResponse
+	138, // 164: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
+	139, // 165: proto.v1.MarketplaceService.GetPublicStorefront:output_type -> proto.v1.GetPublicStorefrontResponse
+	139, // 166: proto.v1.MarketplaceService.GetPublicStorefrontByID:output_type -> proto.v1.GetPublicStorefrontResponse
+	140, // 167: proto.v1.MarketplaceService.ListPublicStorefronts:output_type -> proto.v1.ListPublicStorefrontsResponse
+	113, // 168: proto.v1.FirewallService.CreateFirewallAddressGroup:output_type -> proto.v1.SuccessResponse
+	141, // 169: proto.v1.FirewallService.GetFirewallAddressGroup:output_type -> proto.v1.FirewallAddressGroup
+	142, // 170: proto.v1.FirewallService.ListFirewallAddressGroups:output_type -> proto.v1.ListFirewallAddressGroupsResponse
+	141, // 171: proto.v1.FirewallService.UpdateFirewallAddressGroup:output_type -> proto.v1.FirewallAddressGroup
+	113, // 172: proto.v1.FirewallService.DeleteFirewallAddressGroup:output_type -> proto.v1.SuccessResponse
+	113, // 173: proto.v1.FirewallService.CreateFirewallRuleSet:output_type -> proto.v1.SuccessResponse
+	113, // 174: proto.v1.FirewallService.CreateFirewallRule:output_type -> proto.v1.SuccessResponse
+	143, // 175: proto.v1.FirewallService.GetFirewallRule:output_type -> proto.v1.FirewallRuleResource
+	144, // 176: proto.v1.FirewallService.ListFirewallRules:output_type -> proto.v1.ListFirewallRulesResponse
+	143, // 177: proto.v1.FirewallService.UpdateFirewallRule:output_type -> proto.v1.FirewallRuleResource
+	113, // 178: proto.v1.FirewallService.DeleteFirewallRule:output_type -> proto.v1.SuccessResponse
+	143, // 179: proto.v1.FirewallService.MoveFirewallRule:output_type -> proto.v1.FirewallRuleResource
+	145, // 180: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
+	146, // 181: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
+	145, // 182: proto.v1.FirewallService.UpdateFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
+	113, // 183: proto.v1.FirewallService.DeleteFirewallRuleSet:output_type -> proto.v1.SuccessResponse
+	147, // 184: proto.v1.ChatService.Chat:output_type -> proto.v1.ChatResponse
+	147, // 185: proto.v1.ChatService.ChatAnonymous:output_type -> proto.v1.ChatResponse
+	148, // 186: proto.v1.ChatService.ListConversations:output_type -> proto.v1.ListConversationsResponse
+	149, // 187: proto.v1.ChatService.GetConversationHistory:output_type -> proto.v1.GetConversationHistoryResponse
+	113, // 188: proto.v1.ChatService.DeleteConversation:output_type -> proto.v1.SuccessResponse
+	150, // 189: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
+	151, // 190: proto.v1.BackupService.GetBackup:output_type -> proto.v1.GetBackupResponse
+	113, // 191: proto.v1.BackupService.DeleteBackup:output_type -> proto.v1.SuccessResponse
+	113, // 192: proto.v1.BackupService.RestoreBackup:output_type -> proto.v1.SuccessResponse
+	152, // 193: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
+	153, // 194: proto.v1.SnapshotService.GetSnapshot:output_type -> proto.v1.GetSnapshotResponse
+	113, // 195: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.SuccessResponse
+	113, // 196: proto.v1.SnapshotService.DeleteSnapshot:output_type -> proto.v1.SuccessResponse
+	113, // 197: proto.v1.SnapshotService.RestoreSnapshot:output_type -> proto.v1.SuccessResponse
+	154, // 198: proto.v1.ClientDashboardService.GetClientDashboardSummary:output_type -> proto.v1.GetClientDashboardSummaryResponse
+	155, // 199: proto.v1.ClientDashboardService.GetClientDashboardBilling:output_type -> proto.v1.GetClientDashboardBillingResponse
+	156, // 200: proto.v1.ClientProviderReviewService.ListClientProviderReviewAssets:output_type -> proto.v1.ListClientProviderReviewAssetsResponse
+	157, // 201: proto.v1.ClientProviderReviewService.GetClientReviewForVirtualMachine:output_type -> proto.v1.GetClientReviewForVirtualMachineResponse
+	158, // 202: proto.v1.ClientProviderReviewService.CreateClientReview:output_type -> proto.v1.CreateClientReviewResponse
+	159, // 203: proto.v1.ClientProviderReviewService.UpdateClientReview:output_type -> proto.v1.UpdateClientReviewResponse
+	113, // 204: proto.v1.ClientProviderReviewService.DeleteClientReview:output_type -> proto.v1.SuccessResponse
+	160, // 205: proto.v1.CloudInitUserDataService.CreateCloudInitUserData:output_type -> proto.v1.CloudInitUserData
+	160, // 206: proto.v1.CloudInitUserDataService.GetCloudInitUserData:output_type -> proto.v1.CloudInitUserData
+	160, // 207: proto.v1.CloudInitUserDataService.UpdateCloudInitUserData:output_type -> proto.v1.CloudInitUserData
+	113, // 208: proto.v1.CloudInitUserDataService.DeleteCloudInitUserData:output_type -> proto.v1.SuccessResponse
+	161, // 209: proto.v1.CloudInitUserDataService.ListCloudInitUserData:output_type -> proto.v1.ListCloudInitUserDataResponse
+	162, // 210: proto.v1.InstantAppService.ListInstantApps:output_type -> proto.v1.ListInstantAppsResponse
+	163, // 211: proto.v1.InstantAppService.GetInstantApp:output_type -> proto.v1.InstantApp
+	164, // 212: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
+	165, // 213: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
+	166, // 214: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
+	113, // 215: proto.v1.DnsZoneService.DeleteDnsZone:output_type -> proto.v1.SuccessResponse
+	165, // 216: proto.v1.DnsZoneService.CheckDnsZoneDelegation:output_type -> proto.v1.GetDnsZoneResponse
+	167, // 217: proto.v1.DnsZoneService.ExportDnsZone:output_type -> proto.v1.ExportDnsZoneResponse
+	113, // 218: proto.v1.DnsZoneService.ImportDnsZone:output_type -> proto.v1.SuccessResponse
+	168, // 219: proto.v1.DnsZoneService.ScanDnsZoneRecords:output_type -> proto.v1.ScanDnsZoneRecordsResponse
+	113, // 220: proto.v1.DnsZoneService.ImportDnsRecords:output_type -> proto.v1.SuccessResponse
+	169, // 221: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
+	170, // 222: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
+	113, // 223: proto.v1.DnsRecordService.DeleteDnsRecord:output_type -> proto.v1.SuccessResponse
+	171, // 224: proto.v1.DnsRecordService.ListDnsGeoRecords:output_type -> proto.v1.ListDnsGeoRecordsResponse
+	172, // 225: proto.v1.DnsRecordService.UpsertDnsGeoRecord:output_type -> proto.v1.DnsGeoRecord
+	172, // 226: proto.v1.DnsRecordService.GetDnsGeoRecord:output_type -> proto.v1.DnsGeoRecord
+	113, // 227: proto.v1.DnsRecordService.DeleteDnsGeoRecord:output_type -> proto.v1.SuccessResponse
+	173, // 228: proto.v1.DnsRecordService.ListDnsGeoLocations:output_type -> proto.v1.ListDnsGeoLocationsResponse
+	174, // 229: proto.v1.DnsRecordService.CheckDnsGeoRecord:output_type -> proto.v1.CheckDnsGeoRecordResponse
+	175, // 230: proto.v1.DnssecService.GetDnssec:output_type -> proto.v1.DnssecInfo
+	175, // 231: proto.v1.DnssecService.EnableDnssec:output_type -> proto.v1.DnssecInfo
+	175, // 232: proto.v1.DnssecService.DisableDnssec:output_type -> proto.v1.DnssecInfo
+	175, // 233: proto.v1.DnssecService.CheckDnssecDs:output_type -> proto.v1.DnssecInfo
+	117, // [117:234] is the sub-list for method output_type
+	0,   // [0:117] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name
