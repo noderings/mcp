@@ -30,7 +30,7 @@ server compiles. Re-run when a backend RPC used by a tool changes.
 
 ## Published surface
 
-The gRPC client calls organization, virtual machine, snapshot, backup, firewall, DNS, ticket, plan, marketplace, SSH key, metadata, and the provider fleet and IPAM services. The vendored tree is still the whole client, provider, IAM, and subscription API. `client.proto` and `provider_msgs.proto` import `subscription.proto`, and IAM messages import provider types. Removing the unused messages requires a protobuf split in the backend. Until that split exists, this repository includes fields the tools never send or return, including subscription and Stripe fields, VNC session fields, password fields, and Proxmox CPU fields. That is accepted.
+The gRPC client calls organization, virtual machine, snapshot, backup, firewall, DNS, ticket, plan, marketplace, SSH key, metadata, and the provider fleet and IPAM services. `client.proto` and `provider_msgs.proto` import `subscription.proto`, and IAM messages import provider types, so those four domains stay. `scripts/proto-public-surface.py` runs at the end of `make proto-sync` and removes what this server never sends or returns: VNC console RPCs, guest and account password fields, cloud-init user_data bodies, Stripe Connect and payout messages, payment-method tokens, webhook intake, login sessions, install-command tokens, kubeconfigs, metrics tokens, hook scripts, anonymous chat session tokens, and `proxmox_cpu_type`. Removed field numbers are reserved. Plan and subscription messages used by the plan and VM tools stay.
 
 ## Auth metadata
 

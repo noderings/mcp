@@ -20,24 +20,22 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VirtualMachineService_CreateVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
-	VirtualMachineService_GetVirtualMachine_FullMethodName        = "/proto.v1.VirtualMachineService/GetVirtualMachine"
-	VirtualMachineService_DeleteVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
-	VirtualMachineService_ListVirtualMachines_FullMethodName      = "/proto.v1.VirtualMachineService/ListVirtualMachines"
-	VirtualMachineService_StartVirtualMachine_FullMethodName      = "/proto.v1.VirtualMachineService/StartVirtualMachine"
-	VirtualMachineService_RestartVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
-	VirtualMachineService_StopVirtualMachine_FullMethodName       = "/proto.v1.VirtualMachineService/StopVirtualMachine"
-	VirtualMachineService_ReinstallVirtualMachine_FullMethodName  = "/proto.v1.VirtualMachineService/ReinstallVirtualMachine"
-	VirtualMachineService_UpdateVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/UpdateVirtualMachine"
-	VirtualMachineService_AttachVMFirewall_FullMethodName         = "/proto.v1.VirtualMachineService/AttachVMFirewall"
-	VirtualMachineService_DetachVMFirewall_FullMethodName         = "/proto.v1.VirtualMachineService/DetachVMFirewall"
-	VirtualMachineService_ListVMTags_FullMethodName               = "/proto.v1.VirtualMachineService/ListVMTags"
-	VirtualMachineService_EnableBackup_FullMethodName             = "/proto.v1.VirtualMachineService/EnableBackup"
-	VirtualMachineService_DisableBackup_FullMethodName            = "/proto.v1.VirtualMachineService/DisableBackup"
-	VirtualMachineService_EnableAdditionalIP_FullMethodName       = "/proto.v1.VirtualMachineService/EnableAdditionalIP"
-	VirtualMachineService_DisableAdditionalIP_FullMethodName      = "/proto.v1.VirtualMachineService/DisableAdditionalIP"
-	VirtualMachineService_GetRemovedConsole_FullMethodName            = "/proto.v1.VirtualMachineService/GetRemovedConsole"
-	VirtualMachineService_ConsumeRemovedSession_FullMethodName = "/proto.v1.VirtualMachineService/ConsumeRemovedSession"
+	VirtualMachineService_CreateVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/CreateVirtualMachine"
+	VirtualMachineService_GetVirtualMachine_FullMethodName       = "/proto.v1.VirtualMachineService/GetVirtualMachine"
+	VirtualMachineService_DeleteVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/DeleteVirtualMachine"
+	VirtualMachineService_ListVirtualMachines_FullMethodName     = "/proto.v1.VirtualMachineService/ListVirtualMachines"
+	VirtualMachineService_StartVirtualMachine_FullMethodName     = "/proto.v1.VirtualMachineService/StartVirtualMachine"
+	VirtualMachineService_RestartVirtualMachine_FullMethodName   = "/proto.v1.VirtualMachineService/RestartVirtualMachine"
+	VirtualMachineService_StopVirtualMachine_FullMethodName      = "/proto.v1.VirtualMachineService/StopVirtualMachine"
+	VirtualMachineService_ReinstallVirtualMachine_FullMethodName = "/proto.v1.VirtualMachineService/ReinstallVirtualMachine"
+	VirtualMachineService_UpdateVirtualMachine_FullMethodName    = "/proto.v1.VirtualMachineService/UpdateVirtualMachine"
+	VirtualMachineService_AttachVMFirewall_FullMethodName        = "/proto.v1.VirtualMachineService/AttachVMFirewall"
+	VirtualMachineService_DetachVMFirewall_FullMethodName        = "/proto.v1.VirtualMachineService/DetachVMFirewall"
+	VirtualMachineService_ListVMTags_FullMethodName              = "/proto.v1.VirtualMachineService/ListVMTags"
+	VirtualMachineService_EnableBackup_FullMethodName            = "/proto.v1.VirtualMachineService/EnableBackup"
+	VirtualMachineService_DisableBackup_FullMethodName           = "/proto.v1.VirtualMachineService/DisableBackup"
+	VirtualMachineService_EnableAdditionalIP_FullMethodName      = "/proto.v1.VirtualMachineService/EnableAdditionalIP"
+	VirtualMachineService_DisableAdditionalIP_FullMethodName     = "/proto.v1.VirtualMachineService/DisableAdditionalIP"
 )
 
 // VirtualMachineServiceClient is the client API for VirtualMachineService service.
@@ -65,11 +63,6 @@ type VirtualMachineServiceClient interface {
 	EnableAdditionalIP(ctx context.Context, in *EnableAdditionalIPRequest, opts ...grpc.CallOption) (*EnableAdditionalIPResponse, error)
 	// DisableAdditionalIP releases one additional IPv4 and updates ADDITIONAL-IP addon quantity.
 	DisableAdditionalIP(ctx context.Context, in *DisableAdditionalIPRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	// GetRemovedConsole returns WebSocket URL for Removed console access.
-	GetRemovedConsole(ctx context.Context, in *GetRemovedConsoleRequest, opts ...grpc.CallOption) (*GetRemovedConsoleResponse, error)
-	// ConsumeRemovedSession consumes a one-time Removed session from cache (used by gateway WS handler).
-	// Hidden from OpenAPI/Swagger via google.api.method_visibility restriction.
-	ConsumeRemovedSession(ctx context.Context, in *ConsumeRemovedSessionRequest, opts ...grpc.CallOption) (*ConsumeRemovedSessionResponse, error)
 }
 
 type virtualMachineServiceClient struct {
@@ -240,26 +233,6 @@ func (c *virtualMachineServiceClient) DisableAdditionalIP(ctx context.Context, i
 	return out, nil
 }
 
-func (c *virtualMachineServiceClient) GetRemovedConsole(ctx context.Context, in *GetRemovedConsoleRequest, opts ...grpc.CallOption) (*GetRemovedConsoleResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetRemovedConsoleResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_GetRemovedConsole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *virtualMachineServiceClient) ConsumeRemovedSession(ctx context.Context, in *ConsumeRemovedSessionRequest, opts ...grpc.CallOption) (*ConsumeRemovedSessionResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConsumeRemovedSessionResponse)
-	err := c.cc.Invoke(ctx, VirtualMachineService_ConsumeRemovedSession_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // VirtualMachineServiceServer is the server API for VirtualMachineService service.
 // All implementations must embed UnimplementedVirtualMachineServiceServer
 // for forward compatibility.
@@ -285,11 +258,6 @@ type VirtualMachineServiceServer interface {
 	EnableAdditionalIP(context.Context, *EnableAdditionalIPRequest) (*EnableAdditionalIPResponse, error)
 	// DisableAdditionalIP releases one additional IPv4 and updates ADDITIONAL-IP addon quantity.
 	DisableAdditionalIP(context.Context, *DisableAdditionalIPRequest) (*SuccessResponse, error)
-	// GetRemovedConsole returns WebSocket URL for Removed console access.
-	GetRemovedConsole(context.Context, *GetRemovedConsoleRequest) (*GetRemovedConsoleResponse, error)
-	// ConsumeRemovedSession consumes a one-time Removed session from cache (used by gateway WS handler).
-	// Hidden from OpenAPI/Swagger via google.api.method_visibility restriction.
-	ConsumeRemovedSession(context.Context, *ConsumeRemovedSessionRequest) (*ConsumeRemovedSessionResponse, error)
 	mustEmbedUnimplementedVirtualMachineServiceServer()
 }
 
@@ -347,12 +315,6 @@ func (UnimplementedVirtualMachineServiceServer) EnableAdditionalIP(context.Conte
 }
 func (UnimplementedVirtualMachineServiceServer) DisableAdditionalIP(context.Context, *DisableAdditionalIPRequest) (*SuccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableAdditionalIP not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) GetRemovedConsole(context.Context, *GetRemovedConsoleRequest) (*GetRemovedConsoleResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRemovedConsole not implemented")
-}
-func (UnimplementedVirtualMachineServiceServer) ConsumeRemovedSession(context.Context, *ConsumeRemovedSessionRequest) (*ConsumeRemovedSessionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ConsumeRemovedSession not implemented")
 }
 func (UnimplementedVirtualMachineServiceServer) mustEmbedUnimplementedVirtualMachineServiceServer() {}
 func (UnimplementedVirtualMachineServiceServer) testEmbeddedByValue()                               {}
@@ -663,42 +625,6 @@ func _VirtualMachineService_DisableAdditionalIP_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _VirtualMachineService_GetRemovedConsole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetRemovedConsoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).GetRemovedConsole(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_GetRemovedConsole_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).GetRemovedConsole(ctx, req.(*GetRemovedConsoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _VirtualMachineService_ConsumeRemovedSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConsumeRemovedSessionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VirtualMachineServiceServer).ConsumeRemovedSession(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VirtualMachineService_ConsumeRemovedSession_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VirtualMachineServiceServer).ConsumeRemovedSession(ctx, req.(*ConsumeRemovedSessionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // VirtualMachineService_ServiceDesc is the grpc.ServiceDesc for VirtualMachineService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -769,14 +695,6 @@ var VirtualMachineService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableAdditionalIP",
 			Handler:    _VirtualMachineService_DisableAdditionalIP_Handler,
-		},
-		{
-			MethodName: "GetRemovedConsole",
-			Handler:    _VirtualMachineService_GetRemovedConsole_Handler,
-		},
-		{
-			MethodName: "ConsumeRemovedSession",
-			Handler:    _VirtualMachineService_ConsumeRemovedSession_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -2793,276 +2711,6 @@ var FirewallService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteFirewallRuleSet",
 			Handler:    _FirewallService_DeleteFirewallRuleSet_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/v1/client_services.proto",
-}
-
-const (
-	ChatService_Chat_FullMethodName                   = "/proto.v1.ChatService/Chat"
-	ChatService_ChatAnonymous_FullMethodName          = "/proto.v1.ChatService/ChatAnonymous"
-	ChatService_ListConversations_FullMethodName      = "/proto.v1.ChatService/ListConversations"
-	ChatService_GetConversationHistory_FullMethodName = "/proto.v1.ChatService/GetConversationHistory"
-	ChatService_DeleteConversation_FullMethodName     = "/proto.v1.ChatService/DeleteConversation"
-)
-
-// ChatServiceClient is the client API for ChatService service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// ChatService provides AI chatbot functionality with function calling capabilities
-type ChatServiceClient interface {
-	// Chat provides a non-streaming chat endpoint
-	Chat(ctx context.Context, in *ChatRequest, opts ...grpc.CallOption) (*ChatResponse, error)
-	// ChatAnonymous provides a non-streaming chat endpoint for anonymous users
-	// Session ID is extracted from the cookie header (managed by the frontend)
-	ChatAnonymous(ctx context.Context, in *ChatRequest, opts ...grpc.CallOption) (*ChatResponse, error)
-	// ListConversations returns all conversation IDs for the authenticated user
-	ListConversations(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListConversationsResponse, error)
-	// GetConversationHistory returns the full message history for a conversation
-	GetConversationHistory(ctx context.Context, in *GetConversationHistoryRequest, opts ...grpc.CallOption) (*GetConversationHistoryResponse, error)
-	// DeleteConversation marks a conversation as deleted (soft delete)
-	DeleteConversation(ctx context.Context, in *DeleteConversationRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-}
-
-type chatServiceClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewChatServiceClient(cc grpc.ClientConnInterface) ChatServiceClient {
-	return &chatServiceClient{cc}
-}
-
-func (c *chatServiceClient) Chat(ctx context.Context, in *ChatRequest, opts ...grpc.CallOption) (*ChatResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChatResponse)
-	err := c.cc.Invoke(ctx, ChatService_Chat_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *chatServiceClient) ChatAnonymous(ctx context.Context, in *ChatRequest, opts ...grpc.CallOption) (*ChatResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChatResponse)
-	err := c.cc.Invoke(ctx, ChatService_ChatAnonymous_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *chatServiceClient) ListConversations(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListConversationsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListConversationsResponse)
-	err := c.cc.Invoke(ctx, ChatService_ListConversations_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *chatServiceClient) GetConversationHistory(ctx context.Context, in *GetConversationHistoryRequest, opts ...grpc.CallOption) (*GetConversationHistoryResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetConversationHistoryResponse)
-	err := c.cc.Invoke(ctx, ChatService_GetConversationHistory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *chatServiceClient) DeleteConversation(ctx context.Context, in *DeleteConversationRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, ChatService_DeleteConversation_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// ChatServiceServer is the server API for ChatService service.
-// All implementations must embed UnimplementedChatServiceServer
-// for forward compatibility.
-//
-// ChatService provides AI chatbot functionality with function calling capabilities
-type ChatServiceServer interface {
-	// Chat provides a non-streaming chat endpoint
-	Chat(context.Context, *ChatRequest) (*ChatResponse, error)
-	// ChatAnonymous provides a non-streaming chat endpoint for anonymous users
-	// Session ID is extracted from the cookie header (managed by the frontend)
-	ChatAnonymous(context.Context, *ChatRequest) (*ChatResponse, error)
-	// ListConversations returns all conversation IDs for the authenticated user
-	ListConversations(context.Context, *emptypb.Empty) (*ListConversationsResponse, error)
-	// GetConversationHistory returns the full message history for a conversation
-	GetConversationHistory(context.Context, *GetConversationHistoryRequest) (*GetConversationHistoryResponse, error)
-	// DeleteConversation marks a conversation as deleted (soft delete)
-	DeleteConversation(context.Context, *DeleteConversationRequest) (*SuccessResponse, error)
-	mustEmbedUnimplementedChatServiceServer()
-}
-
-// UnimplementedChatServiceServer must be embedded to have
-// forward compatible implementations.
-//
-// NOTE: this should be embedded by value instead of pointer to avoid a nil
-// pointer dereference when methods are called.
-type UnimplementedChatServiceServer struct{}
-
-func (UnimplementedChatServiceServer) Chat(context.Context, *ChatRequest) (*ChatResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Chat not implemented")
-}
-func (UnimplementedChatServiceServer) ChatAnonymous(context.Context, *ChatRequest) (*ChatResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ChatAnonymous not implemented")
-}
-func (UnimplementedChatServiceServer) ListConversations(context.Context, *emptypb.Empty) (*ListConversationsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListConversations not implemented")
-}
-func (UnimplementedChatServiceServer) GetConversationHistory(context.Context, *GetConversationHistoryRequest) (*GetConversationHistoryResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetConversationHistory not implemented")
-}
-func (UnimplementedChatServiceServer) DeleteConversation(context.Context, *DeleteConversationRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteConversation not implemented")
-}
-func (UnimplementedChatServiceServer) mustEmbedUnimplementedChatServiceServer() {}
-func (UnimplementedChatServiceServer) testEmbeddedByValue()                     {}
-
-// UnsafeChatServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ChatServiceServer will
-// result in compilation errors.
-type UnsafeChatServiceServer interface {
-	mustEmbedUnimplementedChatServiceServer()
-}
-
-func RegisterChatServiceServer(s grpc.ServiceRegistrar, srv ChatServiceServer) {
-	// If the following call panics, it indicates UnimplementedChatServiceServer was
-	// embedded by pointer and is nil.  This will cause panics if an
-	// unimplemented method is ever invoked, so we test this at initialization
-	// time to prevent it from happening at runtime later due to I/O.
-	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
-		t.testEmbeddedByValue()
-	}
-	s.RegisterService(&ChatService_ServiceDesc, srv)
-}
-
-func _ChatService_Chat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ChatRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChatServiceServer).Chat(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChatService_Chat_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChatServiceServer).Chat(ctx, req.(*ChatRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ChatService_ChatAnonymous_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ChatRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChatServiceServer).ChatAnonymous(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChatService_ChatAnonymous_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChatServiceServer).ChatAnonymous(ctx, req.(*ChatRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ChatService_ListConversations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChatServiceServer).ListConversations(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChatService_ListConversations_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChatServiceServer).ListConversations(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ChatService_GetConversationHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetConversationHistoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChatServiceServer).GetConversationHistory(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChatService_GetConversationHistory_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChatServiceServer).GetConversationHistory(ctx, req.(*GetConversationHistoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _ChatService_DeleteConversation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChatServiceServer).DeleteConversation(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChatService_DeleteConversation_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChatServiceServer).DeleteConversation(ctx, req.(*DeleteConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// ChatService_ServiceDesc is the grpc.ServiceDesc for ChatService service.
-// It's only intended for direct use with grpc.RegisterService,
-// and not to be introspected or modified (even as a copy)
-var ChatService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "proto.v1.ChatService",
-	HandlerType: (*ChatServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "Chat",
-			Handler:    _ChatService_Chat_Handler,
-		},
-		{
-			MethodName: "ChatAnonymous",
-			Handler:    _ChatService_ChatAnonymous_Handler,
-		},
-		{
-			MethodName: "ListConversations",
-			Handler:    _ChatService_ListConversations_Handler,
-		},
-		{
-			MethodName: "GetConversationHistory",
-			Handler:    _ChatService_GetConversationHistory_Handler,
-		},
-		{
-			MethodName: "DeleteConversation",
-			Handler:    _ChatService_DeleteConversation_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

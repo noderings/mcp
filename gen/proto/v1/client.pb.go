@@ -2159,7 +2159,6 @@ type CloudInitUserData struct {
 	state              protoimpl.MessageState        `protogen:"open.v1"`
 	Id                 string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name               string                        `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	RemovedData           string                        `protobuf:"bytes,3,opt,name=removed_data,json=removedData,proto3" json:"removed_data,omitempty"`
 	Description        string                        `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
 	ValidationWarnings []*CloudInitValidationWarning `protobuf:"bytes,5,rep,name=validation_warnings,json=validationWarnings,proto3" json:"validation_warnings,omitempty"`
 	OrganizationId     string                        `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
@@ -2209,13 +2208,6 @@ func (x *CloudInitUserData) GetId() string {
 func (x *CloudInitUserData) GetName() string {
 	if x != nil {
 		return x.Name
-	}
-	return ""
-}
-
-func (x *CloudInitUserData) GetRemovedData() string {
-	if x != nil {
-		return x.RemovedData
 	}
 	return ""
 }
@@ -2276,11 +2268,9 @@ type InstantApp struct {
 	SortOrder        int32  `protobuf:"varint,13,opt,name=sort_order,json=sortOrder,proto3" json:"sort_order,omitempty"`
 	DocumentationUrl string `protobuf:"bytes,14,opt,name=documentation_url,json=documentationUrl,proto3" json:"documentation_url,omitempty"`
 	// Includes ports (e.g. [22,80,443]), credentials_path, estimated_ready_minutes.
-	Metadata   *structpb.Struct `protobuf:"bytes,15,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status     Status           `protobuf:"varint,16,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps *Timestamps      `protobuf:"bytes,17,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// Jinja cloud-init user_data template. Present on Get; omitted on List.
-	RemovedData      *string `protobuf:"bytes,18,opt,name=removed_data,json=removedData,proto3,oneof" json:"removed_data,omitempty"`
+	Metadata      *structpb.Struct `protobuf:"bytes,15,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status        Status           `protobuf:"varint,16,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps    *Timestamps      `protobuf:"bytes,17,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2432,13 +2422,6 @@ func (x *InstantApp) GetTimestamps() *Timestamps {
 		return x.Timestamps
 	}
 	return nil
-}
-
-func (x *InstantApp) GetRemovedData() string {
-	if x != nil && x.RemovedData != nil {
-		return *x.RemovedData
-	}
-	return ""
 }
 
 // DnsZone is a hosted authoritative zone. Vanilla records live in PowerDNS, not Ent.
@@ -2986,18 +2969,17 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x12\n" +
 	"\x04line\x18\x03 \x01(\x05R\x04line\x12\x10\n" +
-	"\x03key\x18\x04 \x01(\tR\x03key\"\xf4\x02\n" +
+	"\x03key\x18\x04 \x01(\tR\x03key\"\xdd\x02\n" +
 	"\x11CloudInitUserData\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
-	"\tuser_data\x18\x03 \x01(\tR\buserData\x12 \n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12[\n" +
 	"\x13validation_warnings\x18\x05 \x03(\v2$.proto.v1.CloudInitValidationWarningB\x04\xe2A\x01\x03R\x12validationWarnings\x12-\n" +
 	"\x0forganization_id\x18\x06 \x01(\tB\x04\xe2A\x01\x03R\x0eorganizationId\x12.\n" +
 	"\x06status\x18\a \x01(\x0e2\x10.proto.v1.StatusB\x04\xe2A\x01\x03R\x06status\x12:\n" +
 	"\n" +
 	"timestamps\x18\b \x01(\v2\x14.proto.v1.TimestampsB\x04\xe2A\x01\x03R\n" +
-	"timestamps\"\xd5\x05\n" +
+	"timestampsJ\x04\b\x03\x10\x04\"\xa5\x05\n" +
 	"\n" +
 	"InstantApp\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x18\n" +
@@ -3023,10 +3005,7 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x06status\x18\x10 \x01(\x0e2\x10.proto.v1.StatusB\x04\xe2A\x01\x03R\x06status\x12:\n" +
 	"\n" +
 	"timestamps\x18\x11 \x01(\v2\x14.proto.v1.TimestampsB\x04\xe2A\x01\x03R\n" +
-	"timestamps\x12&\n" +
-	"\tuser_data\x18\x12 \x01(\tB\x04\xe2A\x01\x03H\x00R\buserData\x88\x01\x01B\f\n" +
-	"\n" +
-	"_user_data\"\xd1\x03\n" +
+	"timestampsJ\x04\b\x12\x10\x13\"\xd1\x03\n" +
 	"\aDnsZone\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
@@ -3313,7 +3292,6 @@ func file_proto_v1_client_proto_init() {
 	file_proto_v1_common_proto_init()
 	file_proto_v1_provider_proto_init()
 	file_proto_v1_subscription_proto_init()
-	file_proto_v1_client_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

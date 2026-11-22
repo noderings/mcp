@@ -58,14 +58,7 @@ const file_proto_v1_subscription_services_proto_rawDesc = "" +
 	"\x16ListAddonSubscriptions\x12'.proto.v1.ListAddonSubscriptionsRequest\x1a(.proto.v1.ListAddonSubscriptionsResponse\"2\x82\xd3\xe4\x93\x02,\x12*/v1/subscriptions/{subscription_id}/addons\x12\x83\x01\n" +
 	"\vRemoveAddon\x12\x1c.proto.v1.RemoveAddonRequest\x1a\x1d.proto.v1.RemoveAddonResponse\"7\x82\xd3\xe4\x93\x021*//v1/addon-subscriptions/{addon_subscription_id}\x12\x9a\x01\n" +
 	"\x0fUndoCancelAddon\x12 .proto.v1.UndoCancelAddonRequest\x1a\x1d.proto.v1.RemoveAddonResponse\"F\x82\xd3\xe4\x93\x02@:\x01*\";/v1/addon-subscriptions/{addon_subscription_id}:undo-cancel\x12_\n" +
-	"\vDeleteAddon\x12\x1c.proto.v1.DeleteAddonRequest\x1a\x19.proto.v1.SuccessResponse\"\x17\x82\xd3\xe4\x93\x02\x11*\x0f/v1/addons/{id}2\x8a\x01\n" +
-	"\x0eWebhookService\x12x\n" +
-	"\rHandleWebhook\x12\x1e.proto.v1.HandleWebhookRequest\x1a\x1f.proto.v1.HandleWebhookResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/v1/webhooks/{provider}2\xe0\x04\n" +
-	"\x14PaymentMethodService\x12\x82\x01\n" +
-	"\x13AttachPaymentMethod\x12$.proto.v1.AttachPaymentMethodRequest\x1a%.proto.v1.AttachPaymentMethodResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/payment-methods\x12|\n" +
-	"\x12ListPaymentMethods\x12#.proto.v1.ListPaymentMethodsRequest\x1a$.proto.v1.ListPaymentMethodsResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/payment-methods\x12\xae\x01\n" +
-	"\x17SetDefaultPaymentMethod\x12(.proto.v1.SetDefaultPaymentMethodRequest\x1a).proto.v1.SetDefaultPaymentMethodResponse\">\x82\xd3\xe4\x93\x028:\x01*\"3/v1/payment-methods/{payment_method_id}:set-default\x12\x93\x01\n" +
-	"\x13RemovePaymentMethod\x12$.proto.v1.RemovePaymentMethodRequest\x1a%.proto.v1.RemovePaymentMethodResponse\"/\x82\xd3\xe4\x93\x02)*'/v1/payment-methods/{payment_method_id}2\xd4\x02\n" +
+	"\vDeleteAddon\x12\x1c.proto.v1.DeleteAddonRequest\x1a\x19.proto.v1.SuccessResponse\"\x17\x82\xd3\xe4\x93\x02\x11*\x0f/v1/addons/{id}2\xd4\x02\n" +
 	"\x0eInvoiceService\x12c\n" +
 	"\fListInvoices\x12\x1d.proto.v1.ListInvoicesRequest\x1a\x1e.proto.v1.ListInvoicesResponse\"\x14\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/invoices\x12j\n" +
 	"\n" +
@@ -114,60 +107,50 @@ var file_proto_v1_subscription_services_proto_goTypes = []any{
 	(*RemoveAddonRequest)(nil),              // 20: proto.v1.RemoveAddonRequest
 	(*UndoCancelAddonRequest)(nil),          // 21: proto.v1.UndoCancelAddonRequest
 	(*DeleteAddonRequest)(nil),              // 22: proto.v1.DeleteAddonRequest
-	(*HandleWebhookRequest)(nil),            // 23: proto.v1.HandleWebhookRequest
-	(*AttachPaymentMethodRequest)(nil),      // 24: proto.v1.AttachPaymentMethodRequest
-	(*ListPaymentMethodsRequest)(nil),       // 25: proto.v1.ListPaymentMethodsRequest
-	(*SetDefaultPaymentMethodRequest)(nil),  // 26: proto.v1.SetDefaultPaymentMethodRequest
-	(*RemovePaymentMethodRequest)(nil),      // 27: proto.v1.RemovePaymentMethodRequest
-	(*ListInvoicesRequest)(nil),             // 28: proto.v1.ListInvoicesRequest
-	(*GetInvoiceRequest)(nil),               // 29: proto.v1.GetInvoiceRequest
-	(*PayInvoiceRequest)(nil),               // 30: proto.v1.PayInvoiceRequest
-	(*ListPaymentsRequest)(nil),             // 31: proto.v1.ListPaymentsRequest
-	(*GetPaymentRequest)(nil),               // 32: proto.v1.GetPaymentRequest
-	(*ListRefundsRequest)(nil),              // 33: proto.v1.ListRefundsRequest
-	(*GetRefundRequest)(nil),                // 34: proto.v1.GetRefundRequest
-	(*PurchaseCreditsRequest)(nil),          // 35: proto.v1.PurchaseCreditsRequest
-	(*ListCreditLedgerEntriesRequest)(nil),  // 36: proto.v1.ListCreditLedgerEntriesRequest
-	(*ConvertCurrencyRequest)(nil),          // 37: proto.v1.ConvertCurrencyRequest
-	(*GetExchangeRateRequest)(nil),          // 38: proto.v1.GetExchangeRateRequest
-	(*ListSubscriptionsResponse)(nil),       // 39: proto.v1.ListSubscriptionsResponse
-	(*GetSubscriptionStatusResponse)(nil),   // 40: proto.v1.GetSubscriptionStatusResponse
-	(*CancelResponse)(nil),                  // 41: proto.v1.CancelResponse
-	(*RetryPaymentResponse)(nil),            // 42: proto.v1.RetryPaymentResponse
-	(*ListPlansResponse)(nil),               // 43: proto.v1.ListPlansResponse
-	(*SubscribeResponse)(nil),               // 44: proto.v1.SubscribeResponse
-	(*RecordUsageResponse)(nil),             // 45: proto.v1.RecordUsageResponse
-	(*BatchRecordUsageResponse)(nil),        // 46: proto.v1.BatchRecordUsageResponse
-	(*ListUsageRecordsResponse)(nil),        // 47: proto.v1.ListUsageRecordsResponse
-	(*GetUsageRecordResponse)(nil),          // 48: proto.v1.GetUsageRecordResponse
-	(*GetUsageReportResponse)(nil),          // 49: proto.v1.GetUsageReportResponse
-	(*ListMetricsResponse)(nil),             // 50: proto.v1.ListMetricsResponse
-	(*GetMetricResponse)(nil),               // 51: proto.v1.GetMetricResponse
-	(*SuccessResponse)(nil),                 // 52: proto.v1.SuccessResponse
-	(*ListAddonsResponse)(nil),              // 53: proto.v1.ListAddonsResponse
-	(*GetAddonResponse)(nil),                // 54: proto.v1.GetAddonResponse
-	(*AddAddonToSubscriptionResponse)(nil),  // 55: proto.v1.AddAddonToSubscriptionResponse
-	(*ListAddonSubscriptionsResponse)(nil),  // 56: proto.v1.ListAddonSubscriptionsResponse
-	(*RemoveAddonResponse)(nil),             // 57: proto.v1.RemoveAddonResponse
-	(*HandleWebhookResponse)(nil),           // 58: proto.v1.HandleWebhookResponse
-	(*AttachPaymentMethodResponse)(nil),     // 59: proto.v1.AttachPaymentMethodResponse
-	(*ListPaymentMethodsResponse)(nil),      // 60: proto.v1.ListPaymentMethodsResponse
-	(*SetDefaultPaymentMethodResponse)(nil), // 61: proto.v1.SetDefaultPaymentMethodResponse
-	(*RemovePaymentMethodResponse)(nil),     // 62: proto.v1.RemovePaymentMethodResponse
-	(*ListInvoicesResponse)(nil),            // 63: proto.v1.ListInvoicesResponse
-	(*GetInvoiceResponse)(nil),              // 64: proto.v1.GetInvoiceResponse
-	(*PayInvoiceResponse)(nil),              // 65: proto.v1.PayInvoiceResponse
-	(*ListPaymentsResponse)(nil),            // 66: proto.v1.ListPaymentsResponse
-	(*GetPaymentResponse)(nil),              // 67: proto.v1.GetPaymentResponse
-	(*ListRefundsResponse)(nil),             // 68: proto.v1.ListRefundsResponse
-	(*GetRefundResponse)(nil),               // 69: proto.v1.GetRefundResponse
-	(*GetCreditBalanceResponse)(nil),        // 70: proto.v1.GetCreditBalanceResponse
-	(*PurchaseCreditsResponse)(nil),         // 71: proto.v1.PurchaseCreditsResponse
-	(*ListCreditLedgerEntriesResponse)(nil), // 72: proto.v1.ListCreditLedgerEntriesResponse
-	(*ConvertCurrencyResponse)(nil),         // 73: proto.v1.ConvertCurrencyResponse
-	(*GetExchangeRateResponse)(nil),         // 74: proto.v1.GetExchangeRateResponse
-	(*ListSupportedCurrenciesResponse)(nil), // 75: proto.v1.ListSupportedCurrenciesResponse
-	(*GetAllExchangeRatesResponse)(nil),     // 76: proto.v1.GetAllExchangeRatesResponse
+	(*ListInvoicesRequest)(nil),             // 23: proto.v1.ListInvoicesRequest
+	(*GetInvoiceRequest)(nil),               // 24: proto.v1.GetInvoiceRequest
+	(*PayInvoiceRequest)(nil),               // 25: proto.v1.PayInvoiceRequest
+	(*ListPaymentsRequest)(nil),             // 26: proto.v1.ListPaymentsRequest
+	(*GetPaymentRequest)(nil),               // 27: proto.v1.GetPaymentRequest
+	(*ListRefundsRequest)(nil),              // 28: proto.v1.ListRefundsRequest
+	(*GetRefundRequest)(nil),                // 29: proto.v1.GetRefundRequest
+	(*PurchaseCreditsRequest)(nil),          // 30: proto.v1.PurchaseCreditsRequest
+	(*ListCreditLedgerEntriesRequest)(nil),  // 31: proto.v1.ListCreditLedgerEntriesRequest
+	(*ConvertCurrencyRequest)(nil),          // 32: proto.v1.ConvertCurrencyRequest
+	(*GetExchangeRateRequest)(nil),          // 33: proto.v1.GetExchangeRateRequest
+	(*ListSubscriptionsResponse)(nil),       // 34: proto.v1.ListSubscriptionsResponse
+	(*GetSubscriptionStatusResponse)(nil),   // 35: proto.v1.GetSubscriptionStatusResponse
+	(*CancelResponse)(nil),                  // 36: proto.v1.CancelResponse
+	(*RetryPaymentResponse)(nil),            // 37: proto.v1.RetryPaymentResponse
+	(*ListPlansResponse)(nil),               // 38: proto.v1.ListPlansResponse
+	(*SubscribeResponse)(nil),               // 39: proto.v1.SubscribeResponse
+	(*RecordUsageResponse)(nil),             // 40: proto.v1.RecordUsageResponse
+	(*BatchRecordUsageResponse)(nil),        // 41: proto.v1.BatchRecordUsageResponse
+	(*ListUsageRecordsResponse)(nil),        // 42: proto.v1.ListUsageRecordsResponse
+	(*GetUsageRecordResponse)(nil),          // 43: proto.v1.GetUsageRecordResponse
+	(*GetUsageReportResponse)(nil),          // 44: proto.v1.GetUsageReportResponse
+	(*ListMetricsResponse)(nil),             // 45: proto.v1.ListMetricsResponse
+	(*GetMetricResponse)(nil),               // 46: proto.v1.GetMetricResponse
+	(*SuccessResponse)(nil),                 // 47: proto.v1.SuccessResponse
+	(*ListAddonsResponse)(nil),              // 48: proto.v1.ListAddonsResponse
+	(*GetAddonResponse)(nil),                // 49: proto.v1.GetAddonResponse
+	(*AddAddonToSubscriptionResponse)(nil),  // 50: proto.v1.AddAddonToSubscriptionResponse
+	(*ListAddonSubscriptionsResponse)(nil),  // 51: proto.v1.ListAddonSubscriptionsResponse
+	(*RemoveAddonResponse)(nil),             // 52: proto.v1.RemoveAddonResponse
+	(*ListInvoicesResponse)(nil),            // 53: proto.v1.ListInvoicesResponse
+	(*GetInvoiceResponse)(nil),              // 54: proto.v1.GetInvoiceResponse
+	(*PayInvoiceResponse)(nil),              // 55: proto.v1.PayInvoiceResponse
+	(*ListPaymentsResponse)(nil),            // 56: proto.v1.ListPaymentsResponse
+	(*GetPaymentResponse)(nil),              // 57: proto.v1.GetPaymentResponse
+	(*ListRefundsResponse)(nil),             // 58: proto.v1.ListRefundsResponse
+	(*GetRefundResponse)(nil),               // 59: proto.v1.GetRefundResponse
+	(*GetCreditBalanceResponse)(nil),        // 60: proto.v1.GetCreditBalanceResponse
+	(*PurchaseCreditsResponse)(nil),         // 61: proto.v1.PurchaseCreditsResponse
+	(*ListCreditLedgerEntriesResponse)(nil), // 62: proto.v1.ListCreditLedgerEntriesResponse
+	(*ConvertCurrencyResponse)(nil),         // 63: proto.v1.ConvertCurrencyResponse
+	(*GetExchangeRateResponse)(nil),         // 64: proto.v1.GetExchangeRateResponse
+	(*ListSupportedCurrenciesResponse)(nil), // 65: proto.v1.ListSupportedCurrenciesResponse
+	(*GetAllExchangeRatesResponse)(nil),     // 66: proto.v1.GetAllExchangeRatesResponse
 }
 var file_proto_v1_subscription_services_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.SubscriptionService.ListSubscriptions:input_type -> proto.v1.ListSubscriptionsRequest
@@ -194,70 +177,60 @@ var file_proto_v1_subscription_services_proto_depIdxs = []int32{
 	20, // 21: proto.v1.AddonService.RemoveAddon:input_type -> proto.v1.RemoveAddonRequest
 	21, // 22: proto.v1.AddonService.UndoCancelAddon:input_type -> proto.v1.UndoCancelAddonRequest
 	22, // 23: proto.v1.AddonService.DeleteAddon:input_type -> proto.v1.DeleteAddonRequest
-	23, // 24: proto.v1.WebhookService.HandleWebhook:input_type -> proto.v1.HandleWebhookRequest
-	24, // 25: proto.v1.PaymentMethodService.AttachPaymentMethod:input_type -> proto.v1.AttachPaymentMethodRequest
-	25, // 26: proto.v1.PaymentMethodService.ListPaymentMethods:input_type -> proto.v1.ListPaymentMethodsRequest
-	26, // 27: proto.v1.PaymentMethodService.SetDefaultPaymentMethod:input_type -> proto.v1.SetDefaultPaymentMethodRequest
-	27, // 28: proto.v1.PaymentMethodService.RemovePaymentMethod:input_type -> proto.v1.RemovePaymentMethodRequest
-	28, // 29: proto.v1.InvoiceService.ListInvoices:input_type -> proto.v1.ListInvoicesRequest
-	29, // 30: proto.v1.InvoiceService.GetInvoice:input_type -> proto.v1.GetInvoiceRequest
-	30, // 31: proto.v1.InvoiceService.PayInvoice:input_type -> proto.v1.PayInvoiceRequest
-	31, // 32: proto.v1.PaymentService.ListPayments:input_type -> proto.v1.ListPaymentsRequest
-	32, // 33: proto.v1.PaymentService.GetPayment:input_type -> proto.v1.GetPaymentRequest
-	33, // 34: proto.v1.RefundService.ListRefunds:input_type -> proto.v1.ListRefundsRequest
-	34, // 35: proto.v1.RefundService.GetRefund:input_type -> proto.v1.GetRefundRequest
-	1,  // 36: proto.v1.CreditService.GetCreditBalance:input_type -> google.protobuf.Empty
-	35, // 37: proto.v1.CreditService.PurchaseCredits:input_type -> proto.v1.PurchaseCreditsRequest
-	36, // 38: proto.v1.CreditService.ListCreditLedgerEntries:input_type -> proto.v1.ListCreditLedgerEntriesRequest
-	37, // 39: proto.v1.ExchangeRateService.ConvertCurrency:input_type -> proto.v1.ConvertCurrencyRequest
-	38, // 40: proto.v1.ExchangeRateService.GetExchangeRate:input_type -> proto.v1.GetExchangeRateRequest
-	1,  // 41: proto.v1.ExchangeRateService.ListSupportedCurrencies:input_type -> google.protobuf.Empty
-	1,  // 42: proto.v1.ExchangeRateService.GetAllExchangeRates:input_type -> google.protobuf.Empty
-	39, // 43: proto.v1.SubscriptionService.ListSubscriptions:output_type -> proto.v1.ListSubscriptionsResponse
-	40, // 44: proto.v1.SubscriptionService.GetSubscriptionStatus:output_type -> proto.v1.GetSubscriptionStatusResponse
-	41, // 45: proto.v1.SubscriptionService.Cancel:output_type -> proto.v1.CancelResponse
-	42, // 46: proto.v1.SubscriptionService.RetryPayment:output_type -> proto.v1.RetryPaymentResponse
-	41, // 47: proto.v1.SubscriptionService.CancelRenewal:output_type -> proto.v1.CancelResponse
-	41, // 48: proto.v1.SubscriptionService.UndoCancelRenewal:output_type -> proto.v1.CancelResponse
-	43, // 49: proto.v1.PlanService.ListPlans:output_type -> proto.v1.ListPlansResponse
-	44, // 50: proto.v1.PlanService.Subscribe:output_type -> proto.v1.SubscribeResponse
-	45, // 51: proto.v1.UsageReportService.RecordUsage:output_type -> proto.v1.RecordUsageResponse
-	46, // 52: proto.v1.UsageReportService.BatchRecordUsage:output_type -> proto.v1.BatchRecordUsageResponse
-	47, // 53: proto.v1.UsageReportService.ListUsageRecords:output_type -> proto.v1.ListUsageRecordsResponse
-	48, // 54: proto.v1.UsageReportService.GetUsageRecord:output_type -> proto.v1.GetUsageRecordResponse
-	49, // 55: proto.v1.UsageReportService.GetUsageReport:output_type -> proto.v1.GetUsageReportResponse
-	50, // 56: proto.v1.MetricService.ListMetrics:output_type -> proto.v1.ListMetricsResponse
-	51, // 57: proto.v1.MetricService.GetMetric:output_type -> proto.v1.GetMetricResponse
-	52, // 58: proto.v1.AddonService.CreateAddon:output_type -> proto.v1.SuccessResponse
-	52, // 59: proto.v1.AddonService.UpdateAddon:output_type -> proto.v1.SuccessResponse
-	53, // 60: proto.v1.AddonService.ListAddons:output_type -> proto.v1.ListAddonsResponse
-	54, // 61: proto.v1.AddonService.GetAddon:output_type -> proto.v1.GetAddonResponse
-	55, // 62: proto.v1.AddonService.AddAddonToSubscription:output_type -> proto.v1.AddAddonToSubscriptionResponse
-	56, // 63: proto.v1.AddonService.ListAddonSubscriptions:output_type -> proto.v1.ListAddonSubscriptionsResponse
-	57, // 64: proto.v1.AddonService.RemoveAddon:output_type -> proto.v1.RemoveAddonResponse
-	57, // 65: proto.v1.AddonService.UndoCancelAddon:output_type -> proto.v1.RemoveAddonResponse
-	52, // 66: proto.v1.AddonService.DeleteAddon:output_type -> proto.v1.SuccessResponse
-	58, // 67: proto.v1.WebhookService.HandleWebhook:output_type -> proto.v1.HandleWebhookResponse
-	59, // 68: proto.v1.PaymentMethodService.AttachPaymentMethod:output_type -> proto.v1.AttachPaymentMethodResponse
-	60, // 69: proto.v1.PaymentMethodService.ListPaymentMethods:output_type -> proto.v1.ListPaymentMethodsResponse
-	61, // 70: proto.v1.PaymentMethodService.SetDefaultPaymentMethod:output_type -> proto.v1.SetDefaultPaymentMethodResponse
-	62, // 71: proto.v1.PaymentMethodService.RemovePaymentMethod:output_type -> proto.v1.RemovePaymentMethodResponse
-	63, // 72: proto.v1.InvoiceService.ListInvoices:output_type -> proto.v1.ListInvoicesResponse
-	64, // 73: proto.v1.InvoiceService.GetInvoice:output_type -> proto.v1.GetInvoiceResponse
-	65, // 74: proto.v1.InvoiceService.PayInvoice:output_type -> proto.v1.PayInvoiceResponse
-	66, // 75: proto.v1.PaymentService.ListPayments:output_type -> proto.v1.ListPaymentsResponse
-	67, // 76: proto.v1.PaymentService.GetPayment:output_type -> proto.v1.GetPaymentResponse
-	68, // 77: proto.v1.RefundService.ListRefunds:output_type -> proto.v1.ListRefundsResponse
-	69, // 78: proto.v1.RefundService.GetRefund:output_type -> proto.v1.GetRefundResponse
-	70, // 79: proto.v1.CreditService.GetCreditBalance:output_type -> proto.v1.GetCreditBalanceResponse
-	71, // 80: proto.v1.CreditService.PurchaseCredits:output_type -> proto.v1.PurchaseCreditsResponse
-	72, // 81: proto.v1.CreditService.ListCreditLedgerEntries:output_type -> proto.v1.ListCreditLedgerEntriesResponse
-	73, // 82: proto.v1.ExchangeRateService.ConvertCurrency:output_type -> proto.v1.ConvertCurrencyResponse
-	74, // 83: proto.v1.ExchangeRateService.GetExchangeRate:output_type -> proto.v1.GetExchangeRateResponse
-	75, // 84: proto.v1.ExchangeRateService.ListSupportedCurrencies:output_type -> proto.v1.ListSupportedCurrenciesResponse
-	76, // 85: proto.v1.ExchangeRateService.GetAllExchangeRates:output_type -> proto.v1.GetAllExchangeRatesResponse
-	43, // [43:86] is the sub-list for method output_type
-	0,  // [0:43] is the sub-list for method input_type
+	23, // 24: proto.v1.InvoiceService.ListInvoices:input_type -> proto.v1.ListInvoicesRequest
+	24, // 25: proto.v1.InvoiceService.GetInvoice:input_type -> proto.v1.GetInvoiceRequest
+	25, // 26: proto.v1.InvoiceService.PayInvoice:input_type -> proto.v1.PayInvoiceRequest
+	26, // 27: proto.v1.PaymentService.ListPayments:input_type -> proto.v1.ListPaymentsRequest
+	27, // 28: proto.v1.PaymentService.GetPayment:input_type -> proto.v1.GetPaymentRequest
+	28, // 29: proto.v1.RefundService.ListRefunds:input_type -> proto.v1.ListRefundsRequest
+	29, // 30: proto.v1.RefundService.GetRefund:input_type -> proto.v1.GetRefundRequest
+	1,  // 31: proto.v1.CreditService.GetCreditBalance:input_type -> google.protobuf.Empty
+	30, // 32: proto.v1.CreditService.PurchaseCredits:input_type -> proto.v1.PurchaseCreditsRequest
+	31, // 33: proto.v1.CreditService.ListCreditLedgerEntries:input_type -> proto.v1.ListCreditLedgerEntriesRequest
+	32, // 34: proto.v1.ExchangeRateService.ConvertCurrency:input_type -> proto.v1.ConvertCurrencyRequest
+	33, // 35: proto.v1.ExchangeRateService.GetExchangeRate:input_type -> proto.v1.GetExchangeRateRequest
+	1,  // 36: proto.v1.ExchangeRateService.ListSupportedCurrencies:input_type -> google.protobuf.Empty
+	1,  // 37: proto.v1.ExchangeRateService.GetAllExchangeRates:input_type -> google.protobuf.Empty
+	34, // 38: proto.v1.SubscriptionService.ListSubscriptions:output_type -> proto.v1.ListSubscriptionsResponse
+	35, // 39: proto.v1.SubscriptionService.GetSubscriptionStatus:output_type -> proto.v1.GetSubscriptionStatusResponse
+	36, // 40: proto.v1.SubscriptionService.Cancel:output_type -> proto.v1.CancelResponse
+	37, // 41: proto.v1.SubscriptionService.RetryPayment:output_type -> proto.v1.RetryPaymentResponse
+	36, // 42: proto.v1.SubscriptionService.CancelRenewal:output_type -> proto.v1.CancelResponse
+	36, // 43: proto.v1.SubscriptionService.UndoCancelRenewal:output_type -> proto.v1.CancelResponse
+	38, // 44: proto.v1.PlanService.ListPlans:output_type -> proto.v1.ListPlansResponse
+	39, // 45: proto.v1.PlanService.Subscribe:output_type -> proto.v1.SubscribeResponse
+	40, // 46: proto.v1.UsageReportService.RecordUsage:output_type -> proto.v1.RecordUsageResponse
+	41, // 47: proto.v1.UsageReportService.BatchRecordUsage:output_type -> proto.v1.BatchRecordUsageResponse
+	42, // 48: proto.v1.UsageReportService.ListUsageRecords:output_type -> proto.v1.ListUsageRecordsResponse
+	43, // 49: proto.v1.UsageReportService.GetUsageRecord:output_type -> proto.v1.GetUsageRecordResponse
+	44, // 50: proto.v1.UsageReportService.GetUsageReport:output_type -> proto.v1.GetUsageReportResponse
+	45, // 51: proto.v1.MetricService.ListMetrics:output_type -> proto.v1.ListMetricsResponse
+	46, // 52: proto.v1.MetricService.GetMetric:output_type -> proto.v1.GetMetricResponse
+	47, // 53: proto.v1.AddonService.CreateAddon:output_type -> proto.v1.SuccessResponse
+	47, // 54: proto.v1.AddonService.UpdateAddon:output_type -> proto.v1.SuccessResponse
+	48, // 55: proto.v1.AddonService.ListAddons:output_type -> proto.v1.ListAddonsResponse
+	49, // 56: proto.v1.AddonService.GetAddon:output_type -> proto.v1.GetAddonResponse
+	50, // 57: proto.v1.AddonService.AddAddonToSubscription:output_type -> proto.v1.AddAddonToSubscriptionResponse
+	51, // 58: proto.v1.AddonService.ListAddonSubscriptions:output_type -> proto.v1.ListAddonSubscriptionsResponse
+	52, // 59: proto.v1.AddonService.RemoveAddon:output_type -> proto.v1.RemoveAddonResponse
+	52, // 60: proto.v1.AddonService.UndoCancelAddon:output_type -> proto.v1.RemoveAddonResponse
+	47, // 61: proto.v1.AddonService.DeleteAddon:output_type -> proto.v1.SuccessResponse
+	53, // 62: proto.v1.InvoiceService.ListInvoices:output_type -> proto.v1.ListInvoicesResponse
+	54, // 63: proto.v1.InvoiceService.GetInvoice:output_type -> proto.v1.GetInvoiceResponse
+	55, // 64: proto.v1.InvoiceService.PayInvoice:output_type -> proto.v1.PayInvoiceResponse
+	56, // 65: proto.v1.PaymentService.ListPayments:output_type -> proto.v1.ListPaymentsResponse
+	57, // 66: proto.v1.PaymentService.GetPayment:output_type -> proto.v1.GetPaymentResponse
+	58, // 67: proto.v1.RefundService.ListRefunds:output_type -> proto.v1.ListRefundsResponse
+	59, // 68: proto.v1.RefundService.GetRefund:output_type -> proto.v1.GetRefundResponse
+	60, // 69: proto.v1.CreditService.GetCreditBalance:output_type -> proto.v1.GetCreditBalanceResponse
+	61, // 70: proto.v1.CreditService.PurchaseCredits:output_type -> proto.v1.PurchaseCreditsResponse
+	62, // 71: proto.v1.CreditService.ListCreditLedgerEntries:output_type -> proto.v1.ListCreditLedgerEntriesResponse
+	63, // 72: proto.v1.ExchangeRateService.ConvertCurrency:output_type -> proto.v1.ConvertCurrencyResponse
+	64, // 73: proto.v1.ExchangeRateService.GetExchangeRate:output_type -> proto.v1.GetExchangeRateResponse
+	65, // 74: proto.v1.ExchangeRateService.ListSupportedCurrencies:output_type -> proto.v1.ListSupportedCurrenciesResponse
+	66, // 75: proto.v1.ExchangeRateService.GetAllExchangeRates:output_type -> proto.v1.GetAllExchangeRatesResponse
+	38, // [38:76] is the sub-list for method output_type
+	0,  // [0:38] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -278,7 +251,7 @@ func file_proto_v1_subscription_services_proto_init() {
 			NumEnums:      0,
 			NumMessages:   0,
 			NumExtensions: 0,
-			NumServices:   12,
+			NumServices:   10,
 		},
 		GoTypes:           file_proto_v1_subscription_services_proto_goTypes,
 		DependencyIndexes: file_proto_v1_subscription_services_proto_depIdxs,

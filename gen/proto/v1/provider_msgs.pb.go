@@ -90,7 +90,6 @@ const (
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_UNSPECIFIED        ProviderOnboardingStepCode = 0
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_KYC                ProviderOnboardingStepCode = 1
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_DOMAIN             ProviderOnboardingStepCode = 2
-	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_REMOVED_CONNECT     ProviderOnboardingStepCode = 3
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_REGION             ProviderOnboardingStepCode = 4
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_PLATFORM           ProviderOnboardingStepCode = 5
 	ProviderOnboardingStepCode_PROVIDER_ONBOARDING_STEP_CODE_NODE               ProviderOnboardingStepCode = 6
@@ -115,7 +114,6 @@ var (
 		0:  "PROVIDER_ONBOARDING_STEP_CODE_UNSPECIFIED",
 		1:  "PROVIDER_ONBOARDING_STEP_CODE_KYC",
 		2:  "PROVIDER_ONBOARDING_STEP_CODE_DOMAIN",
-		3:  "PROVIDER_ONBOARDING_STEP_CODE_REMOVED_CONNECT",
 		4:  "PROVIDER_ONBOARDING_STEP_CODE_REGION",
 		5:  "PROVIDER_ONBOARDING_STEP_CODE_PLATFORM",
 		6:  "PROVIDER_ONBOARDING_STEP_CODE_NODE",
@@ -137,7 +135,6 @@ var (
 		"PROVIDER_ONBOARDING_STEP_CODE_UNSPECIFIED":        0,
 		"PROVIDER_ONBOARDING_STEP_CODE_KYC":                1,
 		"PROVIDER_ONBOARDING_STEP_CODE_DOMAIN":             2,
-		"PROVIDER_ONBOARDING_STEP_CODE_REMOVED_CONNECT":     3,
 		"PROVIDER_ONBOARDING_STEP_CODE_REGION":             4,
 		"PROVIDER_ONBOARDING_STEP_CODE_PLATFORM":           5,
 		"PROVIDER_ONBOARDING_STEP_CODE_NODE":               6,
@@ -184,121 +181,6 @@ func (ProviderOnboardingStepCode) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{1}
 }
 
-// PayoutInvoice messages
-type PayoutStatus int32
-
-const (
-	PayoutStatus_PAYOUT_STATUS_UNSPECIFIED PayoutStatus = 0
-	PayoutStatus_PAYOUT_STATUS_PENDING     PayoutStatus = 1
-	PayoutStatus_PAYOUT_STATUS_PROCESSING  PayoutStatus = 2
-	PayoutStatus_PAYOUT_STATUS_COMPLETED   PayoutStatus = 3
-	PayoutStatus_PAYOUT_STATUS_FAILED      PayoutStatus = 4
-	PayoutStatus_PAYOUT_STATUS_CANCELED    PayoutStatus = 5
-)
-
-// Enum value maps for PayoutStatus.
-var (
-	PayoutStatus_name = map[int32]string{
-		0: "PAYOUT_STATUS_UNSPECIFIED",
-		1: "PAYOUT_STATUS_PENDING",
-		2: "PAYOUT_STATUS_PROCESSING",
-		3: "PAYOUT_STATUS_COMPLETED",
-		4: "PAYOUT_STATUS_FAILED",
-		5: "PAYOUT_STATUS_CANCELED",
-	}
-	PayoutStatus_value = map[string]int32{
-		"PAYOUT_STATUS_UNSPECIFIED": 0,
-		"PAYOUT_STATUS_PENDING":     1,
-		"PAYOUT_STATUS_PROCESSING":  2,
-		"PAYOUT_STATUS_COMPLETED":   3,
-		"PAYOUT_STATUS_FAILED":      4,
-		"PAYOUT_STATUS_CANCELED":    5,
-	}
-)
-
-func (x PayoutStatus) Enum() *PayoutStatus {
-	p := new(PayoutStatus)
-	*p = x
-	return p
-}
-
-func (x PayoutStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (PayoutStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[2].Descriptor()
-}
-
-func (PayoutStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[2]
-}
-
-func (x PayoutStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use PayoutStatus.Descriptor instead.
-func (PayoutStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{2}
-}
-
-// Payout Configuration
-type PayoutScheduleType int32
-
-const (
-	PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_UNSPECIFIED PayoutScheduleType = 0
-	PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_IMMEDIATE   PayoutScheduleType = 1 // Transfer immediately when payment succeeds
-	PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_DAILY       PayoutScheduleType = 2 // Transfer once per day at specified time
-	PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_WEEKLY      PayoutScheduleType = 3 // Transfer once per week at specified time
-	PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_MONTHLY     PayoutScheduleType = 4 // Transfer once per month at specified time
-)
-
-// Enum value maps for PayoutScheduleType.
-var (
-	PayoutScheduleType_name = map[int32]string{
-		0: "PAYOUT_SCHEDULE_TYPE_UNSPECIFIED",
-		1: "PAYOUT_SCHEDULE_TYPE_IMMEDIATE",
-		2: "PAYOUT_SCHEDULE_TYPE_DAILY",
-		3: "PAYOUT_SCHEDULE_TYPE_WEEKLY",
-		4: "PAYOUT_SCHEDULE_TYPE_MONTHLY",
-	}
-	PayoutScheduleType_value = map[string]int32{
-		"PAYOUT_SCHEDULE_TYPE_UNSPECIFIED": 0,
-		"PAYOUT_SCHEDULE_TYPE_IMMEDIATE":   1,
-		"PAYOUT_SCHEDULE_TYPE_DAILY":       2,
-		"PAYOUT_SCHEDULE_TYPE_WEEKLY":      3,
-		"PAYOUT_SCHEDULE_TYPE_MONTHLY":     4,
-	}
-)
-
-func (x PayoutScheduleType) Enum() *PayoutScheduleType {
-	p := new(PayoutScheduleType)
-	*p = x
-	return p
-}
-
-func (x PayoutScheduleType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (PayoutScheduleType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[3].Descriptor()
-}
-
-func (PayoutScheduleType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[3]
-}
-
-func (x PayoutScheduleType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use PayoutScheduleType.Descriptor instead.
-func (PayoutScheduleType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{3}
-}
-
 type DashboardIpamAssignmentIpFamily int32
 
 const (
@@ -332,11 +214,11 @@ func (x DashboardIpamAssignmentIpFamily) String() string {
 }
 
 func (DashboardIpamAssignmentIpFamily) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[4].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[2].Descriptor()
 }
 
 func (DashboardIpamAssignmentIpFamily) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[4]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[2]
 }
 
 func (x DashboardIpamAssignmentIpFamily) Number() protoreflect.EnumNumber {
@@ -345,7 +227,7 @@ func (x DashboardIpamAssignmentIpFamily) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DashboardIpamAssignmentIpFamily.Descriptor instead.
 func (DashboardIpamAssignmentIpFamily) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{2}
 }
 
 // Active: at least one non-deleted VM from this provider. Inactive: all VMs from this provider are soft-deleted (delete_time set).
@@ -386,11 +268,11 @@ func (x ProviderCustomerActivityFilter) String() string {
 }
 
 func (ProviderCustomerActivityFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[5].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[3].Descriptor()
 }
 
 func (ProviderCustomerActivityFilter) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[5]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[3]
 }
 
 func (x ProviderCustomerActivityFilter) Number() protoreflect.EnumNumber {
@@ -399,7 +281,7 @@ func (x ProviderCustomerActivityFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProviderCustomerActivityFilter.Descriptor instead.
 func (ProviderCustomerActivityFilter) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{3}
 }
 
 type ProviderCustomerVmActivityStatus int32
@@ -435,11 +317,11 @@ func (x ProviderCustomerVmActivityStatus) String() string {
 }
 
 func (ProviderCustomerVmActivityStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[6].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[4].Descriptor()
 }
 
 func (ProviderCustomerVmActivityStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[6]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[4]
 }
 
 func (x ProviderCustomerVmActivityStatus) Number() protoreflect.EnumNumber {
@@ -448,7 +330,7 @@ func (x ProviderCustomerVmActivityStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProviderCustomerVmActivityStatus.Descriptor instead.
 func (ProviderCustomerVmActivityStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{6}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{4}
 }
 
 type ProviderCustomerAssetType int32
@@ -490,11 +372,11 @@ func (x ProviderCustomerAssetType) String() string {
 }
 
 func (ProviderCustomerAssetType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[7].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[5].Descriptor()
 }
 
 func (ProviderCustomerAssetType) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[7]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[5]
 }
 
 func (x ProviderCustomerAssetType) Number() protoreflect.EnumNumber {
@@ -503,7 +385,7 @@ func (x ProviderCustomerAssetType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProviderCustomerAssetType.Descriptor instead.
 func (ProviderCustomerAssetType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{7}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{5}
 }
 
 type NodePlacementStrategy int32
@@ -545,11 +427,11 @@ func (x NodePlacementStrategy) String() string {
 }
 
 func (NodePlacementStrategy) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[8].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[6].Descriptor()
 }
 
 func (NodePlacementStrategy) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[8]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[6]
 }
 
 func (x NodePlacementStrategy) Number() protoreflect.EnumNumber {
@@ -558,7 +440,7 @@ func (x NodePlacementStrategy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NodePlacementStrategy.Descriptor instead.
 func (NodePlacementStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{6}
 }
 
 type SmtpOutboundVmAction int32
@@ -597,11 +479,11 @@ func (x SmtpOutboundVmAction) String() string {
 }
 
 func (SmtpOutboundVmAction) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_msgs_proto_enumTypes[9].Descriptor()
+	return file_proto_v1_provider_msgs_proto_enumTypes[7].Descriptor()
 }
 
 func (SmtpOutboundVmAction) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_msgs_proto_enumTypes[9]
+	return &file_proto_v1_provider_msgs_proto_enumTypes[7]
 }
 
 func (x SmtpOutboundVmAction) Number() protoreflect.EnumNumber {
@@ -610,7 +492,7 @@ func (x SmtpOutboundVmAction) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SmtpOutboundVmAction.Descriptor instead.
 func (SmtpOutboundVmAction) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{9}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{7}
 }
 
 type CreateDomainRequest struct {
@@ -912,105 +794,6 @@ func (x *CreateAgentRequest) GetHypervisorDriver() PlatformDriver {
 	return PlatformDriver_PLATFORM_DRIVER_UNSPECIFIED
 }
 
-type GenerateInstallCommandRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The ID of the agent to generate the install command for
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GenerateInstallCommandRequest) Reset() {
-	*x = GenerateInstallCommandRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GenerateInstallCommandRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GenerateInstallCommandRequest) ProtoMessage() {}
-
-func (x *GenerateInstallCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GenerateInstallCommandRequest.ProtoReflect.Descriptor instead.
-func (*GenerateInstallCommandRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *GenerateInstallCommandRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type GenerateInstallCommandResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Full curl/bash command that can be executed
-	Command string `protobuf:"bytes,1,opt,name=command,proto3" json:"command,omitempty"`
-	// One-time token used in the command for authentication
-	Token         string `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GenerateInstallCommandResponse) Reset() {
-	*x = GenerateInstallCommandResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GenerateInstallCommandResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GenerateInstallCommandResponse) ProtoMessage() {}
-
-func (x *GenerateInstallCommandResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GenerateInstallCommandResponse.ProtoReflect.Descriptor instead.
-func (*GenerateInstallCommandResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *GenerateInstallCommandResponse) GetCommand() string {
-	if x != nil {
-		return x.Command
-	}
-	return ""
-}
-
-func (x *GenerateInstallCommandResponse) GetToken() string {
-	if x != nil {
-		return x.Token
-	}
-	return ""
-}
-
 type GetAgentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1020,7 +803,7 @@ type GetAgentRequest struct {
 
 func (x *GetAgentRequest) Reset() {
 	*x = GetAgentRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[8]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1032,7 +815,7 @@ func (x *GetAgentRequest) String() string {
 func (*GetAgentRequest) ProtoMessage() {}
 
 func (x *GetAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[8]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1045,7 +828,7 @@ func (x *GetAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetAgentRequest) GetId() string {
@@ -1064,7 +847,7 @@ type GetAgentResponse struct {
 
 func (x *GetAgentResponse) Reset() {
 	*x = GetAgentResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[9]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1076,7 +859,7 @@ func (x *GetAgentResponse) String() string {
 func (*GetAgentResponse) ProtoMessage() {}
 
 func (x *GetAgentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[9]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1089,7 +872,7 @@ func (x *GetAgentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentResponse.ProtoReflect.Descriptor instead.
 func (*GetAgentResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{9}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetAgentResponse) GetAgent() *Agent {
@@ -1113,7 +896,7 @@ type UpdateAgentRequest struct {
 
 func (x *UpdateAgentRequest) Reset() {
 	*x = UpdateAgentRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[10]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1125,7 +908,7 @@ func (x *UpdateAgentRequest) String() string {
 func (*UpdateAgentRequest) ProtoMessage() {}
 
 func (x *UpdateAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[10]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1138,7 +921,7 @@ func (x *UpdateAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAgentRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAgentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateAgentRequest) GetId() string {
@@ -1178,7 +961,7 @@ type UpdateAgentResponse struct {
 
 func (x *UpdateAgentResponse) Reset() {
 	*x = UpdateAgentResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[11]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1190,7 +973,7 @@ func (x *UpdateAgentResponse) String() string {
 func (*UpdateAgentResponse) ProtoMessage() {}
 
 func (x *UpdateAgentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[11]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1203,7 +986,7 @@ func (x *UpdateAgentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAgentResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAgentResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateAgentResponse) GetAgent() *Agent {
@@ -1222,7 +1005,7 @@ type DeleteAgentRequest struct {
 
 func (x *DeleteAgentRequest) Reset() {
 	*x = DeleteAgentRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[12]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1234,7 +1017,7 @@ func (x *DeleteAgentRequest) String() string {
 func (*DeleteAgentRequest) ProtoMessage() {}
 
 func (x *DeleteAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[12]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1247,7 +1030,7 @@ func (x *DeleteAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAgentRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAgentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{12}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteAgentRequest) GetId() string {
@@ -1269,7 +1052,7 @@ type ListAgentsRequest struct {
 
 func (x *ListAgentsRequest) Reset() {
 	*x = ListAgentsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[13]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1064,7 @@ func (x *ListAgentsRequest) String() string {
 func (*ListAgentsRequest) ProtoMessage() {}
 
 func (x *ListAgentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[13]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1077,7 @@ func (x *ListAgentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentsRequest.ProtoReflect.Descriptor instead.
 func (*ListAgentsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{13}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListAgentsRequest) GetPage() int32 {
@@ -1335,7 +1118,7 @@ type ListAgentsResponse struct {
 
 func (x *ListAgentsResponse) Reset() {
 	*x = ListAgentsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[14]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1347,7 +1130,7 @@ func (x *ListAgentsResponse) String() string {
 func (*ListAgentsResponse) ProtoMessage() {}
 
 func (x *ListAgentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[14]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1360,7 +1143,7 @@ func (x *ListAgentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAgentsResponse.ProtoReflect.Descriptor instead.
 func (*ListAgentsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{14}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListAgentsResponse) GetAgents() []*GetAgentResponse {
@@ -1386,7 +1169,7 @@ type GeneratePeeringConfigRequest struct {
 
 func (x *GeneratePeeringConfigRequest) Reset() {
 	*x = GeneratePeeringConfigRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[15]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +1181,7 @@ func (x *GeneratePeeringConfigRequest) String() string {
 func (*GeneratePeeringConfigRequest) ProtoMessage() {}
 
 func (x *GeneratePeeringConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[15]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,7 +1194,7 @@ func (x *GeneratePeeringConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GeneratePeeringConfigRequest.ProtoReflect.Descriptor instead.
 func (*GeneratePeeringConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{15}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GeneratePeeringConfigRequest) GetId() string {
@@ -1430,7 +1213,7 @@ type GeneratePeeringConfigResponse struct {
 
 func (x *GeneratePeeringConfigResponse) Reset() {
 	*x = GeneratePeeringConfigResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[16]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1442,7 +1225,7 @@ func (x *GeneratePeeringConfigResponse) String() string {
 func (*GeneratePeeringConfigResponse) ProtoMessage() {}
 
 func (x *GeneratePeeringConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[16]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1455,7 +1238,7 @@ func (x *GeneratePeeringConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GeneratePeeringConfigResponse.ProtoReflect.Descriptor instead.
 func (*GeneratePeeringConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{16}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GeneratePeeringConfigResponse) GetConfig() string {
@@ -1463,103 +1246,6 @@ func (x *GeneratePeeringConfigResponse) GetConfig() string {
 		return x.Config
 	}
 	return ""
-}
-
-type UploadInboundPeeringConfigRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// Provider-generated peering-user removed_config YAML for neo as consumer.
-	Kubeconfig    string `protobuf:"bytes,2,opt,name=removed_config,proto3" json:"removed_config,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UploadInboundPeeringConfigRequest) Reset() {
-	*x = UploadInboundPeeringConfigRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UploadInboundPeeringConfigRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UploadInboundPeeringConfigRequest) ProtoMessage() {}
-
-func (x *UploadInboundPeeringConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UploadInboundPeeringConfigRequest.ProtoReflect.Descriptor instead.
-func (*UploadInboundPeeringConfigRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *UploadInboundPeeringConfigRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *UploadInboundPeeringConfigRequest) GetKubeconfig() string {
-	if x != nil {
-		return x.Kubeconfig
-	}
-	return ""
-}
-
-type UploadInboundPeeringConfigResponse struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	InboundPeeringState InboundPeeringState    `protobuf:"varint,1,opt,name=inbound_peering_state,json=inboundPeeringState,proto3,enum=proto.v1.InboundPeeringState" json:"inbound_peering_state,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *UploadInboundPeeringConfigResponse) Reset() {
-	*x = UploadInboundPeeringConfigResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UploadInboundPeeringConfigResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UploadInboundPeeringConfigResponse) ProtoMessage() {}
-
-func (x *UploadInboundPeeringConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UploadInboundPeeringConfigResponse.ProtoReflect.Descriptor instead.
-func (*UploadInboundPeeringConfigResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *UploadInboundPeeringConfigResponse) GetInboundPeeringState() InboundPeeringState {
-	if x != nil {
-		return x.InboundPeeringState
-	}
-	return InboundPeeringState_INBOUND_PEERING_STATE_UNSPECIFIED
 }
 
 type CreatePlatformRequest struct {
@@ -1581,7 +1267,7 @@ type CreatePlatformRequest struct {
 
 func (x *CreatePlatformRequest) Reset() {
 	*x = CreatePlatformRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[19]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1593,7 +1279,7 @@ func (x *CreatePlatformRequest) String() string {
 func (*CreatePlatformRequest) ProtoMessage() {}
 
 func (x *CreatePlatformRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[19]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1606,7 +1292,7 @@ func (x *CreatePlatformRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePlatformRequest.ProtoReflect.Descriptor instead.
 func (*CreatePlatformRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{19}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreatePlatformRequest) GetName() string {
@@ -1668,7 +1354,7 @@ type AssignAgentRequest struct {
 
 func (x *AssignAgentRequest) Reset() {
 	*x = AssignAgentRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1680,7 +1366,7 @@ func (x *AssignAgentRequest) String() string {
 func (*AssignAgentRequest) ProtoMessage() {}
 
 func (x *AssignAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1693,7 +1379,7 @@ func (x *AssignAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignAgentRequest.ProtoReflect.Descriptor instead.
 func (*AssignAgentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{20}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AssignAgentRequest) GetPlatformId() string {
@@ -1720,7 +1406,7 @@ type UnassignAgentRequest struct {
 
 func (x *UnassignAgentRequest) Reset() {
 	*x = UnassignAgentRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1732,7 +1418,7 @@ func (x *UnassignAgentRequest) String() string {
 func (*UnassignAgentRequest) ProtoMessage() {}
 
 func (x *UnassignAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1745,7 +1431,7 @@ func (x *UnassignAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnassignAgentRequest.ProtoReflect.Descriptor instead.
 func (*UnassignAgentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{21}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UnassignAgentRequest) GetPlatformId() string {
@@ -1771,7 +1457,7 @@ type GetPlatformRequest struct {
 
 func (x *GetPlatformRequest) Reset() {
 	*x = GetPlatformRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1783,7 +1469,7 @@ func (x *GetPlatformRequest) String() string {
 func (*GetPlatformRequest) ProtoMessage() {}
 
 func (x *GetPlatformRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1796,7 +1482,7 @@ func (x *GetPlatformRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlatformRequest.ProtoReflect.Descriptor instead.
 func (*GetPlatformRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{22}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetPlatformRequest) GetId() string {
@@ -1815,7 +1501,7 @@ type GetPlatformResponse struct {
 
 func (x *GetPlatformResponse) Reset() {
 	*x = GetPlatformResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1827,7 +1513,7 @@ func (x *GetPlatformResponse) String() string {
 func (*GetPlatformResponse) ProtoMessage() {}
 
 func (x *GetPlatformResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1840,7 +1526,7 @@ func (x *GetPlatformResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlatformResponse.ProtoReflect.Descriptor instead.
 func (*GetPlatformResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{23}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetPlatformResponse) GetPlatform() *Platform {
@@ -1865,7 +1551,7 @@ type UpdatePlatformRequest struct {
 
 func (x *UpdatePlatformRequest) Reset() {
 	*x = UpdatePlatformRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1877,7 +1563,7 @@ func (x *UpdatePlatformRequest) String() string {
 func (*UpdatePlatformRequest) ProtoMessage() {}
 
 func (x *UpdatePlatformRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1890,7 +1576,7 @@ func (x *UpdatePlatformRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePlatformRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePlatformRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{24}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UpdatePlatformRequest) GetId() string {
@@ -1930,7 +1616,7 @@ type UpdatePlatformResponse struct {
 
 func (x *UpdatePlatformResponse) Reset() {
 	*x = UpdatePlatformResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1942,7 +1628,7 @@ func (x *UpdatePlatformResponse) String() string {
 func (*UpdatePlatformResponse) ProtoMessage() {}
 
 func (x *UpdatePlatformResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1955,7 +1641,7 @@ func (x *UpdatePlatformResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePlatformResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePlatformResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{25}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdatePlatformResponse) GetPlatform() *Platform {
@@ -1974,7 +1660,7 @@ type DeletePlatformRequest struct {
 
 func (x *DeletePlatformRequest) Reset() {
 	*x = DeletePlatformRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1986,7 +1672,7 @@ func (x *DeletePlatformRequest) String() string {
 func (*DeletePlatformRequest) ProtoMessage() {}
 
 func (x *DeletePlatformRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1999,7 +1685,7 @@ func (x *DeletePlatformRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePlatformRequest.ProtoReflect.Descriptor instead.
 func (*DeletePlatformRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{26}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeletePlatformRequest) GetId() string {
@@ -2018,7 +1704,7 @@ type RestorePlatformRequest struct {
 
 func (x *RestorePlatformRequest) Reset() {
 	*x = RestorePlatformRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2030,7 +1716,7 @@ func (x *RestorePlatformRequest) String() string {
 func (*RestorePlatformRequest) ProtoMessage() {}
 
 func (x *RestorePlatformRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2043,7 +1729,7 @@ func (x *RestorePlatformRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestorePlatformRequest.ProtoReflect.Descriptor instead.
 func (*RestorePlatformRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{27}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RestorePlatformRequest) GetId() string {
@@ -2065,7 +1751,7 @@ type ListPlatformsRequest struct {
 
 func (x *ListPlatformsRequest) Reset() {
 	*x = ListPlatformsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2077,7 +1763,7 @@ func (x *ListPlatformsRequest) String() string {
 func (*ListPlatformsRequest) ProtoMessage() {}
 
 func (x *ListPlatformsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2090,7 +1776,7 @@ func (x *ListPlatformsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlatformsRequest.ProtoReflect.Descriptor instead.
 func (*ListPlatformsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{28}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListPlatformsRequest) GetPage() int32 {
@@ -2131,7 +1817,7 @@ type ListPlatformsResponse struct {
 
 func (x *ListPlatformsResponse) Reset() {
 	*x = ListPlatformsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2143,7 +1829,7 @@ func (x *ListPlatformsResponse) String() string {
 func (*ListPlatformsResponse) ProtoMessage() {}
 
 func (x *ListPlatformsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2156,7 +1842,7 @@ func (x *ListPlatformsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlatformsResponse.ProtoReflect.Descriptor instead.
 func (*ListPlatformsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{29}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListPlatformsResponse) GetPlatforms() []*Platform {
@@ -2211,7 +1897,7 @@ type CreateNodeRequest struct {
 
 func (x *CreateNodeRequest) Reset() {
 	*x = CreateNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2223,7 +1909,7 @@ func (x *CreateNodeRequest) String() string {
 func (*CreateNodeRequest) ProtoMessage() {}
 
 func (x *CreateNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2236,7 +1922,7 @@ func (x *CreateNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNodeRequest.ProtoReflect.Descriptor instead.
 func (*CreateNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{30}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateNodeRequest) GetName() string {
@@ -2395,7 +2081,7 @@ type GetNodeRequest struct {
 
 func (x *GetNodeRequest) Reset() {
 	*x = GetNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2407,7 +2093,7 @@ func (x *GetNodeRequest) String() string {
 func (*GetNodeRequest) ProtoMessage() {}
 
 func (x *GetNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2420,7 +2106,7 @@ func (x *GetNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeRequest.ProtoReflect.Descriptor instead.
 func (*GetNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{31}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetNodeRequest) GetId() string {
@@ -2439,7 +2125,7 @@ type GetNodeResponse struct {
 
 func (x *GetNodeResponse) Reset() {
 	*x = GetNodeResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2451,7 +2137,7 @@ func (x *GetNodeResponse) String() string {
 func (*GetNodeResponse) ProtoMessage() {}
 
 func (x *GetNodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2464,7 +2150,7 @@ func (x *GetNodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeResponse.ProtoReflect.Descriptor instead.
 func (*GetNodeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{32}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetNodeResponse) GetNode() *Node {
@@ -2509,7 +2195,7 @@ type UpdateNodeRequest struct {
 
 func (x *UpdateNodeRequest) Reset() {
 	*x = UpdateNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2521,7 +2207,7 @@ func (x *UpdateNodeRequest) String() string {
 func (*UpdateNodeRequest) ProtoMessage() {}
 
 func (x *UpdateNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2534,7 +2220,7 @@ func (x *UpdateNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNodeRequest.ProtoReflect.Descriptor instead.
 func (*UpdateNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{33}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UpdateNodeRequest) GetId() string {
@@ -2686,7 +2372,7 @@ type UpdateNodeResponse struct {
 
 func (x *UpdateNodeResponse) Reset() {
 	*x = UpdateNodeResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2698,7 +2384,7 @@ func (x *UpdateNodeResponse) String() string {
 func (*UpdateNodeResponse) ProtoMessage() {}
 
 func (x *UpdateNodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2711,7 +2397,7 @@ func (x *UpdateNodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNodeResponse.ProtoReflect.Descriptor instead.
 func (*UpdateNodeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{34}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *UpdateNodeResponse) GetNode() *Node {
@@ -2741,7 +2427,7 @@ type NodeCPUMapCPU struct {
 
 func (x *NodeCPUMapCPU) Reset() {
 	*x = NodeCPUMapCPU{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[35]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2753,7 +2439,7 @@ func (x *NodeCPUMapCPU) String() string {
 func (*NodeCPUMapCPU) ProtoMessage() {}
 
 func (x *NodeCPUMapCPU) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[35]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2766,7 +2452,7 @@ func (x *NodeCPUMapCPU) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeCPUMapCPU.ProtoReflect.Descriptor instead.
 func (*NodeCPUMapCPU) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{35}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *NodeCPUMapCPU) GetCpu() int32 {
@@ -2845,7 +2531,7 @@ type NodeCPUMapNUMA struct {
 
 func (x *NodeCPUMapNUMA) Reset() {
 	*x = NodeCPUMapNUMA{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[36]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2857,7 +2543,7 @@ func (x *NodeCPUMapNUMA) String() string {
 func (*NodeCPUMapNUMA) ProtoMessage() {}
 
 func (x *NodeCPUMapNUMA) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[36]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2870,7 +2556,7 @@ func (x *NodeCPUMapNUMA) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeCPUMapNUMA.ProtoReflect.Descriptor instead.
 func (*NodeCPUMapNUMA) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{36}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *NodeCPUMapNUMA) GetId() int32 {
@@ -2945,7 +2631,7 @@ type GetNodeCPUMapRequest struct {
 
 func (x *GetNodeCPUMapRequest) Reset() {
 	*x = GetNodeCPUMapRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[37]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2957,7 +2643,7 @@ func (x *GetNodeCPUMapRequest) String() string {
 func (*GetNodeCPUMapRequest) ProtoMessage() {}
 
 func (x *GetNodeCPUMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[37]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2970,7 +2656,7 @@ func (x *GetNodeCPUMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeCPUMapRequest.ProtoReflect.Descriptor instead.
 func (*GetNodeCPUMapRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{37}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetNodeCPUMapRequest) GetId() string {
@@ -2999,7 +2685,7 @@ type GetNodeCPUMapResponse struct {
 
 func (x *GetNodeCPUMapResponse) Reset() {
 	*x = GetNodeCPUMapResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[38]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3011,7 +2697,7 @@ func (x *GetNodeCPUMapResponse) String() string {
 func (*GetNodeCPUMapResponse) ProtoMessage() {}
 
 func (x *GetNodeCPUMapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[38]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3024,7 +2710,7 @@ func (x *GetNodeCPUMapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeCPUMapResponse.ProtoReflect.Descriptor instead.
 func (*GetNodeCPUMapResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{38}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetNodeCPUMapResponse) GetComputeType() NodeComputeType {
@@ -3103,7 +2789,6 @@ type ValidateNodeTopologyRequest struct {
 	TopologyPaste string `protobuf:"bytes,1,opt,name=topology_paste,json=topologyPaste,proto3" json:"topology_paste,omitempty"`
 	// Optional node to cross-check the paste against (edit flow). When set, the
 	// parsed totals are compared with the node's Proxmox-reported CPU inventory
-	// (metadata.removed_cpu) and mismatches are returned as warnings.
 	NodeId        string `protobuf:"bytes,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3111,7 +2796,7 @@ type ValidateNodeTopologyRequest struct {
 
 func (x *ValidateNodeTopologyRequest) Reset() {
 	*x = ValidateNodeTopologyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3123,7 +2808,7 @@ func (x *ValidateNodeTopologyRequest) String() string {
 func (*ValidateNodeTopologyRequest) ProtoMessage() {}
 
 func (x *ValidateNodeTopologyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3136,7 +2821,7 @@ func (x *ValidateNodeTopologyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateNodeTopologyRequest.ProtoReflect.Descriptor instead.
 func (*ValidateNodeTopologyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{39}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ValidateNodeTopologyRequest) GetTopologyPaste() string {
@@ -3163,7 +2848,7 @@ type ValidateNodeTopologyWarning struct {
 
 func (x *ValidateNodeTopologyWarning) Reset() {
 	*x = ValidateNodeTopologyWarning{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3175,7 +2860,7 @@ func (x *ValidateNodeTopologyWarning) String() string {
 func (*ValidateNodeTopologyWarning) ProtoMessage() {}
 
 func (x *ValidateNodeTopologyWarning) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3188,7 +2873,7 @@ func (x *ValidateNodeTopologyWarning) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateNodeTopologyWarning.ProtoReflect.Descriptor instead.
 func (*ValidateNodeTopologyWarning) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{40}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ValidateNodeTopologyWarning) GetCode() string {
@@ -3226,7 +2911,7 @@ type ValidateNodeTopologyResponse struct {
 
 func (x *ValidateNodeTopologyResponse) Reset() {
 	*x = ValidateNodeTopologyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[41]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3238,7 +2923,7 @@ func (x *ValidateNodeTopologyResponse) String() string {
 func (*ValidateNodeTopologyResponse) ProtoMessage() {}
 
 func (x *ValidateNodeTopologyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[41]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3251,7 +2936,7 @@ func (x *ValidateNodeTopologyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateNodeTopologyResponse.ProtoReflect.Descriptor instead.
 func (*ValidateNodeTopologyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{41}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ValidateNodeTopologyResponse) GetValid() bool {
@@ -3340,7 +3025,7 @@ type DeleteNodeRequest struct {
 
 func (x *DeleteNodeRequest) Reset() {
 	*x = DeleteNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[42]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3352,7 +3037,7 @@ func (x *DeleteNodeRequest) String() string {
 func (*DeleteNodeRequest) ProtoMessage() {}
 
 func (x *DeleteNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[42]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3365,7 +3050,7 @@ func (x *DeleteNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNodeRequest.ProtoReflect.Descriptor instead.
 func (*DeleteNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{42}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *DeleteNodeRequest) GetId() string {
@@ -3391,7 +3076,7 @@ type ListNodesRequest struct {
 
 func (x *ListNodesRequest) Reset() {
 	*x = ListNodesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[43]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +3088,7 @@ func (x *ListNodesRequest) String() string {
 func (*ListNodesRequest) ProtoMessage() {}
 
 func (x *ListNodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[43]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +3101,7 @@ func (x *ListNodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodesRequest.ProtoReflect.Descriptor instead.
 func (*ListNodesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{43}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListNodesRequest) GetPage() int32 {
@@ -3478,7 +3163,7 @@ type NodeWithExpandedRegion struct {
 
 func (x *NodeWithExpandedRegion) Reset() {
 	*x = NodeWithExpandedRegion{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[44]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3490,7 +3175,7 @@ func (x *NodeWithExpandedRegion) String() string {
 func (*NodeWithExpandedRegion) ProtoMessage() {}
 
 func (x *NodeWithExpandedRegion) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[44]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3503,7 +3188,7 @@ func (x *NodeWithExpandedRegion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeWithExpandedRegion.ProtoReflect.Descriptor instead.
 func (*NodeWithExpandedRegion) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{44}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *NodeWithExpandedRegion) GetNode() *Node {
@@ -3530,7 +3215,7 @@ type ListNodesResponse struct {
 
 func (x *ListNodesResponse) Reset() {
 	*x = ListNodesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[45]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3542,7 +3227,7 @@ func (x *ListNodesResponse) String() string {
 func (*ListNodesResponse) ProtoMessage() {}
 
 func (x *ListNodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[45]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3555,7 +3240,7 @@ func (x *ListNodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodesResponse.ProtoReflect.Descriptor instead.
 func (*ListNodesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{45}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListNodesResponse) GetNodes() []*NodeWithExpandedRegion {
@@ -3582,7 +3267,7 @@ type CreateRegionRequest struct {
 
 func (x *CreateRegionRequest) Reset() {
 	*x = CreateRegionRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[46]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3594,7 +3279,7 @@ func (x *CreateRegionRequest) String() string {
 func (*CreateRegionRequest) ProtoMessage() {}
 
 func (x *CreateRegionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[46]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3607,7 +3292,7 @@ func (x *CreateRegionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRegionRequest.ProtoReflect.Descriptor instead.
 func (*CreateRegionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{46}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *CreateRegionRequest) GetCityCountryId() string {
@@ -3633,7 +3318,7 @@ type GetRegionRequest struct {
 
 func (x *GetRegionRequest) Reset() {
 	*x = GetRegionRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[47]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3645,7 +3330,7 @@ func (x *GetRegionRequest) String() string {
 func (*GetRegionRequest) ProtoMessage() {}
 
 func (x *GetRegionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[47]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3658,7 +3343,7 @@ func (x *GetRegionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRegionRequest.ProtoReflect.Descriptor instead.
 func (*GetRegionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{47}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetRegionRequest) GetId() string {
@@ -3677,7 +3362,7 @@ type DeleteRegionRequest struct {
 
 func (x *DeleteRegionRequest) Reset() {
 	*x = DeleteRegionRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[48]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3689,7 +3374,7 @@ func (x *DeleteRegionRequest) String() string {
 func (*DeleteRegionRequest) ProtoMessage() {}
 
 func (x *DeleteRegionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[48]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3702,7 +3387,7 @@ func (x *DeleteRegionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRegionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRegionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{48}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DeleteRegionRequest) GetId() string {
@@ -3724,7 +3409,7 @@ type ListRegionsRequest struct {
 
 func (x *ListRegionsRequest) Reset() {
 	*x = ListRegionsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[49]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3736,7 +3421,7 @@ func (x *ListRegionsRequest) String() string {
 func (*ListRegionsRequest) ProtoMessage() {}
 
 func (x *ListRegionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[49]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3749,7 +3434,7 @@ func (x *ListRegionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionsRequest.ProtoReflect.Descriptor instead.
 func (*ListRegionsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{49}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListRegionsRequest) GetPage() int32 {
@@ -3790,7 +3475,7 @@ type ListRegionsResponse struct {
 
 func (x *ListRegionsResponse) Reset() {
 	*x = ListRegionsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[50]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3802,7 +3487,7 @@ func (x *ListRegionsResponse) String() string {
 func (*ListRegionsResponse) ProtoMessage() {}
 
 func (x *ListRegionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[50]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3815,7 +3500,7 @@ func (x *ListRegionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegionsResponse.ProtoReflect.Descriptor instead.
 func (*ListRegionsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{50}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ListRegionsResponse) GetRegions() []*Region {
@@ -3843,7 +3528,7 @@ type Country struct {
 
 func (x *Country) Reset() {
 	*x = Country{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[51]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3855,7 +3540,7 @@ func (x *Country) String() string {
 func (*Country) ProtoMessage() {}
 
 func (x *Country) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[51]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3868,7 +3553,7 @@ func (x *Country) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Country.ProtoReflect.Descriptor instead.
 func (*Country) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{51}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *Country) GetName() string {
@@ -3895,7 +3580,7 @@ type City struct {
 
 func (x *City) Reset() {
 	*x = City{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[52]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3907,7 +3592,7 @@ func (x *City) String() string {
 func (*City) ProtoMessage() {}
 
 func (x *City) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[52]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3920,7 +3605,7 @@ func (x *City) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use City.ProtoReflect.Descriptor instead.
 func (*City) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{52}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *City) GetId() string {
@@ -3947,7 +3632,7 @@ type DatacenterInfo struct {
 
 func (x *DatacenterInfo) Reset() {
 	*x = DatacenterInfo{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[53]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3959,7 +3644,7 @@ func (x *DatacenterInfo) String() string {
 func (*DatacenterInfo) ProtoMessage() {}
 
 func (x *DatacenterInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[53]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3972,7 +3657,7 @@ func (x *DatacenterInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DatacenterInfo.ProtoReflect.Descriptor instead.
 func (*DatacenterInfo) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{53}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DatacenterInfo) GetId() string {
@@ -4000,7 +3685,7 @@ type ListCountriesCitiesRequest struct {
 
 func (x *ListCountriesCitiesRequest) Reset() {
 	*x = ListCountriesCitiesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[54]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4012,7 +3697,7 @@ func (x *ListCountriesCitiesRequest) String() string {
 func (*ListCountriesCitiesRequest) ProtoMessage() {}
 
 func (x *ListCountriesCitiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[54]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4025,7 +3710,7 @@ func (x *ListCountriesCitiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCountriesCitiesRequest.ProtoReflect.Descriptor instead.
 func (*ListCountriesCitiesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{54}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListCountriesCitiesRequest) GetQuery() string {
@@ -4059,7 +3744,7 @@ type ListCountriesCitiesResponse struct {
 
 func (x *ListCountriesCitiesResponse) Reset() {
 	*x = ListCountriesCitiesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[55]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4071,7 +3756,7 @@ func (x *ListCountriesCitiesResponse) String() string {
 func (*ListCountriesCitiesResponse) ProtoMessage() {}
 
 func (x *ListCountriesCitiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[55]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4084,7 +3769,7 @@ func (x *ListCountriesCitiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCountriesCitiesResponse.ProtoReflect.Descriptor instead.
 func (*ListCountriesCitiesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{55}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ListCountriesCitiesResponse) GetCountries() []*Country {
@@ -4112,7 +3797,7 @@ type ListDatacentersRequest struct {
 
 func (x *ListDatacentersRequest) Reset() {
 	*x = ListDatacentersRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[56]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4124,7 +3809,7 @@ func (x *ListDatacentersRequest) String() string {
 func (*ListDatacentersRequest) ProtoMessage() {}
 
 func (x *ListDatacentersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[56]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4137,7 +3822,7 @@ func (x *ListDatacentersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDatacentersRequest.ProtoReflect.Descriptor instead.
 func (*ListDatacentersRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{56}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListDatacentersRequest) GetQuery() string {
@@ -4171,7 +3856,7 @@ type ListDatacentersResponse struct {
 
 func (x *ListDatacentersResponse) Reset() {
 	*x = ListDatacentersResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[57]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4183,7 +3868,7 @@ func (x *ListDatacentersResponse) String() string {
 func (*ListDatacentersResponse) ProtoMessage() {}
 
 func (x *ListDatacentersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[57]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4196,7 +3881,7 @@ func (x *ListDatacentersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDatacentersResponse.ProtoReflect.Descriptor instead.
 func (*ListDatacentersResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{57}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ListDatacentersResponse) GetDatacenters() []*DatacenterInfo {
@@ -4216,7 +3901,6 @@ func (x *ListDatacentersResponse) GetTotalCount() int32 {
 type CreateCloudInitTemplateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	RemovedData      string                 `protobuf:"bytes,3,opt,name=removed_data,json=removedData,proto3" json:"removed_data,omitempty"`
 	VendorData    string                 `protobuf:"bytes,4,opt,name=vendor_data,json=vendorData,proto3" json:"vendor_data,omitempty"`
 	NetworkData   string                 `protobuf:"bytes,5,opt,name=network_data,json=networkData,proto3" json:"network_data,omitempty"`
 	Storage       string                 `protobuf:"bytes,6,opt,name=storage,proto3" json:"storage,omitempty"`
@@ -4226,7 +3910,7 @@ type CreateCloudInitTemplateRequest struct {
 
 func (x *CreateCloudInitTemplateRequest) Reset() {
 	*x = CreateCloudInitTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[58]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4238,7 +3922,7 @@ func (x *CreateCloudInitTemplateRequest) String() string {
 func (*CreateCloudInitTemplateRequest) ProtoMessage() {}
 
 func (x *CreateCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[58]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4251,19 +3935,12 @@ func (x *CreateCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCloudInitTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateCloudInitTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{58}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *CreateCloudInitTemplateRequest) GetName() string {
 	if x != nil {
 		return x.Name
-	}
-	return ""
-}
-
-func (x *CreateCloudInitTemplateRequest) GetRemovedData() string {
-	if x != nil {
-		return x.RemovedData
 	}
 	return ""
 }
@@ -4298,7 +3975,7 @@ type GetCloudInitTemplateRequest struct {
 
 func (x *GetCloudInitTemplateRequest) Reset() {
 	*x = GetCloudInitTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[59]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4310,7 +3987,7 @@ func (x *GetCloudInitTemplateRequest) String() string {
 func (*GetCloudInitTemplateRequest) ProtoMessage() {}
 
 func (x *GetCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[59]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4323,7 +4000,7 @@ func (x *GetCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCloudInitTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetCloudInitTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{59}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetCloudInitTemplateRequest) GetId() string {
@@ -4342,7 +4019,7 @@ type GetCloudInitTemplateResponse struct {
 
 func (x *GetCloudInitTemplateResponse) Reset() {
 	*x = GetCloudInitTemplateResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[60]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4354,7 +4031,7 @@ func (x *GetCloudInitTemplateResponse) String() string {
 func (*GetCloudInitTemplateResponse) ProtoMessage() {}
 
 func (x *GetCloudInitTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[60]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4367,7 +4044,7 @@ func (x *GetCloudInitTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCloudInitTemplateResponse.ProtoReflect.Descriptor instead.
 func (*GetCloudInitTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{60}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetCloudInitTemplateResponse) GetCloudInitTemplate() *CloudInitTemplate {
@@ -4381,7 +4058,6 @@ type UpdateCloudInitTemplateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	RemovedData      string                 `protobuf:"bytes,3,opt,name=removed_data,json=removedData,proto3" json:"removed_data,omitempty"`
 	VendorData    string                 `protobuf:"bytes,4,opt,name=vendor_data,json=vendorData,proto3" json:"vendor_data,omitempty"`
 	NetworkData   string                 `protobuf:"bytes,5,opt,name=network_data,json=networkData,proto3" json:"network_data,omitempty"`
 	Storage       string                 `protobuf:"bytes,6,opt,name=storage,proto3" json:"storage,omitempty"`
@@ -4391,7 +4067,7 @@ type UpdateCloudInitTemplateRequest struct {
 
 func (x *UpdateCloudInitTemplateRequest) Reset() {
 	*x = UpdateCloudInitTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[61]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4403,7 +4079,7 @@ func (x *UpdateCloudInitTemplateRequest) String() string {
 func (*UpdateCloudInitTemplateRequest) ProtoMessage() {}
 
 func (x *UpdateCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[61]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4416,7 +4092,7 @@ func (x *UpdateCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCloudInitTemplateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCloudInitTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{61}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *UpdateCloudInitTemplateRequest) GetId() string {
@@ -4429,13 +4105,6 @@ func (x *UpdateCloudInitTemplateRequest) GetId() string {
 func (x *UpdateCloudInitTemplateRequest) GetName() string {
 	if x != nil {
 		return x.Name
-	}
-	return ""
-}
-
-func (x *UpdateCloudInitTemplateRequest) GetRemovedData() string {
-	if x != nil {
-		return x.RemovedData
 	}
 	return ""
 }
@@ -4470,7 +4139,7 @@ type UpdateCloudInitTemplateResponse struct {
 
 func (x *UpdateCloudInitTemplateResponse) Reset() {
 	*x = UpdateCloudInitTemplateResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[62]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4482,7 +4151,7 @@ func (x *UpdateCloudInitTemplateResponse) String() string {
 func (*UpdateCloudInitTemplateResponse) ProtoMessage() {}
 
 func (x *UpdateCloudInitTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[62]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4495,7 +4164,7 @@ func (x *UpdateCloudInitTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCloudInitTemplateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateCloudInitTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{62}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *UpdateCloudInitTemplateResponse) GetCloudInitTemplate() *CloudInitTemplate {
@@ -4514,7 +4183,7 @@ type DeleteCloudInitTemplateRequest struct {
 
 func (x *DeleteCloudInitTemplateRequest) Reset() {
 	*x = DeleteCloudInitTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[63]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4526,7 +4195,7 @@ func (x *DeleteCloudInitTemplateRequest) String() string {
 func (*DeleteCloudInitTemplateRequest) ProtoMessage() {}
 
 func (x *DeleteCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[63]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4539,7 +4208,7 @@ func (x *DeleteCloudInitTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCloudInitTemplateRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCloudInitTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{63}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *DeleteCloudInitTemplateRequest) GetId() string {
@@ -4560,7 +4229,7 @@ type ListCloudInitTemplatesRequest struct {
 
 func (x *ListCloudInitTemplatesRequest) Reset() {
 	*x = ListCloudInitTemplatesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[64]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4572,7 +4241,7 @@ func (x *ListCloudInitTemplatesRequest) String() string {
 func (*ListCloudInitTemplatesRequest) ProtoMessage() {}
 
 func (x *ListCloudInitTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[64]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4585,7 +4254,7 @@ func (x *ListCloudInitTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCloudInitTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListCloudInitTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{64}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ListCloudInitTemplatesRequest) GetPage() int32 {
@@ -4619,7 +4288,7 @@ type ListCloudInitTemplatesResponse struct {
 
 func (x *ListCloudInitTemplatesResponse) Reset() {
 	*x = ListCloudInitTemplatesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[65]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4631,7 +4300,7 @@ func (x *ListCloudInitTemplatesResponse) String() string {
 func (*ListCloudInitTemplatesResponse) ProtoMessage() {}
 
 func (x *ListCloudInitTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[65]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4644,7 +4313,7 @@ func (x *ListCloudInitTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCloudInitTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListCloudInitTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{65}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListCloudInitTemplatesResponse) GetCloudInitTemplates() []*CloudInitTemplate {
@@ -4668,15 +4337,13 @@ type CreateVMTemplateRequest struct {
 	TemplateId          int32                  `protobuf:"varint,3,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
 	NodeId              string                 `protobuf:"bytes,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
 	CloudInitTemplateId string                 `protobuf:"bytes,5,opt,name=cloud_init_template_id,json=cloudInitTemplateId,proto3" json:"cloud_init_template_id,omitempty"`
-	// Proxmox cpu= guest CPU model for VMs using this template. Default: host.
-	RemovedCpuType string `protobuf:"bytes,6,opt,name=removed_cpu_type,json=proxmoxCpuType,proto3" json:"removed_cpu_type,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *CreateVMTemplateRequest) Reset() {
 	*x = CreateVMTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[66]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4688,7 +4355,7 @@ func (x *CreateVMTemplateRequest) String() string {
 func (*CreateVMTemplateRequest) ProtoMessage() {}
 
 func (x *CreateVMTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[66]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4701,7 +4368,7 @@ func (x *CreateVMTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVMTemplateRequest.ProtoReflect.Descriptor instead.
 func (*CreateVMTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{66}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *CreateVMTemplateRequest) GetName() string {
@@ -4739,13 +4406,6 @@ func (x *CreateVMTemplateRequest) GetCloudInitTemplateId() string {
 	return ""
 }
 
-func (x *CreateVMTemplateRequest) GetRemovedCpuType() string {
-	if x != nil {
-		return x.RemovedCpuType
-	}
-	return ""
-}
-
 type GetVMTemplateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -4755,7 +4415,7 @@ type GetVMTemplateRequest struct {
 
 func (x *GetVMTemplateRequest) Reset() {
 	*x = GetVMTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[67]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4767,7 +4427,7 @@ func (x *GetVMTemplateRequest) String() string {
 func (*GetVMTemplateRequest) ProtoMessage() {}
 
 func (x *GetVMTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[67]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4780,7 +4440,7 @@ func (x *GetVMTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVMTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetVMTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{67}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *GetVMTemplateRequest) GetId() string {
@@ -4799,7 +4459,7 @@ type GetVMTemplateResponse struct {
 
 func (x *GetVMTemplateResponse) Reset() {
 	*x = GetVMTemplateResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[68]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4811,7 +4471,7 @@ func (x *GetVMTemplateResponse) String() string {
 func (*GetVMTemplateResponse) ProtoMessage() {}
 
 func (x *GetVMTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[68]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4824,7 +4484,7 @@ func (x *GetVMTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVMTemplateResponse.ProtoReflect.Descriptor instead.
 func (*GetVMTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{68}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetVMTemplateResponse) GetVmTemplate() *VMTemplate {
@@ -4842,15 +4502,13 @@ type UpdateVMTemplateRequest struct {
 	TemplateId          int32                  `protobuf:"varint,4,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
 	NodeId              string                 `protobuf:"bytes,5,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
 	CloudInitTemplateId string                 `protobuf:"bytes,6,opt,name=cloud_init_template_id,json=cloudInitTemplateId,proto3" json:"cloud_init_template_id,omitempty"`
-	// Proxmox cpu= guest CPU model. Empty = leave unchanged on update.
-	RemovedCpuType string `protobuf:"bytes,7,opt,name=removed_cpu_type,json=proxmoxCpuType,proto3" json:"removed_cpu_type,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *UpdateVMTemplateRequest) Reset() {
 	*x = UpdateVMTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[69]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4862,7 +4520,7 @@ func (x *UpdateVMTemplateRequest) String() string {
 func (*UpdateVMTemplateRequest) ProtoMessage() {}
 
 func (x *UpdateVMTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[69]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4875,7 +4533,7 @@ func (x *UpdateVMTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateVMTemplateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateVMTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{69}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *UpdateVMTemplateRequest) GetId() string {
@@ -4920,13 +4578,6 @@ func (x *UpdateVMTemplateRequest) GetCloudInitTemplateId() string {
 	return ""
 }
 
-func (x *UpdateVMTemplateRequest) GetRemovedCpuType() string {
-	if x != nil {
-		return x.RemovedCpuType
-	}
-	return ""
-}
-
 type UpdateVMTemplateResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VmTemplate    *VMTemplate            `protobuf:"bytes,1,opt,name=vm_template,json=vmTemplate,proto3" json:"vm_template,omitempty"`
@@ -4936,7 +4587,7 @@ type UpdateVMTemplateResponse struct {
 
 func (x *UpdateVMTemplateResponse) Reset() {
 	*x = UpdateVMTemplateResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[70]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4948,7 +4599,7 @@ func (x *UpdateVMTemplateResponse) String() string {
 func (*UpdateVMTemplateResponse) ProtoMessage() {}
 
 func (x *UpdateVMTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[70]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4961,7 +4612,7 @@ func (x *UpdateVMTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateVMTemplateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateVMTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{70}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UpdateVMTemplateResponse) GetVmTemplate() *VMTemplate {
@@ -4980,7 +4631,7 @@ type DeleteVMTemplateRequest struct {
 
 func (x *DeleteVMTemplateRequest) Reset() {
 	*x = DeleteVMTemplateRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[71]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4992,7 +4643,7 @@ func (x *DeleteVMTemplateRequest) String() string {
 func (*DeleteVMTemplateRequest) ProtoMessage() {}
 
 func (x *DeleteVMTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[71]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5005,7 +4656,7 @@ func (x *DeleteVMTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVMTemplateRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVMTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{71}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DeleteVMTemplateRequest) GetId() string {
@@ -5029,7 +4680,7 @@ type ListVMTemplatesRequest struct {
 
 func (x *ListVMTemplatesRequest) Reset() {
 	*x = ListVMTemplatesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[72]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5041,7 +4692,7 @@ func (x *ListVMTemplatesRequest) String() string {
 func (*ListVMTemplatesRequest) ProtoMessage() {}
 
 func (x *ListVMTemplatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[72]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5054,7 +4705,7 @@ func (x *ListVMTemplatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVMTemplatesRequest.ProtoReflect.Descriptor instead.
 func (*ListVMTemplatesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{72}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ListVMTemplatesRequest) GetPage() int32 {
@@ -5111,7 +4762,7 @@ type ListVMTemplatesResponse struct {
 
 func (x *ListVMTemplatesResponse) Reset() {
 	*x = ListVMTemplatesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[73]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5123,7 +4774,7 @@ func (x *ListVMTemplatesResponse) String() string {
 func (*ListVMTemplatesResponse) ProtoMessage() {}
 
 func (x *ListVMTemplatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[73]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5136,7 +4787,7 @@ func (x *ListVMTemplatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVMTemplatesResponse.ProtoReflect.Descriptor instead.
 func (*ListVMTemplatesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{73}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ListVMTemplatesResponse) GetVmTemplates() []*VMTemplate {
@@ -5174,7 +4825,7 @@ type CalculatePlanPricingRequest struct {
 
 func (x *CalculatePlanPricingRequest) Reset() {
 	*x = CalculatePlanPricingRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[74]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5186,7 +4837,7 @@ func (x *CalculatePlanPricingRequest) String() string {
 func (*CalculatePlanPricingRequest) ProtoMessage() {}
 
 func (x *CalculatePlanPricingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[74]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5199,7 +4850,7 @@ func (x *CalculatePlanPricingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CalculatePlanPricingRequest.ProtoReflect.Descriptor instead.
 func (*CalculatePlanPricingRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{74}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *CalculatePlanPricingRequest) GetPlanConfig() *PlanPricingConfig {
@@ -5238,7 +4889,7 @@ type ListAssignableNodesForPlanRequest struct {
 
 func (x *ListAssignableNodesForPlanRequest) Reset() {
 	*x = ListAssignableNodesForPlanRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[75]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5250,7 +4901,7 @@ func (x *ListAssignableNodesForPlanRequest) String() string {
 func (*ListAssignableNodesForPlanRequest) ProtoMessage() {}
 
 func (x *ListAssignableNodesForPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[75]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5263,7 +4914,7 @@ func (x *ListAssignableNodesForPlanRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListAssignableNodesForPlanRequest.ProtoReflect.Descriptor instead.
 func (*ListAssignableNodesForPlanRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{75}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListAssignableNodesForPlanRequest) GetTemplatePlanId() string {
@@ -5302,7 +4953,7 @@ type AssignableNodeView struct {
 
 func (x *AssignableNodeView) Reset() {
 	*x = AssignableNodeView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[76]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5314,7 +4965,7 @@ func (x *AssignableNodeView) String() string {
 func (*AssignableNodeView) ProtoMessage() {}
 
 func (x *AssignableNodeView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[76]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5327,7 +4978,7 @@ func (x *AssignableNodeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignableNodeView.ProtoReflect.Descriptor instead.
 func (*AssignableNodeView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{76}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *AssignableNodeView) GetId() string {
@@ -5388,7 +5039,7 @@ type ListAssignableNodesForPlanResponse struct {
 
 func (x *ListAssignableNodesForPlanResponse) Reset() {
 	*x = ListAssignableNodesForPlanResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[77]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5400,7 +5051,7 @@ func (x *ListAssignableNodesForPlanResponse) String() string {
 func (*ListAssignableNodesForPlanResponse) ProtoMessage() {}
 
 func (x *ListAssignableNodesForPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[77]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5413,7 +5064,7 @@ func (x *ListAssignableNodesForPlanResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListAssignableNodesForPlanResponse.ProtoReflect.Descriptor instead.
 func (*ListAssignableNodesForPlanResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{77}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListAssignableNodesForPlanResponse) GetNodes() []*AssignableNodeView {
@@ -5438,7 +5089,7 @@ type PlanPricingConfig struct {
 
 func (x *PlanPricingConfig) Reset() {
 	*x = PlanPricingConfig{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[78]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5450,7 +5101,7 @@ func (x *PlanPricingConfig) String() string {
 func (*PlanPricingConfig) ProtoMessage() {}
 
 func (x *PlanPricingConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[78]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5463,7 +5114,7 @@ func (x *PlanPricingConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPricingConfig.ProtoReflect.Descriptor instead.
 func (*PlanPricingConfig) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{78}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *PlanPricingConfig) GetPlanName() string {
@@ -5540,7 +5191,7 @@ type PlanPriceInput struct {
 
 func (x *PlanPriceInput) Reset() {
 	*x = PlanPriceInput{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[79]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5552,7 +5203,7 @@ func (x *PlanPriceInput) String() string {
 func (*PlanPriceInput) ProtoMessage() {}
 
 func (x *PlanPriceInput) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[79]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5565,7 +5216,7 @@ func (x *PlanPriceInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPriceInput.ProtoReflect.Descriptor instead.
 func (*PlanPriceInput) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{79}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *PlanPriceInput) GetPricingModel() PricingModel {
@@ -5724,7 +5375,7 @@ type PricingTierInput struct {
 
 func (x *PricingTierInput) Reset() {
 	*x = PricingTierInput{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[80]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5736,7 +5387,7 @@ func (x *PricingTierInput) String() string {
 func (*PricingTierInput) ProtoMessage() {}
 
 func (x *PricingTierInput) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[80]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5749,7 +5400,7 @@ func (x *PricingTierInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PricingTierInput.ProtoReflect.Descriptor instead.
 func (*PricingTierInput) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{80}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *PricingTierInput) GetTierOrder() int32 {
@@ -5823,7 +5474,7 @@ type ResourceInstanceInput struct {
 
 func (x *ResourceInstanceInput) Reset() {
 	*x = ResourceInstanceInput{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[81]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5835,7 +5486,7 @@ func (x *ResourceInstanceInput) String() string {
 func (*ResourceInstanceInput) ProtoMessage() {}
 
 func (x *ResourceInstanceInput) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[81]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5848,7 +5499,7 @@ func (x *ResourceInstanceInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceInstanceInput.ProtoReflect.Descriptor instead.
 func (*ResourceInstanceInput) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{81}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ResourceInstanceInput) GetQuantity() int32 {
@@ -5897,7 +5548,7 @@ type AddonInput struct {
 
 func (x *AddonInput) Reset() {
 	*x = AddonInput{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[82]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5909,7 +5560,7 @@ func (x *AddonInput) String() string {
 func (*AddonInput) ProtoMessage() {}
 
 func (x *AddonInput) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[82]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5922,7 +5573,7 @@ func (x *AddonInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddonInput.ProtoReflect.Descriptor instead.
 func (*AddonInput) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{82}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *AddonInput) GetCode() string {
@@ -5956,7 +5607,7 @@ type PricingCalculationConfig struct {
 
 func (x *PricingCalculationConfig) Reset() {
 	*x = PricingCalculationConfig{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[83]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5968,7 +5619,7 @@ func (x *PricingCalculationConfig) String() string {
 func (*PricingCalculationConfig) ProtoMessage() {}
 
 func (x *PricingCalculationConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[83]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5981,7 +5632,7 @@ func (x *PricingCalculationConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PricingCalculationConfig.ProtoReflect.Descriptor instead.
 func (*PricingCalculationConfig) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{83}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *PricingCalculationConfig) GetCapHours() float64 {
@@ -6045,7 +5696,7 @@ type CalculatePlanPricingResponse struct {
 
 func (x *CalculatePlanPricingResponse) Reset() {
 	*x = CalculatePlanPricingResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[84]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6057,7 +5708,7 @@ func (x *CalculatePlanPricingResponse) String() string {
 func (*CalculatePlanPricingResponse) ProtoMessage() {}
 
 func (x *CalculatePlanPricingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[84]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6070,7 +5721,7 @@ func (x *CalculatePlanPricingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CalculatePlanPricingResponse.ProtoReflect.Descriptor instead.
 func (*CalculatePlanPricingResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{84}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CalculatePlanPricingResponse) GetLineItems() []*PricingLineItem {
@@ -6171,7 +5822,7 @@ type PricingLineItem struct {
 
 func (x *PricingLineItem) Reset() {
 	*x = PricingLineItem{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[85]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6183,7 +5834,7 @@ func (x *PricingLineItem) String() string {
 func (*PricingLineItem) ProtoMessage() {}
 
 func (x *PricingLineItem) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[85]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6196,7 +5847,7 @@ func (x *PricingLineItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PricingLineItem.ProtoReflect.Descriptor instead.
 func (*PricingLineItem) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{85}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *PricingLineItem) GetInstanceLabel() string {
@@ -6241,1087 +5892,6 @@ func (x *PricingLineItem) GetCurrency() string {
 	return ""
 }
 
-// Connect Account messages
-type CreateConnectAccountRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	Country       string                 `protobuf:"bytes,2,opt,name=country,proto3" json:"country,omitempty"`         // ISO country code (e.g., "US")
-	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`               // Account type: "standard", "express", "custom" (Removed) or "merchant" (PayPal). Always "standard" for dispute resolution
-	Metadata      *structpb.Struct       `protobuf:"bytes,4,opt,name=metadata,proto3,oneof" json:"metadata,omitempty"` // Optional: custom metadata
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateConnectAccountRequest) Reset() {
-	*x = CreateConnectAccountRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[86]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateConnectAccountRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateConnectAccountRequest) ProtoMessage() {}
-
-func (x *CreateConnectAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[86]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateConnectAccountRequest.ProtoReflect.Descriptor instead.
-func (*CreateConnectAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{86}
-}
-
-func (x *CreateConnectAccountRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *CreateConnectAccountRequest) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *CreateConnectAccountRequest) GetType() string {
-	if x != nil {
-		return x.Type
-	}
-	return ""
-}
-
-func (x *CreateConnectAccountRequest) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-type CreateConnectAccountResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Account            *ConnectAccount        `protobuf:"bytes,1,opt,name=account,proto3" json:"account,omitempty"`
-	OnboardingUrl      string                 `protobuf:"bytes,2,opt,name=onboarding_url,json=onboardingUrl,proto3" json:"onboarding_url,omitempty"`                 // URL for provider to complete setup (if required)
-	RequiresOnboarding bool                   `protobuf:"varint,3,opt,name=requires_onboarding,json=requiresOnboarding,proto3" json:"requires_onboarding,omitempty"` // Whether provider needs to complete onboarding
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *CreateConnectAccountResponse) Reset() {
-	*x = CreateConnectAccountResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[87]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateConnectAccountResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateConnectAccountResponse) ProtoMessage() {}
-
-func (x *CreateConnectAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[87]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateConnectAccountResponse.ProtoReflect.Descriptor instead.
-func (*CreateConnectAccountResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{87}
-}
-
-func (x *CreateConnectAccountResponse) GetAccount() *ConnectAccount {
-	if x != nil {
-		return x.Account
-	}
-	return nil
-}
-
-func (x *CreateConnectAccountResponse) GetOnboardingUrl() string {
-	if x != nil {
-		return x.OnboardingUrl
-	}
-	return ""
-}
-
-func (x *CreateConnectAccountResponse) GetRequiresOnboarding() bool {
-	if x != nil {
-		return x.RequiresOnboarding
-	}
-	return false
-}
-
-type GetConnectAccountResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Account            *ConnectAccount        `protobuf:"bytes,1,opt,name=account,proto3" json:"account,omitempty"`
-	OnboardingUrl      string                 `protobuf:"bytes,2,opt,name=onboarding_url,json=onboardingUrl,proto3" json:"onboarding_url,omitempty"`                 // URL for provider to complete setup (if required)
-	RequiresOnboarding bool                   `protobuf:"varint,3,opt,name=requires_onboarding,json=requiresOnboarding,proto3" json:"requires_onboarding,omitempty"` // Whether provider needs to complete onboarding
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *GetConnectAccountResponse) Reset() {
-	*x = GetConnectAccountResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[88]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetConnectAccountResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetConnectAccountResponse) ProtoMessage() {}
-
-func (x *GetConnectAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[88]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetConnectAccountResponse.ProtoReflect.Descriptor instead.
-func (*GetConnectAccountResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{88}
-}
-
-func (x *GetConnectAccountResponse) GetAccount() *ConnectAccount {
-	if x != nil {
-		return x.Account
-	}
-	return nil
-}
-
-func (x *GetConnectAccountResponse) GetOnboardingUrl() string {
-	if x != nil {
-		return x.OnboardingUrl
-	}
-	return ""
-}
-
-func (x *GetConnectAccountResponse) GetRequiresOnboarding() bool {
-	if x != nil {
-		return x.RequiresOnboarding
-	}
-	return false
-}
-
-type StartConnectOAuthRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *StartConnectOAuthRequest) Reset() {
-	*x = StartConnectOAuthRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[89]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *StartConnectOAuthRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*StartConnectOAuthRequest) ProtoMessage() {}
-
-func (x *StartConnectOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[89]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use StartConnectOAuthRequest.ProtoReflect.Descriptor instead.
-func (*StartConnectOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{89}
-}
-
-type StartConnectOAuthResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AuthorizeUrl  string                 `protobuf:"bytes,1,opt,name=authorize_url,json=authorizeUrl,proto3" json:"authorize_url,omitempty"` // Removed OAuth authorize URL (single-use state)
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *StartConnectOAuthResponse) Reset() {
-	*x = StartConnectOAuthResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[90]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *StartConnectOAuthResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*StartConnectOAuthResponse) ProtoMessage() {}
-
-func (x *StartConnectOAuthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[90]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use StartConnectOAuthResponse.ProtoReflect.Descriptor instead.
-func (*StartConnectOAuthResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{90}
-}
-
-func (x *StartConnectOAuthResponse) GetAuthorizeUrl() string {
-	if x != nil {
-		return x.AuthorizeUrl
-	}
-	return ""
-}
-
-type CompleteConnectOAuthRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
-	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CompleteConnectOAuthRequest) Reset() {
-	*x = CompleteConnectOAuthRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[91]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CompleteConnectOAuthRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CompleteConnectOAuthRequest) ProtoMessage() {}
-
-func (x *CompleteConnectOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[91]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CompleteConnectOAuthRequest.ProtoReflect.Descriptor instead.
-func (*CompleteConnectOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{91}
-}
-
-func (x *CompleteConnectOAuthRequest) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-func (x *CompleteConnectOAuthRequest) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-type CompleteConnectOAuthResponse struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Account            *ConnectAccount        `protobuf:"bytes,1,opt,name=account,proto3" json:"account,omitempty"`
-	OnboardingUrl      string                 `protobuf:"bytes,2,opt,name=onboarding_url,json=onboardingUrl,proto3" json:"onboarding_url,omitempty"`
-	RequiresOnboarding bool                   `protobuf:"varint,3,opt,name=requires_onboarding,json=requiresOnboarding,proto3" json:"requires_onboarding,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *CompleteConnectOAuthResponse) Reset() {
-	*x = CompleteConnectOAuthResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[92]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CompleteConnectOAuthResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CompleteConnectOAuthResponse) ProtoMessage() {}
-
-func (x *CompleteConnectOAuthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[92]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CompleteConnectOAuthResponse.ProtoReflect.Descriptor instead.
-func (*CompleteConnectOAuthResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{92}
-}
-
-func (x *CompleteConnectOAuthResponse) GetAccount() *ConnectAccount {
-	if x != nil {
-		return x.Account
-	}
-	return nil
-}
-
-func (x *CompleteConnectOAuthResponse) GetOnboardingUrl() string {
-	if x != nil {
-		return x.OnboardingUrl
-	}
-	return ""
-}
-
-func (x *CompleteConnectOAuthResponse) GetRequiresOnboarding() bool {
-	if x != nil {
-		return x.RequiresOnboarding
-	}
-	return false
-}
-
-type CreateConnectTaxSessionResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Removed AccountSession removed_secret for Connect.js embedded tax components.
-	// Deprecated: prefer Get/UpdateConnectTaxSettings and tax registration RPCs.
-	ClientSecret string `protobuf:"bytes,1,opt,name=removed_secret,json=clientSecret,proto3" json:"removed_secret,omitempty"`
-	// Snapshot of tax/settings status: active | pending | unknown
-	TaxSettingsStatus        string   `protobuf:"bytes,2,opt,name=tax_settings_status,json=taxSettingsStatus,proto3" json:"tax_settings_status,omitempty"`
-	TaxSettingsMissingFields []string `protobuf:"bytes,3,rep,name=tax_settings_missing_fields,json=taxSettingsMissingFields,proto3" json:"tax_settings_missing_fields,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *CreateConnectTaxSessionResponse) Reset() {
-	*x = CreateConnectTaxSessionResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[93]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateConnectTaxSessionResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateConnectTaxSessionResponse) ProtoMessage() {}
-
-func (x *CreateConnectTaxSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[93]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateConnectTaxSessionResponse.ProtoReflect.Descriptor instead.
-func (*CreateConnectTaxSessionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{93}
-}
-
-func (x *CreateConnectTaxSessionResponse) GetClientSecret() string {
-	if x != nil {
-		return x.ClientSecret
-	}
-	return ""
-}
-
-func (x *CreateConnectTaxSessionResponse) GetTaxSettingsStatus() string {
-	if x != nil {
-		return x.TaxSettingsStatus
-	}
-	return ""
-}
-
-func (x *CreateConnectTaxSessionResponse) GetTaxSettingsMissingFields() []string {
-	if x != nil {
-		return x.TaxSettingsMissingFields
-	}
-	return nil
-}
-
-// Structured address for Connect tax head office.
-type ConnectTaxAddress struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Line1         string                 `protobuf:"bytes,1,opt,name=line1,proto3" json:"line1,omitempty"`
-	Line2         string                 `protobuf:"bytes,2,opt,name=line2,proto3" json:"line2,omitempty"`
-	City          string                 `protobuf:"bytes,3,opt,name=city,proto3" json:"city,omitempty"`
-	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
-	PostalCode    string                 `protobuf:"bytes,5,opt,name=postal_code,json=postalCode,proto3" json:"postal_code,omitempty"`
-	Country       string                 `protobuf:"bytes,6,opt,name=country,proto3" json:"country,omitempty"` // ISO-3166-1 alpha-2
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ConnectTaxAddress) Reset() {
-	*x = ConnectTaxAddress{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[94]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConnectTaxAddress) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConnectTaxAddress) ProtoMessage() {}
-
-func (x *ConnectTaxAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[94]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConnectTaxAddress.ProtoReflect.Descriptor instead.
-func (*ConnectTaxAddress) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{94}
-}
-
-func (x *ConnectTaxAddress) GetLine1() string {
-	if x != nil {
-		return x.Line1
-	}
-	return ""
-}
-
-func (x *ConnectTaxAddress) GetLine2() string {
-	if x != nil {
-		return x.Line2
-	}
-	return ""
-}
-
-func (x *ConnectTaxAddress) GetCity() string {
-	if x != nil {
-		return x.City
-	}
-	return ""
-}
-
-func (x *ConnectTaxAddress) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *ConnectTaxAddress) GetPostalCode() string {
-	if x != nil {
-		return x.PostalCode
-	}
-	return ""
-}
-
-func (x *ConnectTaxAddress) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-type ConnectTaxSettingsDetails struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Status             string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // active | pending | unknown
-	MissingFields      []string               `protobuf:"bytes,2,rep,name=missing_fields,json=missingFields,proto3" json:"missing_fields,omitempty"`
-	HeadOffice         *ConnectTaxAddress     `protobuf:"bytes,3,opt,name=head_office,json=headOffice,proto3" json:"head_office,omitempty"`
-	DefaultTaxCode     string                 `protobuf:"bytes,4,opt,name=default_tax_code,json=defaultTaxCode,proto3" json:"default_tax_code,omitempty"`
-	DefaultTaxBehavior string                 `protobuf:"bytes,5,opt,name=default_tax_behavior,json=defaultTaxBehavior,proto3" json:"default_tax_behavior,omitempty"` // exclusive | inclusive | inferred_by_currency
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *ConnectTaxSettingsDetails) Reset() {
-	*x = ConnectTaxSettingsDetails{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[95]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConnectTaxSettingsDetails) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConnectTaxSettingsDetails) ProtoMessage() {}
-
-func (x *ConnectTaxSettingsDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[95]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConnectTaxSettingsDetails.ProtoReflect.Descriptor instead.
-func (*ConnectTaxSettingsDetails) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{95}
-}
-
-func (x *ConnectTaxSettingsDetails) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *ConnectTaxSettingsDetails) GetMissingFields() []string {
-	if x != nil {
-		return x.MissingFields
-	}
-	return nil
-}
-
-func (x *ConnectTaxSettingsDetails) GetHeadOffice() *ConnectTaxAddress {
-	if x != nil {
-		return x.HeadOffice
-	}
-	return nil
-}
-
-func (x *ConnectTaxSettingsDetails) GetDefaultTaxCode() string {
-	if x != nil {
-		return x.DefaultTaxCode
-	}
-	return ""
-}
-
-func (x *ConnectTaxSettingsDetails) GetDefaultTaxBehavior() string {
-	if x != nil {
-		return x.DefaultTaxBehavior
-	}
-	return ""
-}
-
-type GetConnectTaxSettingsResponse struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Settings      *ConnectTaxSettingsDetails `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetConnectTaxSettingsResponse) Reset() {
-	*x = GetConnectTaxSettingsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[96]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetConnectTaxSettingsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetConnectTaxSettingsResponse) ProtoMessage() {}
-
-func (x *GetConnectTaxSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[96]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetConnectTaxSettingsResponse.ProtoReflect.Descriptor instead.
-func (*GetConnectTaxSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{96}
-}
-
-func (x *GetConnectTaxSettingsResponse) GetSettings() *ConnectTaxSettingsDetails {
-	if x != nil {
-		return x.Settings
-	}
-	return nil
-}
-
-type UpdateConnectTaxSettingsRequest struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	HeadOffice         *ConnectTaxAddress     `protobuf:"bytes,1,opt,name=head_office,json=headOffice,proto3" json:"head_office,omitempty"`
-	DefaultTaxCode     string                 `protobuf:"bytes,2,opt,name=default_tax_code,json=defaultTaxCode,proto3" json:"default_tax_code,omitempty"`
-	DefaultTaxBehavior string                 `protobuf:"bytes,3,opt,name=default_tax_behavior,json=defaultTaxBehavior,proto3" json:"default_tax_behavior,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *UpdateConnectTaxSettingsRequest) Reset() {
-	*x = UpdateConnectTaxSettingsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[97]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdateConnectTaxSettingsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdateConnectTaxSettingsRequest) ProtoMessage() {}
-
-func (x *UpdateConnectTaxSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[97]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdateConnectTaxSettingsRequest.ProtoReflect.Descriptor instead.
-func (*UpdateConnectTaxSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{97}
-}
-
-func (x *UpdateConnectTaxSettingsRequest) GetHeadOffice() *ConnectTaxAddress {
-	if x != nil {
-		return x.HeadOffice
-	}
-	return nil
-}
-
-func (x *UpdateConnectTaxSettingsRequest) GetDefaultTaxCode() string {
-	if x != nil {
-		return x.DefaultTaxCode
-	}
-	return ""
-}
-
-func (x *UpdateConnectTaxSettingsRequest) GetDefaultTaxBehavior() string {
-	if x != nil {
-		return x.DefaultTaxBehavior
-	}
-	return ""
-}
-
-type UpdateConnectTaxSettingsResponse struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Settings      *ConnectTaxSettingsDetails `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpdateConnectTaxSettingsResponse) Reset() {
-	*x = UpdateConnectTaxSettingsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[98]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdateConnectTaxSettingsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdateConnectTaxSettingsResponse) ProtoMessage() {}
-
-func (x *UpdateConnectTaxSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[98]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdateConnectTaxSettingsResponse.ProtoReflect.Descriptor instead.
-func (*UpdateConnectTaxSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{98}
-}
-
-func (x *UpdateConnectTaxSettingsResponse) GetSettings() *ConnectTaxSettingsDetails {
-	if x != nil {
-		return x.Settings
-	}
-	return nil
-}
-
-type ConnectTaxRegistration struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Country          string                 `protobuf:"bytes,2,opt,name=country,proto3" json:"country,omitempty"`
-	State            string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
-	Status           string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"` // active | expired | scheduled
-	RegistrationType string                 `protobuf:"bytes,5,opt,name=registration_type,json=registrationType,proto3" json:"registration_type,omitempty"`
-	ActiveFrom       int64                  `protobuf:"varint,6,opt,name=active_from,json=activeFrom,proto3" json:"active_from,omitempty"` // unix seconds
-	ExpiresAt        int64                  `protobuf:"varint,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`    // unix seconds, 0 if none
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *ConnectTaxRegistration) Reset() {
-	*x = ConnectTaxRegistration{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[99]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConnectTaxRegistration) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConnectTaxRegistration) ProtoMessage() {}
-
-func (x *ConnectTaxRegistration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[99]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConnectTaxRegistration.ProtoReflect.Descriptor instead.
-func (*ConnectTaxRegistration) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{99}
-}
-
-func (x *ConnectTaxRegistration) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ConnectTaxRegistration) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *ConnectTaxRegistration) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *ConnectTaxRegistration) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *ConnectTaxRegistration) GetRegistrationType() string {
-	if x != nil {
-		return x.RegistrationType
-	}
-	return ""
-}
-
-func (x *ConnectTaxRegistration) GetActiveFrom() int64 {
-	if x != nil {
-		return x.ActiveFrom
-	}
-	return 0
-}
-
-func (x *ConnectTaxRegistration) GetExpiresAt() int64 {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return 0
-}
-
-type ListConnectTaxRegistrationsResponse struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Registrations []*ConnectTaxRegistration `protobuf:"bytes,1,rep,name=registrations,proto3" json:"registrations,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListConnectTaxRegistrationsResponse) Reset() {
-	*x = ListConnectTaxRegistrationsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[100]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListConnectTaxRegistrationsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListConnectTaxRegistrationsResponse) ProtoMessage() {}
-
-func (x *ListConnectTaxRegistrationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[100]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListConnectTaxRegistrationsResponse.ProtoReflect.Descriptor instead.
-func (*ListConnectTaxRegistrationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{100}
-}
-
-func (x *ListConnectTaxRegistrationsResponse) GetRegistrations() []*ConnectTaxRegistration {
-	if x != nil {
-		return x.Registrations
-	}
-	return nil
-}
-
-type CreateConnectTaxRegistrationRequest struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Country          string                 `protobuf:"bytes,1,opt,name=country,proto3" json:"country,omitempty"`
-	State            string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`                                               // required for US
-	RegistrationType string                 `protobuf:"bytes,3,opt,name=registration_type,json=registrationType,proto3" json:"registration_type,omitempty"` // optional; defaults per country
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *CreateConnectTaxRegistrationRequest) Reset() {
-	*x = CreateConnectTaxRegistrationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[101]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateConnectTaxRegistrationRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateConnectTaxRegistrationRequest) ProtoMessage() {}
-
-func (x *CreateConnectTaxRegistrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[101]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateConnectTaxRegistrationRequest.ProtoReflect.Descriptor instead.
-func (*CreateConnectTaxRegistrationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{101}
-}
-
-func (x *CreateConnectTaxRegistrationRequest) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *CreateConnectTaxRegistrationRequest) GetState() string {
-	if x != nil {
-		return x.State
-	}
-	return ""
-}
-
-func (x *CreateConnectTaxRegistrationRequest) GetRegistrationType() string {
-	if x != nil {
-		return x.RegistrationType
-	}
-	return ""
-}
-
-type CreateConnectTaxRegistrationResponse struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Registration  *ConnectTaxRegistration `protobuf:"bytes,1,opt,name=registration,proto3" json:"registration,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateConnectTaxRegistrationResponse) Reset() {
-	*x = CreateConnectTaxRegistrationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[102]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateConnectTaxRegistrationResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateConnectTaxRegistrationResponse) ProtoMessage() {}
-
-func (x *CreateConnectTaxRegistrationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[102]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateConnectTaxRegistrationResponse.ProtoReflect.Descriptor instead.
-func (*CreateConnectTaxRegistrationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{102}
-}
-
-func (x *CreateConnectTaxRegistrationResponse) GetRegistration() *ConnectTaxRegistration {
-	if x != nil {
-		return x.Registration
-	}
-	return nil
-}
-
-type ExpireConnectTaxRegistrationRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExpireConnectTaxRegistrationRequest) Reset() {
-	*x = ExpireConnectTaxRegistrationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[103]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExpireConnectTaxRegistrationRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExpireConnectTaxRegistrationRequest) ProtoMessage() {}
-
-func (x *ExpireConnectTaxRegistrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[103]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExpireConnectTaxRegistrationRequest.ProtoReflect.Descriptor instead.
-func (*ExpireConnectTaxRegistrationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{103}
-}
-
-func (x *ExpireConnectTaxRegistrationRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type ExpireConnectTaxRegistrationResponse struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Registration  *ConnectTaxRegistration `protobuf:"bytes,1,opt,name=registration,proto3" json:"registration,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExpireConnectTaxRegistrationResponse) Reset() {
-	*x = ExpireConnectTaxRegistrationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[104]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExpireConnectTaxRegistrationResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExpireConnectTaxRegistrationResponse) ProtoMessage() {}
-
-func (x *ExpireConnectTaxRegistrationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[104]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExpireConnectTaxRegistrationResponse.ProtoReflect.Descriptor instead.
-func (*ExpireConnectTaxRegistrationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{104}
-}
-
-func (x *ExpireConnectTaxRegistrationResponse) GetRegistration() *ConnectTaxRegistration {
-	if x != nil {
-		return x.Registration
-	}
-	return nil
-}
-
 type ProviderOnboardingStep struct {
 	state       protoimpl.MessageState     `protogen:"open.v1"`
 	Code        ProviderOnboardingStepCode `protobuf:"varint,1,opt,name=code,proto3,enum=proto.v1.ProviderOnboardingStepCode" json:"code,omitempty"`
@@ -7338,7 +5908,7 @@ type ProviderOnboardingStep struct {
 
 func (x *ProviderOnboardingStep) Reset() {
 	*x = ProviderOnboardingStep{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[105]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7350,7 +5920,7 @@ func (x *ProviderOnboardingStep) String() string {
 func (*ProviderOnboardingStep) ProtoMessage() {}
 
 func (x *ProviderOnboardingStep) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[105]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7363,7 +5933,7 @@ func (x *ProviderOnboardingStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderOnboardingStep.ProtoReflect.Descriptor instead.
 func (*ProviderOnboardingStep) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{105}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ProviderOnboardingStep) GetCode() ProviderOnboardingStepCode {
@@ -7416,7 +5986,7 @@ type GetProviderOnboardingChecklistRequest struct {
 
 func (x *GetProviderOnboardingChecklistRequest) Reset() {
 	*x = GetProviderOnboardingChecklistRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[106]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7428,7 +5998,7 @@ func (x *GetProviderOnboardingChecklistRequest) String() string {
 func (*GetProviderOnboardingChecklistRequest) ProtoMessage() {}
 
 func (x *GetProviderOnboardingChecklistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[106]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7441,7 +6011,7 @@ func (x *GetProviderOnboardingChecklistRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetProviderOnboardingChecklistRequest.ProtoReflect.Descriptor instead.
 func (*GetProviderOnboardingChecklistRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{106}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{83}
 }
 
 type GetProviderOnboardingChecklistResponse struct {
@@ -7462,7 +6032,7 @@ type GetProviderOnboardingChecklistResponse struct {
 
 func (x *GetProviderOnboardingChecklistResponse) Reset() {
 	*x = GetProviderOnboardingChecklistResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[107]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7474,7 +6044,7 @@ func (x *GetProviderOnboardingChecklistResponse) String() string {
 func (*GetProviderOnboardingChecklistResponse) ProtoMessage() {}
 
 func (x *GetProviderOnboardingChecklistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[107]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7487,7 +6057,7 @@ func (x *GetProviderOnboardingChecklistResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetProviderOnboardingChecklistResponse.ProtoReflect.Descriptor instead.
 func (*GetProviderOnboardingChecklistResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{107}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *GetProviderOnboardingChecklistResponse) GetOnboarded() bool {
@@ -7532,974 +6102,6 @@ func (x *GetProviderOnboardingChecklistResponse) GetTotalCount() int32 {
 	return 0
 }
 
-type ConnectAccount struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                // Connected account ID
-	Email          string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`                                          // Provider email
-	Country        string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`                                      // ISO country code
-	Type           string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`                                            // Account type
-	Status         string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`                                        // Account status: "active", "pending", "restricted", etc.
-	OnboardingUrl  string                 `protobuf:"bytes,6,opt,name=onboarding_url,json=onboardingUrl,proto3" json:"onboarding_url,omitempty"`     // URL for provider to complete onboarding (if pending)
-	ChargesEnabled bool                   `protobuf:"varint,7,opt,name=charges_enabled,json=chargesEnabled,proto3" json:"charges_enabled,omitempty"` // Whether account can receive charges
-	PayoutsEnabled bool                   `protobuf:"varint,8,opt,name=payouts_enabled,json=payoutsEnabled,proto3" json:"payouts_enabled,omitempty"` // Whether account can receive payouts
-	Metadata       *structpb.Struct       `protobuf:"bytes,9,opt,name=metadata,proto3,oneof" json:"metadata,omitempty"`                              // Account metadata
-	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                // Account creation timestamp
-	// Removed Tax Settings status for the connected account (active|pending|unknown).
-	TaxSettingsStatus string `protobuf:"bytes,11,opt,name=tax_settings_status,json=taxSettingsStatus,proto3" json:"tax_settings_status,omitempty"`
-	// Missing fields when tax settings are pending (e.g. head_office).
-	TaxSettingsMissingFields []string `protobuf:"bytes,12,rep,name=tax_settings_missing_fields,json=taxSettingsMissingFields,proto3" json:"tax_settings_missing_fields,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *ConnectAccount) Reset() {
-	*x = ConnectAccount{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[108]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConnectAccount) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConnectAccount) ProtoMessage() {}
-
-func (x *ConnectAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[108]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConnectAccount.ProtoReflect.Descriptor instead.
-func (*ConnectAccount) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{108}
-}
-
-func (x *ConnectAccount) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetType() string {
-	if x != nil {
-		return x.Type
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetOnboardingUrl() string {
-	if x != nil {
-		return x.OnboardingUrl
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetChargesEnabled() bool {
-	if x != nil {
-		return x.ChargesEnabled
-	}
-	return false
-}
-
-func (x *ConnectAccount) GetPayoutsEnabled() bool {
-	if x != nil {
-		return x.PayoutsEnabled
-	}
-	return false
-}
-
-func (x *ConnectAccount) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *ConnectAccount) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *ConnectAccount) GetTaxSettingsStatus() string {
-	if x != nil {
-		return x.TaxSettingsStatus
-	}
-	return ""
-}
-
-func (x *ConnectAccount) GetTaxSettingsMissingFields() []string {
-	if x != nil {
-		return x.TaxSettingsMissingFields
-	}
-	return nil
-}
-
-// Manual Payout messages
-type CreateManualPayoutRequest struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Country           string                 `protobuf:"bytes,1,opt,name=country,proto3" json:"country,omitempty"`                                                // ISO 3166-1 alpha-2 country code (e.g., "US", "GB", "DE")
-	Iban              *string                `protobuf:"bytes,2,opt,name=iban,proto3,oneof" json:"iban,omitempty"`                                                // International Bank Account Number (for SEPA countries)
-	Bic               *string                `protobuf:"bytes,3,opt,name=bic,proto3,oneof" json:"bic,omitempty"`                                                  // Bank Identifier Code / SWIFT code (for SEPA countries)
-	AccountNumber     *string                `protobuf:"bytes,4,opt,name=account_number,json=accountNumber,proto3,oneof" json:"account_number,omitempty"`         // Bank account number (for non-SEPA countries)
-	RoutingNumber     *string                `protobuf:"bytes,5,opt,name=routing_number,json=routingNumber,proto3,oneof" json:"routing_number,omitempty"`         // Routing number (for US accounts) or sort code (for UK accounts)
-	AccountHolderName string                 `protobuf:"bytes,6,opt,name=account_holder_name,json=accountHolderName,proto3" json:"account_holder_name,omitempty"` // Name of the account holder
-	BankName          string                 `protobuf:"bytes,7,opt,name=bank_name,json=bankName,proto3" json:"bank_name,omitempty"`                              // Name of the bank
-	Notes             *string                `protobuf:"bytes,8,opt,name=notes,proto3,oneof" json:"notes,omitempty"`                                              // User-provided notes about the payout account
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *CreateManualPayoutRequest) Reset() {
-	*x = CreateManualPayoutRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[109]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateManualPayoutRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateManualPayoutRequest) ProtoMessage() {}
-
-func (x *CreateManualPayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[109]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateManualPayoutRequest.ProtoReflect.Descriptor instead.
-func (*CreateManualPayoutRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{109}
-}
-
-func (x *CreateManualPayoutRequest) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetIban() string {
-	if x != nil && x.Iban != nil {
-		return *x.Iban
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetBic() string {
-	if x != nil && x.Bic != nil {
-		return *x.Bic
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetAccountNumber() string {
-	if x != nil && x.AccountNumber != nil {
-		return *x.AccountNumber
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetRoutingNumber() string {
-	if x != nil && x.RoutingNumber != nil {
-		return *x.RoutingNumber
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetAccountHolderName() string {
-	if x != nil {
-		return x.AccountHolderName
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetBankName() string {
-	if x != nil {
-		return x.BankName
-	}
-	return ""
-}
-
-func (x *CreateManualPayoutRequest) GetNotes() string {
-	if x != nil && x.Notes != nil {
-		return *x.Notes
-	}
-	return ""
-}
-
-type CreateManualPayoutResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Payout        *ManualPayout          `protobuf:"bytes,1,opt,name=payout,proto3" json:"payout,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateManualPayoutResponse) Reset() {
-	*x = CreateManualPayoutResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[110]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateManualPayoutResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateManualPayoutResponse) ProtoMessage() {}
-
-func (x *CreateManualPayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[110]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateManualPayoutResponse.ProtoReflect.Descriptor instead.
-func (*CreateManualPayoutResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{110}
-}
-
-func (x *CreateManualPayoutResponse) GetPayout() *ManualPayout {
-	if x != nil {
-		return x.Payout
-	}
-	return nil
-}
-
-type GetManualPayoutResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Payout        *ManualPayout          `protobuf:"bytes,1,opt,name=payout,proto3,oneof" json:"payout,omitempty"` // null if no manual payout exists
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetManualPayoutResponse) Reset() {
-	*x = GetManualPayoutResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[111]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetManualPayoutResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetManualPayoutResponse) ProtoMessage() {}
-
-func (x *GetManualPayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[111]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetManualPayoutResponse.ProtoReflect.Descriptor instead.
-func (*GetManualPayoutResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{111}
-}
-
-func (x *GetManualPayoutResponse) GetPayout() *ManualPayout {
-	if x != nil {
-		return x.Payout
-	}
-	return nil
-}
-
-type ManualPayout struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                               // Manual payout account ID
-	Country           string                 `protobuf:"bytes,2,opt,name=country,proto3" json:"country,omitempty"`                                                     // ISO 3166-1 alpha-2 country code
-	Iban              *string                `protobuf:"bytes,3,opt,name=iban,proto3,oneof" json:"iban,omitempty"`                                                     // International Bank Account Number (for SEPA countries)
-	Bic               *string                `protobuf:"bytes,4,opt,name=bic,proto3,oneof" json:"bic,omitempty"`                                                       // Bank Identifier Code / SWIFT code (for SEPA countries)
-	AccountNumber     *string                `protobuf:"bytes,5,opt,name=account_number,json=accountNumber,proto3,oneof" json:"account_number,omitempty"`              // Bank account number (for non-SEPA countries)
-	RoutingNumber     *string                `protobuf:"bytes,6,opt,name=routing_number,json=routingNumber,proto3,oneof" json:"routing_number,omitempty"`              // Routing number (for US accounts) or sort code (for UK accounts)
-	AccountHolderName string                 `protobuf:"bytes,7,opt,name=account_holder_name,json=accountHolderName,proto3" json:"account_holder_name,omitempty"`      // Name of the account holder
-	BankName          string                 `protobuf:"bytes,8,opt,name=bank_name,json=bankName,proto3" json:"bank_name,omitempty"`                                   // Name of the bank
-	IsVerified        bool                   `protobuf:"varint,9,opt,name=is_verified,json=isVerified,proto3" json:"is_verified,omitempty"`                            // Whether the payout account has been verified by admin
-	VerificationNotes *string                `protobuf:"bytes,10,opt,name=verification_notes,json=verificationNotes,proto3,oneof" json:"verification_notes,omitempty"` // Admin notes about verification status
-	Notes             *string                `protobuf:"bytes,13,opt,name=notes,proto3,oneof" json:"notes,omitempty"`                                                  // User-provided notes about the payout account
-	CreatedAt         *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`                               // Account creation timestamp
-	UpdatedAt         *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updated_at,json=updatedAt,proto3,oneof" json:"updated_at,omitempty"`                         // Last update timestamp
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *ManualPayout) Reset() {
-	*x = ManualPayout{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[112]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ManualPayout) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ManualPayout) ProtoMessage() {}
-
-func (x *ManualPayout) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[112]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ManualPayout.ProtoReflect.Descriptor instead.
-func (*ManualPayout) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{112}
-}
-
-func (x *ManualPayout) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetCountry() string {
-	if x != nil {
-		return x.Country
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetIban() string {
-	if x != nil && x.Iban != nil {
-		return *x.Iban
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetBic() string {
-	if x != nil && x.Bic != nil {
-		return *x.Bic
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetAccountNumber() string {
-	if x != nil && x.AccountNumber != nil {
-		return *x.AccountNumber
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetRoutingNumber() string {
-	if x != nil && x.RoutingNumber != nil {
-		return *x.RoutingNumber
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetAccountHolderName() string {
-	if x != nil {
-		return x.AccountHolderName
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetBankName() string {
-	if x != nil {
-		return x.BankName
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetIsVerified() bool {
-	if x != nil {
-		return x.IsVerified
-	}
-	return false
-}
-
-func (x *ManualPayout) GetVerificationNotes() string {
-	if x != nil && x.VerificationNotes != nil {
-		return *x.VerificationNotes
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetNotes() string {
-	if x != nil && x.Notes != nil {
-		return *x.Notes
-	}
-	return ""
-}
-
-func (x *ManualPayout) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *ManualPayout) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
-}
-
-type PayoutInvoice struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	Id                     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                                            // PayoutInvoice ID
-	Amount                 string                 `protobuf:"bytes,2,opt,name=amount,proto3" json:"amount,omitempty"`                                                                    // Payout amount (decimal string with 6 decimal places precision)
-	PlatformFeeAmount      string                 `protobuf:"bytes,21,opt,name=platform_fee_amount,json=platformFeeAmount,proto3" json:"platform_fee_amount,omitempty"`                  // Platform fee deducted from this payout (decimal string with 6 decimal places precision)
-	Currency               string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`                                                                // Currency code (ISO 4217)
-	PayoutStatus           PayoutStatus           `protobuf:"varint,4,opt,name=payout_status,json=payoutStatus,proto3,enum=proto.v1.PayoutStatus" json:"payout_status,omitempty"`        // Payout transfer status
-	TransferTransactionId  *string                `protobuf:"bytes,5,opt,name=transfer_transaction_id,json=transferTransactionId,proto3,oneof" json:"transfer_transaction_id,omitempty"` // Payment provider transfer transaction ID
-	PaymentProvider        *string                `protobuf:"bytes,6,opt,name=payment_provider,json=paymentProvider,proto3,oneof" json:"payment_provider,omitempty"`                     // Payment provider name (e.g., 'removed', 'paypal')
-	ConnectAccountId       *string                `protobuf:"bytes,7,opt,name=connect_account_id,json=connectAccountId,proto3,oneof" json:"connect_account_id,omitempty"`                // Provider's Connect account ID
-	ProcessedAt            *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=processed_at,json=processedAt,proto3,oneof" json:"processed_at,omitempty"`                                 // When payout transfer was initiated/processed
-	CompletedAt            *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=completed_at,json=completedAt,proto3,oneof" json:"completed_at,omitempty"`                                 // When payout transfer was completed
-	FailedAt               *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=failed_at,json=failedAt,proto3,oneof" json:"failed_at,omitempty"`                                         // When payout transfer failed
-	FailureReason          *string                `protobuf:"bytes,11,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"`                          // Reason for payout failure (if applicable)
-	FailureCode            *string                `protobuf:"bytes,12,opt,name=failure_code,json=failureCode,proto3,oneof" json:"failure_code,omitempty"`                                // Payment provider failure code (if applicable)
-	RetryCount             int32                  `protobuf:"varint,13,opt,name=retry_count,json=retryCount,proto3" json:"retry_count,omitempty"`                                        // Number of retry attempts for failed transfers
-	MaxRetries             int32                  `protobuf:"varint,14,opt,name=max_retries,json=maxRetries,proto3" json:"max_retries,omitempty"`                                        // Maximum number of retry attempts
-	LastRetryAt            *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=last_retry_at,json=lastRetryAt,proto3,oneof" json:"last_retry_at,omitempty"`                              // Timestamp of last retry attempt
-	InvoiceIds             []string               `protobuf:"bytes,16,rep,name=invoice_ids,json=invoiceIds,proto3" json:"invoice_ids,omitempty"`                                         // IDs of client invoices that contributed to this payout
-	ProviderOrganizationId string                 `protobuf:"bytes,17,opt,name=provider_organization_id,json=providerOrganizationId,proto3" json:"provider_organization_id,omitempty"`   // Provider organization that receives this payout
-	Metadata               *structpb.Struct       `protobuf:"bytes,18,opt,name=metadata,proto3" json:"metadata,omitempty"`                                                               // Additional metadata
-	Status                 Status                 `protobuf:"varint,19,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`                                             // Resource status (active, inactive, soft_delete, banned)
-	Timestamps             *Timestamps            `protobuf:"bytes,20,opt,name=timestamps,proto3" json:"timestamps,omitempty"`                                                           // Create/update timestamps
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *PayoutInvoice) Reset() {
-	*x = PayoutInvoice{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[113]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PayoutInvoice) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PayoutInvoice) ProtoMessage() {}
-
-func (x *PayoutInvoice) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[113]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PayoutInvoice.ProtoReflect.Descriptor instead.
-func (*PayoutInvoice) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{113}
-}
-
-func (x *PayoutInvoice) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetAmount() string {
-	if x != nil {
-		return x.Amount
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetPlatformFeeAmount() string {
-	if x != nil {
-		return x.PlatformFeeAmount
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetCurrency() string {
-	if x != nil {
-		return x.Currency
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetPayoutStatus() PayoutStatus {
-	if x != nil {
-		return x.PayoutStatus
-	}
-	return PayoutStatus_PAYOUT_STATUS_UNSPECIFIED
-}
-
-func (x *PayoutInvoice) GetTransferTransactionId() string {
-	if x != nil && x.TransferTransactionId != nil {
-		return *x.TransferTransactionId
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetPaymentProvider() string {
-	if x != nil && x.PaymentProvider != nil {
-		return *x.PaymentProvider
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetConnectAccountId() string {
-	if x != nil && x.ConnectAccountId != nil {
-		return *x.ConnectAccountId
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetProcessedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ProcessedAt
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetCompletedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CompletedAt
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetFailedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.FailedAt
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetFailureReason() string {
-	if x != nil && x.FailureReason != nil {
-		return *x.FailureReason
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetFailureCode() string {
-	if x != nil && x.FailureCode != nil {
-		return *x.FailureCode
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetRetryCount() int32 {
-	if x != nil {
-		return x.RetryCount
-	}
-	return 0
-}
-
-func (x *PayoutInvoice) GetMaxRetries() int32 {
-	if x != nil {
-		return x.MaxRetries
-	}
-	return 0
-}
-
-func (x *PayoutInvoice) GetLastRetryAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.LastRetryAt
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetInvoiceIds() []string {
-	if x != nil {
-		return x.InvoiceIds
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetProviderOrganizationId() string {
-	if x != nil {
-		return x.ProviderOrganizationId
-	}
-	return ""
-}
-
-func (x *PayoutInvoice) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *PayoutInvoice) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *PayoutInvoice) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-type ListPayoutInvoicesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Status        *PayoutStatus          `protobuf:"varint,3,opt,name=status,proto3,enum=proto.v1.PayoutStatus,oneof" json:"status,omitempty"` // Filter by payout status
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListPayoutInvoicesRequest) Reset() {
-	*x = ListPayoutInvoicesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[114]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListPayoutInvoicesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListPayoutInvoicesRequest) ProtoMessage() {}
-
-func (x *ListPayoutInvoicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[114]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListPayoutInvoicesRequest.ProtoReflect.Descriptor instead.
-func (*ListPayoutInvoicesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{114}
-}
-
-func (x *ListPayoutInvoicesRequest) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListPayoutInvoicesRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ListPayoutInvoicesRequest) GetStatus() PayoutStatus {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return PayoutStatus_PAYOUT_STATUS_UNSPECIFIED
-}
-
-type ListPayoutInvoicesResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	PayoutInvoices []*PayoutInvoice       `protobuf:"bytes,1,rep,name=payout_invoices,json=payoutInvoices,proto3" json:"payout_invoices,omitempty"`
-	TotalCount     int32                  `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	Page           int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize       int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ListPayoutInvoicesResponse) Reset() {
-	*x = ListPayoutInvoicesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[115]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListPayoutInvoicesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListPayoutInvoicesResponse) ProtoMessage() {}
-
-func (x *ListPayoutInvoicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[115]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListPayoutInvoicesResponse.ProtoReflect.Descriptor instead.
-func (*ListPayoutInvoicesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{115}
-}
-
-func (x *ListPayoutInvoicesResponse) GetPayoutInvoices() []*PayoutInvoice {
-	if x != nil {
-		return x.PayoutInvoices
-	}
-	return nil
-}
-
-func (x *ListPayoutInvoicesResponse) GetTotalCount() int32 {
-	if x != nil {
-		return x.TotalCount
-	}
-	return 0
-}
-
-func (x *ListPayoutInvoicesResponse) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListPayoutInvoicesResponse) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-type GetPayoutInvoiceRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetPayoutInvoiceRequest) Reset() {
-	*x = GetPayoutInvoiceRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[116]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetPayoutInvoiceRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetPayoutInvoiceRequest) ProtoMessage() {}
-
-func (x *GetPayoutInvoiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[116]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetPayoutInvoiceRequest.ProtoReflect.Descriptor instead.
-func (*GetPayoutInvoiceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{116}
-}
-
-func (x *GetPayoutInvoiceRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type GetPayoutInvoiceResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PayoutInvoice *PayoutInvoice         `protobuf:"bytes,1,opt,name=payout_invoice,json=payoutInvoice,proto3" json:"payout_invoice,omitempty"`
-	Invoices      []*Invoice             `protobuf:"bytes,2,rep,name=invoices,proto3" json:"invoices,omitempty"` // Client invoices that contributed to this payout
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetPayoutInvoiceResponse) Reset() {
-	*x = GetPayoutInvoiceResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[117]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetPayoutInvoiceResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetPayoutInvoiceResponse) ProtoMessage() {}
-
-func (x *GetPayoutInvoiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[117]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetPayoutInvoiceResponse.ProtoReflect.Descriptor instead.
-func (*GetPayoutInvoiceResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{117}
-}
-
-func (x *GetPayoutInvoiceResponse) GetPayoutInvoice() *PayoutInvoice {
-	if x != nil {
-		return x.PayoutInvoice
-	}
-	return nil
-}
-
-func (x *GetPayoutInvoiceResponse) GetInvoices() []*Invoice {
-	if x != nil {
-		return x.Invoices
-	}
-	return nil
-}
-
-// Revenue Reporting
-type GetProviderRevenueRequest struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	StartDate            *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=start_date,json=startDate,proto3,oneof" json:"start_date,omitempty"`                                    // Start date for revenue calculation (inclusive)
-	EndDate              *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=end_date,json=endDate,proto3,oneof" json:"end_date,omitempty"`                                          // End date for revenue calculation (inclusive)
-	PlanId               *string                `protobuf:"bytes,3,opt,name=plan_id,json=planId,proto3,oneof" json:"plan_id,omitempty"`                                             // Filter by plan ID (optional)
-	ClientOrganizationId *string                `protobuf:"bytes,4,opt,name=client_organization_id,json=clientOrganizationId,proto3,oneof" json:"client_organization_id,omitempty"` // Filter by client organization ID (optional)
-	IncludePending       bool                   `protobuf:"varint,5,opt,name=include_pending,json=includePending,proto3" json:"include_pending,omitempty"`                          // Include pending/processing payouts in calculations (default: true)
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
-}
-
-func (x *GetProviderRevenueRequest) Reset() {
-	*x = GetProviderRevenueRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[118]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetProviderRevenueRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetProviderRevenueRequest) ProtoMessage() {}
-
-func (x *GetProviderRevenueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[118]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetProviderRevenueRequest.ProtoReflect.Descriptor instead.
-func (*GetProviderRevenueRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{118}
-}
-
-func (x *GetProviderRevenueRequest) GetStartDate() *timestamppb.Timestamp {
-	if x != nil {
-		return x.StartDate
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueRequest) GetEndDate() *timestamppb.Timestamp {
-	if x != nil {
-		return x.EndDate
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueRequest) GetPlanId() string {
-	if x != nil && x.PlanId != nil {
-		return *x.PlanId
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueRequest) GetClientOrganizationId() string {
-	if x != nil && x.ClientOrganizationId != nil {
-		return *x.ClientOrganizationId
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueRequest) GetIncludePending() bool {
-	if x != nil {
-		return x.IncludePending
-	}
-	return false
-}
-
 type MoneyAmount struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Amount        string                 `protobuf:"bytes,1,opt,name=amount,proto3" json:"amount,omitempty"`     // Decimal string, e.g. "11.00"
@@ -8510,7 +6112,7 @@ type MoneyAmount struct {
 
 func (x *MoneyAmount) Reset() {
 	*x = MoneyAmount{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[119]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8522,7 +6124,7 @@ func (x *MoneyAmount) String() string {
 func (*MoneyAmount) ProtoMessage() {}
 
 func (x *MoneyAmount) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[119]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8535,7 +6137,7 @@ func (x *MoneyAmount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoneyAmount.ProtoReflect.Descriptor instead.
 func (*MoneyAmount) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{119}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *MoneyAmount) GetAmount() string {
@@ -8552,894 +6154,6 @@ func (x *MoneyAmount) GetCurrency() string {
 	return ""
 }
 
-type ProviderRevenueWaterfall struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	GrossSales            *MoneyAmount           `protobuf:"bytes,1,opt,name=gross_sales,json=grossSales,proto3" json:"gross_sales,omitempty"`                                    // Customer-paid total in charge currency
-	GrossSalesSettled     *MoneyAmount           `protobuf:"bytes,2,opt,name=gross_sales_settled,json=grossSalesSettled,proto3" json:"gross_sales_settled,omitempty"`             // Gross converted to settlement currency
-	PlatformFee           *MoneyAmount           `protobuf:"bytes,3,opt,name=platform_fee,json=platformFee,proto3" json:"platform_fee,omitempty"`                                 // NodeRings marketplace fee in charge currency
-	PlatformFeeSettled    *MoneyAmount           `protobuf:"bytes,4,opt,name=platform_fee_settled,json=platformFeeSettled,proto3" json:"platform_fee_settled,omitempty"`          // Marketplace fee in settlement currency
-	RemovedProcessingFee   *MoneyAmount           `protobuf:"bytes,5,opt,name=removed_processing_fee,json=removedProcessingFee,proto3" json:"removed_processing_fee,omitempty"`       // Removed card processing in settlement currency
-	CurrencyConversionFee *MoneyAmount           `protobuf:"bytes,6,opt,name=currency_conversion_fee,json=currencyConversionFee,proto3" json:"currency_conversion_fee,omitempty"` // Removed FX fee in settlement currency
-	Refunds               *MoneyAmount           `protobuf:"bytes,7,opt,name=refunds,proto3" json:"refunds,omitempty"`                                                            // Refunded amount in charge currency
-	RefundsSettled        *MoneyAmount           `protobuf:"bytes,8,opt,name=refunds_settled,json=refundsSettled,proto3" json:"refunds_settled,omitempty"`                        // Refunded amount in settlement currency
-	NetProfit             *MoneyAmount           `protobuf:"bytes,9,opt,name=net_profit,json=netProfit,proto3" json:"net_profit,omitempty"`                                       // Remaining funds in settlement currency
-	ChargeCurrency        string                 `protobuf:"bytes,10,opt,name=charge_currency,json=chargeCurrency,proto3" json:"charge_currency,omitempty"`
-	SettlementCurrency    string                 `protobuf:"bytes,11,opt,name=settlement_currency,json=settlementCurrency,proto3" json:"settlement_currency,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
-}
-
-func (x *ProviderRevenueWaterfall) Reset() {
-	*x = ProviderRevenueWaterfall{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[120]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ProviderRevenueWaterfall) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ProviderRevenueWaterfall) ProtoMessage() {}
-
-func (x *ProviderRevenueWaterfall) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[120]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ProviderRevenueWaterfall.ProtoReflect.Descriptor instead.
-func (*ProviderRevenueWaterfall) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{120}
-}
-
-func (x *ProviderRevenueWaterfall) GetGrossSales() *MoneyAmount {
-	if x != nil {
-		return x.GrossSales
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetGrossSalesSettled() *MoneyAmount {
-	if x != nil {
-		return x.GrossSalesSettled
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetPlatformFee() *MoneyAmount {
-	if x != nil {
-		return x.PlatformFee
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetPlatformFeeSettled() *MoneyAmount {
-	if x != nil {
-		return x.PlatformFeeSettled
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetRemovedProcessingFee() *MoneyAmount {
-	if x != nil {
-		return x.RemovedProcessingFee
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetCurrencyConversionFee() *MoneyAmount {
-	if x != nil {
-		return x.CurrencyConversionFee
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetRefunds() *MoneyAmount {
-	if x != nil {
-		return x.Refunds
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetRefundsSettled() *MoneyAmount {
-	if x != nil {
-		return x.RefundsSettled
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetNetProfit() *MoneyAmount {
-	if x != nil {
-		return x.NetProfit
-	}
-	return nil
-}
-
-func (x *ProviderRevenueWaterfall) GetChargeCurrency() string {
-	if x != nil {
-		return x.ChargeCurrency
-	}
-	return ""
-}
-
-func (x *ProviderRevenueWaterfall) GetSettlementCurrency() string {
-	if x != nil {
-		return x.SettlementCurrency
-	}
-	return ""
-}
-
-type RemovedPayActivityEvent struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
-	At            *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=at,proto3" json:"at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RemovedPayActivityEvent) Reset() {
-	*x = RemovedPayActivityEvent{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[121]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemovedPayActivityEvent) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemovedPayActivityEvent) ProtoMessage() {}
-
-func (x *RemovedPayActivityEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[121]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemovedPayActivityEvent.ProtoReflect.Descriptor instead.
-func (*RemovedPayActivityEvent) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{121}
-}
-
-func (x *RemovedPayActivityEvent) GetLabel() string {
-	if x != nil {
-		return x.Label
-	}
-	return ""
-}
-
-func (x *RemovedPayActivityEvent) GetAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.At
-	}
-	return nil
-}
-
-type RemovedPayPaymentMethodDetails struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Last4         string                 `protobuf:"bytes,2,opt,name=last4,proto3" json:"last4,omitempty"`
-	Brand         string                 `protobuf:"bytes,3,opt,name=brand,proto3" json:"brand,omitempty"`
-	Fingerprint   string                 `protobuf:"bytes,4,opt,name=fingerprint,proto3" json:"fingerprint,omitempty"`
-	ExpMonth      int32                  `protobuf:"varint,5,opt,name=exp_month,json=expMonth,proto3" json:"exp_month,omitempty"`
-	ExpYear       int32                  `protobuf:"varint,6,opt,name=exp_year,json=expYear,proto3" json:"exp_year,omitempty"`
-	CardType      string                 `protobuf:"bytes,7,opt,name=card_type,json=cardType,proto3" json:"card_type,omitempty"` // e.g. visa credit card
-	Issuer        string                 `protobuf:"bytes,8,opt,name=issuer,proto3" json:"issuer,omitempty"`
-	OwnerName     string                 `protobuf:"bytes,9,opt,name=owner_name,json=ownerName,proto3" json:"owner_name,omitempty"`
-	OriginCountry string                 `protobuf:"bytes,10,opt,name=origin_country,json=originCountry,proto3" json:"origin_country,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RemovedPayPaymentMethodDetails) Reset() {
-	*x = RemovedPayPaymentMethodDetails{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[122]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemovedPayPaymentMethodDetails) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemovedPayPaymentMethodDetails) ProtoMessage() {}
-
-func (x *RemovedPayPaymentMethodDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[122]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemovedPayPaymentMethodDetails.ProtoReflect.Descriptor instead.
-func (*RemovedPayPaymentMethodDetails) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{122}
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetLast4() string {
-	if x != nil {
-		return x.Last4
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetBrand() string {
-	if x != nil {
-		return x.Brand
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetFingerprint() string {
-	if x != nil {
-		return x.Fingerprint
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetExpMonth() int32 {
-	if x != nil {
-		return x.ExpMonth
-	}
-	return 0
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetExpYear() int32 {
-	if x != nil {
-		return x.ExpYear
-	}
-	return 0
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetCardType() string {
-	if x != nil {
-		return x.CardType
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetIssuer() string {
-	if x != nil {
-		return x.Issuer
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetOwnerName() string {
-	if x != nil {
-		return x.OwnerName
-	}
-	return ""
-}
-
-func (x *RemovedPayPaymentMethodDetails) GetOriginCountry() string {
-	if x != nil {
-		return x.OriginCountry
-	}
-	return ""
-}
-
-type RemovedPayTransaction struct {
-	state                 protoimpl.MessageState              `protogen:"open.v1"`
-	PaymentIntentId       string                              `protobuf:"bytes,1,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
-	ChargeId              string                              `protobuf:"bytes,2,opt,name=charge_id,json=chargeId,proto3" json:"charge_id,omitempty"`
-	Status                string                              `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
-	Amount                *MoneyAmount                        `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
-	PaymentMethodLast4    string                              `protobuf:"bytes,5,opt,name=payment_method_last4,json=paymentMethodLast4,proto3" json:"payment_method_last4,omitempty"`
-	PaymentMethodBrand    string                              `protobuf:"bytes,6,opt,name=payment_method_brand,json=paymentMethodBrand,proto3" json:"payment_method_brand,omitempty"`
-	Description           string                              `protobuf:"bytes,7,opt,name=description,proto3" json:"description,omitempty"`
-	CustomerId            string                              `protobuf:"bytes,8,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
-	CustomerName          string                              `protobuf:"bytes,9,opt,name=customer_name,json=customerName,proto3" json:"customer_name,omitempty"`
-	CreatedAt             *timestamppb.Timestamp              `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	SettlementMerchant    string                              `protobuf:"bytes,11,opt,name=settlement_merchant,json=settlementMerchant,proto3" json:"settlement_merchant,omitempty"`
-	TransferredTo         string                              `protobuf:"bytes,12,opt,name=transferred_to,json=transferredTo,proto3" json:"transferred_to,omitempty"`
-	RefundedAt            *timestamppb.Timestamp              `protobuf:"bytes,13,opt,name=refunded_at,json=refundedAt,proto3" json:"refunded_at,omitempty"`
-	DeclineReason         string                              `protobuf:"bytes,14,opt,name=decline_reason,json=declineReason,proto3" json:"decline_reason,omitempty"`
-	PaymentAmountSettled  *MoneyAmount                        `protobuf:"bytes,15,opt,name=payment_amount_settled,json=paymentAmountSettled,proto3" json:"payment_amount_settled,omitempty"`
-	ExchangeRate          string                              `protobuf:"bytes,16,opt,name=exchange_rate,json=exchangeRate,proto3" json:"exchange_rate,omitempty"`
-	PlatformFee           *MoneyAmount                        `protobuf:"bytes,17,opt,name=platform_fee,json=platformFee,proto3" json:"platform_fee,omitempty"`
-	ApplicationFeeId      string                              `protobuf:"bytes,18,opt,name=application_fee_id,json=applicationFeeId,proto3" json:"application_fee_id,omitempty"`
-	RemovedProcessingFee   *MoneyAmount                        `protobuf:"bytes,19,opt,name=removed_processing_fee,json=removedProcessingFee,proto3" json:"removed_processing_fee,omitempty"`
-	CurrencyConversionFee *MoneyAmount                        `protobuf:"bytes,20,opt,name=currency_conversion_fee,json=currencyConversionFee,proto3" json:"currency_conversion_fee,omitempty"`
-	NetAmount             *MoneyAmount                        `protobuf:"bytes,21,opt,name=net_amount,json=netAmount,proto3" json:"net_amount,omitempty"`
-	Activity              []*RemovedPayActivityEvent      `protobuf:"bytes,22,rep,name=activity,proto3" json:"activity,omitempty"`
-	PaymentMethodDetails  *RemovedPayPaymentMethodDetails `protobuf:"bytes,23,opt,name=payment_method_details,json=paymentMethodDetails,proto3" json:"payment_method_details,omitempty"`
-	StatementDescriptor   string                              `protobuf:"bytes,24,opt,name=statement_descriptor,json=statementDescriptor,proto3" json:"statement_descriptor,omitempty"`
-	FeesTotalSettled      *MoneyAmount                        `protobuf:"bytes,25,opt,name=fees_total_settled,json=feesTotalSettled,proto3" json:"fees_total_settled,omitempty"`
-	PlatformFeeSettled    *MoneyAmount                        `protobuf:"bytes,26,opt,name=platform_fee_settled,json=platformFeeSettled,proto3" json:"platform_fee_settled,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
-}
-
-func (x *RemovedPayTransaction) Reset() {
-	*x = RemovedPayTransaction{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[123]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemovedPayTransaction) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemovedPayTransaction) ProtoMessage() {}
-
-func (x *RemovedPayTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[123]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemovedPayTransaction.ProtoReflect.Descriptor instead.
-func (*RemovedPayTransaction) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{123}
-}
-
-func (x *RemovedPayTransaction) GetPaymentIntentId() string {
-	if x != nil {
-		return x.PaymentIntentId
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetChargeId() string {
-	if x != nil {
-		return x.ChargeId
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetAmount() *MoneyAmount {
-	if x != nil {
-		return x.Amount
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetPaymentMethodLast4() string {
-	if x != nil {
-		return x.PaymentMethodLast4
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetPaymentMethodBrand() string {
-	if x != nil {
-		return x.PaymentMethodBrand
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetCustomerId() string {
-	if x != nil {
-		return x.CustomerId
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetCustomerName() string {
-	if x != nil {
-		return x.CustomerName
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetSettlementMerchant() string {
-	if x != nil {
-		return x.SettlementMerchant
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetTransferredTo() string {
-	if x != nil {
-		return x.TransferredTo
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetRefundedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.RefundedAt
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetDeclineReason() string {
-	if x != nil {
-		return x.DeclineReason
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetPaymentAmountSettled() *MoneyAmount {
-	if x != nil {
-		return x.PaymentAmountSettled
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetExchangeRate() string {
-	if x != nil {
-		return x.ExchangeRate
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetPlatformFee() *MoneyAmount {
-	if x != nil {
-		return x.PlatformFee
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetApplicationFeeId() string {
-	if x != nil {
-		return x.ApplicationFeeId
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetRemovedProcessingFee() *MoneyAmount {
-	if x != nil {
-		return x.RemovedProcessingFee
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetCurrencyConversionFee() *MoneyAmount {
-	if x != nil {
-		return x.CurrencyConversionFee
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetNetAmount() *MoneyAmount {
-	if x != nil {
-		return x.NetAmount
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetActivity() []*RemovedPayActivityEvent {
-	if x != nil {
-		return x.Activity
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetPaymentMethodDetails() *RemovedPayPaymentMethodDetails {
-	if x != nil {
-		return x.PaymentMethodDetails
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetStatementDescriptor() string {
-	if x != nil {
-		return x.StatementDescriptor
-	}
-	return ""
-}
-
-func (x *RemovedPayTransaction) GetFeesTotalSettled() *MoneyAmount {
-	if x != nil {
-		return x.FeesTotalSettled
-	}
-	return nil
-}
-
-func (x *RemovedPayTransaction) GetPlatformFeeSettled() *MoneyAmount {
-	if x != nil {
-		return x.PlatformFeeSettled
-	}
-	return nil
-}
-
-type GetProviderRevenueResponse struct {
-	state                     protoimpl.MessageState       `protogen:"open.v1"`
-	TotalRevenue              string                       `protobuf:"bytes,1,opt,name=total_revenue,json=totalRevenue,proto3" json:"total_revenue,omitempty"`                            // Total revenue (gross: payout amount + platform fees) - decimal string
-	TotalPlatformFees         string                       `protobuf:"bytes,2,opt,name=total_platform_fees,json=totalPlatformFees,proto3" json:"total_platform_fees,omitempty"`           // Total platform fees deducted - decimal string
-	TotalNetPayouts           string                       `protobuf:"bytes,3,opt,name=total_net_payouts,json=totalNetPayouts,proto3" json:"total_net_payouts,omitempty"`                 // Total net payouts (payout amounts) - decimal string
-	Currency                  string                       `protobuf:"bytes,4,opt,name=currency,proto3" json:"currency,omitempty"`                                                        // Currency code (ISO 4217)
-	CompletedPayoutCount      int32                        `protobuf:"varint,5,opt,name=completed_payout_count,json=completedPayoutCount,proto3" json:"completed_payout_count,omitempty"` // Number of completed payouts
-	PendingPayoutCount        int32                        `protobuf:"varint,6,opt,name=pending_payout_count,json=pendingPayoutCount,proto3" json:"pending_payout_count,omitempty"`       // Number of pending/processing payouts
-	FailedPayoutCount         int32                        `protobuf:"varint,7,opt,name=failed_payout_count,json=failedPayoutCount,proto3" json:"failed_payout_count,omitempty"`          // Number of failed payouts
-	StartDate                 *timestamppb.Timestamp       `protobuf:"bytes,8,opt,name=start_date,json=startDate,proto3,oneof" json:"start_date,omitempty"`                               // Start date used for calculation
-	EndDate                   *timestamppb.Timestamp       `protobuf:"bytes,9,opt,name=end_date,json=endDate,proto3,oneof" json:"end_date,omitempty"`                                     // End date used for calculation
-	Waterfall                 *ProviderRevenueWaterfall    `protobuf:"bytes,10,opt,name=waterfall,proto3" json:"waterfall,omitempty"`
-	Transactions              []*RemovedPayTransaction `protobuf:"bytes,11,rep,name=transactions,proto3" json:"transactions,omitempty"`
-	SucceededTransactionCount int32                        `protobuf:"varint,12,opt,name=succeeded_transaction_count,json=succeededTransactionCount,proto3" json:"succeeded_transaction_count,omitempty"`
-	FailedTransactionCount    int32                        `protobuf:"varint,13,opt,name=failed_transaction_count,json=failedTransactionCount,proto3" json:"failed_transaction_count,omitempty"`
-	DataSource                string                       `protobuf:"bytes,14,opt,name=data_source,json=dataSource,proto3" json:"data_source,omitempty"`          // removed_connect or payout_invoices
-	RemovedWarning             string                       `protobuf:"bytes,15,opt,name=removed_warning,json=removedWarning,proto3" json:"removed_warning,omitempty"` // Non-fatal Removed listing error
-	HasMoreTransactions       bool                         `protobuf:"varint,16,opt,name=has_more_transactions,json=hasMoreTransactions,proto3" json:"has_more_transactions,omitempty"`
-	SettlementCurrency        string                       `protobuf:"bytes,17,opt,name=settlement_currency,json=settlementCurrency,proto3" json:"settlement_currency,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
-}
-
-func (x *GetProviderRevenueResponse) Reset() {
-	*x = GetProviderRevenueResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[124]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetProviderRevenueResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetProviderRevenueResponse) ProtoMessage() {}
-
-func (x *GetProviderRevenueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[124]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetProviderRevenueResponse.ProtoReflect.Descriptor instead.
-func (*GetProviderRevenueResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{124}
-}
-
-func (x *GetProviderRevenueResponse) GetTotalRevenue() string {
-	if x != nil {
-		return x.TotalRevenue
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetTotalPlatformFees() string {
-	if x != nil {
-		return x.TotalPlatformFees
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetTotalNetPayouts() string {
-	if x != nil {
-		return x.TotalNetPayouts
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetCurrency() string {
-	if x != nil {
-		return x.Currency
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetCompletedPayoutCount() int32 {
-	if x != nil {
-		return x.CompletedPayoutCount
-	}
-	return 0
-}
-
-func (x *GetProviderRevenueResponse) GetPendingPayoutCount() int32 {
-	if x != nil {
-		return x.PendingPayoutCount
-	}
-	return 0
-}
-
-func (x *GetProviderRevenueResponse) GetFailedPayoutCount() int32 {
-	if x != nil {
-		return x.FailedPayoutCount
-	}
-	return 0
-}
-
-func (x *GetProviderRevenueResponse) GetStartDate() *timestamppb.Timestamp {
-	if x != nil {
-		return x.StartDate
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueResponse) GetEndDate() *timestamppb.Timestamp {
-	if x != nil {
-		return x.EndDate
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueResponse) GetWaterfall() *ProviderRevenueWaterfall {
-	if x != nil {
-		return x.Waterfall
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueResponse) GetTransactions() []*RemovedPayTransaction {
-	if x != nil {
-		return x.Transactions
-	}
-	return nil
-}
-
-func (x *GetProviderRevenueResponse) GetSucceededTransactionCount() int32 {
-	if x != nil {
-		return x.SucceededTransactionCount
-	}
-	return 0
-}
-
-func (x *GetProviderRevenueResponse) GetFailedTransactionCount() int32 {
-	if x != nil {
-		return x.FailedTransactionCount
-	}
-	return 0
-}
-
-func (x *GetProviderRevenueResponse) GetDataSource() string {
-	if x != nil {
-		return x.DataSource
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetRemovedWarning() string {
-	if x != nil {
-		return x.RemovedWarning
-	}
-	return ""
-}
-
-func (x *GetProviderRevenueResponse) GetHasMoreTransactions() bool {
-	if x != nil {
-		return x.HasMoreTransactions
-	}
-	return false
-}
-
-func (x *GetProviderRevenueResponse) GetSettlementCurrency() string {
-	if x != nil {
-		return x.SettlementCurrency
-	}
-	return ""
-}
-
-type PayoutConfiguration struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	ScheduleType     PayoutScheduleType     `protobuf:"varint,1,opt,name=schedule_type,json=scheduleType,proto3,enum=proto.v1.PayoutScheduleType" json:"schedule_type,omitempty"` // Payout schedule type
-	ScheduleTime     string                 `protobuf:"bytes,2,opt,name=schedule_time,json=scheduleTime,proto3" json:"schedule_time,omitempty"`                                   // Time in HH:MM format (24-hour, UTC) - e.g., "09:00" for 9 AM
-	ScheduleTimezone string                 `protobuf:"bytes,3,opt,name=schedule_timezone,json=scheduleTimezone,proto3" json:"schedule_timezone,omitempty"`                       // IANA timezone identifier (e.g., "UTC", "America/New_York") - defaults to "UTC"
-	Enabled          bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`                                                                // Whether payout configuration is enabled (default: true)
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *PayoutConfiguration) Reset() {
-	*x = PayoutConfiguration{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[125]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PayoutConfiguration) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PayoutConfiguration) ProtoMessage() {}
-
-func (x *PayoutConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[125]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PayoutConfiguration.ProtoReflect.Descriptor instead.
-func (*PayoutConfiguration) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{125}
-}
-
-func (x *PayoutConfiguration) GetScheduleType() PayoutScheduleType {
-	if x != nil {
-		return x.ScheduleType
-	}
-	return PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_UNSPECIFIED
-}
-
-func (x *PayoutConfiguration) GetScheduleTime() string {
-	if x != nil {
-		return x.ScheduleTime
-	}
-	return ""
-}
-
-func (x *PayoutConfiguration) GetScheduleTimezone() string {
-	if x != nil {
-		return x.ScheduleTimezone
-	}
-	return ""
-}
-
-func (x *PayoutConfiguration) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-type GetPayoutConfigurationResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Configuration *PayoutConfiguration   `protobuf:"bytes,1,opt,name=configuration,proto3" json:"configuration,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetPayoutConfigurationResponse) Reset() {
-	*x = GetPayoutConfigurationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[126]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetPayoutConfigurationResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetPayoutConfigurationResponse) ProtoMessage() {}
-
-func (x *GetPayoutConfigurationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[126]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetPayoutConfigurationResponse.ProtoReflect.Descriptor instead.
-func (*GetPayoutConfigurationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{126}
-}
-
-func (x *GetPayoutConfigurationResponse) GetConfiguration() *PayoutConfiguration {
-	if x != nil {
-		return x.Configuration
-	}
-	return nil
-}
-
-type UpdatePayoutConfigurationRequest struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	ScheduleType     PayoutScheduleType     `protobuf:"varint,1,opt,name=schedule_type,json=scheduleType,proto3,enum=proto.v1.PayoutScheduleType" json:"schedule_type,omitempty"`
-	ScheduleTime     string                 `protobuf:"bytes,2,opt,name=schedule_time,json=scheduleTime,proto3" json:"schedule_time,omitempty"`             // Required for daily/weekly/monthly, ignored for immediate. Format: HH:MM (24-hour)
-	ScheduleTimezone string                 `protobuf:"bytes,3,opt,name=schedule_timezone,json=scheduleTimezone,proto3" json:"schedule_timezone,omitempty"` // IANA timezone - defaults to "UTC"
-	Enabled          *bool                  `protobuf:"varint,4,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`                                    // Whether to enable/disable payout configuration
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *UpdatePayoutConfigurationRequest) Reset() {
-	*x = UpdatePayoutConfigurationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[127]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdatePayoutConfigurationRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdatePayoutConfigurationRequest) ProtoMessage() {}
-
-func (x *UpdatePayoutConfigurationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[127]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdatePayoutConfigurationRequest.ProtoReflect.Descriptor instead.
-func (*UpdatePayoutConfigurationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{127}
-}
-
-func (x *UpdatePayoutConfigurationRequest) GetScheduleType() PayoutScheduleType {
-	if x != nil {
-		return x.ScheduleType
-	}
-	return PayoutScheduleType_PAYOUT_SCHEDULE_TYPE_UNSPECIFIED
-}
-
-func (x *UpdatePayoutConfigurationRequest) GetScheduleTime() string {
-	if x != nil {
-		return x.ScheduleTime
-	}
-	return ""
-}
-
-func (x *UpdatePayoutConfigurationRequest) GetScheduleTimezone() string {
-	if x != nil {
-		return x.ScheduleTimezone
-	}
-	return ""
-}
-
-func (x *UpdatePayoutConfigurationRequest) GetEnabled() bool {
-	if x != nil && x.Enabled != nil {
-		return *x.Enabled
-	}
-	return false
-}
-
 // Network management
 type CreateNetworkRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -9454,7 +6168,7 @@ type CreateNetworkRequest struct {
 
 func (x *CreateNetworkRequest) Reset() {
 	*x = CreateNetworkRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[128]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9466,7 +6180,7 @@ func (x *CreateNetworkRequest) String() string {
 func (*CreateNetworkRequest) ProtoMessage() {}
 
 func (x *CreateNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[128]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9479,7 +6193,7 @@ func (x *CreateNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNetworkRequest.ProtoReflect.Descriptor instead.
 func (*CreateNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{128}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *CreateNetworkRequest) GetDnsServers() []string {
@@ -9519,7 +6233,7 @@ type CreateNetworkResponse struct {
 
 func (x *CreateNetworkResponse) Reset() {
 	*x = CreateNetworkResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[129]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9531,7 +6245,7 @@ func (x *CreateNetworkResponse) String() string {
 func (*CreateNetworkResponse) ProtoMessage() {}
 
 func (x *CreateNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[129]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9544,7 +6258,7 @@ func (x *CreateNetworkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateNetworkResponse.ProtoReflect.Descriptor instead.
 func (*CreateNetworkResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{129}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreateNetworkResponse) GetNetwork() *Network {
@@ -9563,7 +6277,7 @@ type GetNetworkRequest struct {
 
 func (x *GetNetworkRequest) Reset() {
 	*x = GetNetworkRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[130]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9575,7 +6289,7 @@ func (x *GetNetworkRequest) String() string {
 func (*GetNetworkRequest) ProtoMessage() {}
 
 func (x *GetNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[130]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9588,7 +6302,7 @@ func (x *GetNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkRequest.ProtoReflect.Descriptor instead.
 func (*GetNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{130}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetNetworkRequest) GetId() string {
@@ -9607,7 +6321,7 @@ type GetNetworkResponse struct {
 
 func (x *GetNetworkResponse) Reset() {
 	*x = GetNetworkResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[131]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9619,7 +6333,7 @@ func (x *GetNetworkResponse) String() string {
 func (*GetNetworkResponse) ProtoMessage() {}
 
 func (x *GetNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[131]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9632,7 +6346,7 @@ func (x *GetNetworkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNetworkResponse.ProtoReflect.Descriptor instead.
 func (*GetNetworkResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{131}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *GetNetworkResponse) GetNetwork() *Network {
@@ -9656,7 +6370,7 @@ type UpdateNetworkRequest struct {
 
 func (x *UpdateNetworkRequest) Reset() {
 	*x = UpdateNetworkRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[132]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9668,7 +6382,7 @@ func (x *UpdateNetworkRequest) String() string {
 func (*UpdateNetworkRequest) ProtoMessage() {}
 
 func (x *UpdateNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[132]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9681,7 +6395,7 @@ func (x *UpdateNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNetworkRequest.ProtoReflect.Descriptor instead.
 func (*UpdateNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{132}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *UpdateNetworkRequest) GetId() string {
@@ -9728,7 +6442,7 @@ type UpdateNetworkResponse struct {
 
 func (x *UpdateNetworkResponse) Reset() {
 	*x = UpdateNetworkResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[133]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9740,7 +6454,7 @@ func (x *UpdateNetworkResponse) String() string {
 func (*UpdateNetworkResponse) ProtoMessage() {}
 
 func (x *UpdateNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[133]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9753,7 +6467,7 @@ func (x *UpdateNetworkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNetworkResponse.ProtoReflect.Descriptor instead.
 func (*UpdateNetworkResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{133}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *UpdateNetworkResponse) GetNetwork() *Network {
@@ -9772,7 +6486,7 @@ type DeleteNetworkRequest struct {
 
 func (x *DeleteNetworkRequest) Reset() {
 	*x = DeleteNetworkRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[134]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9784,7 +6498,7 @@ func (x *DeleteNetworkRequest) String() string {
 func (*DeleteNetworkRequest) ProtoMessage() {}
 
 func (x *DeleteNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[134]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9797,7 +6511,7 @@ func (x *DeleteNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteNetworkRequest.ProtoReflect.Descriptor instead.
 func (*DeleteNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{134}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *DeleteNetworkRequest) GetId() string {
@@ -9817,7 +6531,7 @@ type ListNetworksRequest struct {
 
 func (x *ListNetworksRequest) Reset() {
 	*x = ListNetworksRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[135]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9829,7 +6543,7 @@ func (x *ListNetworksRequest) String() string {
 func (*ListNetworksRequest) ProtoMessage() {}
 
 func (x *ListNetworksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[135]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9842,7 +6556,7 @@ func (x *ListNetworksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworksRequest.ProtoReflect.Descriptor instead.
 func (*ListNetworksRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{135}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListNetworksRequest) GetPage() int32 {
@@ -9869,7 +6583,7 @@ type ListNetworksResponse struct {
 
 func (x *ListNetworksResponse) Reset() {
 	*x = ListNetworksResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[136]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9881,7 +6595,7 @@ func (x *ListNetworksResponse) String() string {
 func (*ListNetworksResponse) ProtoMessage() {}
 
 func (x *ListNetworksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[136]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9894,7 +6608,7 @@ func (x *ListNetworksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworksResponse.ProtoReflect.Descriptor instead.
 func (*ListNetworksResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{136}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ListNetworksResponse) GetNetworks() []*Network {
@@ -9922,7 +6636,7 @@ type AssignNetworkToNodeRequest struct {
 
 func (x *AssignNetworkToNodeRequest) Reset() {
 	*x = AssignNetworkToNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[137]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9934,7 +6648,7 @@ func (x *AssignNetworkToNodeRequest) String() string {
 func (*AssignNetworkToNodeRequest) ProtoMessage() {}
 
 func (x *AssignNetworkToNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[137]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9947,7 +6661,7 @@ func (x *AssignNetworkToNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignNetworkToNodeRequest.ProtoReflect.Descriptor instead.
 func (*AssignNetworkToNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{137}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *AssignNetworkToNodeRequest) GetNetworkId() string {
@@ -9973,7 +6687,7 @@ type UnassignNetworkFromNodeRequest struct {
 
 func (x *UnassignNetworkFromNodeRequest) Reset() {
 	*x = UnassignNetworkFromNodeRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[138]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9985,7 +6699,7 @@ func (x *UnassignNetworkFromNodeRequest) String() string {
 func (*UnassignNetworkFromNodeRequest) ProtoMessage() {}
 
 func (x *UnassignNetworkFromNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[138]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9998,7 +6712,7 @@ func (x *UnassignNetworkFromNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnassignNetworkFromNodeRequest.ProtoReflect.Descriptor instead.
 func (*UnassignNetworkFromNodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{138}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *UnassignNetworkFromNodeRequest) GetNodeId() string {
@@ -10017,7 +6731,7 @@ type GetNodeNetworkRequest struct {
 
 func (x *GetNodeNetworkRequest) Reset() {
 	*x = GetNodeNetworkRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[139]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10029,7 +6743,7 @@ func (x *GetNodeNetworkRequest) String() string {
 func (*GetNodeNetworkRequest) ProtoMessage() {}
 
 func (x *GetNodeNetworkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[139]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10042,7 +6756,7 @@ func (x *GetNodeNetworkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeNetworkRequest.ProtoReflect.Descriptor instead.
 func (*GetNodeNetworkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{139}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *GetNodeNetworkRequest) GetNodeId() string {
@@ -10061,7 +6775,7 @@ type GetNodeNetworkResponse struct {
 
 func (x *GetNodeNetworkResponse) Reset() {
 	*x = GetNodeNetworkResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[140]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10073,7 +6787,7 @@ func (x *GetNodeNetworkResponse) String() string {
 func (*GetNodeNetworkResponse) ProtoMessage() {}
 
 func (x *GetNodeNetworkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[140]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10086,7 +6800,7 @@ func (x *GetNodeNetworkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeNetworkResponse.ProtoReflect.Descriptor instead.
 func (*GetNodeNetworkResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{140}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *GetNodeNetworkResponse) GetNetwork() *Network {
@@ -10105,7 +6819,7 @@ type ListNetworkNodesRequest struct {
 
 func (x *ListNetworkNodesRequest) Reset() {
 	*x = ListNetworkNodesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[141]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10117,7 +6831,7 @@ func (x *ListNetworkNodesRequest) String() string {
 func (*ListNetworkNodesRequest) ProtoMessage() {}
 
 func (x *ListNetworkNodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[141]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10130,7 +6844,7 @@ func (x *ListNetworkNodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworkNodesRequest.ProtoReflect.Descriptor instead.
 func (*ListNetworkNodesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{141}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *ListNetworkNodesRequest) GetNetworkId() string {
@@ -10149,7 +6863,7 @@ type ListNetworkNodesResponse struct {
 
 func (x *ListNetworkNodesResponse) Reset() {
 	*x = ListNetworkNodesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[142]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10161,7 +6875,7 @@ func (x *ListNetworkNodesResponse) String() string {
 func (*ListNetworkNodesResponse) ProtoMessage() {}
 
 func (x *ListNetworkNodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[142]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10174,7 +6888,7 @@ func (x *ListNetworkNodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNetworkNodesResponse.ProtoReflect.Descriptor instead.
 func (*ListNetworkNodesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{142}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListNetworkNodesResponse) GetNodes() []*Node {
@@ -10200,7 +6914,7 @@ type CreatePrefixRequest struct {
 
 func (x *CreatePrefixRequest) Reset() {
 	*x = CreatePrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[143]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10212,7 +6926,7 @@ func (x *CreatePrefixRequest) String() string {
 func (*CreatePrefixRequest) ProtoMessage() {}
 
 func (x *CreatePrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[143]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10225,7 +6939,7 @@ func (x *CreatePrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePrefixRequest.ProtoReflect.Descriptor instead.
 func (*CreatePrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{143}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CreatePrefixRequest) GetNetworkId() string {
@@ -10286,7 +7000,7 @@ type CreatePrefixResponse struct {
 
 func (x *CreatePrefixResponse) Reset() {
 	*x = CreatePrefixResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[144]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10298,7 +7012,7 @@ func (x *CreatePrefixResponse) String() string {
 func (*CreatePrefixResponse) ProtoMessage() {}
 
 func (x *CreatePrefixResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[144]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10311,7 +7025,7 @@ func (x *CreatePrefixResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePrefixResponse.ProtoReflect.Descriptor instead.
 func (*CreatePrefixResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{144}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *CreatePrefixResponse) GetPrefix() *Prefix {
@@ -10330,7 +7044,7 @@ type GetPrefixRequest struct {
 
 func (x *GetPrefixRequest) Reset() {
 	*x = GetPrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[145]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10342,7 +7056,7 @@ func (x *GetPrefixRequest) String() string {
 func (*GetPrefixRequest) ProtoMessage() {}
 
 func (x *GetPrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[145]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10355,7 +7069,7 @@ func (x *GetPrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPrefixRequest.ProtoReflect.Descriptor instead.
 func (*GetPrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{145}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *GetPrefixRequest) GetId() string {
@@ -10374,7 +7088,7 @@ type GetPrefixResponse struct {
 
 func (x *GetPrefixResponse) Reset() {
 	*x = GetPrefixResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[146]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10386,7 +7100,7 @@ func (x *GetPrefixResponse) String() string {
 func (*GetPrefixResponse) ProtoMessage() {}
 
 func (x *GetPrefixResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[146]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10399,7 +7113,7 @@ func (x *GetPrefixResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPrefixResponse.ProtoReflect.Descriptor instead.
 func (*GetPrefixResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{146}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *GetPrefixResponse) GetPrefix() *Prefix {
@@ -10423,7 +7137,7 @@ type UpdatePrefixRequest struct {
 
 func (x *UpdatePrefixRequest) Reset() {
 	*x = UpdatePrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[147]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10435,7 +7149,7 @@ func (x *UpdatePrefixRequest) String() string {
 func (*UpdatePrefixRequest) ProtoMessage() {}
 
 func (x *UpdatePrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[147]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10448,7 +7162,7 @@ func (x *UpdatePrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePrefixRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{147}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *UpdatePrefixRequest) GetId() string {
@@ -10502,7 +7216,7 @@ type UpdatePrefixResponse struct {
 
 func (x *UpdatePrefixResponse) Reset() {
 	*x = UpdatePrefixResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[148]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10514,7 +7228,7 @@ func (x *UpdatePrefixResponse) String() string {
 func (*UpdatePrefixResponse) ProtoMessage() {}
 
 func (x *UpdatePrefixResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[148]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10527,7 +7241,7 @@ func (x *UpdatePrefixResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePrefixResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePrefixResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{148}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *UpdatePrefixResponse) GetPrefix() *Prefix {
@@ -10546,7 +7260,7 @@ type DeletePrefixRequest struct {
 
 func (x *DeletePrefixRequest) Reset() {
 	*x = DeletePrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[149]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10558,7 +7272,7 @@ func (x *DeletePrefixRequest) String() string {
 func (*DeletePrefixRequest) ProtoMessage() {}
 
 func (x *DeletePrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[149]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10571,7 +7285,7 @@ func (x *DeletePrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePrefixRequest.ProtoReflect.Descriptor instead.
 func (*DeletePrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{149}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *DeletePrefixRequest) GetId() string {
@@ -10592,7 +7306,7 @@ type ListPrefixesRequest struct {
 
 func (x *ListPrefixesRequest) Reset() {
 	*x = ListPrefixesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[150]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10604,7 +7318,7 @@ func (x *ListPrefixesRequest) String() string {
 func (*ListPrefixesRequest) ProtoMessage() {}
 
 func (x *ListPrefixesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[150]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10617,7 +7331,7 @@ func (x *ListPrefixesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPrefixesRequest.ProtoReflect.Descriptor instead.
 func (*ListPrefixesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{150}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ListPrefixesRequest) GetPage() int32 {
@@ -10651,7 +7365,7 @@ type ListPrefixesResponse struct {
 
 func (x *ListPrefixesResponse) Reset() {
 	*x = ListPrefixesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[151]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10663,7 +7377,7 @@ func (x *ListPrefixesResponse) String() string {
 func (*ListPrefixesResponse) ProtoMessage() {}
 
 func (x *ListPrefixesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[151]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10676,7 +7390,7 @@ func (x *ListPrefixesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPrefixesResponse.ProtoReflect.Descriptor instead.
 func (*ListPrefixesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{151}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ListPrefixesResponse) GetPrefixes() []*Prefix {
@@ -10705,7 +7419,7 @@ type AllocateIPRequest struct {
 
 func (x *AllocateIPRequest) Reset() {
 	*x = AllocateIPRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[152]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10717,7 +7431,7 @@ func (x *AllocateIPRequest) String() string {
 func (*AllocateIPRequest) ProtoMessage() {}
 
 func (x *AllocateIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[152]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10730,7 +7444,7 @@ func (x *AllocateIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocateIPRequest.ProtoReflect.Descriptor instead.
 func (*AllocateIPRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{152}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *AllocateIPRequest) GetPrefixId() string {
@@ -10765,7 +7479,7 @@ type AllocateIPResponse struct {
 
 func (x *AllocateIPResponse) Reset() {
 	*x = AllocateIPResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[153]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10777,7 +7491,7 @@ func (x *AllocateIPResponse) String() string {
 func (*AllocateIPResponse) ProtoMessage() {}
 
 func (x *AllocateIPResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[153]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10790,7 +7504,7 @@ func (x *AllocateIPResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocateIPResponse.ProtoReflect.Descriptor instead.
 func (*AllocateIPResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{153}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *AllocateIPResponse) GetAllocation() *IPAllocation {
@@ -10823,7 +7537,7 @@ type ReleaseIPRequest struct {
 
 func (x *ReleaseIPRequest) Reset() {
 	*x = ReleaseIPRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[154]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10835,7 +7549,7 @@ func (x *ReleaseIPRequest) String() string {
 func (*ReleaseIPRequest) ProtoMessage() {}
 
 func (x *ReleaseIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[154]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10848,7 +7562,7 @@ func (x *ReleaseIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseIPRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseIPRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{154}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ReleaseIPRequest) GetId() string {
@@ -10870,7 +7584,7 @@ type ListAllocationsRequest struct {
 
 func (x *ListAllocationsRequest) Reset() {
 	*x = ListAllocationsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[155]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10882,7 +7596,7 @@ func (x *ListAllocationsRequest) String() string {
 func (*ListAllocationsRequest) ProtoMessage() {}
 
 func (x *ListAllocationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[155]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10895,7 +7609,7 @@ func (x *ListAllocationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllocationsRequest.ProtoReflect.Descriptor instead.
 func (*ListAllocationsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{155}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListAllocationsRequest) GetPage() int32 {
@@ -10929,7 +7643,7 @@ type ListAllocationsResponse struct {
 
 func (x *ListAllocationsResponse) Reset() {
 	*x = ListAllocationsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[156]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10941,7 +7655,7 @@ func (x *ListAllocationsResponse) String() string {
 func (*ListAllocationsResponse) ProtoMessage() {}
 
 func (x *ListAllocationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[156]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10954,7 +7668,7 @@ func (x *ListAllocationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllocationsResponse.ProtoReflect.Descriptor instead.
 func (*ListAllocationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{156}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *ListAllocationsResponse) GetAllocations() []*IPAllocation {
@@ -10982,7 +7696,7 @@ type AddReservedIPRequest struct {
 
 func (x *AddReservedIPRequest) Reset() {
 	*x = AddReservedIPRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[157]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10994,7 +7708,7 @@ func (x *AddReservedIPRequest) String() string {
 func (*AddReservedIPRequest) ProtoMessage() {}
 
 func (x *AddReservedIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[157]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11007,7 +7721,7 @@ func (x *AddReservedIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddReservedIPRequest.ProtoReflect.Descriptor instead.
 func (*AddReservedIPRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{157}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *AddReservedIPRequest) GetPrefixId() string {
@@ -11034,7 +7748,7 @@ type RemoveReservedIPRequest struct {
 
 func (x *RemoveReservedIPRequest) Reset() {
 	*x = RemoveReservedIPRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[158]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11046,7 +7760,7 @@ func (x *RemoveReservedIPRequest) String() string {
 func (*RemoveReservedIPRequest) ProtoMessage() {}
 
 func (x *RemoveReservedIPRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[158]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11059,7 +7773,7 @@ func (x *RemoveReservedIPRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveReservedIPRequest.ProtoReflect.Descriptor instead.
 func (*RemoveReservedIPRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{158}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *RemoveReservedIPRequest) GetPrefixId() string {
@@ -11085,7 +7799,7 @@ type ReserveAllPrefixIPsRequest struct {
 
 func (x *ReserveAllPrefixIPsRequest) Reset() {
 	*x = ReserveAllPrefixIPsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[159]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11097,7 +7811,7 @@ func (x *ReserveAllPrefixIPsRequest) String() string {
 func (*ReserveAllPrefixIPsRequest) ProtoMessage() {}
 
 func (x *ReserveAllPrefixIPsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[159]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11110,7 +7824,7 @@ func (x *ReserveAllPrefixIPsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveAllPrefixIPsRequest.ProtoReflect.Descriptor instead.
 func (*ReserveAllPrefixIPsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{159}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ReserveAllPrefixIPsRequest) GetPrefixId() string {
@@ -11129,7 +7843,7 @@ type ClearAllPrefixReservedIPsRequest struct {
 
 func (x *ClearAllPrefixReservedIPsRequest) Reset() {
 	*x = ClearAllPrefixReservedIPsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[160]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11141,7 +7855,7 @@ func (x *ClearAllPrefixReservedIPsRequest) String() string {
 func (*ClearAllPrefixReservedIPsRequest) ProtoMessage() {}
 
 func (x *ClearAllPrefixReservedIPsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[160]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11154,7 +7868,7 @@ func (x *ClearAllPrefixReservedIPsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearAllPrefixReservedIPsRequest.ProtoReflect.Descriptor instead.
 func (*ClearAllPrefixReservedIPsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{160}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ClearAllPrefixReservedIPsRequest) GetPrefixId() string {
@@ -11174,7 +7888,7 @@ type AddReservedPrefixRequest struct {
 
 func (x *AddReservedPrefixRequest) Reset() {
 	*x = AddReservedPrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[161]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11186,7 +7900,7 @@ func (x *AddReservedPrefixRequest) String() string {
 func (*AddReservedPrefixRequest) ProtoMessage() {}
 
 func (x *AddReservedPrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[161]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11199,7 +7913,7 @@ func (x *AddReservedPrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddReservedPrefixRequest.ProtoReflect.Descriptor instead.
 func (*AddReservedPrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{161}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *AddReservedPrefixRequest) GetPrefixId() string {
@@ -11226,7 +7940,7 @@ type RemoveReservedPrefixRequest struct {
 
 func (x *RemoveReservedPrefixRequest) Reset() {
 	*x = RemoveReservedPrefixRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[162]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11238,7 +7952,7 @@ func (x *RemoveReservedPrefixRequest) String() string {
 func (*RemoveReservedPrefixRequest) ProtoMessage() {}
 
 func (x *RemoveReservedPrefixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[162]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11251,7 +7965,7 @@ func (x *RemoveReservedPrefixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveReservedPrefixRequest.ProtoReflect.Descriptor instead.
 func (*RemoveReservedPrefixRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{162}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *RemoveReservedPrefixRequest) GetPrefixId() string {
@@ -11278,7 +7992,7 @@ type GetPrefixUtilizationRequest struct {
 
 func (x *GetPrefixUtilizationRequest) Reset() {
 	*x = GetPrefixUtilizationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[163]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11290,7 +8004,7 @@ func (x *GetPrefixUtilizationRequest) String() string {
 func (*GetPrefixUtilizationRequest) ProtoMessage() {}
 
 func (x *GetPrefixUtilizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[163]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11303,7 +8017,7 @@ func (x *GetPrefixUtilizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPrefixUtilizationRequest.ProtoReflect.Descriptor instead.
 func (*GetPrefixUtilizationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{163}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *GetPrefixUtilizationRequest) GetPrefixId() string {
@@ -11332,7 +8046,7 @@ type GetPrefixUtilizationResponse struct {
 
 func (x *GetPrefixUtilizationResponse) Reset() {
 	*x = GetPrefixUtilizationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[164]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11344,7 +8058,7 @@ func (x *GetPrefixUtilizationResponse) String() string {
 func (*GetPrefixUtilizationResponse) ProtoMessage() {}
 
 func (x *GetPrefixUtilizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[164]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11357,7 +8071,7 @@ func (x *GetPrefixUtilizationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPrefixUtilizationResponse.ProtoReflect.Descriptor instead.
 func (*GetPrefixUtilizationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{164}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *GetPrefixUtilizationResponse) GetTotalIps() int32 {
@@ -11426,7 +8140,7 @@ type ListAvailableIPsRequest struct {
 
 func (x *ListAvailableIPsRequest) Reset() {
 	*x = ListAvailableIPsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[165]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11438,7 +8152,7 @@ func (x *ListAvailableIPsRequest) String() string {
 func (*ListAvailableIPsRequest) ProtoMessage() {}
 
 func (x *ListAvailableIPsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[165]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11451,7 +8165,7 @@ func (x *ListAvailableIPsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAvailableIPsRequest.ProtoReflect.Descriptor instead.
 func (*ListAvailableIPsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{165}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ListAvailableIPsRequest) GetPrefixId() string {
@@ -11481,7 +8195,7 @@ type ListAvailableIPsResponse struct {
 
 func (x *ListAvailableIPsResponse) Reset() {
 	*x = ListAvailableIPsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[166]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11493,7 +8207,7 @@ func (x *ListAvailableIPsResponse) String() string {
 func (*ListAvailableIPsResponse) ProtoMessage() {}
 
 func (x *ListAvailableIPsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[166]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11506,7 +8220,7 @@ func (x *ListAvailableIPsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAvailableIPsResponse.ProtoReflect.Descriptor instead.
 func (*ListAvailableIPsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{166}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ListAvailableIPsResponse) GetAvailableIps() []string {
@@ -11570,7 +8284,7 @@ type ProviderDashboardNodeRollup struct {
 
 func (x *ProviderDashboardNodeRollup) Reset() {
 	*x = ProviderDashboardNodeRollup{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[167]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11582,7 +8296,7 @@ func (x *ProviderDashboardNodeRollup) String() string {
 func (*ProviderDashboardNodeRollup) ProtoMessage() {}
 
 func (x *ProviderDashboardNodeRollup) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[167]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11595,7 +8309,7 @@ func (x *ProviderDashboardNodeRollup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderDashboardNodeRollup.ProtoReflect.Descriptor instead.
 func (*ProviderDashboardNodeRollup) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{167}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ProviderDashboardNodeRollup) GetNodeId() string {
@@ -11729,7 +8443,7 @@ type ListDashboardInfrastructureRequest struct {
 
 func (x *ListDashboardInfrastructureRequest) Reset() {
 	*x = ListDashboardInfrastructureRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[168]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11741,7 +8455,7 @@ func (x *ListDashboardInfrastructureRequest) String() string {
 func (*ListDashboardInfrastructureRequest) ProtoMessage() {}
 
 func (x *ListDashboardInfrastructureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[168]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11754,7 +8468,7 @@ func (x *ListDashboardInfrastructureRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListDashboardInfrastructureRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardInfrastructureRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{168}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ListDashboardInfrastructureRequest) GetPlatformId() string {
@@ -11795,7 +8509,7 @@ type ListDashboardInfrastructureResponse struct {
 
 func (x *ListDashboardInfrastructureResponse) Reset() {
 	*x = ListDashboardInfrastructureResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[169]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11807,7 +8521,7 @@ func (x *ListDashboardInfrastructureResponse) String() string {
 func (*ListDashboardInfrastructureResponse) ProtoMessage() {}
 
 func (x *ListDashboardInfrastructureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[169]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11820,7 +8534,7 @@ func (x *ListDashboardInfrastructureResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListDashboardInfrastructureResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardInfrastructureResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{169}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ListDashboardInfrastructureResponse) GetByNode() []*ProviderDashboardNodeRollup {
@@ -11845,7 +8559,7 @@ type GetDashboardSummaryRequest struct {
 
 func (x *GetDashboardSummaryRequest) Reset() {
 	*x = GetDashboardSummaryRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[170]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11857,7 +8571,7 @@ func (x *GetDashboardSummaryRequest) String() string {
 func (*GetDashboardSummaryRequest) ProtoMessage() {}
 
 func (x *GetDashboardSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[170]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11870,7 +8584,7 @@ func (x *GetDashboardSummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardSummaryRequest.ProtoReflect.Descriptor instead.
 func (*GetDashboardSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{170}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{128}
 }
 
 type DashboardSummaryTickets struct {
@@ -11888,7 +8602,7 @@ type DashboardSummaryTickets struct {
 
 func (x *DashboardSummaryTickets) Reset() {
 	*x = DashboardSummaryTickets{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[171]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11900,7 +8614,7 @@ func (x *DashboardSummaryTickets) String() string {
 func (*DashboardSummaryTickets) ProtoMessage() {}
 
 func (x *DashboardSummaryTickets) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[171]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11913,7 +8627,7 @@ func (x *DashboardSummaryTickets) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardSummaryTickets.ProtoReflect.Descriptor instead.
 func (*DashboardSummaryTickets) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{171}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *DashboardSummaryTickets) GetOpenLast_7D() int32 {
@@ -11977,7 +8691,7 @@ type DashboardSummaryRegionBreakdown struct {
 
 func (x *DashboardSummaryRegionBreakdown) Reset() {
 	*x = DashboardSummaryRegionBreakdown{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[172]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11989,7 +8703,7 @@ func (x *DashboardSummaryRegionBreakdown) String() string {
 func (*DashboardSummaryRegionBreakdown) ProtoMessage() {}
 
 func (x *DashboardSummaryRegionBreakdown) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[172]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12002,7 +8716,7 @@ func (x *DashboardSummaryRegionBreakdown) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardSummaryRegionBreakdown.ProtoReflect.Descriptor instead.
 func (*DashboardSummaryRegionBreakdown) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{172}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *DashboardSummaryRegionBreakdown) GetRegionId() string {
@@ -12095,7 +8809,7 @@ type DashboardSummaryPlanBreakdown struct {
 
 func (x *DashboardSummaryPlanBreakdown) Reset() {
 	*x = DashboardSummaryPlanBreakdown{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[173]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12107,7 +8821,7 @@ func (x *DashboardSummaryPlanBreakdown) String() string {
 func (*DashboardSummaryPlanBreakdown) ProtoMessage() {}
 
 func (x *DashboardSummaryPlanBreakdown) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[173]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12120,7 +8834,7 @@ func (x *DashboardSummaryPlanBreakdown) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardSummaryPlanBreakdown.ProtoReflect.Descriptor instead.
 func (*DashboardSummaryPlanBreakdown) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{173}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *DashboardSummaryPlanBreakdown) GetPlanId() string {
@@ -12171,7 +8885,7 @@ type DashboardSummaryAddonBreakdown struct {
 
 func (x *DashboardSummaryAddonBreakdown) Reset() {
 	*x = DashboardSummaryAddonBreakdown{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[174]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12183,7 +8897,7 @@ func (x *DashboardSummaryAddonBreakdown) String() string {
 func (*DashboardSummaryAddonBreakdown) ProtoMessage() {}
 
 func (x *DashboardSummaryAddonBreakdown) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[174]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12196,7 +8910,7 @@ func (x *DashboardSummaryAddonBreakdown) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardSummaryAddonBreakdown.ProtoReflect.Descriptor instead.
 func (*DashboardSummaryAddonBreakdown) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{174}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *DashboardSummaryAddonBreakdown) GetAddonId() string {
@@ -12249,7 +8963,7 @@ type GetDashboardSummaryResponse struct {
 
 func (x *GetDashboardSummaryResponse) Reset() {
 	*x = GetDashboardSummaryResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[175]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12261,7 +8975,7 @@ func (x *GetDashboardSummaryResponse) String() string {
 func (*GetDashboardSummaryResponse) ProtoMessage() {}
 
 func (x *GetDashboardSummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[175]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12274,7 +8988,7 @@ func (x *GetDashboardSummaryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardSummaryResponse.ProtoReflect.Descriptor instead.
 func (*GetDashboardSummaryResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{175}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *GetDashboardSummaryResponse) GetTickets() *DashboardSummaryTickets {
@@ -12343,7 +9057,7 @@ type ProviderDashboardPlanSubscriptionStat struct {
 
 func (x *ProviderDashboardPlanSubscriptionStat) Reset() {
 	*x = ProviderDashboardPlanSubscriptionStat{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[176]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12355,7 +9069,7 @@ func (x *ProviderDashboardPlanSubscriptionStat) String() string {
 func (*ProviderDashboardPlanSubscriptionStat) ProtoMessage() {}
 
 func (x *ProviderDashboardPlanSubscriptionStat) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[176]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12368,7 +9082,7 @@ func (x *ProviderDashboardPlanSubscriptionStat) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ProviderDashboardPlanSubscriptionStat.ProtoReflect.Descriptor instead.
 func (*ProviderDashboardPlanSubscriptionStat) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{176}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *ProviderDashboardPlanSubscriptionStat) GetPlanId() string {
@@ -12451,7 +9165,7 @@ type ProviderDashboardAddonCatalogRow struct {
 
 func (x *ProviderDashboardAddonCatalogRow) Reset() {
 	*x = ProviderDashboardAddonCatalogRow{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[177]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12463,7 +9177,7 @@ func (x *ProviderDashboardAddonCatalogRow) String() string {
 func (*ProviderDashboardAddonCatalogRow) ProtoMessage() {}
 
 func (x *ProviderDashboardAddonCatalogRow) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[177]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12476,7 +9190,7 @@ func (x *ProviderDashboardAddonCatalogRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderDashboardAddonCatalogRow.ProtoReflect.Descriptor instead.
 func (*ProviderDashboardAddonCatalogRow) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{177}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *ProviderDashboardAddonCatalogRow) GetAddonId() string {
@@ -12554,7 +9268,7 @@ type ProviderDashboardPlansTabStats struct {
 
 func (x *ProviderDashboardPlansTabStats) Reset() {
 	*x = ProviderDashboardPlansTabStats{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[178]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12566,7 +9280,7 @@ func (x *ProviderDashboardPlansTabStats) String() string {
 func (*ProviderDashboardPlansTabStats) ProtoMessage() {}
 
 func (x *ProviderDashboardPlansTabStats) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[178]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12579,7 +9293,7 @@ func (x *ProviderDashboardPlansTabStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderDashboardPlansTabStats.ProtoReflect.Descriptor instead.
 func (*ProviderDashboardPlansTabStats) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{178}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *ProviderDashboardPlansTabStats) GetKpiPlanCount() int32 {
@@ -12623,7 +9337,7 @@ type ListDashboardPlanSubscriptionStatsRequest struct {
 
 func (x *ListDashboardPlanSubscriptionStatsRequest) Reset() {
 	*x = ListDashboardPlanSubscriptionStatsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[179]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12635,7 +9349,7 @@ func (x *ListDashboardPlanSubscriptionStatsRequest) String() string {
 func (*ListDashboardPlanSubscriptionStatsRequest) ProtoMessage() {}
 
 func (x *ListDashboardPlanSubscriptionStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[179]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12648,7 +9362,7 @@ func (x *ListDashboardPlanSubscriptionStatsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use ListDashboardPlanSubscriptionStatsRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardPlanSubscriptionStatsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{179}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *ListDashboardPlanSubscriptionStatsRequest) GetPlanSearch() string {
@@ -12699,7 +9413,7 @@ type ListDashboardPlanSubscriptionStatsResponse struct {
 
 func (x *ListDashboardPlanSubscriptionStatsResponse) Reset() {
 	*x = ListDashboardPlanSubscriptionStatsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[180]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12711,7 +9425,7 @@ func (x *ListDashboardPlanSubscriptionStatsResponse) String() string {
 func (*ListDashboardPlanSubscriptionStatsResponse) ProtoMessage() {}
 
 func (x *ListDashboardPlanSubscriptionStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[180]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12724,7 +9438,7 @@ func (x *ListDashboardPlanSubscriptionStatsResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use ListDashboardPlanSubscriptionStatsResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardPlanSubscriptionStatsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{180}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ListDashboardPlanSubscriptionStatsResponse) GetPlans() []*ProviderDashboardPlanSubscriptionStat {
@@ -12775,7 +9489,7 @@ type ListDashboardAddonCatalogStatsRequest struct {
 
 func (x *ListDashboardAddonCatalogStatsRequest) Reset() {
 	*x = ListDashboardAddonCatalogStatsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[181]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12787,7 +9501,7 @@ func (x *ListDashboardAddonCatalogStatsRequest) String() string {
 func (*ListDashboardAddonCatalogStatsRequest) ProtoMessage() {}
 
 func (x *ListDashboardAddonCatalogStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[181]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12800,7 +9514,7 @@ func (x *ListDashboardAddonCatalogStatsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListDashboardAddonCatalogStatsRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardAddonCatalogStatsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{181}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ListDashboardAddonCatalogStatsRequest) GetAddonSearch() string {
@@ -12849,7 +9563,7 @@ type ListDashboardAddonCatalogStatsResponse struct {
 
 func (x *ListDashboardAddonCatalogStatsResponse) Reset() {
 	*x = ListDashboardAddonCatalogStatsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[182]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12861,7 +9575,7 @@ func (x *ListDashboardAddonCatalogStatsResponse) String() string {
 func (*ListDashboardAddonCatalogStatsResponse) ProtoMessage() {}
 
 func (x *ListDashboardAddonCatalogStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[182]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12874,7 +9588,7 @@ func (x *ListDashboardAddonCatalogStatsResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListDashboardAddonCatalogStatsResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardAddonCatalogStatsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{182}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ListDashboardAddonCatalogStatsResponse) GetAddonCatalog() []*ProviderDashboardAddonCatalogRow {
@@ -12913,7 +9627,7 @@ type ListDashboardVirtualMachinesRequest struct {
 
 func (x *ListDashboardVirtualMachinesRequest) Reset() {
 	*x = ListDashboardVirtualMachinesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[183]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12925,7 +9639,7 @@ func (x *ListDashboardVirtualMachinesRequest) String() string {
 func (*ListDashboardVirtualMachinesRequest) ProtoMessage() {}
 
 func (x *ListDashboardVirtualMachinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[183]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12938,7 +9652,7 @@ func (x *ListDashboardVirtualMachinesRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListDashboardVirtualMachinesRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardVirtualMachinesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{183}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ListDashboardVirtualMachinesRequest) GetPlatformId() string {
@@ -13014,7 +9728,7 @@ type DashboardVirtualMachineRow struct {
 
 func (x *DashboardVirtualMachineRow) Reset() {
 	*x = DashboardVirtualMachineRow{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[184]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13026,7 +9740,7 @@ func (x *DashboardVirtualMachineRow) String() string {
 func (*DashboardVirtualMachineRow) ProtoMessage() {}
 
 func (x *DashboardVirtualMachineRow) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[184]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13039,7 +9753,7 @@ func (x *DashboardVirtualMachineRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardVirtualMachineRow.ProtoReflect.Descriptor instead.
 func (*DashboardVirtualMachineRow) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{184}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *DashboardVirtualMachineRow) GetId() string {
@@ -13159,7 +9873,7 @@ type ListDashboardVirtualMachinesResponse struct {
 
 func (x *ListDashboardVirtualMachinesResponse) Reset() {
 	*x = ListDashboardVirtualMachinesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[185]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13171,7 +9885,7 @@ func (x *ListDashboardVirtualMachinesResponse) String() string {
 func (*ListDashboardVirtualMachinesResponse) ProtoMessage() {}
 
 func (x *ListDashboardVirtualMachinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[185]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13184,7 +9898,7 @@ func (x *ListDashboardVirtualMachinesResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListDashboardVirtualMachinesResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardVirtualMachinesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{185}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *ListDashboardVirtualMachinesResponse) GetDashboardVmCountTotal() int32 {
@@ -13220,7 +9934,7 @@ type ProviderOperateCustomerVirtualMachineRequest struct {
 
 func (x *ProviderOperateCustomerVirtualMachineRequest) Reset() {
 	*x = ProviderOperateCustomerVirtualMachineRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[186]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13232,7 +9946,7 @@ func (x *ProviderOperateCustomerVirtualMachineRequest) String() string {
 func (*ProviderOperateCustomerVirtualMachineRequest) ProtoMessage() {}
 
 func (x *ProviderOperateCustomerVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[186]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13245,7 +9959,7 @@ func (x *ProviderOperateCustomerVirtualMachineRequest) ProtoReflect() protorefle
 
 // Deprecated: Use ProviderOperateCustomerVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*ProviderOperateCustomerVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{186}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *ProviderOperateCustomerVirtualMachineRequest) GetClientOrganizationId() string {
@@ -13274,7 +9988,7 @@ type SuspendProviderCustomerVirtualMachineRequest struct {
 
 func (x *SuspendProviderCustomerVirtualMachineRequest) Reset() {
 	*x = SuspendProviderCustomerVirtualMachineRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[187]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13286,7 +10000,7 @@ func (x *SuspendProviderCustomerVirtualMachineRequest) String() string {
 func (*SuspendProviderCustomerVirtualMachineRequest) ProtoMessage() {}
 
 func (x *SuspendProviderCustomerVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[187]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13299,7 +10013,7 @@ func (x *SuspendProviderCustomerVirtualMachineRequest) ProtoReflect() protorefle
 
 // Deprecated: Use SuspendProviderCustomerVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*SuspendProviderCustomerVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{187}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *SuspendProviderCustomerVirtualMachineRequest) GetClientOrganizationId() string {
@@ -13340,7 +10054,7 @@ type UnblockProviderCustomerVirtualMachineRequest struct {
 
 func (x *UnblockProviderCustomerVirtualMachineRequest) Reset() {
 	*x = UnblockProviderCustomerVirtualMachineRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[188]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13352,7 +10066,7 @@ func (x *UnblockProviderCustomerVirtualMachineRequest) String() string {
 func (*UnblockProviderCustomerVirtualMachineRequest) ProtoMessage() {}
 
 func (x *UnblockProviderCustomerVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[188]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13365,7 +10079,7 @@ func (x *UnblockProviderCustomerVirtualMachineRequest) ProtoReflect() protorefle
 
 // Deprecated: Use UnblockProviderCustomerVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*UnblockProviderCustomerVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{188}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *UnblockProviderCustomerVirtualMachineRequest) GetClientOrganizationId() string {
@@ -13393,7 +10107,7 @@ type BlockProviderCustomerPurchasesRequest struct {
 
 func (x *BlockProviderCustomerPurchasesRequest) Reset() {
 	*x = BlockProviderCustomerPurchasesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[189]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13405,7 +10119,7 @@ func (x *BlockProviderCustomerPurchasesRequest) String() string {
 func (*BlockProviderCustomerPurchasesRequest) ProtoMessage() {}
 
 func (x *BlockProviderCustomerPurchasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[189]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13418,7 +10132,7 @@ func (x *BlockProviderCustomerPurchasesRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use BlockProviderCustomerPurchasesRequest.ProtoReflect.Descriptor instead.
 func (*BlockProviderCustomerPurchasesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{189}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *BlockProviderCustomerPurchasesRequest) GetClientOrganizationId() string {
@@ -13451,7 +10165,7 @@ type UnblockProviderCustomerPurchasesRequest struct {
 
 func (x *UnblockProviderCustomerPurchasesRequest) Reset() {
 	*x = UnblockProviderCustomerPurchasesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[190]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13463,7 +10177,7 @@ func (x *UnblockProviderCustomerPurchasesRequest) String() string {
 func (*UnblockProviderCustomerPurchasesRequest) ProtoMessage() {}
 
 func (x *UnblockProviderCustomerPurchasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[190]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13476,7 +10190,7 @@ func (x *UnblockProviderCustomerPurchasesRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UnblockProviderCustomerPurchasesRequest.ProtoReflect.Descriptor instead.
 func (*UnblockProviderCustomerPurchasesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{190}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *UnblockProviderCustomerPurchasesRequest) GetClientOrganizationId() string {
@@ -13498,7 +10212,7 @@ type DashboardAssetSalesDayBucket struct {
 
 func (x *DashboardAssetSalesDayBucket) Reset() {
 	*x = DashboardAssetSalesDayBucket{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[191]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13510,7 +10224,7 @@ func (x *DashboardAssetSalesDayBucket) String() string {
 func (*DashboardAssetSalesDayBucket) ProtoMessage() {}
 
 func (x *DashboardAssetSalesDayBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[191]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13523,7 +10237,7 @@ func (x *DashboardAssetSalesDayBucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardAssetSalesDayBucket.ProtoReflect.Descriptor instead.
 func (*DashboardAssetSalesDayBucket) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{191}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *DashboardAssetSalesDayBucket) GetDay() string {
@@ -13556,7 +10270,7 @@ type GetDashboardAssetSalesTimeseriesRequest struct {
 
 func (x *GetDashboardAssetSalesTimeseriesRequest) Reset() {
 	*x = GetDashboardAssetSalesTimeseriesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[192]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13568,7 +10282,7 @@ func (x *GetDashboardAssetSalesTimeseriesRequest) String() string {
 func (*GetDashboardAssetSalesTimeseriesRequest) ProtoMessage() {}
 
 func (x *GetDashboardAssetSalesTimeseriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[192]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13581,7 +10295,7 @@ func (x *GetDashboardAssetSalesTimeseriesRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetDashboardAssetSalesTimeseriesRequest.ProtoReflect.Descriptor instead.
 func (*GetDashboardAssetSalesTimeseriesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{192}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *GetDashboardAssetSalesTimeseriesRequest) GetRangeDays() int32 {
@@ -13600,7 +10314,7 @@ type GetDashboardAssetSalesTimeseriesResponse struct {
 
 func (x *GetDashboardAssetSalesTimeseriesResponse) Reset() {
 	*x = GetDashboardAssetSalesTimeseriesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[193]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13612,7 +10326,7 @@ func (x *GetDashboardAssetSalesTimeseriesResponse) String() string {
 func (*GetDashboardAssetSalesTimeseriesResponse) ProtoMessage() {}
 
 func (x *GetDashboardAssetSalesTimeseriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[193]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13625,7 +10339,7 @@ func (x *GetDashboardAssetSalesTimeseriesResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetDashboardAssetSalesTimeseriesResponse.ProtoReflect.Descriptor instead.
 func (*GetDashboardAssetSalesTimeseriesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{193}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *GetDashboardAssetSalesTimeseriesResponse) GetAssetsSoldPerDay() []*DashboardAssetSalesDayBucket {
@@ -13646,7 +10360,7 @@ type DashboardCustomerAcquisitionDayBucket struct {
 
 func (x *DashboardCustomerAcquisitionDayBucket) Reset() {
 	*x = DashboardCustomerAcquisitionDayBucket{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[194]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13658,7 +10372,7 @@ func (x *DashboardCustomerAcquisitionDayBucket) String() string {
 func (*DashboardCustomerAcquisitionDayBucket) ProtoMessage() {}
 
 func (x *DashboardCustomerAcquisitionDayBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[194]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13671,7 +10385,7 @@ func (x *DashboardCustomerAcquisitionDayBucket) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DashboardCustomerAcquisitionDayBucket.ProtoReflect.Descriptor instead.
 func (*DashboardCustomerAcquisitionDayBucket) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{194}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *DashboardCustomerAcquisitionDayBucket) GetDay() string {
@@ -13697,7 +10411,7 @@ type GetDashboardCustomerAcquisitionTimeseriesRequest struct {
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesRequest) Reset() {
 	*x = GetDashboardCustomerAcquisitionTimeseriesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[195]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13709,7 +10423,7 @@ func (x *GetDashboardCustomerAcquisitionTimeseriesRequest) String() string {
 func (*GetDashboardCustomerAcquisitionTimeseriesRequest) ProtoMessage() {}
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[195]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13722,7 +10436,7 @@ func (x *GetDashboardCustomerAcquisitionTimeseriesRequest) ProtoReflect() protor
 
 // Deprecated: Use GetDashboardCustomerAcquisitionTimeseriesRequest.ProtoReflect.Descriptor instead.
 func (*GetDashboardCustomerAcquisitionTimeseriesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{195}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesRequest) GetRangeDays() int32 {
@@ -13741,7 +10455,7 @@ type GetDashboardCustomerAcquisitionTimeseriesResponse struct {
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesResponse) Reset() {
 	*x = GetDashboardCustomerAcquisitionTimeseriesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[196]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13753,7 +10467,7 @@ func (x *GetDashboardCustomerAcquisitionTimeseriesResponse) String() string {
 func (*GetDashboardCustomerAcquisitionTimeseriesResponse) ProtoMessage() {}
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[196]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13766,7 +10480,7 @@ func (x *GetDashboardCustomerAcquisitionTimeseriesResponse) ProtoReflect() proto
 
 // Deprecated: Use GetDashboardCustomerAcquisitionTimeseriesResponse.ProtoReflect.Descriptor instead.
 func (*GetDashboardCustomerAcquisitionTimeseriesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{196}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *GetDashboardCustomerAcquisitionTimeseriesResponse) GetBuckets() []*DashboardCustomerAcquisitionDayBucket {
@@ -13788,7 +10502,7 @@ type DashboardBillingProductSlice struct {
 
 func (x *DashboardBillingProductSlice) Reset() {
 	*x = DashboardBillingProductSlice{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[197]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13800,7 +10514,7 @@ func (x *DashboardBillingProductSlice) String() string {
 func (*DashboardBillingProductSlice) ProtoMessage() {}
 
 func (x *DashboardBillingProductSlice) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[197]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13813,7 +10527,7 @@ func (x *DashboardBillingProductSlice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardBillingProductSlice.ProtoReflect.Descriptor instead.
 func (*DashboardBillingProductSlice) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{197}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *DashboardBillingProductSlice) GetProductKey() string {
@@ -13851,7 +10565,7 @@ type DashboardBillingCommercialHealth struct {
 
 func (x *DashboardBillingCommercialHealth) Reset() {
 	*x = DashboardBillingCommercialHealth{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[198]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13863,7 +10577,7 @@ func (x *DashboardBillingCommercialHealth) String() string {
 func (*DashboardBillingCommercialHealth) ProtoMessage() {}
 
 func (x *DashboardBillingCommercialHealth) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[198]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13876,7 +10590,7 @@ func (x *DashboardBillingCommercialHealth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardBillingCommercialHealth.ProtoReflect.Descriptor instead.
 func (*DashboardBillingCommercialHealth) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{198}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *DashboardBillingCommercialHealth) GetDistinctPayingTenantCount() int32 {
@@ -13934,7 +10648,7 @@ type DashboardBillingCustomerRevenue struct {
 
 func (x *DashboardBillingCustomerRevenue) Reset() {
 	*x = DashboardBillingCustomerRevenue{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[199]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13946,7 +10660,7 @@ func (x *DashboardBillingCustomerRevenue) String() string {
 func (*DashboardBillingCustomerRevenue) ProtoMessage() {}
 
 func (x *DashboardBillingCustomerRevenue) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[199]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13959,7 +10673,7 @@ func (x *DashboardBillingCustomerRevenue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardBillingCustomerRevenue.ProtoReflect.Descriptor instead.
 func (*DashboardBillingCustomerRevenue) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{199}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *DashboardBillingCustomerRevenue) GetOrganizationId() string {
@@ -14006,7 +10720,7 @@ type DashboardBillingSalesDayBucket struct {
 
 func (x *DashboardBillingSalesDayBucket) Reset() {
 	*x = DashboardBillingSalesDayBucket{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[200]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14018,7 +10732,7 @@ func (x *DashboardBillingSalesDayBucket) String() string {
 func (*DashboardBillingSalesDayBucket) ProtoMessage() {}
 
 func (x *DashboardBillingSalesDayBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[200]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14031,7 +10745,7 @@ func (x *DashboardBillingSalesDayBucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardBillingSalesDayBucket.ProtoReflect.Descriptor instead.
 func (*DashboardBillingSalesDayBucket) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{200}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *DashboardBillingSalesDayBucket) GetDay() string {
@@ -14091,7 +10805,7 @@ type GetDashboardBillingSalesRequest struct {
 
 func (x *GetDashboardBillingSalesRequest) Reset() {
 	*x = GetDashboardBillingSalesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[201]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14103,7 +10817,7 @@ func (x *GetDashboardBillingSalesRequest) String() string {
 func (*GetDashboardBillingSalesRequest) ProtoMessage() {}
 
 func (x *GetDashboardBillingSalesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[201]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14116,7 +10830,7 @@ func (x *GetDashboardBillingSalesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardBillingSalesRequest.ProtoReflect.Descriptor instead.
 func (*GetDashboardBillingSalesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{201}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *GetDashboardBillingSalesRequest) GetRangeDays() int32 {
@@ -14173,7 +10887,7 @@ type GetDashboardBillingSalesResponse struct {
 
 func (x *GetDashboardBillingSalesResponse) Reset() {
 	*x = GetDashboardBillingSalesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[202]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14185,7 +10899,7 @@ func (x *GetDashboardBillingSalesResponse) String() string {
 func (*GetDashboardBillingSalesResponse) ProtoMessage() {}
 
 func (x *GetDashboardBillingSalesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[202]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14198,7 +10912,7 @@ func (x *GetDashboardBillingSalesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardBillingSalesResponse.ProtoReflect.Descriptor instead.
 func (*GetDashboardBillingSalesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{202}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *GetDashboardBillingSalesResponse) GetCurrency() string {
@@ -14267,7 +10981,7 @@ type DashboardTicketStatisticsByStatus struct {
 
 func (x *DashboardTicketStatisticsByStatus) Reset() {
 	*x = DashboardTicketStatisticsByStatus{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[203]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14279,7 +10993,7 @@ func (x *DashboardTicketStatisticsByStatus) String() string {
 func (*DashboardTicketStatisticsByStatus) ProtoMessage() {}
 
 func (x *DashboardTicketStatisticsByStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[203]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14292,7 +11006,7 @@ func (x *DashboardTicketStatisticsByStatus) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DashboardTicketStatisticsByStatus.ProtoReflect.Descriptor instead.
 func (*DashboardTicketStatisticsByStatus) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{203}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *DashboardTicketStatisticsByStatus) GetTicketStatus() TicketStatus {
@@ -14319,7 +11033,7 @@ type DashboardTicketStatisticsByCaseType struct {
 
 func (x *DashboardTicketStatisticsByCaseType) Reset() {
 	*x = DashboardTicketStatisticsByCaseType{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[204]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14331,7 +11045,7 @@ func (x *DashboardTicketStatisticsByCaseType) String() string {
 func (*DashboardTicketStatisticsByCaseType) ProtoMessage() {}
 
 func (x *DashboardTicketStatisticsByCaseType) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[204]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14344,7 +11058,7 @@ func (x *DashboardTicketStatisticsByCaseType) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DashboardTicketStatisticsByCaseType.ProtoReflect.Descriptor instead.
 func (*DashboardTicketStatisticsByCaseType) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{204}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *DashboardTicketStatisticsByCaseType) GetCaseType() CaseType {
@@ -14371,7 +11085,7 @@ type DashboardTicketStatisticsByPriority struct {
 
 func (x *DashboardTicketStatisticsByPriority) Reset() {
 	*x = DashboardTicketStatisticsByPriority{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[205]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14383,7 +11097,7 @@ func (x *DashboardTicketStatisticsByPriority) String() string {
 func (*DashboardTicketStatisticsByPriority) ProtoMessage() {}
 
 func (x *DashboardTicketStatisticsByPriority) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[205]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14396,7 +11110,7 @@ func (x *DashboardTicketStatisticsByPriority) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DashboardTicketStatisticsByPriority.ProtoReflect.Descriptor instead.
 func (*DashboardTicketStatisticsByPriority) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{205}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *DashboardTicketStatisticsByPriority) GetPriority() TicketPriority {
@@ -14423,7 +11137,7 @@ type DashboardTicketStatisticsDayBucket struct {
 
 func (x *DashboardTicketStatisticsDayBucket) Reset() {
 	*x = DashboardTicketStatisticsDayBucket{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[206]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14435,7 +11149,7 @@ func (x *DashboardTicketStatisticsDayBucket) String() string {
 func (*DashboardTicketStatisticsDayBucket) ProtoMessage() {}
 
 func (x *DashboardTicketStatisticsDayBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[206]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14448,7 +11162,7 @@ func (x *DashboardTicketStatisticsDayBucket) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DashboardTicketStatisticsDayBucket.ProtoReflect.Descriptor instead.
 func (*DashboardTicketStatisticsDayBucket) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{206}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *DashboardTicketStatisticsDayBucket) GetDay() string {
@@ -14475,7 +11189,7 @@ type ListDashboardTicketStatisticsRequest struct {
 
 func (x *ListDashboardTicketStatisticsRequest) Reset() {
 	*x = ListDashboardTicketStatisticsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[207]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14487,7 +11201,7 @@ func (x *ListDashboardTicketStatisticsRequest) String() string {
 func (*ListDashboardTicketStatisticsRequest) ProtoMessage() {}
 
 func (x *ListDashboardTicketStatisticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[207]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14500,7 +11214,7 @@ func (x *ListDashboardTicketStatisticsRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListDashboardTicketStatisticsRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardTicketStatisticsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{207}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *ListDashboardTicketStatisticsRequest) GetFromTime() *timestamppb.Timestamp {
@@ -14540,7 +11254,7 @@ type ListDashboardTicketStatisticsResponse struct {
 
 func (x *ListDashboardTicketStatisticsResponse) Reset() {
 	*x = ListDashboardTicketStatisticsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[208]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14552,7 +11266,7 @@ func (x *ListDashboardTicketStatisticsResponse) String() string {
 func (*ListDashboardTicketStatisticsResponse) ProtoMessage() {}
 
 func (x *ListDashboardTicketStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[208]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14565,7 +11279,7 @@ func (x *ListDashboardTicketStatisticsResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListDashboardTicketStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardTicketStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{208}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *ListDashboardTicketStatisticsResponse) GetTotalTickets() int32 {
@@ -14677,7 +11391,7 @@ type ListDashboardIpamRequest struct {
 
 func (x *ListDashboardIpamRequest) Reset() {
 	*x = ListDashboardIpamRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[209]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14689,7 +11403,7 @@ func (x *ListDashboardIpamRequest) String() string {
 func (*ListDashboardIpamRequest) ProtoMessage() {}
 
 func (x *ListDashboardIpamRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[209]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14702,7 +11416,7 @@ func (x *ListDashboardIpamRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDashboardIpamRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardIpamRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{209}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *ListDashboardIpamRequest) GetNetworkId() string {
@@ -14740,7 +11454,7 @@ type ListDashboardIpamAssignmentsRequest struct {
 
 func (x *ListDashboardIpamAssignmentsRequest) Reset() {
 	*x = ListDashboardIpamAssignmentsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[210]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14752,7 +11466,7 @@ func (x *ListDashboardIpamAssignmentsRequest) String() string {
 func (*ListDashboardIpamAssignmentsRequest) ProtoMessage() {}
 
 func (x *ListDashboardIpamAssignmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[210]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14765,7 +11479,7 @@ func (x *ListDashboardIpamAssignmentsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListDashboardIpamAssignmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListDashboardIpamAssignmentsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{210}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *ListDashboardIpamAssignmentsRequest) GetNetworkId() string {
@@ -14820,7 +11534,7 @@ type ListDashboardIpamAssignmentsResponse struct {
 
 func (x *ListDashboardIpamAssignmentsResponse) Reset() {
 	*x = ListDashboardIpamAssignmentsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[211]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14832,7 +11546,7 @@ func (x *ListDashboardIpamAssignmentsResponse) String() string {
 func (*ListDashboardIpamAssignmentsResponse) ProtoMessage() {}
 
 func (x *ListDashboardIpamAssignmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[211]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14845,7 +11559,7 @@ func (x *ListDashboardIpamAssignmentsResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListDashboardIpamAssignmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardIpamAssignmentsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{211}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *ListDashboardIpamAssignmentsResponse) GetAssignments() []*DashboardIpamAssignmentRow {
@@ -14878,7 +11592,7 @@ type DashboardIpamAssignmentRow struct {
 
 func (x *DashboardIpamAssignmentRow) Reset() {
 	*x = DashboardIpamAssignmentRow{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[212]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14890,7 +11604,7 @@ func (x *DashboardIpamAssignmentRow) String() string {
 func (*DashboardIpamAssignmentRow) ProtoMessage() {}
 
 func (x *DashboardIpamAssignmentRow) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[212]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14903,7 +11617,7 @@ func (x *DashboardIpamAssignmentRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardIpamAssignmentRow.ProtoReflect.Descriptor instead.
 func (*DashboardIpamAssignmentRow) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{212}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *DashboardIpamAssignmentRow) GetNetworkId() string {
@@ -14974,7 +11688,7 @@ type DashboardIpamNodeRollup struct {
 
 func (x *DashboardIpamNodeRollup) Reset() {
 	*x = DashboardIpamNodeRollup{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[213]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14986,7 +11700,7 @@ func (x *DashboardIpamNodeRollup) String() string {
 func (*DashboardIpamNodeRollup) ProtoMessage() {}
 
 func (x *DashboardIpamNodeRollup) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[213]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14999,7 +11713,7 @@ func (x *DashboardIpamNodeRollup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardIpamNodeRollup.ProtoReflect.Descriptor instead.
 func (*DashboardIpamNodeRollup) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{213}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *DashboardIpamNodeRollup) GetNodeId() string {
@@ -15056,7 +11770,7 @@ type DashboardIpamNetworkPrefixSummary struct {
 
 func (x *DashboardIpamNetworkPrefixSummary) Reset() {
 	*x = DashboardIpamNetworkPrefixSummary{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[214]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15068,7 +11782,7 @@ func (x *DashboardIpamNetworkPrefixSummary) String() string {
 func (*DashboardIpamNetworkPrefixSummary) ProtoMessage() {}
 
 func (x *DashboardIpamNetworkPrefixSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[214]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15081,7 +11795,7 @@ func (x *DashboardIpamNetworkPrefixSummary) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DashboardIpamNetworkPrefixSummary.ProtoReflect.Descriptor instead.
 func (*DashboardIpamNetworkPrefixSummary) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{214}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *DashboardIpamNetworkPrefixSummary) GetPrefixId() string {
@@ -15207,7 +11921,7 @@ type DashboardIpamNetworkRollup struct {
 
 func (x *DashboardIpamNetworkRollup) Reset() {
 	*x = DashboardIpamNetworkRollup{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[215]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15219,7 +11933,7 @@ func (x *DashboardIpamNetworkRollup) String() string {
 func (*DashboardIpamNetworkRollup) ProtoMessage() {}
 
 func (x *DashboardIpamNetworkRollup) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[215]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15232,7 +11946,7 @@ func (x *DashboardIpamNetworkRollup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardIpamNetworkRollup.ProtoReflect.Descriptor instead.
 func (*DashboardIpamNetworkRollup) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{215}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *DashboardIpamNetworkRollup) GetNetworkId() string {
@@ -15315,7 +12029,7 @@ type ListDashboardIpamResponse struct {
 
 func (x *ListDashboardIpamResponse) Reset() {
 	*x = ListDashboardIpamResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[216]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15327,7 +12041,7 @@ func (x *ListDashboardIpamResponse) String() string {
 func (*ListDashboardIpamResponse) ProtoMessage() {}
 
 func (x *ListDashboardIpamResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[216]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15340,7 +12054,7 @@ func (x *ListDashboardIpamResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDashboardIpamResponse.ProtoReflect.Descriptor instead.
 func (*ListDashboardIpamResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{216}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ListDashboardIpamResponse) GetNetworks() []*DashboardIpamNetworkRollup {
@@ -15373,7 +12087,7 @@ type ListProviderCustomersRequest struct {
 
 func (x *ListProviderCustomersRequest) Reset() {
 	*x = ListProviderCustomersRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[217]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15385,7 +12099,7 @@ func (x *ListProviderCustomersRequest) String() string {
 func (*ListProviderCustomersRequest) ProtoMessage() {}
 
 func (x *ListProviderCustomersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[217]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15398,7 +12112,7 @@ func (x *ListProviderCustomersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProviderCustomersRequest.ProtoReflect.Descriptor instead.
 func (*ListProviderCustomersRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{217}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *ListProviderCustomersRequest) GetPage() int32 {
@@ -15453,7 +12167,7 @@ type ProviderCustomerRow struct {
 
 func (x *ProviderCustomerRow) Reset() {
 	*x = ProviderCustomerRow{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[218]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15465,7 +12179,7 @@ func (x *ProviderCustomerRow) String() string {
 func (*ProviderCustomerRow) ProtoMessage() {}
 
 func (x *ProviderCustomerRow) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[218]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15478,7 +12192,7 @@ func (x *ProviderCustomerRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderCustomerRow.ProtoReflect.Descriptor instead.
 func (*ProviderCustomerRow) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{218}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *ProviderCustomerRow) GetOrganizationId() string {
@@ -15575,7 +12289,7 @@ type ListProviderCustomersResponse struct {
 
 func (x *ListProviderCustomersResponse) Reset() {
 	*x = ListProviderCustomersResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[219]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15587,7 +12301,7 @@ func (x *ListProviderCustomersResponse) String() string {
 func (*ListProviderCustomersResponse) ProtoMessage() {}
 
 func (x *ListProviderCustomersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[219]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15600,7 +12314,7 @@ func (x *ListProviderCustomersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProviderCustomersResponse.ProtoReflect.Descriptor instead.
 func (*ListProviderCustomersResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{219}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *ListProviderCustomersResponse) GetCustomers() []*ProviderCustomerRow {
@@ -15628,7 +12342,7 @@ type GetProviderCustomerStatsResponse struct {
 
 func (x *GetProviderCustomerStatsResponse) Reset() {
 	*x = GetProviderCustomerStatsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[220]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15640,7 +12354,7 @@ func (x *GetProviderCustomerStatsResponse) String() string {
 func (*GetProviderCustomerStatsResponse) ProtoMessage() {}
 
 func (x *GetProviderCustomerStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[220]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15653,7 +12367,7 @@ func (x *GetProviderCustomerStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProviderCustomerStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetProviderCustomerStatsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{220}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *GetProviderCustomerStatsResponse) GetActiveCustomers() int32 {
@@ -15686,7 +12400,7 @@ type GetProviderCustomerRequest struct {
 
 func (x *GetProviderCustomerRequest) Reset() {
 	*x = GetProviderCustomerRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[221]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15698,7 +12412,7 @@ func (x *GetProviderCustomerRequest) String() string {
 func (*GetProviderCustomerRequest) ProtoMessage() {}
 
 func (x *GetProviderCustomerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[221]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15711,7 +12425,7 @@ func (x *GetProviderCustomerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProviderCustomerRequest.ProtoReflect.Descriptor instead.
 func (*GetProviderCustomerRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{221}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *GetProviderCustomerRequest) GetClientOrganizationId() string {
@@ -15730,7 +12444,7 @@ type GetProviderCustomerResponse struct {
 
 func (x *GetProviderCustomerResponse) Reset() {
 	*x = GetProviderCustomerResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[222]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15742,7 +12456,7 @@ func (x *GetProviderCustomerResponse) String() string {
 func (*GetProviderCustomerResponse) ProtoMessage() {}
 
 func (x *GetProviderCustomerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[222]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15755,7 +12469,7 @@ func (x *GetProviderCustomerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProviderCustomerResponse.ProtoReflect.Descriptor instead.
 func (*GetProviderCustomerResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{222}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *GetProviderCustomerResponse) GetCustomer() *ProviderCustomerRow {
@@ -15766,20 +12480,17 @@ func (x *GetProviderCustomerResponse) GetCustomer() *ProviderCustomerRow {
 }
 
 // Billing KPIs for one client organization of the authenticated provider.
-// When the provider has a Removed Connect account, paid/refunded/gross are
 // succeeded direct charges for this customer. Unpaid, cancelled, and
 // collections remain invoice balances. Amounts are decimal strings with 2 places.
 type GetProviderCustomerBillingResponse struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Currency string                 `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
-	// Succeeded Removed Connect charges for this customer, or paid invoice totals without Connect.
-	PaidAmount string `protobuf:"bytes,2,opt,name=paid_amount,json=paidAmount,proto3" json:"paid_amount,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Currency   string                 `protobuf:"bytes,1,opt,name=currency,proto3" json:"currency,omitempty"`
+	PaidAmount string                 `protobuf:"bytes,2,opt,name=paid_amount,json=paidAmount,proto3" json:"paid_amount,omitempty"`
 	// Sum of amount_due for open and past_due invoices.
 	UnpaidDueAmount string `protobuf:"bytes,3,opt,name=unpaid_due_amount,json=unpaidDueAmount,proto3" json:"unpaid_due_amount,omitempty"`
 	// Sum of invoice totals with status void.
 	CancelledAmount string `protobuf:"bytes,4,opt,name=cancelled_amount,json=cancelledAmount,proto3" json:"cancelled_amount,omitempty"`
-	// Removed refunded amounts on this customer's charges, or succeeded invoice refunds without Connect.
-	RefundedAmount string `protobuf:"bytes,5,opt,name=refunded_amount,json=refundedAmount,proto3" json:"refunded_amount,omitempty"`
+	RefundedAmount  string `protobuf:"bytes,5,opt,name=refunded_amount,json=refundedAmount,proto3" json:"refunded_amount,omitempty"`
 	// Sum of invoice totals with status uncollectible.
 	CollectionsAmount string `protobuf:"bytes,6,opt,name=collections_amount,json=collectionsAmount,proto3" json:"collections_amount,omitempty"`
 	// Same as paid_amount (gross; not net of refunds).
@@ -15790,7 +12501,7 @@ type GetProviderCustomerBillingResponse struct {
 
 func (x *GetProviderCustomerBillingResponse) Reset() {
 	*x = GetProviderCustomerBillingResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[223]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15802,7 +12513,7 @@ func (x *GetProviderCustomerBillingResponse) String() string {
 func (*GetProviderCustomerBillingResponse) ProtoMessage() {}
 
 func (x *GetProviderCustomerBillingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[223]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15815,7 +12526,7 @@ func (x *GetProviderCustomerBillingResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetProviderCustomerBillingResponse.ProtoReflect.Descriptor instead.
 func (*GetProviderCustomerBillingResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{223}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *GetProviderCustomerBillingResponse) GetCurrency() string {
@@ -15885,7 +12596,7 @@ type ListProviderCustomerAssetsRequest struct {
 
 func (x *ListProviderCustomerAssetsRequest) Reset() {
 	*x = ListProviderCustomerAssetsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[224]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15897,7 +12608,7 @@ func (x *ListProviderCustomerAssetsRequest) String() string {
 func (*ListProviderCustomerAssetsRequest) ProtoMessage() {}
 
 func (x *ListProviderCustomerAssetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[224]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15910,7 +12621,7 @@ func (x *ListProviderCustomerAssetsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListProviderCustomerAssetsRequest.ProtoReflect.Descriptor instead.
 func (*ListProviderCustomerAssetsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{224}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *ListProviderCustomerAssetsRequest) GetClientOrganizationId() string {
@@ -15994,7 +12705,7 @@ type ProviderCustomerAssetRow struct {
 
 func (x *ProviderCustomerAssetRow) Reset() {
 	*x = ProviderCustomerAssetRow{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[225]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16006,7 +12717,7 @@ func (x *ProviderCustomerAssetRow) String() string {
 func (*ProviderCustomerAssetRow) ProtoMessage() {}
 
 func (x *ProviderCustomerAssetRow) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[225]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16019,7 +12730,7 @@ func (x *ProviderCustomerAssetRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderCustomerAssetRow.ProtoReflect.Descriptor instead.
 func (*ProviderCustomerAssetRow) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{225}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *ProviderCustomerAssetRow) GetId() string {
@@ -16158,7 +12869,7 @@ type ListProviderCustomerAssetsResponse struct {
 
 func (x *ListProviderCustomerAssetsResponse) Reset() {
 	*x = ListProviderCustomerAssetsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[226]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16170,7 +12881,7 @@ func (x *ListProviderCustomerAssetsResponse) String() string {
 func (*ListProviderCustomerAssetsResponse) ProtoMessage() {}
 
 func (x *ListProviderCustomerAssetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[226]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16183,7 +12894,7 @@ func (x *ListProviderCustomerAssetsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListProviderCustomerAssetsResponse.ProtoReflect.Descriptor instead.
 func (*ListProviderCustomerAssetsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{226}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *ListProviderCustomerAssetsResponse) GetAssets() []*ProviderCustomerAssetRow {
@@ -16210,7 +12921,7 @@ type NodePlacementRegionOverride struct {
 
 func (x *NodePlacementRegionOverride) Reset() {
 	*x = NodePlacementRegionOverride{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[227]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16222,7 +12933,7 @@ func (x *NodePlacementRegionOverride) String() string {
 func (*NodePlacementRegionOverride) ProtoMessage() {}
 
 func (x *NodePlacementRegionOverride) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[227]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16235,7 +12946,7 @@ func (x *NodePlacementRegionOverride) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePlacementRegionOverride.ProtoReflect.Descriptor instead.
 func (*NodePlacementRegionOverride) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{227}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *NodePlacementRegionOverride) GetRegionId() string {
@@ -16262,7 +12973,7 @@ type NodePlacementPolicy struct {
 
 func (x *NodePlacementPolicy) Reset() {
 	*x = NodePlacementPolicy{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[228]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16274,7 +12985,7 @@ func (x *NodePlacementPolicy) String() string {
 func (*NodePlacementPolicy) ProtoMessage() {}
 
 func (x *NodePlacementPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[228]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16287,7 +12998,7 @@ func (x *NodePlacementPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodePlacementPolicy.ProtoReflect.Descriptor instead.
 func (*NodePlacementPolicy) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{228}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *NodePlacementPolicy) GetDefaultStrategy() NodePlacementStrategy {
@@ -16312,7 +13023,7 @@ type GetNodePlacementPolicyRequest struct {
 
 func (x *GetNodePlacementPolicyRequest) Reset() {
 	*x = GetNodePlacementPolicyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[229]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16324,7 +13035,7 @@ func (x *GetNodePlacementPolicyRequest) String() string {
 func (*GetNodePlacementPolicyRequest) ProtoMessage() {}
 
 func (x *GetNodePlacementPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[229]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16337,7 +13048,7 @@ func (x *GetNodePlacementPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodePlacementPolicyRequest.ProtoReflect.Descriptor instead.
 func (*GetNodePlacementPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{229}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{187}
 }
 
 type GetNodePlacementPolicyResponse struct {
@@ -16349,7 +13060,7 @@ type GetNodePlacementPolicyResponse struct {
 
 func (x *GetNodePlacementPolicyResponse) Reset() {
 	*x = GetNodePlacementPolicyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[230]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16361,7 +13072,7 @@ func (x *GetNodePlacementPolicyResponse) String() string {
 func (*GetNodePlacementPolicyResponse) ProtoMessage() {}
 
 func (x *GetNodePlacementPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[230]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16374,7 +13085,7 @@ func (x *GetNodePlacementPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodePlacementPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetNodePlacementPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{230}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *GetNodePlacementPolicyResponse) GetPolicy() *NodePlacementPolicy {
@@ -16394,7 +13105,7 @@ type UpdateNodePlacementPolicyRequest struct {
 
 func (x *UpdateNodePlacementPolicyRequest) Reset() {
 	*x = UpdateNodePlacementPolicyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[231]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16406,7 +13117,7 @@ func (x *UpdateNodePlacementPolicyRequest) String() string {
 func (*UpdateNodePlacementPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateNodePlacementPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[231]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16419,7 +13130,7 @@ func (x *UpdateNodePlacementPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateNodePlacementPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateNodePlacementPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{231}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *UpdateNodePlacementPolicyRequest) GetDefaultStrategy() NodePlacementStrategy {
@@ -16445,7 +13156,7 @@ type UpdateNodePlacementPolicyResponse struct {
 
 func (x *UpdateNodePlacementPolicyResponse) Reset() {
 	*x = UpdateNodePlacementPolicyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[232]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16457,7 +13168,7 @@ func (x *UpdateNodePlacementPolicyResponse) String() string {
 func (*UpdateNodePlacementPolicyResponse) ProtoMessage() {}
 
 func (x *UpdateNodePlacementPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[232]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16470,7 +13181,7 @@ func (x *UpdateNodePlacementPolicyResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateNodePlacementPolicyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateNodePlacementPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{232}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *UpdateNodePlacementPolicyResponse) GetPolicy() *NodePlacementPolicy {
@@ -16496,7 +13207,7 @@ type ProviderReviewListItem struct {
 
 func (x *ProviderReviewListItem) Reset() {
 	*x = ProviderReviewListItem{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[233]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16508,7 +13219,7 @@ func (x *ProviderReviewListItem) String() string {
 func (*ProviderReviewListItem) ProtoMessage() {}
 
 func (x *ProviderReviewListItem) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[233]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16521,7 +13232,7 @@ func (x *ProviderReviewListItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderReviewListItem.ProtoReflect.Descriptor instead.
 func (*ProviderReviewListItem) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{233}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *ProviderReviewListItem) GetId() string {
@@ -16589,7 +13300,7 @@ type ListProviderReviewsRequest struct {
 
 func (x *ListProviderReviewsRequest) Reset() {
 	*x = ListProviderReviewsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[234]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16601,7 +13312,7 @@ func (x *ListProviderReviewsRequest) String() string {
 func (*ListProviderReviewsRequest) ProtoMessage() {}
 
 func (x *ListProviderReviewsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[234]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16614,7 +13325,7 @@ func (x *ListProviderReviewsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProviderReviewsRequest.ProtoReflect.Descriptor instead.
 func (*ListProviderReviewsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{234}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *ListProviderReviewsRequest) GetPage() int32 {
@@ -16665,7 +13376,7 @@ type ListProviderReviewsResponse struct {
 
 func (x *ListProviderReviewsResponse) Reset() {
 	*x = ListProviderReviewsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[235]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16677,7 +13388,7 @@ func (x *ListProviderReviewsResponse) String() string {
 func (*ListProviderReviewsResponse) ProtoMessage() {}
 
 func (x *ListProviderReviewsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[235]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16690,7 +13401,7 @@ func (x *ListProviderReviewsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProviderReviewsResponse.ProtoReflect.Descriptor instead.
 func (*ListProviderReviewsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{235}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *ListProviderReviewsResponse) GetReviews() []*ProviderReviewListItem {
@@ -16738,7 +13449,7 @@ type ProviderReviewStarSummary struct {
 
 func (x *ProviderReviewStarSummary) Reset() {
 	*x = ProviderReviewStarSummary{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[236]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16750,7 +13461,7 @@ func (x *ProviderReviewStarSummary) String() string {
 func (*ProviderReviewStarSummary) ProtoMessage() {}
 
 func (x *ProviderReviewStarSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[236]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16763,7 +13474,7 @@ func (x *ProviderReviewStarSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderReviewStarSummary.ProtoReflect.Descriptor instead.
 func (*ProviderReviewStarSummary) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{236}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *ProviderReviewStarSummary) GetStarRating() int32 {
@@ -16791,7 +13502,7 @@ type CreateProviderReviewReplyRequest struct {
 
 func (x *CreateProviderReviewReplyRequest) Reset() {
 	*x = CreateProviderReviewReplyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[237]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16803,7 +13514,7 @@ func (x *CreateProviderReviewReplyRequest) String() string {
 func (*CreateProviderReviewReplyRequest) ProtoMessage() {}
 
 func (x *CreateProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[237]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16816,7 +13527,7 @@ func (x *CreateProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProviderReviewReplyRequest.ProtoReflect.Descriptor instead.
 func (*CreateProviderReviewReplyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{237}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *CreateProviderReviewReplyRequest) GetReviewId() string {
@@ -16842,7 +13553,7 @@ type CreateProviderReviewReplyResponse struct {
 
 func (x *CreateProviderReviewReplyResponse) Reset() {
 	*x = CreateProviderReviewReplyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[238]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16854,7 +13565,7 @@ func (x *CreateProviderReviewReplyResponse) String() string {
 func (*CreateProviderReviewReplyResponse) ProtoMessage() {}
 
 func (x *CreateProviderReviewReplyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[238]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16867,7 +13578,7 @@ func (x *CreateProviderReviewReplyResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateProviderReviewReplyResponse.ProtoReflect.Descriptor instead.
 func (*CreateProviderReviewReplyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{238}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *CreateProviderReviewReplyResponse) GetReview() *ProviderReviewListItem {
@@ -16888,7 +13599,7 @@ type UpdateProviderReviewReplyRequest struct {
 
 func (x *UpdateProviderReviewReplyRequest) Reset() {
 	*x = UpdateProviderReviewReplyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[239]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16900,7 +13611,7 @@ func (x *UpdateProviderReviewReplyRequest) String() string {
 func (*UpdateProviderReviewReplyRequest) ProtoMessage() {}
 
 func (x *UpdateProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[239]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16913,7 +13624,7 @@ func (x *UpdateProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProviderReviewReplyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProviderReviewReplyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{239}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *UpdateProviderReviewReplyRequest) GetReviewId() string {
@@ -16939,7 +13650,7 @@ type UpdateProviderReviewReplyResponse struct {
 
 func (x *UpdateProviderReviewReplyResponse) Reset() {
 	*x = UpdateProviderReviewReplyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[240]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16951,7 +13662,7 @@ func (x *UpdateProviderReviewReplyResponse) String() string {
 func (*UpdateProviderReviewReplyResponse) ProtoMessage() {}
 
 func (x *UpdateProviderReviewReplyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[240]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16964,7 +13675,7 @@ func (x *UpdateProviderReviewReplyResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateProviderReviewReplyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProviderReviewReplyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{240}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *UpdateProviderReviewReplyResponse) GetReview() *ProviderReviewListItem {
@@ -16983,7 +13694,7 @@ type DeleteProviderReviewReplyRequest struct {
 
 func (x *DeleteProviderReviewReplyRequest) Reset() {
 	*x = DeleteProviderReviewReplyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[241]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16995,7 +13706,7 @@ func (x *DeleteProviderReviewReplyRequest) String() string {
 func (*DeleteProviderReviewReplyRequest) ProtoMessage() {}
 
 func (x *DeleteProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[241]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17008,7 +13719,7 @@ func (x *DeleteProviderReviewReplyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProviderReviewReplyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteProviderReviewReplyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{241}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *DeleteProviderReviewReplyRequest) GetReviewId() string {
@@ -17027,7 +13738,7 @@ type DeleteProviderReviewReplyResponse struct {
 
 func (x *DeleteProviderReviewReplyResponse) Reset() {
 	*x = DeleteProviderReviewReplyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[242]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17039,7 +13750,7 @@ func (x *DeleteProviderReviewReplyResponse) String() string {
 func (*DeleteProviderReviewReplyResponse) ProtoMessage() {}
 
 func (x *DeleteProviderReviewReplyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[242]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17052,7 +13763,7 @@ func (x *DeleteProviderReviewReplyResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeleteProviderReviewReplyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteProviderReviewReplyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{242}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *DeleteProviderReviewReplyResponse) GetReview() *ProviderReviewListItem {
@@ -17074,7 +13785,7 @@ type PreflightCheckView struct {
 
 func (x *PreflightCheckView) Reset() {
 	*x = PreflightCheckView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[243]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17086,7 +13797,7 @@ func (x *PreflightCheckView) String() string {
 func (*PreflightCheckView) ProtoMessage() {}
 
 func (x *PreflightCheckView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[243]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17099,7 +13810,7 @@ func (x *PreflightCheckView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreflightCheckView.ProtoReflect.Descriptor instead.
 func (*PreflightCheckView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{243}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *PreflightCheckView) GetCode() string {
@@ -17141,7 +13852,7 @@ type PreflightNodeView struct {
 
 func (x *PreflightNodeView) Reset() {
 	*x = PreflightNodeView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[244]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17153,7 +13864,7 @@ func (x *PreflightNodeView) String() string {
 func (*PreflightNodeView) ProtoMessage() {}
 
 func (x *PreflightNodeView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[244]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17166,7 +13877,7 @@ func (x *PreflightNodeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreflightNodeView.ProtoReflect.Descriptor instead.
 func (*PreflightNodeView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{244}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *PreflightNodeView) GetId() string {
@@ -17202,7 +13913,7 @@ type PreflightPlatformView struct {
 
 func (x *PreflightPlatformView) Reset() {
 	*x = PreflightPlatformView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[245]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17214,7 +13925,7 @@ func (x *PreflightPlatformView) String() string {
 func (*PreflightPlatformView) ProtoMessage() {}
 
 func (x *PreflightPlatformView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[245]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17227,7 +13938,7 @@ func (x *PreflightPlatformView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreflightPlatformView.ProtoReflect.Descriptor instead.
 func (*PreflightPlatformView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{245}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *PreflightPlatformView) GetId() string {
@@ -17270,7 +13981,7 @@ type PreflightAgentView struct {
 
 func (x *PreflightAgentView) Reset() {
 	*x = PreflightAgentView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[246]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17282,7 +13993,7 @@ func (x *PreflightAgentView) String() string {
 func (*PreflightAgentView) ProtoMessage() {}
 
 func (x *PreflightAgentView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[246]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17295,7 +14006,7 @@ func (x *PreflightAgentView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreflightAgentView.ProtoReflect.Descriptor instead.
 func (*PreflightAgentView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{246}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *PreflightAgentView) GetId() string {
@@ -17336,7 +14047,7 @@ type PreflightInfrastructureView struct {
 
 func (x *PreflightInfrastructureView) Reset() {
 	*x = PreflightInfrastructureView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[247]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17348,7 +14059,7 @@ func (x *PreflightInfrastructureView) String() string {
 func (*PreflightInfrastructureView) ProtoMessage() {}
 
 func (x *PreflightInfrastructureView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[247]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17361,7 +14072,7 @@ func (x *PreflightInfrastructureView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreflightInfrastructureView.ProtoReflect.Descriptor instead.
 func (*PreflightInfrastructureView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{247}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *PreflightInfrastructureView) GetPassed() bool {
@@ -17396,7 +14107,7 @@ type PlanPreflightView struct {
 
 func (x *PlanPreflightView) Reset() {
 	*x = PlanPreflightView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[248]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17408,7 +14119,7 @@ func (x *PlanPreflightView) String() string {
 func (*PlanPreflightView) ProtoMessage() {}
 
 func (x *PlanPreflightView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[248]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17421,7 +14132,7 @@ func (x *PlanPreflightView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanPreflightView.ProtoReflect.Descriptor instead.
 func (*PlanPreflightView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{248}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *PlanPreflightView) GetPlanCode() string {
@@ -17507,7 +14218,7 @@ type ListPreflightChecksRequest struct {
 
 func (x *ListPreflightChecksRequest) Reset() {
 	*x = ListPreflightChecksRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[249]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17519,7 +14230,7 @@ func (x *ListPreflightChecksRequest) String() string {
 func (*ListPreflightChecksRequest) ProtoMessage() {}
 
 func (x *ListPreflightChecksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[249]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17532,7 +14243,7 @@ func (x *ListPreflightChecksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPreflightChecksRequest.ProtoReflect.Descriptor instead.
 func (*ListPreflightChecksRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{249}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *ListPreflightChecksRequest) GetPlanCode() string {
@@ -17584,7 +14295,7 @@ type ListPreflightChecksResponse struct {
 
 func (x *ListPreflightChecksResponse) Reset() {
 	*x = ListPreflightChecksResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[250]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17596,7 +14307,7 @@ func (x *ListPreflightChecksResponse) String() string {
 func (*ListPreflightChecksResponse) ProtoMessage() {}
 
 func (x *ListPreflightChecksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[250]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17609,7 +14320,7 @@ func (x *ListPreflightChecksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPreflightChecksResponse.ProtoReflect.Descriptor instead.
 func (*ListPreflightChecksResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{250}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *ListPreflightChecksResponse) GetPlans() []*PlanPreflightView {
@@ -17651,7 +14362,7 @@ type LiveValidationCheckView struct {
 
 func (x *LiveValidationCheckView) Reset() {
 	*x = LiveValidationCheckView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[251]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17663,7 +14374,7 @@ func (x *LiveValidationCheckView) String() string {
 func (*LiveValidationCheckView) ProtoMessage() {}
 
 func (x *LiveValidationCheckView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[251]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17676,7 +14387,7 @@ func (x *LiveValidationCheckView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveValidationCheckView.ProtoReflect.Descriptor instead.
 func (*LiveValidationCheckView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{251}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *LiveValidationCheckView) GetCode() string {
@@ -17712,7 +14423,7 @@ type PlanLiveValidationNodeView struct {
 
 func (x *PlanLiveValidationNodeView) Reset() {
 	*x = PlanLiveValidationNodeView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[252]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17724,7 +14435,7 @@ func (x *PlanLiveValidationNodeView) String() string {
 func (*PlanLiveValidationNodeView) ProtoMessage() {}
 
 func (x *PlanLiveValidationNodeView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[252]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17737,7 +14448,7 @@ func (x *PlanLiveValidationNodeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanLiveValidationNodeView.ProtoReflect.Descriptor instead.
 func (*PlanLiveValidationNodeView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{252}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *PlanLiveValidationNodeView) GetNodeId() string {
@@ -17790,7 +14501,7 @@ type PlanLiveValidationView struct {
 
 func (x *PlanLiveValidationView) Reset() {
 	*x = PlanLiveValidationView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[253]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17802,7 +14513,7 @@ func (x *PlanLiveValidationView) String() string {
 func (*PlanLiveValidationView) ProtoMessage() {}
 
 func (x *PlanLiveValidationView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[253]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17815,7 +14526,7 @@ func (x *PlanLiveValidationView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanLiveValidationView.ProtoReflect.Descriptor instead.
 func (*PlanLiveValidationView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{253}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *PlanLiveValidationView) GetPlanId() string {
@@ -17927,7 +14638,7 @@ type StartPlanLiveValidationRequest struct {
 
 func (x *StartPlanLiveValidationRequest) Reset() {
 	*x = StartPlanLiveValidationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[254]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17939,7 +14650,7 @@ func (x *StartPlanLiveValidationRequest) String() string {
 func (*StartPlanLiveValidationRequest) ProtoMessage() {}
 
 func (x *StartPlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[254]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17952,7 +14663,7 @@ func (x *StartPlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartPlanLiveValidationRequest.ProtoReflect.Descriptor instead.
 func (*StartPlanLiveValidationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{254}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *StartPlanLiveValidationRequest) GetPlanId() string {
@@ -17986,7 +14697,7 @@ type StartPlanLiveValidationResponse struct {
 
 func (x *StartPlanLiveValidationResponse) Reset() {
 	*x = StartPlanLiveValidationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[255]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17998,7 +14709,7 @@ func (x *StartPlanLiveValidationResponse) String() string {
 func (*StartPlanLiveValidationResponse) ProtoMessage() {}
 
 func (x *StartPlanLiveValidationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[255]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18011,7 +14722,7 @@ func (x *StartPlanLiveValidationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartPlanLiveValidationResponse.ProtoReflect.Descriptor instead.
 func (*StartPlanLiveValidationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{255}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *StartPlanLiveValidationResponse) GetRunId() string {
@@ -18038,7 +14749,7 @@ type GetPlanLiveValidationRequest struct {
 
 func (x *GetPlanLiveValidationRequest) Reset() {
 	*x = GetPlanLiveValidationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[256]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18050,7 +14761,7 @@ func (x *GetPlanLiveValidationRequest) String() string {
 func (*GetPlanLiveValidationRequest) ProtoMessage() {}
 
 func (x *GetPlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[256]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18063,7 +14774,7 @@ func (x *GetPlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanLiveValidationRequest.ProtoReflect.Descriptor instead.
 func (*GetPlanLiveValidationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{256}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *GetPlanLiveValidationRequest) GetPlanId() string {
@@ -18089,7 +14800,7 @@ type GetPlanLiveValidationResponse struct {
 
 func (x *GetPlanLiveValidationResponse) Reset() {
 	*x = GetPlanLiveValidationResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[257]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18101,7 +14812,7 @@ func (x *GetPlanLiveValidationResponse) String() string {
 func (*GetPlanLiveValidationResponse) ProtoMessage() {}
 
 func (x *GetPlanLiveValidationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[257]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18114,7 +14825,7 @@ func (x *GetPlanLiveValidationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanLiveValidationResponse.ProtoReflect.Descriptor instead.
 func (*GetPlanLiveValidationResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{257}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *GetPlanLiveValidationResponse) GetValidation() *PlanLiveValidationView {
@@ -18134,7 +14845,7 @@ type DeletePlanLiveValidationRequest struct {
 
 func (x *DeletePlanLiveValidationRequest) Reset() {
 	*x = DeletePlanLiveValidationRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[258]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18146,7 +14857,7 @@ func (x *DeletePlanLiveValidationRequest) String() string {
 func (*DeletePlanLiveValidationRequest) ProtoMessage() {}
 
 func (x *DeletePlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[258]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18159,7 +14870,7 @@ func (x *DeletePlanLiveValidationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePlanLiveValidationRequest.ProtoReflect.Descriptor instead.
 func (*DeletePlanLiveValidationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{258}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *DeletePlanLiveValidationRequest) GetPlanId() string {
@@ -18185,7 +14896,7 @@ type ListEligibleNodesForPlanRequest struct {
 
 func (x *ListEligibleNodesForPlanRequest) Reset() {
 	*x = ListEligibleNodesForPlanRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[259]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18197,7 +14908,7 @@ func (x *ListEligibleNodesForPlanRequest) String() string {
 func (*ListEligibleNodesForPlanRequest) ProtoMessage() {}
 
 func (x *ListEligibleNodesForPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[259]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18210,7 +14921,7 @@ func (x *ListEligibleNodesForPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEligibleNodesForPlanRequest.ProtoReflect.Descriptor instead.
 func (*ListEligibleNodesForPlanRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{259}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *ListEligibleNodesForPlanRequest) GetPlanId() string {
@@ -18229,7 +14940,7 @@ type ListEligibleNodesForPlanResponse struct {
 
 func (x *ListEligibleNodesForPlanResponse) Reset() {
 	*x = ListEligibleNodesForPlanResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[260]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18241,7 +14952,7 @@ func (x *ListEligibleNodesForPlanResponse) String() string {
 func (*ListEligibleNodesForPlanResponse) ProtoMessage() {}
 
 func (x *ListEligibleNodesForPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[260]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18254,7 +14965,7 @@ func (x *ListEligibleNodesForPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEligibleNodesForPlanResponse.ProtoReflect.Descriptor instead.
 func (*ListEligibleNodesForPlanResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{260}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *ListEligibleNodesForPlanResponse) GetNodes() []*PlanLiveValidationNodeView {
@@ -18276,7 +14987,7 @@ type ListPlanLiveValidationsRequest struct {
 
 func (x *ListPlanLiveValidationsRequest) Reset() {
 	*x = ListPlanLiveValidationsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[261]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18288,7 +14999,7 @@ func (x *ListPlanLiveValidationsRequest) String() string {
 func (*ListPlanLiveValidationsRequest) ProtoMessage() {}
 
 func (x *ListPlanLiveValidationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[261]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18301,7 +15012,7 @@ func (x *ListPlanLiveValidationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlanLiveValidationsRequest.ProtoReflect.Descriptor instead.
 func (*ListPlanLiveValidationsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{261}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *ListPlanLiveValidationsRequest) GetPlanId() string {
@@ -18342,7 +15053,7 @@ type ListPlanLiveValidationsResponse struct {
 
 func (x *ListPlanLiveValidationsResponse) Reset() {
 	*x = ListPlanLiveValidationsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[262]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18354,7 +15065,7 @@ func (x *ListPlanLiveValidationsResponse) String() string {
 func (*ListPlanLiveValidationsResponse) ProtoMessage() {}
 
 func (x *ListPlanLiveValidationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[262]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18367,7 +15078,7 @@ func (x *ListPlanLiveValidationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlanLiveValidationsResponse.ProtoReflect.Descriptor instead.
 func (*ListPlanLiveValidationsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{262}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *ListPlanLiveValidationsResponse) GetValidations() []*PlanLiveValidationView {
@@ -18404,7 +15115,7 @@ type PlanLiveValidationBenchmarkView struct {
 
 func (x *PlanLiveValidationBenchmarkView) Reset() {
 	*x = PlanLiveValidationBenchmarkView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[263]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18416,7 +15127,7 @@ func (x *PlanLiveValidationBenchmarkView) String() string {
 func (*PlanLiveValidationBenchmarkView) ProtoMessage() {}
 
 func (x *PlanLiveValidationBenchmarkView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[263]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18429,7 +15140,7 @@ func (x *PlanLiveValidationBenchmarkView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanLiveValidationBenchmarkView.ProtoReflect.Descriptor instead.
 func (*PlanLiveValidationBenchmarkView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{263}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *PlanLiveValidationBenchmarkView) GetId() string {
@@ -18528,7 +15239,7 @@ type ListPlanLiveValidationBenchmarksRequest struct {
 
 func (x *ListPlanLiveValidationBenchmarksRequest) Reset() {
 	*x = ListPlanLiveValidationBenchmarksRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[264]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18540,7 +15251,7 @@ func (x *ListPlanLiveValidationBenchmarksRequest) String() string {
 func (*ListPlanLiveValidationBenchmarksRequest) ProtoMessage() {}
 
 func (x *ListPlanLiveValidationBenchmarksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[264]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18553,7 +15264,7 @@ func (x *ListPlanLiveValidationBenchmarksRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListPlanLiveValidationBenchmarksRequest.ProtoReflect.Descriptor instead.
 func (*ListPlanLiveValidationBenchmarksRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{264}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *ListPlanLiveValidationBenchmarksRequest) GetPlanId() string {
@@ -18593,7 +15304,7 @@ type ListPlanLiveValidationBenchmarksResponse struct {
 
 func (x *ListPlanLiveValidationBenchmarksResponse) Reset() {
 	*x = ListPlanLiveValidationBenchmarksResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[265]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18605,7 +15316,7 @@ func (x *ListPlanLiveValidationBenchmarksResponse) String() string {
 func (*ListPlanLiveValidationBenchmarksResponse) ProtoMessage() {}
 
 func (x *ListPlanLiveValidationBenchmarksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[265]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18618,7 +15329,7 @@ func (x *ListPlanLiveValidationBenchmarksResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ListPlanLiveValidationBenchmarksResponse.ProtoReflect.Descriptor instead.
 func (*ListPlanLiveValidationBenchmarksResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{265}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *ListPlanLiveValidationBenchmarksResponse) GetBenchmarks() []*PlanLiveValidationBenchmarkView {
@@ -18637,7 +15348,7 @@ type SmtpOutboundProviderPolicy struct {
 
 func (x *SmtpOutboundProviderPolicy) Reset() {
 	*x = SmtpOutboundProviderPolicy{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[266]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18649,7 +15360,7 @@ func (x *SmtpOutboundProviderPolicy) String() string {
 func (*SmtpOutboundProviderPolicy) ProtoMessage() {}
 
 func (x *SmtpOutboundProviderPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[266]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18662,7 +15373,7 @@ func (x *SmtpOutboundProviderPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmtpOutboundProviderPolicy.ProtoReflect.Descriptor instead.
 func (*SmtpOutboundProviderPolicy) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{266}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *SmtpOutboundProviderPolicy) GetBlockByDefault() bool {
@@ -18681,7 +15392,7 @@ type GetSmtpOutboundProviderPolicyResponse struct {
 
 func (x *GetSmtpOutboundProviderPolicyResponse) Reset() {
 	*x = GetSmtpOutboundProviderPolicyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[267]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18693,7 +15404,7 @@ func (x *GetSmtpOutboundProviderPolicyResponse) String() string {
 func (*GetSmtpOutboundProviderPolicyResponse) ProtoMessage() {}
 
 func (x *GetSmtpOutboundProviderPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[267]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18706,7 +15417,7 @@ func (x *GetSmtpOutboundProviderPolicyResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetSmtpOutboundProviderPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetSmtpOutboundProviderPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{267}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *GetSmtpOutboundProviderPolicyResponse) GetPolicy() *SmtpOutboundProviderPolicy {
@@ -18727,7 +15438,7 @@ type UpdateSmtpOutboundProviderPolicyRequest struct {
 
 func (x *UpdateSmtpOutboundProviderPolicyRequest) Reset() {
 	*x = UpdateSmtpOutboundProviderPolicyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[268]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18739,7 +15450,7 @@ func (x *UpdateSmtpOutboundProviderPolicyRequest) String() string {
 func (*UpdateSmtpOutboundProviderPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateSmtpOutboundProviderPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[268]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18752,7 +15463,7 @@ func (x *UpdateSmtpOutboundProviderPolicyRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateSmtpOutboundProviderPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSmtpOutboundProviderPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{268}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *UpdateSmtpOutboundProviderPolicyRequest) GetBlockByDefault() bool {
@@ -18783,7 +15494,7 @@ type VirtualMachineSmtpOutboundPolicyView struct {
 
 func (x *VirtualMachineSmtpOutboundPolicyView) Reset() {
 	*x = VirtualMachineSmtpOutboundPolicyView{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[269]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18795,7 +15506,7 @@ func (x *VirtualMachineSmtpOutboundPolicyView) String() string {
 func (*VirtualMachineSmtpOutboundPolicyView) ProtoMessage() {}
 
 func (x *VirtualMachineSmtpOutboundPolicyView) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[269]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18808,7 +15519,7 @@ func (x *VirtualMachineSmtpOutboundPolicyView) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use VirtualMachineSmtpOutboundPolicyView.ProtoReflect.Descriptor instead.
 func (*VirtualMachineSmtpOutboundPolicyView) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{269}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *VirtualMachineSmtpOutboundPolicyView) GetVirtualMachineId() string {
@@ -18886,7 +15597,7 @@ type ListVirtualMachineSmtpOutboundPoliciesRequest struct {
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesRequest) Reset() {
 	*x = ListVirtualMachineSmtpOutboundPoliciesRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[270]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18898,7 +15609,7 @@ func (x *ListVirtualMachineSmtpOutboundPoliciesRequest) String() string {
 func (*ListVirtualMachineSmtpOutboundPoliciesRequest) ProtoMessage() {}
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[270]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18911,7 +15622,7 @@ func (x *ListVirtualMachineSmtpOutboundPoliciesRequest) ProtoReflect() protorefl
 
 // Deprecated: Use ListVirtualMachineSmtpOutboundPoliciesRequest.ProtoReflect.Descriptor instead.
 func (*ListVirtualMachineSmtpOutboundPoliciesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{270}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesRequest) GetPage() int32 {
@@ -18945,7 +15656,7 @@ type ListVirtualMachineSmtpOutboundPoliciesResponse struct {
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesResponse) Reset() {
 	*x = ListVirtualMachineSmtpOutboundPoliciesResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[271]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18957,7 +15668,7 @@ func (x *ListVirtualMachineSmtpOutboundPoliciesResponse) String() string {
 func (*ListVirtualMachineSmtpOutboundPoliciesResponse) ProtoMessage() {}
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[271]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18970,7 +15681,7 @@ func (x *ListVirtualMachineSmtpOutboundPoliciesResponse) ProtoReflect() protoref
 
 // Deprecated: Use ListVirtualMachineSmtpOutboundPoliciesResponse.ProtoReflect.Descriptor instead.
 func (*ListVirtualMachineSmtpOutboundPoliciesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{271}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *ListVirtualMachineSmtpOutboundPoliciesResponse) GetPolicies() []*VirtualMachineSmtpOutboundPolicyView {
@@ -18997,7 +15708,7 @@ type UpdateVirtualMachineSmtpOutboundPolicyRequest struct {
 
 func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) Reset() {
 	*x = UpdateVirtualMachineSmtpOutboundPolicyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[272]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19009,7 +15720,7 @@ func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) String() string {
 func (*UpdateVirtualMachineSmtpOutboundPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[272]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19022,7 +15733,7 @@ func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UpdateVirtualMachineSmtpOutboundPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateVirtualMachineSmtpOutboundPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{272}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) GetVirtualMachineId() string {
@@ -19037,689 +15748,6 @@ func (x *UpdateVirtualMachineSmtpOutboundPolicyRequest) GetAction() SmtpOutbound
 		return x.Action
 	}
 	return SmtpOutboundVmAction_SMTP_OUTBOUND_VM_ACTION_UNSPECIFIED
-}
-
-type RemovedCredential struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	PublicId       string                 `protobuf:"bytes,2,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
-	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Scopes         []string               `protobuf:"bytes,4,rep,name=scopes,proto3" json:"scopes,omitempty"`
-	AgentId        string                 `protobuf:"bytes,5,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
-	OrganizationId string                 `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	CreateTime     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	ExpiresAt      *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	RevokedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=revoked_at,json=revokedAt,proto3" json:"revoked_at,omitempty"`
-	LastUsedAt     *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *RemovedCredential) Reset() {
-	*x = RemovedCredential{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[273]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemovedCredential) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemovedCredential) ProtoMessage() {}
-
-func (x *RemovedCredential) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[273]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemovedCredential.ProtoReflect.Descriptor instead.
-func (*RemovedCredential) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{273}
-}
-
-func (x *RemovedCredential) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RemovedCredential) GetPublicId() string {
-	if x != nil {
-		return x.PublicId
-	}
-	return ""
-}
-
-func (x *RemovedCredential) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *RemovedCredential) GetScopes() []string {
-	if x != nil {
-		return x.Scopes
-	}
-	return nil
-}
-
-func (x *RemovedCredential) GetAgentId() string {
-	if x != nil {
-		return x.AgentId
-	}
-	return ""
-}
-
-func (x *RemovedCredential) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *RemovedCredential) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreateTime
-	}
-	return nil
-}
-
-func (x *RemovedCredential) GetExpiresAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return nil
-}
-
-func (x *RemovedCredential) GetRevokedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.RevokedAt
-	}
-	return nil
-}
-
-func (x *RemovedCredential) GetLastUsedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.LastUsedAt
-	}
-	return nil
-}
-
-type CreateRemovedCredentialRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// Optional: omit or leave empty when the credential is not tied to an agent.
-	AgentId string `protobuf:"bytes,2,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
-	// Optional expiry; omit for non-expiring machine tokens.
-	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateRemovedCredentialRequest) Reset() {
-	*x = CreateRemovedCredentialRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[274]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateRemovedCredentialRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateRemovedCredentialRequest) ProtoMessage() {}
-
-func (x *CreateRemovedCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[274]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateRemovedCredentialRequest.ProtoReflect.Descriptor instead.
-func (*CreateRemovedCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{274}
-}
-
-func (x *CreateRemovedCredentialRequest) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CreateRemovedCredentialRequest) GetAgentId() string {
-	if x != nil {
-		return x.AgentId
-	}
-	return ""
-}
-
-func (x *CreateRemovedCredentialRequest) GetExpiresAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return nil
-}
-
-type CreateRemovedCredentialResponse struct {
-	state      protoimpl.MessageState  `protogen:"open.v1"`
-	Credential *RemovedCredential `protobuf:"bytes,1,opt,name=credential,proto3" json:"credential,omitempty"`
-	// Plaintext token returned only on create/rotate. Store securely; it is not retrievable again.
-	Token         string `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateRemovedCredentialResponse) Reset() {
-	*x = CreateRemovedCredentialResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[275]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateRemovedCredentialResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateRemovedCredentialResponse) ProtoMessage() {}
-
-func (x *CreateRemovedCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[275]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateRemovedCredentialResponse.ProtoReflect.Descriptor instead.
-func (*CreateRemovedCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{275}
-}
-
-func (x *CreateRemovedCredentialResponse) GetCredential() *RemovedCredential {
-	if x != nil {
-		return x.Credential
-	}
-	return nil
-}
-
-func (x *CreateRemovedCredentialResponse) GetToken() string {
-	if x != nil {
-		return x.Token
-	}
-	return ""
-}
-
-type ListRemovedCredentialsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional: omit or leave empty to list credentials for the whole organization.
-	AgentId        string `protobuf:"bytes,1,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
-	IncludeRevoked bool   `protobuf:"varint,2,opt,name=include_revoked,json=includeRevoked,proto3" json:"include_revoked,omitempty"`
-	Page           int32  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	// -1 means fetch all; otherwise 1..100.
-	PageSize      int32 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListRemovedCredentialsRequest) Reset() {
-	*x = ListRemovedCredentialsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[276]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListRemovedCredentialsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListRemovedCredentialsRequest) ProtoMessage() {}
-
-func (x *ListRemovedCredentialsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[276]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListRemovedCredentialsRequest.ProtoReflect.Descriptor instead.
-func (*ListRemovedCredentialsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{276}
-}
-
-func (x *ListRemovedCredentialsRequest) GetAgentId() string {
-	if x != nil {
-		return x.AgentId
-	}
-	return ""
-}
-
-func (x *ListRemovedCredentialsRequest) GetIncludeRevoked() bool {
-	if x != nil {
-		return x.IncludeRevoked
-	}
-	return false
-}
-
-func (x *ListRemovedCredentialsRequest) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListRemovedCredentialsRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-type ListRemovedCredentialsResponse struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Credentials   []*RemovedCredential `protobuf:"bytes,1,rep,name=credentials,proto3" json:"credentials,omitempty"`
-	TotalCount    int32                     `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListRemovedCredentialsResponse) Reset() {
-	*x = ListRemovedCredentialsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[277]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListRemovedCredentialsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListRemovedCredentialsResponse) ProtoMessage() {}
-
-func (x *ListRemovedCredentialsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[277]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListRemovedCredentialsResponse.ProtoReflect.Descriptor instead.
-func (*ListRemovedCredentialsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{277}
-}
-
-func (x *ListRemovedCredentialsResponse) GetCredentials() []*RemovedCredential {
-	if x != nil {
-		return x.Credentials
-	}
-	return nil
-}
-
-func (x *ListRemovedCredentialsResponse) GetTotalCount() int32 {
-	if x != nil {
-		return x.TotalCount
-	}
-	return 0
-}
-
-type RevokeRemovedCredentialRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RevokeRemovedCredentialRequest) Reset() {
-	*x = RevokeRemovedCredentialRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[278]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RevokeRemovedCredentialRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RevokeRemovedCredentialRequest) ProtoMessage() {}
-
-func (x *RevokeRemovedCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[278]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RevokeRemovedCredentialRequest.ProtoReflect.Descriptor instead.
-func (*RevokeRemovedCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{278}
-}
-
-func (x *RevokeRemovedCredentialRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type RotateRemovedCredentialRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RotateRemovedCredentialRequest) Reset() {
-	*x = RotateRemovedCredentialRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[279]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RotateRemovedCredentialRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RotateRemovedCredentialRequest) ProtoMessage() {}
-
-func (x *RotateRemovedCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[279]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RotateRemovedCredentialRequest.ProtoReflect.Descriptor instead.
-func (*RotateRemovedCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{279}
-}
-
-func (x *RotateRemovedCredentialRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type ListRemovedScriptsRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Page     int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	// Unspecified lists VM scripts, which is the previous behavior.
-	Subject       HookSubject `protobuf:"varint,3,opt,name=subject,proto3,enum=proto.v1.HookSubject" json:"subject,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListRemovedScriptsRequest) Reset() {
-	*x = ListRemovedScriptsRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[280]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListRemovedScriptsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListRemovedScriptsRequest) ProtoMessage() {}
-
-func (x *ListRemovedScriptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[280]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListRemovedScriptsRequest.ProtoReflect.Descriptor instead.
-func (*ListRemovedScriptsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{280}
-}
-
-func (x *ListRemovedScriptsRequest) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListRemovedScriptsRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *ListRemovedScriptsRequest) GetSubject() HookSubject {
-	if x != nil {
-		return x.Subject
-	}
-	return HookSubject_HOOK_SUBJECT_UNSPECIFIED
-}
-
-type ListRemovedScriptsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RemovedScripts   []*RemovedScript          `protobuf:"bytes,1,rep,name=hook_scripts,json=hookScripts,proto3" json:"hook_scripts,omitempty"`
-	TotalCount    int32                  `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListRemovedScriptsResponse) Reset() {
-	*x = ListRemovedScriptsResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[281]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListRemovedScriptsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListRemovedScriptsResponse) ProtoMessage() {}
-
-func (x *ListRemovedScriptsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[281]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListRemovedScriptsResponse.ProtoReflect.Descriptor instead.
-func (*ListRemovedScriptsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{281}
-}
-
-func (x *ListRemovedScriptsResponse) GetRemovedScripts() []*RemovedScript {
-	if x != nil {
-		return x.RemovedScripts
-	}
-	return nil
-}
-
-func (x *ListRemovedScriptsResponse) GetTotalCount() int32 {
-	if x != nil {
-		return x.TotalCount
-	}
-	return 0
-}
-
-func (x *ListRemovedScriptsResponse) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListRemovedScriptsResponse) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-type UpsertRemovedScriptRequest struct {
-	state   protoimpl.MessageState `protogen:"open.v1"`
-	Hook    LifecycleHook          `protobuf:"varint,1,opt,name=hook,proto3,enum=proto.v1.LifecycleHook" json:"hook,omitempty"`
-	Script  string                 `protobuf:"bytes,2,opt,name=script,proto3" json:"script,omitempty"`
-	Enabled *bool                  `protobuf:"varint,3,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"` // Omit to keep the stored value; create defaults to true
-	// Unspecified stores a VM script.
-	Subject       HookSubject `protobuf:"varint,4,opt,name=subject,proto3,enum=proto.v1.HookSubject" json:"subject,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpsertRemovedScriptRequest) Reset() {
-	*x = UpsertRemovedScriptRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[282]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpsertRemovedScriptRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpsertRemovedScriptRequest) ProtoMessage() {}
-
-func (x *UpsertRemovedScriptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[282]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpsertRemovedScriptRequest.ProtoReflect.Descriptor instead.
-func (*UpsertRemovedScriptRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{282}
-}
-
-func (x *UpsertRemovedScriptRequest) GetHook() LifecycleHook {
-	if x != nil {
-		return x.Hook
-	}
-	return LifecycleHook_LIFECYCLE_HOOK_UNSPECIFIED
-}
-
-func (x *UpsertRemovedScriptRequest) GetScript() string {
-	if x != nil {
-		return x.Script
-	}
-	return ""
-}
-
-func (x *UpsertRemovedScriptRequest) GetEnabled() bool {
-	if x != nil && x.Enabled != nil {
-		return *x.Enabled
-	}
-	return false
-}
-
-func (x *UpsertRemovedScriptRequest) GetSubject() HookSubject {
-	if x != nil {
-		return x.Subject
-	}
-	return HookSubject_HOOK_SUBJECT_UNSPECIFIED
-}
-
-type DeleteRemovedScriptRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeleteRemovedScriptRequest) Reset() {
-	*x = DeleteRemovedScriptRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[283]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeleteRemovedScriptRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeleteRemovedScriptRequest) ProtoMessage() {}
-
-func (x *DeleteRemovedScriptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[283]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeleteRemovedScriptRequest.ProtoReflect.Descriptor instead.
-func (*DeleteRemovedScriptRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{283}
-}
-
-func (x *DeleteRemovedScriptRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
 }
 
 type ProviderTicketNotificationPolicy struct {
@@ -19745,7 +15773,7 @@ type ProviderTicketNotificationPolicy struct {
 
 func (x *ProviderTicketNotificationPolicy) Reset() {
 	*x = ProviderTicketNotificationPolicy{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[284]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19757,7 +15785,7 @@ func (x *ProviderTicketNotificationPolicy) String() string {
 func (*ProviderTicketNotificationPolicy) ProtoMessage() {}
 
 func (x *ProviderTicketNotificationPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[284]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19770,7 +15798,7 @@ func (x *ProviderTicketNotificationPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderTicketNotificationPolicy.ProtoReflect.Descriptor instead.
 func (*ProviderTicketNotificationPolicy) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{284}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *ProviderTicketNotificationPolicy) GetId() string {
@@ -19873,7 +15901,7 @@ type GetProviderTicketNotificationPolicyResponse struct {
 
 func (x *GetProviderTicketNotificationPolicyResponse) Reset() {
 	*x = GetProviderTicketNotificationPolicyResponse{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[285]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19885,7 +15913,7 @@ func (x *GetProviderTicketNotificationPolicyResponse) String() string {
 func (*GetProviderTicketNotificationPolicyResponse) ProtoMessage() {}
 
 func (x *GetProviderTicketNotificationPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[285]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19898,7 +15926,7 @@ func (x *GetProviderTicketNotificationPolicyResponse) ProtoReflect() protoreflec
 
 // Deprecated: Use GetProviderTicketNotificationPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetProviderTicketNotificationPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{285}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *GetProviderTicketNotificationPolicyResponse) GetPolicy() *ProviderTicketNotificationPolicy {
@@ -19917,7 +15945,7 @@ type UpdateProviderTicketNotificationPolicyRequest struct {
 
 func (x *UpdateProviderTicketNotificationPolicyRequest) Reset() {
 	*x = UpdateProviderTicketNotificationPolicyRequest{}
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[286]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19929,7 +15957,7 @@ func (x *UpdateProviderTicketNotificationPolicyRequest) String() string {
 func (*UpdateProviderTicketNotificationPolicyRequest) ProtoMessage() {}
 
 func (x *UpdateProviderTicketNotificationPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_msgs_proto_msgTypes[286]
+	mi := &file_proto_v1_provider_msgs_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19942,7 +15970,7 @@ func (x *UpdateProviderTicketNotificationPolicyRequest) ProtoReflect() protorefl
 
 // Deprecated: Use UpdateProviderTicketNotificationPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProviderTicketNotificationPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{286}
+	return file_proto_v1_provider_msgs_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *UpdateProviderTicketNotificationPolicyRequest) GetPolicy() *ProviderTicketNotificationPolicy {
@@ -19974,16 +16002,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x0fagent_public_ip\x18\x03 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02p\x01R\ragentPublicIp\x12K\n" +
 	"\x0egateway_region\x18\x04 \x01(\x0e2\x1c.proto.v1.AgentGatewayRegionB\x06\xbaH\x03\xc8\x01\x01R\rgatewayRegion\x12E\n" +
-	"\x11hypervisor_driver\x18\x05 \x01(\x0e2\x18.proto.v1.PlatformDriverR\x10hypervisorDriver\"<\n" +
-	"\x1dGenerateInstallCommandRequest\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\"h\n" +
-	"\x1eGenerateInstallCommandResponse\x12$\n" +
-	"\acommand\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\n" +
-	"R\acommand\x12 \n" +
-	"\x05token\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\n" +
-	"R\x05token\"z\n" +
+	"\x11hypervisor_driver\x18\x05 \x01(\x0e2\x18.proto.v1.PlatformDriverR\x10hypervisorDriver\"z\n" +
 	"\x0fGetAgentRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"9\n" +
 	"\x10GetAgentResponse\x12%\n" +
@@ -20009,14 +16028,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x1cGeneratePeeringConfigRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"7\n" +
 	"\x1dGeneratePeeringConfigResponse\x12\x16\n" +
-	"\x06config\x18\x01 \x01(\tR\x06config\"p\n" +
-	"!UploadInboundPeeringConfigRequest\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\x12.\n" +
-	"\n" +
-	"removed_config\x18\x02 \x01(\tB\x0e\xbaH\v\xc8\x01\x01r\x06\x10 \x18\x80\x80\x10R\n" +
-	"removed_config\"w\n" +
-	"\"UploadInboundPeeringConfigResponse\x12Q\n" +
-	"\x15inbound_peering_state\x18\x01 \x01(\x0e2\x1d.proto.v1.InboundPeeringStateR\x13inboundPeeringState\"\xfe\x02\n" +
+	"\x06config\x18\x01 \x01(\tR\x06config\"\xfe\x02\n" +
 	"\x15CreatePlatformRequest\x12!\n" +
 	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12+\n" +
@@ -20249,30 +16261,27 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x17ListDatacentersResponse\x12:\n" +
 	"\vdatacenters\x18\x01 \x03(\v2\x18.proto.v1.DatacenterInfoR\vdatacenters\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\"\xef\x01\n" +
+	"totalCount\"\xcc\x01\n" +
 	"\x1eCreateCloudInitTemplateRequest\x12!\n" +
 	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12'\n" +
-	"\tuser_data\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\buserData\x12+\n" +
+	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12+\n" +
 	"\vvendor_data\x18\x04 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\n" +
 	"vendorData\x12-\n" +
 	"\fnetwork_data\x18\x05 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\vnetworkData\x12%\n" +
-	"\astorage\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\astorage\"\x86\x01\n" +
+	"\astorage\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\astorageJ\x04\b\x03\x10\x04\"\x86\x01\n" +
 	"\x1bGetCloudInitTemplateRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"k\n" +
 	"\x1cGetCloudInitTemplateResponse\x12K\n" +
-	"\x13cloud_init_template\x18\x01 \x01(\v2\x1b.proto.v1.CloudInitTemplateR\x11cloudInitTemplate\"\xca\x02\n" +
+	"\x13cloud_init_template\x18\x01 \x01(\v2\x1b.proto.v1.CloudInitTemplateR\x11cloudInitTemplate\"\xab\x02\n" +
 	"\x1eUpdateCloudInitTemplateRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\x04name\x12#\n" +
-	"\tuser_data\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\buserData\x12'\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\x04name\x12'\n" +
 	"\vvendor_data\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\n" +
 	"vendorData\x12)\n" +
 	"\fnetwork_data\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\vnetworkData\x12%\n" +
-	"\astorage\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\astorage\"n\n" +
+	"\astorage\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\astorageJ\x04\b\x03\x10\x04\"n\n" +
 	"\x1fUpdateCloudInitTemplateResponse\x12K\n" +
 	"\x13cloud_init_template\x18\x01 \x01(\v2\x1b.proto.v1.CloudInitTemplateR\x11cloudInitTemplate\"\x89\x01\n" +
 	"\x1eDeleteCloudInitTemplateRequest\x12g\n" +
@@ -20285,7 +16294,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x1eListCloudInitTemplatesResponse\x12M\n" +
 	"\x14cloud_init_templates\x18\x01 \x03(\v2\x1b.proto.v1.CloudInitTemplateR\x12cloudInitTemplates\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\"\xe0\x03\n" +
+	"totalCount\"\xb0\x03\n" +
 	"\x17CreateVMTemplateRequest\x12!\n" +
 	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x125\n" +
@@ -20293,14 +16302,12 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\vtemplate_id\x18\x03 \x01(\x05B\x10\xbaH\r\xc8\x01\x01\x1a\b\x18\xff\x93\xeb\xdc\x03(\x01R\n" +
 	"templateId\x12p\n" +
 	"\anode_id\x18\x04 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06nodeId\x12\x8f\x01\n" +
-	"\x16cloud_init_template_id\x18\x05 \x01(\tBZ\xbaHW\xc8\x01\x00\xd8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x13cloudInitTemplateId\x124\n" +
-	"\x10removed_cpu_type\x18\x06 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x00r\x02\x18@R\x0eproxmoxCpuType\"\x7f\n" +
+	"\x16cloud_init_template_id\x18\x05 \x01(\tBZ\xbaHW\xc8\x01\x00\xd8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x13cloudInitTemplateIdJ\x04\b\x06\x10\a\"\x7f\n" +
 	"\x14GetVMTemplateRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"N\n" +
 	"\x15GetVMTemplateResponse\x125\n" +
 	"\vvm_template\x18\x01 \x01(\v2\x14.proto.v1.VMTemplateR\n" +
-	"vmTemplate\"\xa4\x03\n" +
+	"vmTemplate\"\xf4\x02\n" +
 	"\x17UpdateVMTemplateRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xff\x01R\x04name\x125\n" +
@@ -20308,9 +16315,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\vtemplate_id\x18\x04 \x01(\x05B\x13\xbaH\x10\xc8\x01\x00\xd8\x01\x01\x1a\b\x18\xff\x93\xeb\xdc\x03(\x01R\n" +
 	"templateId\x12\x1f\n" +
 	"\anode_id\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\x06nodeId\x12;\n" +
-	"\x16cloud_init_template_id\x18\x06 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\x13cloudInitTemplateId\x124\n" +
-	"\x10removed_cpu_type\x18\a \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x00r\x02\x18@R\x0eproxmoxCpuType\"Q\n" +
+	"\x16cloud_init_template_id\x18\x06 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\x13cloudInitTemplateIdJ\x04\b\a\x10\b\"Q\n" +
 	"\x18UpdateVMTemplateResponse\x125\n" +
 	"\vvm_template\x18\x01 \x01(\v2\x14.proto.v1.VMTemplateR\n" +
 	"vmTemplate\"\x82\x01\n" +
@@ -20493,85 +16498,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x04base\x18\x03 \x01(\tR\x04base\x12\x16\n" +
 	"\x06addons\x18\x04 \x01(\tR\x06addons\x12\x1a\n" +
 	"\bsubtotal\x18\x05 \x01(\tR\bsubtotal\x12\x1a\n" +
-	"\bcurrency\x18\x06 \x01(\tR\bcurrency\"\xd5\x01\n" +
-	"\x1bCreateConnectAccountRequest\x12 \n" +
-	"\x05email\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x121\n" +
-	"\acountry\x18\x02 \x01(\tB\x17\xbaH\x14\xc8\x01\x01r\x0f2\n" +
-	"^[A-Z]{2}$\x98\x01\x02R\acountry\x12\x1a\n" +
-	"\x04type\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\x04type\x128\n" +
-	"\bmetadata\x18\x04 \x01(\v2\x17.google.protobuf.StructH\x00R\bmetadata\x88\x01\x01B\v\n" +
-	"\t_metadata\"\xaa\x01\n" +
-	"\x1cCreateConnectAccountResponse\x122\n" +
-	"\aaccount\x18\x01 \x01(\v2\x18.proto.v1.ConnectAccountR\aaccount\x12%\n" +
-	"\x0eonboarding_url\x18\x02 \x01(\tR\ronboardingUrl\x12/\n" +
-	"\x13requires_onboarding\x18\x03 \x01(\bR\x12requiresOnboarding\"\xa7\x01\n" +
-	"\x19GetConnectAccountResponse\x122\n" +
-	"\aaccount\x18\x01 \x01(\v2\x18.proto.v1.ConnectAccountR\aaccount\x12%\n" +
-	"\x0eonboarding_url\x18\x02 \x01(\tR\ronboardingUrl\x12/\n" +
-	"\x13requires_onboarding\x18\x03 \x01(\bR\x12requiresOnboarding\"\x1a\n" +
-	"\x18StartConnectOAuthRequest\"@\n" +
-	"\x19StartConnectOAuthResponse\x12#\n" +
-	"\rauthorize_url\x18\x01 \x01(\tR\fauthorizeUrl\"e\n" +
-	"\x1bCompleteConnectOAuthRequest\x12!\n" +
-	"\x04code\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x04R\x04code\x12#\n" +
-	"\x05state\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x10R\x05state\"\xaa\x01\n" +
-	"\x1cCompleteConnectOAuthResponse\x122\n" +
-	"\aaccount\x18\x01 \x01(\v2\x18.proto.v1.ConnectAccountR\aaccount\x12%\n" +
-	"\x0eonboarding_url\x18\x02 \x01(\tR\ronboardingUrl\x12/\n" +
-	"\x13requires_onboarding\x18\x03 \x01(\bR\x12requiresOnboarding\"\xb5\x01\n" +
-	"\x1fCreateConnectTaxSessionResponse\x12#\n" +
-	"\rremoved_secret\x18\x01 \x01(\tR\fclientSecret\x12.\n" +
-	"\x13tax_settings_status\x18\x02 \x01(\tR\x11taxSettingsStatus\x12=\n" +
-	"\x1btax_settings_missing_fields\x18\x03 \x03(\tR\x18taxSettingsMissingFields\"\xa4\x01\n" +
-	"\x11ConnectTaxAddress\x12\x14\n" +
-	"\x05line1\x18\x01 \x01(\tR\x05line1\x12\x14\n" +
-	"\x05line2\x18\x02 \x01(\tR\x05line2\x12\x12\n" +
-	"\x04city\x18\x03 \x01(\tR\x04city\x12\x14\n" +
-	"\x05state\x18\x04 \x01(\tR\x05state\x12\x1f\n" +
-	"\vpostal_code\x18\x05 \x01(\tR\n" +
-	"postalCode\x12\x18\n" +
-	"\acountry\x18\x06 \x01(\tR\acountry\"\xf4\x01\n" +
-	"\x19ConnectTaxSettingsDetails\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12%\n" +
-	"\x0emissing_fields\x18\x02 \x03(\tR\rmissingFields\x12<\n" +
-	"\vhead_office\x18\x03 \x01(\v2\x1b.proto.v1.ConnectTaxAddressR\n" +
-	"headOffice\x12(\n" +
-	"\x10default_tax_code\x18\x04 \x01(\tR\x0edefaultTaxCode\x120\n" +
-	"\x14default_tax_behavior\x18\x05 \x01(\tR\x12defaultTaxBehavior\"`\n" +
-	"\x1dGetConnectTaxSettingsResponse\x12?\n" +
-	"\bsettings\x18\x01 \x01(\v2#.proto.v1.ConnectTaxSettingsDetailsR\bsettings\"\xbb\x01\n" +
-	"\x1fUpdateConnectTaxSettingsRequest\x12<\n" +
-	"\vhead_office\x18\x01 \x01(\v2\x1b.proto.v1.ConnectTaxAddressR\n" +
-	"headOffice\x12(\n" +
-	"\x10default_tax_code\x18\x02 \x01(\tR\x0edefaultTaxCode\x120\n" +
-	"\x14default_tax_behavior\x18\x03 \x01(\tR\x12defaultTaxBehavior\"c\n" +
-	" UpdateConnectTaxSettingsResponse\x12?\n" +
-	"\bsettings\x18\x01 \x01(\v2#.proto.v1.ConnectTaxSettingsDetailsR\bsettings\"\xdd\x01\n" +
-	"\x16ConnectTaxRegistration\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
-	"\acountry\x18\x02 \x01(\tR\acountry\x12\x14\n" +
-	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status\x12+\n" +
-	"\x11registration_type\x18\x05 \x01(\tR\x10registrationType\x12\x1f\n" +
-	"\vactive_from\x18\x06 \x01(\x03R\n" +
-	"activeFrom\x12\x1d\n" +
-	"\n" +
-	"expires_at\x18\a \x01(\x03R\texpiresAt\"m\n" +
-	"#ListConnectTaxRegistrationsResponse\x12F\n" +
-	"\rregistrations\x18\x01 \x03(\v2 .proto.v1.ConnectTaxRegistrationR\rregistrations\"\x8a\x01\n" +
-	"#CreateConnectTaxRegistrationRequest\x12 \n" +
-	"\acountry\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\acountry\x12\x14\n" +
-	"\x05state\x18\x02 \x01(\tR\x05state\x12+\n" +
-	"\x11registration_type\x18\x03 \x01(\tR\x10registrationType\"l\n" +
-	"$CreateConnectTaxRegistrationResponse\x12D\n" +
-	"\fregistration\x18\x01 \x01(\v2 .proto.v1.ConnectTaxRegistrationR\fregistration\"=\n" +
-	"#ExpireConnectTaxRegistrationRequest\x12\x16\n" +
-	"\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id\"l\n" +
-	"$ExpireConnectTaxRegistrationResponse\x12D\n" +
-	"\fregistration\x18\x01 \x01(\v2 .proto.v1.ConnectTaxRegistrationR\fregistration\"\xdd\x01\n" +
+	"\bcurrency\x18\x06 \x01(\tR\bcurrency\"\xdd\x01\n" +
 	"\x16ProviderOnboardingStep\x128\n" +
 	"\x04code\x18\x01 \x01(\x0e2$.proto.v1.ProviderOnboardingStepCodeR\x04code\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
@@ -20588,239 +16515,10 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x10progress_message\x18\x04 \x01(\tR\x0fprogressMessage\x12'\n" +
 	"\x0fcompleted_count\x18\x05 \x01(\x05R\x0ecompletedCount\x12\x1f\n" +
 	"\vtotal_count\x18\x06 \x01(\x05R\n" +
-	"totalCount\"\xe6\x03\n" +
-	"\x0eConnectAccount\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\x12\x18\n" +
-	"\acountry\x18\x03 \x01(\tR\acountry\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\x12\x16\n" +
-	"\x06status\x18\x05 \x01(\tR\x06status\x12%\n" +
-	"\x0eonboarding_url\x18\x06 \x01(\tR\ronboardingUrl\x12'\n" +
-	"\x0fcharges_enabled\x18\a \x01(\bR\x0echargesEnabled\x12'\n" +
-	"\x0fpayouts_enabled\x18\b \x01(\bR\x0epayoutsEnabled\x128\n" +
-	"\bmetadata\x18\t \x01(\v2\x17.google.protobuf.StructH\x00R\bmetadata\x88\x01\x01\x129\n" +
-	"\n" +
-	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12.\n" +
-	"\x13tax_settings_status\x18\v \x01(\tR\x11taxSettingsStatus\x12=\n" +
-	"\x1btax_settings_missing_fields\x18\f \x03(\tR\x18taxSettingsMissingFieldsB\v\n" +
-	"\t_metadata\"\xaa\x03\n" +
-	"\x19CreateManualPayoutRequest\x121\n" +
-	"\acountry\x18\x01 \x01(\tB\x17\xbaH\x14\xc8\x01\x01r\x0f2\n" +
-	"^[A-Z]{2}$\x98\x01\x02R\acountry\x12\x17\n" +
-	"\x04iban\x18\x02 \x01(\tH\x00R\x04iban\x88\x01\x01\x12\x15\n" +
-	"\x03bic\x18\x03 \x01(\tH\x01R\x03bic\x88\x01\x01\x12*\n" +
-	"\x0eaccount_number\x18\x04 \x01(\tH\x02R\raccountNumber\x88\x01\x01\x12*\n" +
-	"\x0erouting_number\x18\x05 \x01(\tH\x03R\rroutingNumber\x88\x01\x01\x12=\n" +
-	"\x13account_holder_name\x18\x06 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x11accountHolderName\x12*\n" +
-	"\tbank_name\x18\a \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\bbankName\x12&\n" +
-	"\x05notes\x18\b \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\xe8\aH\x04R\x05notes\x88\x01\x01B\a\n" +
-	"\x05_ibanB\x06\n" +
-	"\x04_bicB\x11\n" +
-	"\x0f_account_numberB\x11\n" +
-	"\x0f_routing_numberB\b\n" +
-	"\x06_notes\"L\n" +
-	"\x1aCreateManualPayoutResponse\x12.\n" +
-	"\x06payout\x18\x01 \x01(\v2\x16.proto.v1.ManualPayoutR\x06payout\"Y\n" +
-	"\x17GetManualPayoutResponse\x123\n" +
-	"\x06payout\x18\x01 \x01(\v2\x16.proto.v1.ManualPayoutH\x00R\x06payout\x88\x01\x01B\t\n" +
-	"\a_payout\"\xdf\x04\n" +
-	"\fManualPayout\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
-	"\acountry\x18\x02 \x01(\tR\acountry\x12\x17\n" +
-	"\x04iban\x18\x03 \x01(\tH\x00R\x04iban\x88\x01\x01\x12\x15\n" +
-	"\x03bic\x18\x04 \x01(\tH\x01R\x03bic\x88\x01\x01\x12*\n" +
-	"\x0eaccount_number\x18\x05 \x01(\tH\x02R\raccountNumber\x88\x01\x01\x12*\n" +
-	"\x0erouting_number\x18\x06 \x01(\tH\x03R\rroutingNumber\x88\x01\x01\x12.\n" +
-	"\x13account_holder_name\x18\a \x01(\tR\x11accountHolderName\x12\x1b\n" +
-	"\tbank_name\x18\b \x01(\tR\bbankName\x12\x1f\n" +
-	"\vis_verified\x18\t \x01(\bR\n" +
-	"isVerified\x122\n" +
-	"\x12verification_notes\x18\n" +
-	" \x01(\tH\x04R\x11verificationNotes\x88\x01\x01\x12\x19\n" +
-	"\x05notes\x18\r \x01(\tH\x05R\x05notes\x88\x01\x01\x129\n" +
-	"\n" +
-	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12>\n" +
-	"\n" +
-	"updated_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampH\x06R\tupdatedAt\x88\x01\x01B\a\n" +
-	"\x05_ibanB\x06\n" +
-	"\x04_bicB\x11\n" +
-	"\x0f_account_numberB\x11\n" +
-	"\x0f_routing_numberB\x15\n" +
-	"\x13_verification_notesB\b\n" +
-	"\x06_notesB\r\n" +
-	"\v_updated_at\"\x9f\t\n" +
-	"\rPayoutInvoice\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06amount\x18\x02 \x01(\tR\x06amount\x12.\n" +
-	"\x13platform_fee_amount\x18\x15 \x01(\tR\x11platformFeeAmount\x12\x1a\n" +
-	"\bcurrency\x18\x03 \x01(\tR\bcurrency\x12;\n" +
-	"\rpayout_status\x18\x04 \x01(\x0e2\x16.proto.v1.PayoutStatusR\fpayoutStatus\x12;\n" +
-	"\x17transfer_transaction_id\x18\x05 \x01(\tH\x00R\x15transferTransactionId\x88\x01\x01\x12.\n" +
-	"\x10payment_provider\x18\x06 \x01(\tH\x01R\x0fpaymentProvider\x88\x01\x01\x121\n" +
-	"\x12connect_account_id\x18\a \x01(\tH\x02R\x10connectAccountId\x88\x01\x01\x12B\n" +
-	"\fprocessed_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x03R\vprocessedAt\x88\x01\x01\x12B\n" +
-	"\fcompleted_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampH\x04R\vcompletedAt\x88\x01\x01\x12<\n" +
-	"\tfailed_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampH\x05R\bfailedAt\x88\x01\x01\x12*\n" +
-	"\x0efailure_reason\x18\v \x01(\tH\x06R\rfailureReason\x88\x01\x01\x12&\n" +
-	"\ffailure_code\x18\f \x01(\tH\aR\vfailureCode\x88\x01\x01\x12\x1f\n" +
-	"\vretry_count\x18\r \x01(\x05R\n" +
-	"retryCount\x12\x1f\n" +
-	"\vmax_retries\x18\x0e \x01(\x05R\n" +
-	"maxRetries\x12C\n" +
-	"\rlast_retry_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampH\bR\vlastRetryAt\x88\x01\x01\x12\x1f\n" +
-	"\vinvoice_ids\x18\x10 \x03(\tR\n" +
-	"invoiceIds\x128\n" +
-	"\x18provider_organization_id\x18\x11 \x01(\tR\x16providerOrganizationId\x123\n" +
-	"\bmetadata\x18\x12 \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12(\n" +
-	"\x06status\x18\x13 \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
-	"\n" +
-	"timestamps\x18\x14 \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestampsB\x1a\n" +
-	"\x18_transfer_transaction_idB\x13\n" +
-	"\x11_payment_providerB\x15\n" +
-	"\x13_connect_account_idB\x0f\n" +
-	"\r_processed_atB\x0f\n" +
-	"\r_completed_atB\f\n" +
-	"\n" +
-	"_failed_atB\x11\n" +
-	"\x0f_failure_reasonB\x0f\n" +
-	"\r_failure_codeB\x10\n" +
-	"\x0e_last_retry_at\"\xbe\x01\n" +
-	"\x19ListPayoutInvoicesRequest\x12 \n" +
-	"\x04page\x18\x01 \x01(\x05B\f\xbaH\t\xc8\x01\x00\x1a\x04\x18d(\x00R\x04page\x122\n" +
-	"\tpage_size\x18\x02 \x01(\x05B\x15\xbaH\x12\xc8\x01\x01\x1a\r\x18d(\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01R\bpageSize\x12@\n" +
-	"\x06status\x18\x03 \x01(\x0e2\x16.proto.v1.PayoutStatusB\v\xbaH\b\xc8\x01\x00\x82\x01\x02\x10\x01H\x00R\x06status\x88\x01\x01B\t\n" +
-	"\a_status\"\xb0\x01\n" +
-	"\x1aListPayoutInvoicesResponse\x12@\n" +
-	"\x0fpayout_invoices\x18\x01 \x03(\v2\x17.proto.v1.PayoutInvoiceR\x0epayoutInvoices\x12\x1f\n" +
-	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\x82\x01\n" +
-	"\x17GetPayoutInvoiceRequest\x12g\n" +
-	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"\x89\x01\n" +
-	"\x18GetPayoutInvoiceResponse\x12>\n" +
-	"\x0epayout_invoice\x18\x01 \x01(\v2\x17.proto.v1.PayoutInvoiceR\rpayoutInvoice\x12-\n" +
-	"\binvoices\x18\x02 \x03(\v2\x11.proto.v1.InvoiceR\binvoices\"\x8f\x04\n" +
-	"\x19GetProviderRevenueRequest\x12>\n" +
-	"\n" +
-	"start_date\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tstartDate\x88\x01\x01\x12:\n" +
-	"\bend_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\aendDate\x88\x01\x01\x12u\n" +
-	"\aplan_id\x18\x03 \x01(\tBW\xbaHT\xc8\x01\x00rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$H\x02R\x06planId\x88\x01\x01\x12\x92\x01\n" +
-	"\x16client_organization_id\x18\x04 \x01(\tBW\xbaHT\xc8\x01\x00rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$H\x03R\x14clientOrganizationId\x88\x01\x01\x12'\n" +
-	"\x0finclude_pending\x18\x05 \x01(\bR\x0eincludePendingB\r\n" +
-	"\v_start_dateB\v\n" +
-	"\t_end_dateB\n" +
-	"\n" +
-	"\b_plan_idB\x19\n" +
-	"\x17_client_organization_id\"A\n" +
+	"totalCount\"A\n" +
 	"\vMoneyAmount\x12\x16\n" +
 	"\x06amount\x18\x01 \x01(\tR\x06amount\x12\x1a\n" +
-	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\xb7\x05\n" +
-	"\x18ProviderRevenueWaterfall\x126\n" +
-	"\vgross_sales\x18\x01 \x01(\v2\x15.proto.v1.MoneyAmountR\n" +
-	"grossSales\x12E\n" +
-	"\x13gross_sales_settled\x18\x02 \x01(\v2\x15.proto.v1.MoneyAmountR\x11grossSalesSettled\x128\n" +
-	"\fplatform_fee\x18\x03 \x01(\v2\x15.proto.v1.MoneyAmountR\vplatformFee\x12G\n" +
-	"\x14platform_fee_settled\x18\x04 \x01(\v2\x15.proto.v1.MoneyAmountR\x12platformFeeSettled\x12I\n" +
-	"\x15removed_processing_fee\x18\x05 \x01(\v2\x15.proto.v1.MoneyAmountR\x13removedProcessingFee\x12M\n" +
-	"\x17currency_conversion_fee\x18\x06 \x01(\v2\x15.proto.v1.MoneyAmountR\x15currencyConversionFee\x12/\n" +
-	"\arefunds\x18\a \x01(\v2\x15.proto.v1.MoneyAmountR\arefunds\x12>\n" +
-	"\x0frefunds_settled\x18\b \x01(\v2\x15.proto.v1.MoneyAmountR\x0erefundsSettled\x124\n" +
-	"\n" +
-	"net_profit\x18\t \x01(\v2\x15.proto.v1.MoneyAmountR\tnetProfit\x12'\n" +
-	"\x0fcharge_currency\x18\n" +
-	" \x01(\tR\x0echargeCurrency\x12/\n" +
-	"\x13settlement_currency\x18\v \x01(\tR\x12settlementCurrency\"_\n" +
-	"\x1bRemovedPayActivityEvent\x12\x14\n" +
-	"\x05label\x18\x01 \x01(\tR\x05label\x12*\n" +
-	"\x02at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\"\xb5\x02\n" +
-	"\"RemovedPayPaymentMethodDetails\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05last4\x18\x02 \x01(\tR\x05last4\x12\x14\n" +
-	"\x05brand\x18\x03 \x01(\tR\x05brand\x12 \n" +
-	"\vfingerprint\x18\x04 \x01(\tR\vfingerprint\x12\x1b\n" +
-	"\texp_month\x18\x05 \x01(\x05R\bexpMonth\x12\x19\n" +
-	"\bexp_year\x18\x06 \x01(\x05R\aexpYear\x12\x1b\n" +
-	"\tcard_type\x18\a \x01(\tR\bcardType\x12\x16\n" +
-	"\x06issuer\x18\b \x01(\tR\x06issuer\x12\x1d\n" +
-	"\n" +
-	"owner_name\x18\t \x01(\tR\townerName\x12%\n" +
-	"\x0eorigin_country\x18\n" +
-	" \x01(\tR\roriginCountry\"\x80\v\n" +
-	"\x19RemovedPayTransaction\x12*\n" +
-	"\x11payment_intent_id\x18\x01 \x01(\tR\x0fpaymentIntentId\x12\x1b\n" +
-	"\tcharge_id\x18\x02 \x01(\tR\bchargeId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\x12-\n" +
-	"\x06amount\x18\x04 \x01(\v2\x15.proto.v1.MoneyAmountR\x06amount\x120\n" +
-	"\x14payment_method_last4\x18\x05 \x01(\tR\x12paymentMethodLast4\x120\n" +
-	"\x14payment_method_brand\x18\x06 \x01(\tR\x12paymentMethodBrand\x12 \n" +
-	"\vdescription\x18\a \x01(\tR\vdescription\x12\x1f\n" +
-	"\vcustomer_id\x18\b \x01(\tR\n" +
-	"customerId\x12#\n" +
-	"\rcustomer_name\x18\t \x01(\tR\fcustomerName\x129\n" +
-	"\n" +
-	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12/\n" +
-	"\x13settlement_merchant\x18\v \x01(\tR\x12settlementMerchant\x12%\n" +
-	"\x0etransferred_to\x18\f \x01(\tR\rtransferredTo\x12;\n" +
-	"\vrefunded_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"refundedAt\x12%\n" +
-	"\x0edecline_reason\x18\x0e \x01(\tR\rdeclineReason\x12K\n" +
-	"\x16payment_amount_settled\x18\x0f \x01(\v2\x15.proto.v1.MoneyAmountR\x14paymentAmountSettled\x12#\n" +
-	"\rexchange_rate\x18\x10 \x01(\tR\fexchangeRate\x128\n" +
-	"\fplatform_fee\x18\x11 \x01(\v2\x15.proto.v1.MoneyAmountR\vplatformFee\x12,\n" +
-	"\x12application_fee_id\x18\x12 \x01(\tR\x10applicationFeeId\x12I\n" +
-	"\x15removed_processing_fee\x18\x13 \x01(\v2\x15.proto.v1.MoneyAmountR\x13removedProcessingFee\x12M\n" +
-	"\x17currency_conversion_fee\x18\x14 \x01(\v2\x15.proto.v1.MoneyAmountR\x15currencyConversionFee\x124\n" +
-	"\n" +
-	"net_amount\x18\x15 \x01(\v2\x15.proto.v1.MoneyAmountR\tnetAmount\x12A\n" +
-	"\bactivity\x18\x16 \x03(\v2%.proto.v1.RemovedPayActivityEventR\bactivity\x12b\n" +
-	"\x16payment_method_details\x18\x17 \x01(\v2,.proto.v1.RemovedPayPaymentMethodDetailsR\x14paymentMethodDetails\x121\n" +
-	"\x14statement_descriptor\x18\x18 \x01(\tR\x13statementDescriptor\x12C\n" +
-	"\x12fees_total_settled\x18\x19 \x01(\v2\x15.proto.v1.MoneyAmountR\x10feesTotalSettled\x12G\n" +
-	"\x14platform_fee_settled\x18\x1a \x01(\v2\x15.proto.v1.MoneyAmountR\x12platformFeeSettled\"\x9b\a\n" +
-	"\x1aGetProviderRevenueResponse\x12#\n" +
-	"\rtotal_revenue\x18\x01 \x01(\tR\ftotalRevenue\x12.\n" +
-	"\x13total_platform_fees\x18\x02 \x01(\tR\x11totalPlatformFees\x12*\n" +
-	"\x11total_net_payouts\x18\x03 \x01(\tR\x0ftotalNetPayouts\x12\x1a\n" +
-	"\bcurrency\x18\x04 \x01(\tR\bcurrency\x124\n" +
-	"\x16completed_payout_count\x18\x05 \x01(\x05R\x14completedPayoutCount\x120\n" +
-	"\x14pending_payout_count\x18\x06 \x01(\x05R\x12pendingPayoutCount\x12.\n" +
-	"\x13failed_payout_count\x18\a \x01(\x05R\x11failedPayoutCount\x12>\n" +
-	"\n" +
-	"start_date\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tstartDate\x88\x01\x01\x12:\n" +
-	"\bend_date\x18\t \x01(\v2\x1a.google.protobuf.TimestampH\x01R\aendDate\x88\x01\x01\x12@\n" +
-	"\twaterfall\x18\n" +
-	" \x01(\v2\".proto.v1.ProviderRevenueWaterfallR\twaterfall\x12G\n" +
-	"\ftransactions\x18\v \x03(\v2#.proto.v1.RemovedPayTransactionR\ftransactions\x12>\n" +
-	"\x1bsucceeded_transaction_count\x18\f \x01(\x05R\x19succeededTransactionCount\x128\n" +
-	"\x18failed_transaction_count\x18\r \x01(\x05R\x16failedTransactionCount\x12\x1f\n" +
-	"\vdata_source\x18\x0e \x01(\tR\n" +
-	"dataSource\x12%\n" +
-	"\x0eremoved_warning\x18\x0f \x01(\tR\rremovedWarning\x122\n" +
-	"\x15has_more_transactions\x18\x10 \x01(\bR\x13hasMoreTransactions\x12/\n" +
-	"\x13settlement_currency\x18\x11 \x01(\tR\x12settlementCurrencyB\r\n" +
-	"\v_start_dateB\v\n" +
-	"\t_end_date\"\xc4\x01\n" +
-	"\x13PayoutConfiguration\x12A\n" +
-	"\rschedule_type\x18\x01 \x01(\x0e2\x1c.proto.v1.PayoutScheduleTypeR\fscheduleType\x12#\n" +
-	"\rschedule_time\x18\x02 \x01(\tR\fscheduleTime\x12+\n" +
-	"\x11schedule_timezone\x18\x03 \x01(\tR\x10scheduleTimezone\x12\x18\n" +
-	"\aenabled\x18\x04 \x01(\bR\aenabled\"e\n" +
-	"\x1eGetPayoutConfigurationResponse\x12C\n" +
-	"\rconfiguration\x18\x01 \x01(\v2\x1d.proto.v1.PayoutConfigurationR\rconfiguration\"\x85\x02\n" +
-	" UpdatePayoutConfigurationRequest\x12N\n" +
-	"\rschedule_type\x18\x01 \x01(\x0e2\x1c.proto.v1.PayoutScheduleTypeB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\fscheduleType\x12+\n" +
-	"\rschedule_time\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x00R\fscheduleTime\x129\n" +
-	"\x11schedule_timezone\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x00r\x04\x10\x01\x18dR\x10scheduleTimezone\x12\x1d\n" +
-	"\aenabled\x18\x04 \x01(\bH\x00R\aenabled\x88\x01\x01B\n" +
-	"\n" +
-	"\b_enabled\"\xea\x01\n" +
+	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\xea\x01\n" +
 	"\x14CreateNetworkRequest\x12\x1f\n" +
 	"\vdns_servers\x18\x01 \x03(\tR\n" +
 	"dnsServers\x12\x1f\n" +
@@ -21682,66 +17380,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"totalCount\"\xfc\x01\n" +
 	"-UpdateVirtualMachineSmtpOutboundPolicyRequest\x12\x85\x01\n" +
 	"\x12virtual_machine_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x10virtualMachineId\x12C\n" +
-	"\x06action\x18\x02 \x01(\x0e2\x1e.proto.v1.SmtpOutboundVmActionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06action\"\xa6\x03\n" +
-	"\x16RemovedCredential\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\tpublic_id\x18\x02 \x01(\tR\bpublicId\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x16\n" +
-	"\x06scopes\x18\x04 \x03(\tR\x06scopes\x12\x19\n" +
-	"\bagent_id\x18\x05 \x01(\tR\aagentId\x12'\n" +
-	"\x0forganization_id\x18\x06 \x01(\tR\x0eorganizationId\x12;\n" +
-	"\vcreate_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\x129\n" +
-	"\n" +
-	"expires_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x129\n" +
-	"\n" +
-	"revoked_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\trevokedAt\x12<\n" +
-	"\flast_used_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"lastUsedAt\"\xab\x01\n" +
-	"#CreateRemovedCredentialRequest\x12!\n" +
-	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x04name\x12&\n" +
-	"\bagent_id\x18\x02 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\aagentId\x129\n" +
-	"\n" +
-	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"~\n" +
-	"$CreateRemovedCredentialResponse\x12@\n" +
-	"\n" +
-	"credential\x18\x01 \x01(\v2 .proto.v1.RemovedCredentialR\n" +
-	"credential\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token\"\xcb\x01\n" +
-	"\"ListRemovedCredentialsRequest\x12&\n" +
-	"\bagent_id\x18\x01 \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\aagentId\x12'\n" +
-	"\x0finclude_revoked\x18\x02 \x01(\bR\x0eincludeRevoked\x12 \n" +
-	"\x04page\x18\x03 \x01(\x05B\f\xbaH\t\xc8\x01\x00\x1a\x04\x18d(\x00R\x04page\x122\n" +
-	"\tpage_size\x18\x04 \x01(\x05B\x15\xbaH\x12\xc8\x01\x01\x1a\r\x18d(\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01R\bpageSize\"\x8a\x01\n" +
-	"#ListRemovedCredentialsResponse\x12B\n" +
-	"\vcredentials\x18\x01 \x03(\v2 .proto.v1.RemovedCredentialR\vcredentials\x12\x1f\n" +
-	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\"B\n" +
-	"#RevokeRemovedCredentialRequest\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\"B\n" +
-	"#RotateRemovedCredentialRequest\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\"\x9c\x01\n" +
-	"\x16ListRemovedScriptsRequest\x12\x1d\n" +
-	"\x04page\x18\x01 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x04page\x122\n" +
-	"\tpage_size\x18\x02 \x01(\x05B\x15\xbaH\x12\xc8\x01\x01\x1a\r\x18d(\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01R\bpageSize\x12/\n" +
-	"\asubject\x18\x03 \x01(\x0e2\x15.proto.v1.HookSubjectR\asubject\"\xa4\x01\n" +
-	"\x17ListRemovedScriptsResponse\x127\n" +
-	"\fhook_scripts\x18\x01 \x03(\v2\x14.proto.v1.RemovedScriptR\vhookScripts\x12\x1f\n" +
-	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xd7\x01\n" +
-	"\x17UpsertRemovedScriptRequest\x128\n" +
-	"\x04hook\x18\x01 \x01(\x0e2\x17.proto.v1.LifecycleHookB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x04hook\x12&\n" +
-	"\x06script\x18\x02 \x01(\tB\x0e\xbaH\v\xc8\x01\x01r\x06\x10\x01\x18\x80\x80\x04R\x06script\x12\x1d\n" +
-	"\aenabled\x18\x03 \x01(\bH\x00R\aenabled\x88\x01\x01\x12/\n" +
-	"\asubject\x18\x04 \x01(\x0e2\x15.proto.v1.HookSubjectR\asubjectB\n" +
-	"\n" +
-	"\b_enabled\"6\n" +
-	"\x17DeleteRemovedScriptRequest\x12\x1b\n" +
-	"\x02id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x02id\"\x8c\x05\n" +
+	"\x06action\x18\x02 \x01(\x0e2\x1e.proto.v1.SmtpOutboundVmActionB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x06action\"\x8c\x05\n" +
 	" ProviderTicketNotificationPolicy\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aenabled\x18\x02 \x01(\bR\aenabled\x125\n" +
@@ -21766,12 +17405,11 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	"\x19NODE_CPU_STATUS_AVAILABLE\x10\x01\x12 \n" +
 	"\x1cNODE_CPU_STATUS_ALLOCATED_NR\x10\x02\x12\"\n" +
 	"\x1eNODE_CPU_STATUS_PINNED_FOREIGN\x10\x03\x12\x19\n" +
-	"\x15NODE_CPU_STATUS_DRIFT\x10\x04*\xa3\a\n" +
+	"\x15NODE_CPU_STATUS_DRIFT\x10\x04*\xf7\x06\n" +
 	"\x1aProviderOnboardingStepCode\x12-\n" +
 	")PROVIDER_ONBOARDING_STEP_CODE_UNSPECIFIED\x10\x00\x12%\n" +
 	"!PROVIDER_ONBOARDING_STEP_CODE_KYC\x10\x01\x12(\n" +
-	"$PROVIDER_ONBOARDING_STEP_CODE_DOMAIN\x10\x02\x120\n" +
-	",PROVIDER_ONBOARDING_STEP_CODE_REMOVED_CONNECT\x10\x03\x12(\n" +
+	"$PROVIDER_ONBOARDING_STEP_CODE_DOMAIN\x10\x02\x12(\n" +
 	"$PROVIDER_ONBOARDING_STEP_CODE_REGION\x10\x04\x12*\n" +
 	"&PROVIDER_ONBOARDING_STEP_CODE_PLATFORM\x10\x05\x12&\n" +
 	"\"PROVIDER_ONBOARDING_STEP_CODE_NODE\x10\x06\x12.\n" +
@@ -21788,20 +17426,7 @@ const file_proto_v1_provider_msgs_proto_rawDesc = "" +
 	")PROVIDER_ONBOARDING_STEP_CODE_PREFIX_IPV6\x10\x10\x12&\n" +
 	"\"PROVIDER_ONBOARDING_STEP_CODE_PLAN\x10\x11\x12(\n" +
 	"$PROVIDER_ONBOARDING_STEP_CODE_ADDONS\x10\x12\x124\n" +
-	"0PROVIDER_ONBOARDING_STEP_CODE_FIXED_PRICE_ADDONS\x10\x13*\xb9\x01\n" +
-	"\fPayoutStatus\x12\x1d\n" +
-	"\x19PAYOUT_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
-	"\x15PAYOUT_STATUS_PENDING\x10\x01\x12\x1c\n" +
-	"\x18PAYOUT_STATUS_PROCESSING\x10\x02\x12\x1b\n" +
-	"\x17PAYOUT_STATUS_COMPLETED\x10\x03\x12\x18\n" +
-	"\x14PAYOUT_STATUS_FAILED\x10\x04\x12\x1a\n" +
-	"\x16PAYOUT_STATUS_CANCELED\x10\x05*\xc1\x01\n" +
-	"\x12PayoutScheduleType\x12$\n" +
-	" PAYOUT_SCHEDULE_TYPE_UNSPECIFIED\x10\x00\x12\"\n" +
-	"\x1ePAYOUT_SCHEDULE_TYPE_IMMEDIATE\x10\x01\x12\x1e\n" +
-	"\x1aPAYOUT_SCHEDULE_TYPE_DAILY\x10\x02\x12\x1f\n" +
-	"\x1bPAYOUT_SCHEDULE_TYPE_WEEKLY\x10\x03\x12 \n" +
-	"\x1cPAYOUT_SCHEDULE_TYPE_MONTHLY\x10\x04*\xb2\x01\n" +
+	"0PROVIDER_ONBOARDING_STEP_CODE_FIXED_PRICE_ADDONS\x10\x13\"\x04\b\x03\x10\x03*\xb2\x01\n" +
 	"\x1fDashboardIpamAssignmentIpFamily\x123\n" +
 	"/DASHBOARD_IPAM_ASSIGNMENT_IP_FAMILY_UNSPECIFIED\x10\x00\x12,\n" +
 	"(DASHBOARD_IPAM_ASSIGNMENT_IP_FAMILY_IPV4\x10\x01\x12,\n" +
@@ -21846,620 +17471,486 @@ func file_proto_v1_provider_msgs_proto_rawDescGZIP() []byte {
 	return file_proto_v1_provider_msgs_proto_rawDescData
 }
 
-var file_proto_v1_provider_msgs_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_proto_v1_provider_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 292)
+var file_proto_v1_provider_msgs_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
+var file_proto_v1_provider_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 239)
 var file_proto_v1_provider_msgs_proto_goTypes = []any{
 	(NodeCPUStatus)(0),                                        // 0: proto.v1.NodeCPUStatus
 	(ProviderOnboardingStepCode)(0),                           // 1: proto.v1.ProviderOnboardingStepCode
-	(PayoutStatus)(0),                                         // 2: proto.v1.PayoutStatus
-	(PayoutScheduleType)(0),                                   // 3: proto.v1.PayoutScheduleType
-	(DashboardIpamAssignmentIpFamily)(0),                      // 4: proto.v1.DashboardIpamAssignmentIpFamily
-	(ProviderCustomerActivityFilter)(0),                       // 5: proto.v1.ProviderCustomerActivityFilter
-	(ProviderCustomerVmActivityStatus)(0),                     // 6: proto.v1.ProviderCustomerVmActivityStatus
-	(ProviderCustomerAssetType)(0),                            // 7: proto.v1.ProviderCustomerAssetType
-	(NodePlacementStrategy)(0),                                // 8: proto.v1.NodePlacementStrategy
-	(SmtpOutboundVmAction)(0),                                 // 9: proto.v1.SmtpOutboundVmAction
-	(*CreateDomainRequest)(nil),                               // 10: proto.v1.CreateDomainRequest
-	(*GetDomainRequest)(nil),                                  // 11: proto.v1.GetDomainRequest
-	(*VerifyDomainRequest)(nil),                               // 12: proto.v1.VerifyDomainRequest
-	(*GetDomainResponse)(nil),                                 // 13: proto.v1.GetDomainResponse
-	(*DeleteDomainRequest)(nil),                               // 14: proto.v1.DeleteDomainRequest
-	(*CreateAgentRequest)(nil),                                // 15: proto.v1.CreateAgentRequest
-	(*GenerateInstallCommandRequest)(nil),                     // 16: proto.v1.GenerateInstallCommandRequest
-	(*GenerateInstallCommandResponse)(nil),                    // 17: proto.v1.GenerateInstallCommandResponse
-	(*GetAgentRequest)(nil),                                   // 18: proto.v1.GetAgentRequest
-	(*GetAgentResponse)(nil),                                  // 19: proto.v1.GetAgentResponse
-	(*UpdateAgentRequest)(nil),                                // 20: proto.v1.UpdateAgentRequest
-	(*UpdateAgentResponse)(nil),                               // 21: proto.v1.UpdateAgentResponse
-	(*DeleteAgentRequest)(nil),                                // 22: proto.v1.DeleteAgentRequest
-	(*ListAgentsRequest)(nil),                                 // 23: proto.v1.ListAgentsRequest
-	(*ListAgentsResponse)(nil),                                // 24: proto.v1.ListAgentsResponse
-	(*GeneratePeeringConfigRequest)(nil),                      // 25: proto.v1.GeneratePeeringConfigRequest
-	(*GeneratePeeringConfigResponse)(nil),                     // 26: proto.v1.GeneratePeeringConfigResponse
-	(*UploadInboundPeeringConfigRequest)(nil),                 // 27: proto.v1.UploadInboundPeeringConfigRequest
-	(*UploadInboundPeeringConfigResponse)(nil),                // 28: proto.v1.UploadInboundPeeringConfigResponse
-	(*CreatePlatformRequest)(nil),                             // 29: proto.v1.CreatePlatformRequest
-	(*AssignAgentRequest)(nil),                                // 30: proto.v1.AssignAgentRequest
-	(*UnassignAgentRequest)(nil),                              // 31: proto.v1.UnassignAgentRequest
-	(*GetPlatformRequest)(nil),                                // 32: proto.v1.GetPlatformRequest
-	(*GetPlatformResponse)(nil),                               // 33: proto.v1.GetPlatformResponse
-	(*UpdatePlatformRequest)(nil),                             // 34: proto.v1.UpdatePlatformRequest
-	(*UpdatePlatformResponse)(nil),                            // 35: proto.v1.UpdatePlatformResponse
-	(*DeletePlatformRequest)(nil),                             // 36: proto.v1.DeletePlatformRequest
-	(*RestorePlatformRequest)(nil),                            // 37: proto.v1.RestorePlatformRequest
-	(*ListPlatformsRequest)(nil),                              // 38: proto.v1.ListPlatformsRequest
-	(*ListPlatformsResponse)(nil),                             // 39: proto.v1.ListPlatformsResponse
-	(*CreateNodeRequest)(nil),                                 // 40: proto.v1.CreateNodeRequest
-	(*GetNodeRequest)(nil),                                    // 41: proto.v1.GetNodeRequest
-	(*GetNodeResponse)(nil),                                   // 42: proto.v1.GetNodeResponse
-	(*UpdateNodeRequest)(nil),                                 // 43: proto.v1.UpdateNodeRequest
-	(*UpdateNodeResponse)(nil),                                // 44: proto.v1.UpdateNodeResponse
-	(*NodeCPUMapCPU)(nil),                                     // 45: proto.v1.NodeCPUMapCPU
-	(*NodeCPUMapNUMA)(nil),                                    // 46: proto.v1.NodeCPUMapNUMA
-	(*GetNodeCPUMapRequest)(nil),                              // 47: proto.v1.GetNodeCPUMapRequest
-	(*GetNodeCPUMapResponse)(nil),                             // 48: proto.v1.GetNodeCPUMapResponse
-	(*ValidateNodeTopologyRequest)(nil),                       // 49: proto.v1.ValidateNodeTopologyRequest
-	(*ValidateNodeTopologyWarning)(nil),                       // 50: proto.v1.ValidateNodeTopologyWarning
-	(*ValidateNodeTopologyResponse)(nil),                      // 51: proto.v1.ValidateNodeTopologyResponse
-	(*DeleteNodeRequest)(nil),                                 // 52: proto.v1.DeleteNodeRequest
-	(*ListNodesRequest)(nil),                                  // 53: proto.v1.ListNodesRequest
-	(*NodeWithExpandedRegion)(nil),                            // 54: proto.v1.NodeWithExpandedRegion
-	(*ListNodesResponse)(nil),                                 // 55: proto.v1.ListNodesResponse
-	(*CreateRegionRequest)(nil),                               // 56: proto.v1.CreateRegionRequest
-	(*GetRegionRequest)(nil),                                  // 57: proto.v1.GetRegionRequest
-	(*DeleteRegionRequest)(nil),                               // 58: proto.v1.DeleteRegionRequest
-	(*ListRegionsRequest)(nil),                                // 59: proto.v1.ListRegionsRequest
-	(*ListRegionsResponse)(nil),                               // 60: proto.v1.ListRegionsResponse
-	(*Country)(nil),                                           // 61: proto.v1.Country
-	(*City)(nil),                                              // 62: proto.v1.City
-	(*DatacenterInfo)(nil),                                    // 63: proto.v1.DatacenterInfo
-	(*ListCountriesCitiesRequest)(nil),                        // 64: proto.v1.ListCountriesCitiesRequest
-	(*ListCountriesCitiesResponse)(nil),                       // 65: proto.v1.ListCountriesCitiesResponse
-	(*ListDatacentersRequest)(nil),                            // 66: proto.v1.ListDatacentersRequest
-	(*ListDatacentersResponse)(nil),                           // 67: proto.v1.ListDatacentersResponse
-	(*CreateCloudInitTemplateRequest)(nil),                    // 68: proto.v1.CreateCloudInitTemplateRequest
-	(*GetCloudInitTemplateRequest)(nil),                       // 69: proto.v1.GetCloudInitTemplateRequest
-	(*GetCloudInitTemplateResponse)(nil),                      // 70: proto.v1.GetCloudInitTemplateResponse
-	(*UpdateCloudInitTemplateRequest)(nil),                    // 71: proto.v1.UpdateCloudInitTemplateRequest
-	(*UpdateCloudInitTemplateResponse)(nil),                   // 72: proto.v1.UpdateCloudInitTemplateResponse
-	(*DeleteCloudInitTemplateRequest)(nil),                    // 73: proto.v1.DeleteCloudInitTemplateRequest
-	(*ListCloudInitTemplatesRequest)(nil),                     // 74: proto.v1.ListCloudInitTemplatesRequest
-	(*ListCloudInitTemplatesResponse)(nil),                    // 75: proto.v1.ListCloudInitTemplatesResponse
-	(*CreateVMTemplateRequest)(nil),                           // 76: proto.v1.CreateVMTemplateRequest
-	(*GetVMTemplateRequest)(nil),                              // 77: proto.v1.GetVMTemplateRequest
-	(*GetVMTemplateResponse)(nil),                             // 78: proto.v1.GetVMTemplateResponse
-	(*UpdateVMTemplateRequest)(nil),                           // 79: proto.v1.UpdateVMTemplateRequest
-	(*UpdateVMTemplateResponse)(nil),                          // 80: proto.v1.UpdateVMTemplateResponse
-	(*DeleteVMTemplateRequest)(nil),                           // 81: proto.v1.DeleteVMTemplateRequest
-	(*ListVMTemplatesRequest)(nil),                            // 82: proto.v1.ListVMTemplatesRequest
-	(*ListVMTemplatesResponse)(nil),                           // 83: proto.v1.ListVMTemplatesResponse
-	(*CalculatePlanPricingRequest)(nil),                       // 84: proto.v1.CalculatePlanPricingRequest
-	(*ListAssignableNodesForPlanRequest)(nil),                 // 85: proto.v1.ListAssignableNodesForPlanRequest
-	(*AssignableNodeView)(nil),                                // 86: proto.v1.AssignableNodeView
-	(*ListAssignableNodesForPlanResponse)(nil),                // 87: proto.v1.ListAssignableNodesForPlanResponse
-	(*PlanPricingConfig)(nil),                                 // 88: proto.v1.PlanPricingConfig
-	(*PlanPriceInput)(nil),                                    // 89: proto.v1.PlanPriceInput
-	(*PricingTierInput)(nil),                                  // 90: proto.v1.PricingTierInput
-	(*ResourceInstanceInput)(nil),                             // 91: proto.v1.ResourceInstanceInput
-	(*AddonInput)(nil),                                        // 92: proto.v1.AddonInput
-	(*PricingCalculationConfig)(nil),                          // 93: proto.v1.PricingCalculationConfig
-	(*CalculatePlanPricingResponse)(nil),                      // 94: proto.v1.CalculatePlanPricingResponse
-	(*PricingLineItem)(nil),                                   // 95: proto.v1.PricingLineItem
-	(*CreateConnectAccountRequest)(nil),                       // 96: proto.v1.CreateConnectAccountRequest
-	(*CreateConnectAccountResponse)(nil),                      // 97: proto.v1.CreateConnectAccountResponse
-	(*GetConnectAccountResponse)(nil),                         // 98: proto.v1.GetConnectAccountResponse
-	(*StartConnectOAuthRequest)(nil),                          // 99: proto.v1.StartConnectOAuthRequest
-	(*StartConnectOAuthResponse)(nil),                         // 100: proto.v1.StartConnectOAuthResponse
-	(*CompleteConnectOAuthRequest)(nil),                       // 101: proto.v1.CompleteConnectOAuthRequest
-	(*CompleteConnectOAuthResponse)(nil),                      // 102: proto.v1.CompleteConnectOAuthResponse
-	(*CreateConnectTaxSessionResponse)(nil),                   // 103: proto.v1.CreateConnectTaxSessionResponse
-	(*ConnectTaxAddress)(nil),                                 // 104: proto.v1.ConnectTaxAddress
-	(*ConnectTaxSettingsDetails)(nil),                         // 105: proto.v1.ConnectTaxSettingsDetails
-	(*GetConnectTaxSettingsResponse)(nil),                     // 106: proto.v1.GetConnectTaxSettingsResponse
-	(*UpdateConnectTaxSettingsRequest)(nil),                   // 107: proto.v1.UpdateConnectTaxSettingsRequest
-	(*UpdateConnectTaxSettingsResponse)(nil),                  // 108: proto.v1.UpdateConnectTaxSettingsResponse
-	(*ConnectTaxRegistration)(nil),                            // 109: proto.v1.ConnectTaxRegistration
-	(*ListConnectTaxRegistrationsResponse)(nil),               // 110: proto.v1.ListConnectTaxRegistrationsResponse
-	(*CreateConnectTaxRegistrationRequest)(nil),               // 111: proto.v1.CreateConnectTaxRegistrationRequest
-	(*CreateConnectTaxRegistrationResponse)(nil),              // 112: proto.v1.CreateConnectTaxRegistrationResponse
-	(*ExpireConnectTaxRegistrationRequest)(nil),               // 113: proto.v1.ExpireConnectTaxRegistrationRequest
-	(*ExpireConnectTaxRegistrationResponse)(nil),              // 114: proto.v1.ExpireConnectTaxRegistrationResponse
-	(*ProviderOnboardingStep)(nil),                            // 115: proto.v1.ProviderOnboardingStep
-	(*GetProviderOnboardingChecklistRequest)(nil),             // 116: proto.v1.GetProviderOnboardingChecklistRequest
-	(*GetProviderOnboardingChecklistResponse)(nil),            // 117: proto.v1.GetProviderOnboardingChecklistResponse
-	(*ConnectAccount)(nil),                                    // 118: proto.v1.ConnectAccount
-	(*CreateManualPayoutRequest)(nil),                         // 119: proto.v1.CreateManualPayoutRequest
-	(*CreateManualPayoutResponse)(nil),                        // 120: proto.v1.CreateManualPayoutResponse
-	(*GetManualPayoutResponse)(nil),                           // 121: proto.v1.GetManualPayoutResponse
-	(*ManualPayout)(nil),                                      // 122: proto.v1.ManualPayout
-	(*PayoutInvoice)(nil),                                     // 123: proto.v1.PayoutInvoice
-	(*ListPayoutInvoicesRequest)(nil),                         // 124: proto.v1.ListPayoutInvoicesRequest
-	(*ListPayoutInvoicesResponse)(nil),                        // 125: proto.v1.ListPayoutInvoicesResponse
-	(*GetPayoutInvoiceRequest)(nil),                           // 126: proto.v1.GetPayoutInvoiceRequest
-	(*GetPayoutInvoiceResponse)(nil),                          // 127: proto.v1.GetPayoutInvoiceResponse
-	(*GetProviderRevenueRequest)(nil),                         // 128: proto.v1.GetProviderRevenueRequest
-	(*MoneyAmount)(nil),                                       // 129: proto.v1.MoneyAmount
-	(*ProviderRevenueWaterfall)(nil),                          // 130: proto.v1.ProviderRevenueWaterfall
-	(*RemovedPayActivityEvent)(nil),                       // 131: proto.v1.RemovedPayActivityEvent
-	(*RemovedPayPaymentMethodDetails)(nil),                // 132: proto.v1.RemovedPayPaymentMethodDetails
-	(*RemovedPayTransaction)(nil),                         // 133: proto.v1.RemovedPayTransaction
-	(*GetProviderRevenueResponse)(nil),                        // 134: proto.v1.GetProviderRevenueResponse
-	(*PayoutConfiguration)(nil),                               // 135: proto.v1.PayoutConfiguration
-	(*GetPayoutConfigurationResponse)(nil),                    // 136: proto.v1.GetPayoutConfigurationResponse
-	(*UpdatePayoutConfigurationRequest)(nil),                  // 137: proto.v1.UpdatePayoutConfigurationRequest
-	(*CreateNetworkRequest)(nil),                              // 138: proto.v1.CreateNetworkRequest
-	(*CreateNetworkResponse)(nil),                             // 139: proto.v1.CreateNetworkResponse
-	(*GetNetworkRequest)(nil),                                 // 140: proto.v1.GetNetworkRequest
-	(*GetNetworkResponse)(nil),                                // 141: proto.v1.GetNetworkResponse
-	(*UpdateNetworkRequest)(nil),                              // 142: proto.v1.UpdateNetworkRequest
-	(*UpdateNetworkResponse)(nil),                             // 143: proto.v1.UpdateNetworkResponse
-	(*DeleteNetworkRequest)(nil),                              // 144: proto.v1.DeleteNetworkRequest
-	(*ListNetworksRequest)(nil),                               // 145: proto.v1.ListNetworksRequest
-	(*ListNetworksResponse)(nil),                              // 146: proto.v1.ListNetworksResponse
-	(*AssignNetworkToNodeRequest)(nil),                        // 147: proto.v1.AssignNetworkToNodeRequest
-	(*UnassignNetworkFromNodeRequest)(nil),                    // 148: proto.v1.UnassignNetworkFromNodeRequest
-	(*GetNodeNetworkRequest)(nil),                             // 149: proto.v1.GetNodeNetworkRequest
-	(*GetNodeNetworkResponse)(nil),                            // 150: proto.v1.GetNodeNetworkResponse
-	(*ListNetworkNodesRequest)(nil),                           // 151: proto.v1.ListNetworkNodesRequest
-	(*ListNetworkNodesResponse)(nil),                          // 152: proto.v1.ListNetworkNodesResponse
-	(*CreatePrefixRequest)(nil),                               // 153: proto.v1.CreatePrefixRequest
-	(*CreatePrefixResponse)(nil),                              // 154: proto.v1.CreatePrefixResponse
-	(*GetPrefixRequest)(nil),                                  // 155: proto.v1.GetPrefixRequest
-	(*GetPrefixResponse)(nil),                                 // 156: proto.v1.GetPrefixResponse
-	(*UpdatePrefixRequest)(nil),                               // 157: proto.v1.UpdatePrefixRequest
-	(*UpdatePrefixResponse)(nil),                              // 158: proto.v1.UpdatePrefixResponse
-	(*DeletePrefixRequest)(nil),                               // 159: proto.v1.DeletePrefixRequest
-	(*ListPrefixesRequest)(nil),                               // 160: proto.v1.ListPrefixesRequest
-	(*ListPrefixesResponse)(nil),                              // 161: proto.v1.ListPrefixesResponse
-	(*AllocateIPRequest)(nil),                                 // 162: proto.v1.AllocateIPRequest
-	(*AllocateIPResponse)(nil),                                // 163: proto.v1.AllocateIPResponse
-	(*ReleaseIPRequest)(nil),                                  // 164: proto.v1.ReleaseIPRequest
-	(*ListAllocationsRequest)(nil),                            // 165: proto.v1.ListAllocationsRequest
-	(*ListAllocationsResponse)(nil),                           // 166: proto.v1.ListAllocationsResponse
-	(*AddReservedIPRequest)(nil),                              // 167: proto.v1.AddReservedIPRequest
-	(*RemoveReservedIPRequest)(nil),                           // 168: proto.v1.RemoveReservedIPRequest
-	(*ReserveAllPrefixIPsRequest)(nil),                        // 169: proto.v1.ReserveAllPrefixIPsRequest
-	(*ClearAllPrefixReservedIPsRequest)(nil),                  // 170: proto.v1.ClearAllPrefixReservedIPsRequest
-	(*AddReservedPrefixRequest)(nil),                          // 171: proto.v1.AddReservedPrefixRequest
-	(*RemoveReservedPrefixRequest)(nil),                       // 172: proto.v1.RemoveReservedPrefixRequest
-	(*GetPrefixUtilizationRequest)(nil),                       // 173: proto.v1.GetPrefixUtilizationRequest
-	(*GetPrefixUtilizationResponse)(nil),                      // 174: proto.v1.GetPrefixUtilizationResponse
-	(*ListAvailableIPsRequest)(nil),                           // 175: proto.v1.ListAvailableIPsRequest
-	(*ListAvailableIPsResponse)(nil),                          // 176: proto.v1.ListAvailableIPsResponse
-	(*ProviderDashboardNodeRollup)(nil),                       // 177: proto.v1.ProviderDashboardNodeRollup
-	(*ListDashboardInfrastructureRequest)(nil),                // 178: proto.v1.ListDashboardInfrastructureRequest
-	(*ListDashboardInfrastructureResponse)(nil),               // 179: proto.v1.ListDashboardInfrastructureResponse
-	(*GetDashboardSummaryRequest)(nil),                        // 180: proto.v1.GetDashboardSummaryRequest
-	(*DashboardSummaryTickets)(nil),                           // 181: proto.v1.DashboardSummaryTickets
-	(*DashboardSummaryRegionBreakdown)(nil),                   // 182: proto.v1.DashboardSummaryRegionBreakdown
-	(*DashboardSummaryPlanBreakdown)(nil),                     // 183: proto.v1.DashboardSummaryPlanBreakdown
-	(*DashboardSummaryAddonBreakdown)(nil),                    // 184: proto.v1.DashboardSummaryAddonBreakdown
-	(*GetDashboardSummaryResponse)(nil),                       // 185: proto.v1.GetDashboardSummaryResponse
-	(*ProviderDashboardPlanSubscriptionStat)(nil),             // 186: proto.v1.ProviderDashboardPlanSubscriptionStat
-	(*ProviderDashboardAddonCatalogRow)(nil),                  // 187: proto.v1.ProviderDashboardAddonCatalogRow
-	(*ProviderDashboardPlansTabStats)(nil),                    // 188: proto.v1.ProviderDashboardPlansTabStats
-	(*ListDashboardPlanSubscriptionStatsRequest)(nil),         // 189: proto.v1.ListDashboardPlanSubscriptionStatsRequest
-	(*ListDashboardPlanSubscriptionStatsResponse)(nil),        // 190: proto.v1.ListDashboardPlanSubscriptionStatsResponse
-	(*ListDashboardAddonCatalogStatsRequest)(nil),             // 191: proto.v1.ListDashboardAddonCatalogStatsRequest
-	(*ListDashboardAddonCatalogStatsResponse)(nil),            // 192: proto.v1.ListDashboardAddonCatalogStatsResponse
-	(*ListDashboardVirtualMachinesRequest)(nil),               // 193: proto.v1.ListDashboardVirtualMachinesRequest
-	(*DashboardVirtualMachineRow)(nil),                        // 194: proto.v1.DashboardVirtualMachineRow
-	(*ListDashboardVirtualMachinesResponse)(nil),              // 195: proto.v1.ListDashboardVirtualMachinesResponse
-	(*ProviderOperateCustomerVirtualMachineRequest)(nil),      // 196: proto.v1.ProviderOperateCustomerVirtualMachineRequest
-	(*SuspendProviderCustomerVirtualMachineRequest)(nil),      // 197: proto.v1.SuspendProviderCustomerVirtualMachineRequest
-	(*UnblockProviderCustomerVirtualMachineRequest)(nil),      // 198: proto.v1.UnblockProviderCustomerVirtualMachineRequest
-	(*BlockProviderCustomerPurchasesRequest)(nil),             // 199: proto.v1.BlockProviderCustomerPurchasesRequest
-	(*UnblockProviderCustomerPurchasesRequest)(nil),           // 200: proto.v1.UnblockProviderCustomerPurchasesRequest
-	(*DashboardAssetSalesDayBucket)(nil),                      // 201: proto.v1.DashboardAssetSalesDayBucket
-	(*GetDashboardAssetSalesTimeseriesRequest)(nil),           // 202: proto.v1.GetDashboardAssetSalesTimeseriesRequest
-	(*GetDashboardAssetSalesTimeseriesResponse)(nil),          // 203: proto.v1.GetDashboardAssetSalesTimeseriesResponse
-	(*DashboardCustomerAcquisitionDayBucket)(nil),             // 204: proto.v1.DashboardCustomerAcquisitionDayBucket
-	(*GetDashboardCustomerAcquisitionTimeseriesRequest)(nil),  // 205: proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
-	(*GetDashboardCustomerAcquisitionTimeseriesResponse)(nil), // 206: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
-	(*DashboardBillingProductSlice)(nil),                      // 207: proto.v1.DashboardBillingProductSlice
-	(*DashboardBillingCommercialHealth)(nil),                  // 208: proto.v1.DashboardBillingCommercialHealth
-	(*DashboardBillingCustomerRevenue)(nil),                   // 209: proto.v1.DashboardBillingCustomerRevenue
-	(*DashboardBillingSalesDayBucket)(nil),                    // 210: proto.v1.DashboardBillingSalesDayBucket
-	(*GetDashboardBillingSalesRequest)(nil),                   // 211: proto.v1.GetDashboardBillingSalesRequest
-	(*GetDashboardBillingSalesResponse)(nil),                  // 212: proto.v1.GetDashboardBillingSalesResponse
-	(*DashboardTicketStatisticsByStatus)(nil),                 // 213: proto.v1.DashboardTicketStatisticsByStatus
-	(*DashboardTicketStatisticsByCaseType)(nil),               // 214: proto.v1.DashboardTicketStatisticsByCaseType
-	(*DashboardTicketStatisticsByPriority)(nil),               // 215: proto.v1.DashboardTicketStatisticsByPriority
-	(*DashboardTicketStatisticsDayBucket)(nil),                // 216: proto.v1.DashboardTicketStatisticsDayBucket
-	(*ListDashboardTicketStatisticsRequest)(nil),              // 217: proto.v1.ListDashboardTicketStatisticsRequest
-	(*ListDashboardTicketStatisticsResponse)(nil),             // 218: proto.v1.ListDashboardTicketStatisticsResponse
-	(*ListDashboardIpamRequest)(nil),                          // 219: proto.v1.ListDashboardIpamRequest
-	(*ListDashboardIpamAssignmentsRequest)(nil),               // 220: proto.v1.ListDashboardIpamAssignmentsRequest
-	(*ListDashboardIpamAssignmentsResponse)(nil),              // 221: proto.v1.ListDashboardIpamAssignmentsResponse
-	(*DashboardIpamAssignmentRow)(nil),                        // 222: proto.v1.DashboardIpamAssignmentRow
-	(*DashboardIpamNodeRollup)(nil),                           // 223: proto.v1.DashboardIpamNodeRollup
-	(*DashboardIpamNetworkPrefixSummary)(nil),                 // 224: proto.v1.DashboardIpamNetworkPrefixSummary
-	(*DashboardIpamNetworkRollup)(nil),                        // 225: proto.v1.DashboardIpamNetworkRollup
-	(*ListDashboardIpamResponse)(nil),                         // 226: proto.v1.ListDashboardIpamResponse
-	(*ListProviderCustomersRequest)(nil),                      // 227: proto.v1.ListProviderCustomersRequest
-	(*ProviderCustomerRow)(nil),                               // 228: proto.v1.ProviderCustomerRow
-	(*ListProviderCustomersResponse)(nil),                     // 229: proto.v1.ListProviderCustomersResponse
-	(*GetProviderCustomerStatsResponse)(nil),                  // 230: proto.v1.GetProviderCustomerStatsResponse
-	(*GetProviderCustomerRequest)(nil),                        // 231: proto.v1.GetProviderCustomerRequest
-	(*GetProviderCustomerResponse)(nil),                       // 232: proto.v1.GetProviderCustomerResponse
-	(*GetProviderCustomerBillingResponse)(nil),                // 233: proto.v1.GetProviderCustomerBillingResponse
-	(*ListProviderCustomerAssetsRequest)(nil),                 // 234: proto.v1.ListProviderCustomerAssetsRequest
-	(*ProviderCustomerAssetRow)(nil),                          // 235: proto.v1.ProviderCustomerAssetRow
-	(*ListProviderCustomerAssetsResponse)(nil),                // 236: proto.v1.ListProviderCustomerAssetsResponse
-	(*NodePlacementRegionOverride)(nil),                       // 237: proto.v1.NodePlacementRegionOverride
-	(*NodePlacementPolicy)(nil),                               // 238: proto.v1.NodePlacementPolicy
-	(*GetNodePlacementPolicyRequest)(nil),                     // 239: proto.v1.GetNodePlacementPolicyRequest
-	(*GetNodePlacementPolicyResponse)(nil),                    // 240: proto.v1.GetNodePlacementPolicyResponse
-	(*UpdateNodePlacementPolicyRequest)(nil),                  // 241: proto.v1.UpdateNodePlacementPolicyRequest
-	(*UpdateNodePlacementPolicyResponse)(nil),                 // 242: proto.v1.UpdateNodePlacementPolicyResponse
-	(*ProviderReviewListItem)(nil),                            // 243: proto.v1.ProviderReviewListItem
-	(*ListProviderReviewsRequest)(nil),                        // 244: proto.v1.ListProviderReviewsRequest
-	(*ListProviderReviewsResponse)(nil),                       // 245: proto.v1.ListProviderReviewsResponse
-	(*ProviderReviewStarSummary)(nil),                         // 246: proto.v1.ProviderReviewStarSummary
-	(*CreateProviderReviewReplyRequest)(nil),                  // 247: proto.v1.CreateProviderReviewReplyRequest
-	(*CreateProviderReviewReplyResponse)(nil),                 // 248: proto.v1.CreateProviderReviewReplyResponse
-	(*UpdateProviderReviewReplyRequest)(nil),                  // 249: proto.v1.UpdateProviderReviewReplyRequest
-	(*UpdateProviderReviewReplyResponse)(nil),                 // 250: proto.v1.UpdateProviderReviewReplyResponse
-	(*DeleteProviderReviewReplyRequest)(nil),                  // 251: proto.v1.DeleteProviderReviewReplyRequest
-	(*DeleteProviderReviewReplyResponse)(nil),                 // 252: proto.v1.DeleteProviderReviewReplyResponse
-	(*PreflightCheckView)(nil),                                // 253: proto.v1.PreflightCheckView
-	(*PreflightNodeView)(nil),                                 // 254: proto.v1.PreflightNodeView
-	(*PreflightPlatformView)(nil),                             // 255: proto.v1.PreflightPlatformView
-	(*PreflightAgentView)(nil),                                // 256: proto.v1.PreflightAgentView
-	(*PreflightInfrastructureView)(nil),                       // 257: proto.v1.PreflightInfrastructureView
-	(*PlanPreflightView)(nil),                                 // 258: proto.v1.PlanPreflightView
-	(*ListPreflightChecksRequest)(nil),                        // 259: proto.v1.ListPreflightChecksRequest
-	(*ListPreflightChecksResponse)(nil),                       // 260: proto.v1.ListPreflightChecksResponse
-	(*LiveValidationCheckView)(nil),                           // 261: proto.v1.LiveValidationCheckView
-	(*PlanLiveValidationNodeView)(nil),                        // 262: proto.v1.PlanLiveValidationNodeView
-	(*PlanLiveValidationView)(nil),                            // 263: proto.v1.PlanLiveValidationView
-	(*StartPlanLiveValidationRequest)(nil),                    // 264: proto.v1.StartPlanLiveValidationRequest
-	(*StartPlanLiveValidationResponse)(nil),                   // 265: proto.v1.StartPlanLiveValidationResponse
-	(*GetPlanLiveValidationRequest)(nil),                      // 266: proto.v1.GetPlanLiveValidationRequest
-	(*GetPlanLiveValidationResponse)(nil),                     // 267: proto.v1.GetPlanLiveValidationResponse
-	(*DeletePlanLiveValidationRequest)(nil),                   // 268: proto.v1.DeletePlanLiveValidationRequest
-	(*ListEligibleNodesForPlanRequest)(nil),                   // 269: proto.v1.ListEligibleNodesForPlanRequest
-	(*ListEligibleNodesForPlanResponse)(nil),                  // 270: proto.v1.ListEligibleNodesForPlanResponse
-	(*ListPlanLiveValidationsRequest)(nil),                    // 271: proto.v1.ListPlanLiveValidationsRequest
-	(*ListPlanLiveValidationsResponse)(nil),                   // 272: proto.v1.ListPlanLiveValidationsResponse
-	(*PlanLiveValidationBenchmarkView)(nil),                   // 273: proto.v1.PlanLiveValidationBenchmarkView
-	(*ListPlanLiveValidationBenchmarksRequest)(nil),           // 274: proto.v1.ListPlanLiveValidationBenchmarksRequest
-	(*ListPlanLiveValidationBenchmarksResponse)(nil),          // 275: proto.v1.ListPlanLiveValidationBenchmarksResponse
-	(*SmtpOutboundProviderPolicy)(nil),                        // 276: proto.v1.SmtpOutboundProviderPolicy
-	(*GetSmtpOutboundProviderPolicyResponse)(nil),             // 277: proto.v1.GetSmtpOutboundProviderPolicyResponse
-	(*UpdateSmtpOutboundProviderPolicyRequest)(nil),           // 278: proto.v1.UpdateSmtpOutboundProviderPolicyRequest
-	(*VirtualMachineSmtpOutboundPolicyView)(nil),              // 279: proto.v1.VirtualMachineSmtpOutboundPolicyView
-	(*ListVirtualMachineSmtpOutboundPoliciesRequest)(nil),     // 280: proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
-	(*ListVirtualMachineSmtpOutboundPoliciesResponse)(nil),    // 281: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
-	(*UpdateVirtualMachineSmtpOutboundPolicyRequest)(nil),     // 282: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
-	(*RemovedCredential)(nil),                            // 283: proto.v1.RemovedCredential
-	(*CreateRemovedCredentialRequest)(nil),               // 284: proto.v1.CreateRemovedCredentialRequest
-	(*CreateRemovedCredentialResponse)(nil),              // 285: proto.v1.CreateRemovedCredentialResponse
-	(*ListRemovedCredentialsRequest)(nil),                // 286: proto.v1.ListRemovedCredentialsRequest
-	(*ListRemovedCredentialsResponse)(nil),               // 287: proto.v1.ListRemovedCredentialsResponse
-	(*RevokeRemovedCredentialRequest)(nil),               // 288: proto.v1.RevokeRemovedCredentialRequest
-	(*RotateRemovedCredentialRequest)(nil),               // 289: proto.v1.RotateRemovedCredentialRequest
-	(*ListRemovedScriptsRequest)(nil),                            // 290: proto.v1.ListRemovedScriptsRequest
-	(*ListRemovedScriptsResponse)(nil),                           // 291: proto.v1.ListRemovedScriptsResponse
-	(*UpsertRemovedScriptRequest)(nil),                           // 292: proto.v1.UpsertRemovedScriptRequest
-	(*DeleteRemovedScriptRequest)(nil),                           // 293: proto.v1.DeleteRemovedScriptRequest
-	(*ProviderTicketNotificationPolicy)(nil),                  // 294: proto.v1.ProviderTicketNotificationPolicy
-	(*GetProviderTicketNotificationPolicyResponse)(nil),       // 295: proto.v1.GetProviderTicketNotificationPolicyResponse
-	(*UpdateProviderTicketNotificationPolicyRequest)(nil),     // 296: proto.v1.UpdateProviderTicketNotificationPolicyRequest
-	nil,                           // 297: proto.v1.ResourceInstanceInput.UsageEntry
-	nil,                           // 298: proto.v1.AddonInput.UsageEntry
-	nil,                           // 299: proto.v1.PricingCalculationConfig.OverageRatesEntry
-	nil,                           // 300: proto.v1.CalculatePlanPricingResponse.PooledAllowancesEntry
-	nil,                           // 301: proto.v1.CalculatePlanPricingResponse.PooledUsageEntry
-	(VerificationType)(0),         // 302: proto.v1.VerificationType
-	(*Domain)(nil),                // 303: proto.v1.Domain
-	(AgentGatewayRegion)(0),       // 304: proto.v1.AgentGatewayRegion
-	(PlatformDriver)(0),           // 305: proto.v1.PlatformDriver
-	(*Agent)(nil),                 // 306: proto.v1.Agent
-	(InboundPeeringState)(0),      // 307: proto.v1.InboundPeeringState
-	(*Platform)(nil),              // 308: proto.v1.Platform
-	(ServiceStatus)(0),            // 309: proto.v1.ServiceStatus
-	(BackupStorageCompression)(0), // 310: proto.v1.BackupStorageCompression
-	(NodeComputeType)(0),          // 311: proto.v1.NodeComputeType
-	(*structpb.Struct)(nil),       // 312: google.protobuf.Struct
-	(*Node)(nil),                  // 313: proto.v1.Node
-	(*Region)(nil),                // 314: proto.v1.Region
-	(*CloudInitTemplate)(nil),     // 315: proto.v1.CloudInitTemplate
-	(Distro)(0),                   // 316: proto.v1.Distro
-	(*VMTemplate)(nil),            // 317: proto.v1.VMTemplate
-	(PricingModel)(0),             // 318: proto.v1.PricingModel
-	(ChargeTiming)(0),             // 319: proto.v1.ChargeTiming
-	(BillingPeriod)(0),            // 320: proto.v1.BillingPeriod
-	(MetricAggregation)(0),        // 321: proto.v1.MetricAggregation
-	(ProductType)(0),              // 322: proto.v1.ProductType
-	(TierMode)(0),                 // 323: proto.v1.TierMode
-	(*timestamppb.Timestamp)(nil), // 324: google.protobuf.Timestamp
-	(Status)(0),                   // 325: proto.v1.Status
-	(*Timestamps)(nil),            // 326: proto.v1.Timestamps
-	(*Invoice)(nil),               // 327: proto.v1.Invoice
-	(*Network)(nil),               // 328: proto.v1.Network
-	(AllocationStrategy)(0),       // 329: proto.v1.AllocationStrategy
-	(*Prefix)(nil),                // 330: proto.v1.Prefix
-	(*IPAllocation)(nil),          // 331: proto.v1.IPAllocation
-	(BillingType)(0),              // 332: proto.v1.BillingType
-	(AssetType)(0),                // 333: proto.v1.AssetType
-	(AddonType)(0),                // 334: proto.v1.AddonType
-	(ComplianceReason)(0),         // 335: proto.v1.ComplianceReason
-	(ComplianceActor)(0),          // 336: proto.v1.ComplianceActor
-	(TicketStatus)(0),             // 337: proto.v1.TicketStatus
-	(CaseType)(0),                 // 338: proto.v1.CaseType
-	(TicketPriority)(0),           // 339: proto.v1.TicketPriority
-	(HookSubject)(0),              // 340: proto.v1.HookSubject
-	(*RemovedScript)(nil),            // 341: proto.v1.RemovedScript
-	(LifecycleHook)(0),            // 342: proto.v1.LifecycleHook
+	(DashboardIpamAssignmentIpFamily)(0),                      // 2: proto.v1.DashboardIpamAssignmentIpFamily
+	(ProviderCustomerActivityFilter)(0),                       // 3: proto.v1.ProviderCustomerActivityFilter
+	(ProviderCustomerVmActivityStatus)(0),                     // 4: proto.v1.ProviderCustomerVmActivityStatus
+	(ProviderCustomerAssetType)(0),                            // 5: proto.v1.ProviderCustomerAssetType
+	(NodePlacementStrategy)(0),                                // 6: proto.v1.NodePlacementStrategy
+	(SmtpOutboundVmAction)(0),                                 // 7: proto.v1.SmtpOutboundVmAction
+	(*CreateDomainRequest)(nil),                               // 8: proto.v1.CreateDomainRequest
+	(*GetDomainRequest)(nil),                                  // 9: proto.v1.GetDomainRequest
+	(*VerifyDomainRequest)(nil),                               // 10: proto.v1.VerifyDomainRequest
+	(*GetDomainResponse)(nil),                                 // 11: proto.v1.GetDomainResponse
+	(*DeleteDomainRequest)(nil),                               // 12: proto.v1.DeleteDomainRequest
+	(*CreateAgentRequest)(nil),                                // 13: proto.v1.CreateAgentRequest
+	(*GetAgentRequest)(nil),                                   // 14: proto.v1.GetAgentRequest
+	(*GetAgentResponse)(nil),                                  // 15: proto.v1.GetAgentResponse
+	(*UpdateAgentRequest)(nil),                                // 16: proto.v1.UpdateAgentRequest
+	(*UpdateAgentResponse)(nil),                               // 17: proto.v1.UpdateAgentResponse
+	(*DeleteAgentRequest)(nil),                                // 18: proto.v1.DeleteAgentRequest
+	(*ListAgentsRequest)(nil),                                 // 19: proto.v1.ListAgentsRequest
+	(*ListAgentsResponse)(nil),                                // 20: proto.v1.ListAgentsResponse
+	(*GeneratePeeringConfigRequest)(nil),                      // 21: proto.v1.GeneratePeeringConfigRequest
+	(*GeneratePeeringConfigResponse)(nil),                     // 22: proto.v1.GeneratePeeringConfigResponse
+	(*CreatePlatformRequest)(nil),                             // 23: proto.v1.CreatePlatformRequest
+	(*AssignAgentRequest)(nil),                                // 24: proto.v1.AssignAgentRequest
+	(*UnassignAgentRequest)(nil),                              // 25: proto.v1.UnassignAgentRequest
+	(*GetPlatformRequest)(nil),                                // 26: proto.v1.GetPlatformRequest
+	(*GetPlatformResponse)(nil),                               // 27: proto.v1.GetPlatformResponse
+	(*UpdatePlatformRequest)(nil),                             // 28: proto.v1.UpdatePlatformRequest
+	(*UpdatePlatformResponse)(nil),                            // 29: proto.v1.UpdatePlatformResponse
+	(*DeletePlatformRequest)(nil),                             // 30: proto.v1.DeletePlatformRequest
+	(*RestorePlatformRequest)(nil),                            // 31: proto.v1.RestorePlatformRequest
+	(*ListPlatformsRequest)(nil),                              // 32: proto.v1.ListPlatformsRequest
+	(*ListPlatformsResponse)(nil),                             // 33: proto.v1.ListPlatformsResponse
+	(*CreateNodeRequest)(nil),                                 // 34: proto.v1.CreateNodeRequest
+	(*GetNodeRequest)(nil),                                    // 35: proto.v1.GetNodeRequest
+	(*GetNodeResponse)(nil),                                   // 36: proto.v1.GetNodeResponse
+	(*UpdateNodeRequest)(nil),                                 // 37: proto.v1.UpdateNodeRequest
+	(*UpdateNodeResponse)(nil),                                // 38: proto.v1.UpdateNodeResponse
+	(*NodeCPUMapCPU)(nil),                                     // 39: proto.v1.NodeCPUMapCPU
+	(*NodeCPUMapNUMA)(nil),                                    // 40: proto.v1.NodeCPUMapNUMA
+	(*GetNodeCPUMapRequest)(nil),                              // 41: proto.v1.GetNodeCPUMapRequest
+	(*GetNodeCPUMapResponse)(nil),                             // 42: proto.v1.GetNodeCPUMapResponse
+	(*ValidateNodeTopologyRequest)(nil),                       // 43: proto.v1.ValidateNodeTopologyRequest
+	(*ValidateNodeTopologyWarning)(nil),                       // 44: proto.v1.ValidateNodeTopologyWarning
+	(*ValidateNodeTopologyResponse)(nil),                      // 45: proto.v1.ValidateNodeTopologyResponse
+	(*DeleteNodeRequest)(nil),                                 // 46: proto.v1.DeleteNodeRequest
+	(*ListNodesRequest)(nil),                                  // 47: proto.v1.ListNodesRequest
+	(*NodeWithExpandedRegion)(nil),                            // 48: proto.v1.NodeWithExpandedRegion
+	(*ListNodesResponse)(nil),                                 // 49: proto.v1.ListNodesResponse
+	(*CreateRegionRequest)(nil),                               // 50: proto.v1.CreateRegionRequest
+	(*GetRegionRequest)(nil),                                  // 51: proto.v1.GetRegionRequest
+	(*DeleteRegionRequest)(nil),                               // 52: proto.v1.DeleteRegionRequest
+	(*ListRegionsRequest)(nil),                                // 53: proto.v1.ListRegionsRequest
+	(*ListRegionsResponse)(nil),                               // 54: proto.v1.ListRegionsResponse
+	(*Country)(nil),                                           // 55: proto.v1.Country
+	(*City)(nil),                                              // 56: proto.v1.City
+	(*DatacenterInfo)(nil),                                    // 57: proto.v1.DatacenterInfo
+	(*ListCountriesCitiesRequest)(nil),                        // 58: proto.v1.ListCountriesCitiesRequest
+	(*ListCountriesCitiesResponse)(nil),                       // 59: proto.v1.ListCountriesCitiesResponse
+	(*ListDatacentersRequest)(nil),                            // 60: proto.v1.ListDatacentersRequest
+	(*ListDatacentersResponse)(nil),                           // 61: proto.v1.ListDatacentersResponse
+	(*CreateCloudInitTemplateRequest)(nil),                    // 62: proto.v1.CreateCloudInitTemplateRequest
+	(*GetCloudInitTemplateRequest)(nil),                       // 63: proto.v1.GetCloudInitTemplateRequest
+	(*GetCloudInitTemplateResponse)(nil),                      // 64: proto.v1.GetCloudInitTemplateResponse
+	(*UpdateCloudInitTemplateRequest)(nil),                    // 65: proto.v1.UpdateCloudInitTemplateRequest
+	(*UpdateCloudInitTemplateResponse)(nil),                   // 66: proto.v1.UpdateCloudInitTemplateResponse
+	(*DeleteCloudInitTemplateRequest)(nil),                    // 67: proto.v1.DeleteCloudInitTemplateRequest
+	(*ListCloudInitTemplatesRequest)(nil),                     // 68: proto.v1.ListCloudInitTemplatesRequest
+	(*ListCloudInitTemplatesResponse)(nil),                    // 69: proto.v1.ListCloudInitTemplatesResponse
+	(*CreateVMTemplateRequest)(nil),                           // 70: proto.v1.CreateVMTemplateRequest
+	(*GetVMTemplateRequest)(nil),                              // 71: proto.v1.GetVMTemplateRequest
+	(*GetVMTemplateResponse)(nil),                             // 72: proto.v1.GetVMTemplateResponse
+	(*UpdateVMTemplateRequest)(nil),                           // 73: proto.v1.UpdateVMTemplateRequest
+	(*UpdateVMTemplateResponse)(nil),                          // 74: proto.v1.UpdateVMTemplateResponse
+	(*DeleteVMTemplateRequest)(nil),                           // 75: proto.v1.DeleteVMTemplateRequest
+	(*ListVMTemplatesRequest)(nil),                            // 76: proto.v1.ListVMTemplatesRequest
+	(*ListVMTemplatesResponse)(nil),                           // 77: proto.v1.ListVMTemplatesResponse
+	(*CalculatePlanPricingRequest)(nil),                       // 78: proto.v1.CalculatePlanPricingRequest
+	(*ListAssignableNodesForPlanRequest)(nil),                 // 79: proto.v1.ListAssignableNodesForPlanRequest
+	(*AssignableNodeView)(nil),                                // 80: proto.v1.AssignableNodeView
+	(*ListAssignableNodesForPlanResponse)(nil),                // 81: proto.v1.ListAssignableNodesForPlanResponse
+	(*PlanPricingConfig)(nil),                                 // 82: proto.v1.PlanPricingConfig
+	(*PlanPriceInput)(nil),                                    // 83: proto.v1.PlanPriceInput
+	(*PricingTierInput)(nil),                                  // 84: proto.v1.PricingTierInput
+	(*ResourceInstanceInput)(nil),                             // 85: proto.v1.ResourceInstanceInput
+	(*AddonInput)(nil),                                        // 86: proto.v1.AddonInput
+	(*PricingCalculationConfig)(nil),                          // 87: proto.v1.PricingCalculationConfig
+	(*CalculatePlanPricingResponse)(nil),                      // 88: proto.v1.CalculatePlanPricingResponse
+	(*PricingLineItem)(nil),                                   // 89: proto.v1.PricingLineItem
+	(*ProviderOnboardingStep)(nil),                            // 90: proto.v1.ProviderOnboardingStep
+	(*GetProviderOnboardingChecklistRequest)(nil),             // 91: proto.v1.GetProviderOnboardingChecklistRequest
+	(*GetProviderOnboardingChecklistResponse)(nil),            // 92: proto.v1.GetProviderOnboardingChecklistResponse
+	(*MoneyAmount)(nil),                                       // 93: proto.v1.MoneyAmount
+	(*CreateNetworkRequest)(nil),                              // 94: proto.v1.CreateNetworkRequest
+	(*CreateNetworkResponse)(nil),                             // 95: proto.v1.CreateNetworkResponse
+	(*GetNetworkRequest)(nil),                                 // 96: proto.v1.GetNetworkRequest
+	(*GetNetworkResponse)(nil),                                // 97: proto.v1.GetNetworkResponse
+	(*UpdateNetworkRequest)(nil),                              // 98: proto.v1.UpdateNetworkRequest
+	(*UpdateNetworkResponse)(nil),                             // 99: proto.v1.UpdateNetworkResponse
+	(*DeleteNetworkRequest)(nil),                              // 100: proto.v1.DeleteNetworkRequest
+	(*ListNetworksRequest)(nil),                               // 101: proto.v1.ListNetworksRequest
+	(*ListNetworksResponse)(nil),                              // 102: proto.v1.ListNetworksResponse
+	(*AssignNetworkToNodeRequest)(nil),                        // 103: proto.v1.AssignNetworkToNodeRequest
+	(*UnassignNetworkFromNodeRequest)(nil),                    // 104: proto.v1.UnassignNetworkFromNodeRequest
+	(*GetNodeNetworkRequest)(nil),                             // 105: proto.v1.GetNodeNetworkRequest
+	(*GetNodeNetworkResponse)(nil),                            // 106: proto.v1.GetNodeNetworkResponse
+	(*ListNetworkNodesRequest)(nil),                           // 107: proto.v1.ListNetworkNodesRequest
+	(*ListNetworkNodesResponse)(nil),                          // 108: proto.v1.ListNetworkNodesResponse
+	(*CreatePrefixRequest)(nil),                               // 109: proto.v1.CreatePrefixRequest
+	(*CreatePrefixResponse)(nil),                              // 110: proto.v1.CreatePrefixResponse
+	(*GetPrefixRequest)(nil),                                  // 111: proto.v1.GetPrefixRequest
+	(*GetPrefixResponse)(nil),                                 // 112: proto.v1.GetPrefixResponse
+	(*UpdatePrefixRequest)(nil),                               // 113: proto.v1.UpdatePrefixRequest
+	(*UpdatePrefixResponse)(nil),                              // 114: proto.v1.UpdatePrefixResponse
+	(*DeletePrefixRequest)(nil),                               // 115: proto.v1.DeletePrefixRequest
+	(*ListPrefixesRequest)(nil),                               // 116: proto.v1.ListPrefixesRequest
+	(*ListPrefixesResponse)(nil),                              // 117: proto.v1.ListPrefixesResponse
+	(*AllocateIPRequest)(nil),                                 // 118: proto.v1.AllocateIPRequest
+	(*AllocateIPResponse)(nil),                                // 119: proto.v1.AllocateIPResponse
+	(*ReleaseIPRequest)(nil),                                  // 120: proto.v1.ReleaseIPRequest
+	(*ListAllocationsRequest)(nil),                            // 121: proto.v1.ListAllocationsRequest
+	(*ListAllocationsResponse)(nil),                           // 122: proto.v1.ListAllocationsResponse
+	(*AddReservedIPRequest)(nil),                              // 123: proto.v1.AddReservedIPRequest
+	(*RemoveReservedIPRequest)(nil),                           // 124: proto.v1.RemoveReservedIPRequest
+	(*ReserveAllPrefixIPsRequest)(nil),                        // 125: proto.v1.ReserveAllPrefixIPsRequest
+	(*ClearAllPrefixReservedIPsRequest)(nil),                  // 126: proto.v1.ClearAllPrefixReservedIPsRequest
+	(*AddReservedPrefixRequest)(nil),                          // 127: proto.v1.AddReservedPrefixRequest
+	(*RemoveReservedPrefixRequest)(nil),                       // 128: proto.v1.RemoveReservedPrefixRequest
+	(*GetPrefixUtilizationRequest)(nil),                       // 129: proto.v1.GetPrefixUtilizationRequest
+	(*GetPrefixUtilizationResponse)(nil),                      // 130: proto.v1.GetPrefixUtilizationResponse
+	(*ListAvailableIPsRequest)(nil),                           // 131: proto.v1.ListAvailableIPsRequest
+	(*ListAvailableIPsResponse)(nil),                          // 132: proto.v1.ListAvailableIPsResponse
+	(*ProviderDashboardNodeRollup)(nil),                       // 133: proto.v1.ProviderDashboardNodeRollup
+	(*ListDashboardInfrastructureRequest)(nil),                // 134: proto.v1.ListDashboardInfrastructureRequest
+	(*ListDashboardInfrastructureResponse)(nil),               // 135: proto.v1.ListDashboardInfrastructureResponse
+	(*GetDashboardSummaryRequest)(nil),                        // 136: proto.v1.GetDashboardSummaryRequest
+	(*DashboardSummaryTickets)(nil),                           // 137: proto.v1.DashboardSummaryTickets
+	(*DashboardSummaryRegionBreakdown)(nil),                   // 138: proto.v1.DashboardSummaryRegionBreakdown
+	(*DashboardSummaryPlanBreakdown)(nil),                     // 139: proto.v1.DashboardSummaryPlanBreakdown
+	(*DashboardSummaryAddonBreakdown)(nil),                    // 140: proto.v1.DashboardSummaryAddonBreakdown
+	(*GetDashboardSummaryResponse)(nil),                       // 141: proto.v1.GetDashboardSummaryResponse
+	(*ProviderDashboardPlanSubscriptionStat)(nil),             // 142: proto.v1.ProviderDashboardPlanSubscriptionStat
+	(*ProviderDashboardAddonCatalogRow)(nil),                  // 143: proto.v1.ProviderDashboardAddonCatalogRow
+	(*ProviderDashboardPlansTabStats)(nil),                    // 144: proto.v1.ProviderDashboardPlansTabStats
+	(*ListDashboardPlanSubscriptionStatsRequest)(nil),         // 145: proto.v1.ListDashboardPlanSubscriptionStatsRequest
+	(*ListDashboardPlanSubscriptionStatsResponse)(nil),        // 146: proto.v1.ListDashboardPlanSubscriptionStatsResponse
+	(*ListDashboardAddonCatalogStatsRequest)(nil),             // 147: proto.v1.ListDashboardAddonCatalogStatsRequest
+	(*ListDashboardAddonCatalogStatsResponse)(nil),            // 148: proto.v1.ListDashboardAddonCatalogStatsResponse
+	(*ListDashboardVirtualMachinesRequest)(nil),               // 149: proto.v1.ListDashboardVirtualMachinesRequest
+	(*DashboardVirtualMachineRow)(nil),                        // 150: proto.v1.DashboardVirtualMachineRow
+	(*ListDashboardVirtualMachinesResponse)(nil),              // 151: proto.v1.ListDashboardVirtualMachinesResponse
+	(*ProviderOperateCustomerVirtualMachineRequest)(nil),      // 152: proto.v1.ProviderOperateCustomerVirtualMachineRequest
+	(*SuspendProviderCustomerVirtualMachineRequest)(nil),      // 153: proto.v1.SuspendProviderCustomerVirtualMachineRequest
+	(*UnblockProviderCustomerVirtualMachineRequest)(nil),      // 154: proto.v1.UnblockProviderCustomerVirtualMachineRequest
+	(*BlockProviderCustomerPurchasesRequest)(nil),             // 155: proto.v1.BlockProviderCustomerPurchasesRequest
+	(*UnblockProviderCustomerPurchasesRequest)(nil),           // 156: proto.v1.UnblockProviderCustomerPurchasesRequest
+	(*DashboardAssetSalesDayBucket)(nil),                      // 157: proto.v1.DashboardAssetSalesDayBucket
+	(*GetDashboardAssetSalesTimeseriesRequest)(nil),           // 158: proto.v1.GetDashboardAssetSalesTimeseriesRequest
+	(*GetDashboardAssetSalesTimeseriesResponse)(nil),          // 159: proto.v1.GetDashboardAssetSalesTimeseriesResponse
+	(*DashboardCustomerAcquisitionDayBucket)(nil),             // 160: proto.v1.DashboardCustomerAcquisitionDayBucket
+	(*GetDashboardCustomerAcquisitionTimeseriesRequest)(nil),  // 161: proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
+	(*GetDashboardCustomerAcquisitionTimeseriesResponse)(nil), // 162: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
+	(*DashboardBillingProductSlice)(nil),                      // 163: proto.v1.DashboardBillingProductSlice
+	(*DashboardBillingCommercialHealth)(nil),                  // 164: proto.v1.DashboardBillingCommercialHealth
+	(*DashboardBillingCustomerRevenue)(nil),                   // 165: proto.v1.DashboardBillingCustomerRevenue
+	(*DashboardBillingSalesDayBucket)(nil),                    // 166: proto.v1.DashboardBillingSalesDayBucket
+	(*GetDashboardBillingSalesRequest)(nil),                   // 167: proto.v1.GetDashboardBillingSalesRequest
+	(*GetDashboardBillingSalesResponse)(nil),                  // 168: proto.v1.GetDashboardBillingSalesResponse
+	(*DashboardTicketStatisticsByStatus)(nil),                 // 169: proto.v1.DashboardTicketStatisticsByStatus
+	(*DashboardTicketStatisticsByCaseType)(nil),               // 170: proto.v1.DashboardTicketStatisticsByCaseType
+	(*DashboardTicketStatisticsByPriority)(nil),               // 171: proto.v1.DashboardTicketStatisticsByPriority
+	(*DashboardTicketStatisticsDayBucket)(nil),                // 172: proto.v1.DashboardTicketStatisticsDayBucket
+	(*ListDashboardTicketStatisticsRequest)(nil),              // 173: proto.v1.ListDashboardTicketStatisticsRequest
+	(*ListDashboardTicketStatisticsResponse)(nil),             // 174: proto.v1.ListDashboardTicketStatisticsResponse
+	(*ListDashboardIpamRequest)(nil),                          // 175: proto.v1.ListDashboardIpamRequest
+	(*ListDashboardIpamAssignmentsRequest)(nil),               // 176: proto.v1.ListDashboardIpamAssignmentsRequest
+	(*ListDashboardIpamAssignmentsResponse)(nil),              // 177: proto.v1.ListDashboardIpamAssignmentsResponse
+	(*DashboardIpamAssignmentRow)(nil),                        // 178: proto.v1.DashboardIpamAssignmentRow
+	(*DashboardIpamNodeRollup)(nil),                           // 179: proto.v1.DashboardIpamNodeRollup
+	(*DashboardIpamNetworkPrefixSummary)(nil),                 // 180: proto.v1.DashboardIpamNetworkPrefixSummary
+	(*DashboardIpamNetworkRollup)(nil),                        // 181: proto.v1.DashboardIpamNetworkRollup
+	(*ListDashboardIpamResponse)(nil),                         // 182: proto.v1.ListDashboardIpamResponse
+	(*ListProviderCustomersRequest)(nil),                      // 183: proto.v1.ListProviderCustomersRequest
+	(*ProviderCustomerRow)(nil),                               // 184: proto.v1.ProviderCustomerRow
+	(*ListProviderCustomersResponse)(nil),                     // 185: proto.v1.ListProviderCustomersResponse
+	(*GetProviderCustomerStatsResponse)(nil),                  // 186: proto.v1.GetProviderCustomerStatsResponse
+	(*GetProviderCustomerRequest)(nil),                        // 187: proto.v1.GetProviderCustomerRequest
+	(*GetProviderCustomerResponse)(nil),                       // 188: proto.v1.GetProviderCustomerResponse
+	(*GetProviderCustomerBillingResponse)(nil),                // 189: proto.v1.GetProviderCustomerBillingResponse
+	(*ListProviderCustomerAssetsRequest)(nil),                 // 190: proto.v1.ListProviderCustomerAssetsRequest
+	(*ProviderCustomerAssetRow)(nil),                          // 191: proto.v1.ProviderCustomerAssetRow
+	(*ListProviderCustomerAssetsResponse)(nil),                // 192: proto.v1.ListProviderCustomerAssetsResponse
+	(*NodePlacementRegionOverride)(nil),                       // 193: proto.v1.NodePlacementRegionOverride
+	(*NodePlacementPolicy)(nil),                               // 194: proto.v1.NodePlacementPolicy
+	(*GetNodePlacementPolicyRequest)(nil),                     // 195: proto.v1.GetNodePlacementPolicyRequest
+	(*GetNodePlacementPolicyResponse)(nil),                    // 196: proto.v1.GetNodePlacementPolicyResponse
+	(*UpdateNodePlacementPolicyRequest)(nil),                  // 197: proto.v1.UpdateNodePlacementPolicyRequest
+	(*UpdateNodePlacementPolicyResponse)(nil),                 // 198: proto.v1.UpdateNodePlacementPolicyResponse
+	(*ProviderReviewListItem)(nil),                            // 199: proto.v1.ProviderReviewListItem
+	(*ListProviderReviewsRequest)(nil),                        // 200: proto.v1.ListProviderReviewsRequest
+	(*ListProviderReviewsResponse)(nil),                       // 201: proto.v1.ListProviderReviewsResponse
+	(*ProviderReviewStarSummary)(nil),                         // 202: proto.v1.ProviderReviewStarSummary
+	(*CreateProviderReviewReplyRequest)(nil),                  // 203: proto.v1.CreateProviderReviewReplyRequest
+	(*CreateProviderReviewReplyResponse)(nil),                 // 204: proto.v1.CreateProviderReviewReplyResponse
+	(*UpdateProviderReviewReplyRequest)(nil),                  // 205: proto.v1.UpdateProviderReviewReplyRequest
+	(*UpdateProviderReviewReplyResponse)(nil),                 // 206: proto.v1.UpdateProviderReviewReplyResponse
+	(*DeleteProviderReviewReplyRequest)(nil),                  // 207: proto.v1.DeleteProviderReviewReplyRequest
+	(*DeleteProviderReviewReplyResponse)(nil),                 // 208: proto.v1.DeleteProviderReviewReplyResponse
+	(*PreflightCheckView)(nil),                                // 209: proto.v1.PreflightCheckView
+	(*PreflightNodeView)(nil),                                 // 210: proto.v1.PreflightNodeView
+	(*PreflightPlatformView)(nil),                             // 211: proto.v1.PreflightPlatformView
+	(*PreflightAgentView)(nil),                                // 212: proto.v1.PreflightAgentView
+	(*PreflightInfrastructureView)(nil),                       // 213: proto.v1.PreflightInfrastructureView
+	(*PlanPreflightView)(nil),                                 // 214: proto.v1.PlanPreflightView
+	(*ListPreflightChecksRequest)(nil),                        // 215: proto.v1.ListPreflightChecksRequest
+	(*ListPreflightChecksResponse)(nil),                       // 216: proto.v1.ListPreflightChecksResponse
+	(*LiveValidationCheckView)(nil),                           // 217: proto.v1.LiveValidationCheckView
+	(*PlanLiveValidationNodeView)(nil),                        // 218: proto.v1.PlanLiveValidationNodeView
+	(*PlanLiveValidationView)(nil),                            // 219: proto.v1.PlanLiveValidationView
+	(*StartPlanLiveValidationRequest)(nil),                    // 220: proto.v1.StartPlanLiveValidationRequest
+	(*StartPlanLiveValidationResponse)(nil),                   // 221: proto.v1.StartPlanLiveValidationResponse
+	(*GetPlanLiveValidationRequest)(nil),                      // 222: proto.v1.GetPlanLiveValidationRequest
+	(*GetPlanLiveValidationResponse)(nil),                     // 223: proto.v1.GetPlanLiveValidationResponse
+	(*DeletePlanLiveValidationRequest)(nil),                   // 224: proto.v1.DeletePlanLiveValidationRequest
+	(*ListEligibleNodesForPlanRequest)(nil),                   // 225: proto.v1.ListEligibleNodesForPlanRequest
+	(*ListEligibleNodesForPlanResponse)(nil),                  // 226: proto.v1.ListEligibleNodesForPlanResponse
+	(*ListPlanLiveValidationsRequest)(nil),                    // 227: proto.v1.ListPlanLiveValidationsRequest
+	(*ListPlanLiveValidationsResponse)(nil),                   // 228: proto.v1.ListPlanLiveValidationsResponse
+	(*PlanLiveValidationBenchmarkView)(nil),                   // 229: proto.v1.PlanLiveValidationBenchmarkView
+	(*ListPlanLiveValidationBenchmarksRequest)(nil),           // 230: proto.v1.ListPlanLiveValidationBenchmarksRequest
+	(*ListPlanLiveValidationBenchmarksResponse)(nil),          // 231: proto.v1.ListPlanLiveValidationBenchmarksResponse
+	(*SmtpOutboundProviderPolicy)(nil),                        // 232: proto.v1.SmtpOutboundProviderPolicy
+	(*GetSmtpOutboundProviderPolicyResponse)(nil),             // 233: proto.v1.GetSmtpOutboundProviderPolicyResponse
+	(*UpdateSmtpOutboundProviderPolicyRequest)(nil),           // 234: proto.v1.UpdateSmtpOutboundProviderPolicyRequest
+	(*VirtualMachineSmtpOutboundPolicyView)(nil),              // 235: proto.v1.VirtualMachineSmtpOutboundPolicyView
+	(*ListVirtualMachineSmtpOutboundPoliciesRequest)(nil),     // 236: proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
+	(*ListVirtualMachineSmtpOutboundPoliciesResponse)(nil),    // 237: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
+	(*UpdateVirtualMachineSmtpOutboundPolicyRequest)(nil),     // 238: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
+	(*ProviderTicketNotificationPolicy)(nil),                  // 239: proto.v1.ProviderTicketNotificationPolicy
+	(*GetProviderTicketNotificationPolicyResponse)(nil),       // 240: proto.v1.GetProviderTicketNotificationPolicyResponse
+	(*UpdateProviderTicketNotificationPolicyRequest)(nil),     // 241: proto.v1.UpdateProviderTicketNotificationPolicyRequest
+	nil,                           // 242: proto.v1.ResourceInstanceInput.UsageEntry
+	nil,                           // 243: proto.v1.AddonInput.UsageEntry
+	nil,                           // 244: proto.v1.PricingCalculationConfig.OverageRatesEntry
+	nil,                           // 245: proto.v1.CalculatePlanPricingResponse.PooledAllowancesEntry
+	nil,                           // 246: proto.v1.CalculatePlanPricingResponse.PooledUsageEntry
+	(VerificationType)(0),         // 247: proto.v1.VerificationType
+	(*Domain)(nil),                // 248: proto.v1.Domain
+	(AgentGatewayRegion)(0),       // 249: proto.v1.AgentGatewayRegion
+	(PlatformDriver)(0),           // 250: proto.v1.PlatformDriver
+	(*Agent)(nil),                 // 251: proto.v1.Agent
+	(*Platform)(nil),              // 252: proto.v1.Platform
+	(ServiceStatus)(0),            // 253: proto.v1.ServiceStatus
+	(BackupStorageCompression)(0), // 254: proto.v1.BackupStorageCompression
+	(NodeComputeType)(0),          // 255: proto.v1.NodeComputeType
+	(*structpb.Struct)(nil),       // 256: google.protobuf.Struct
+	(*Node)(nil),                  // 257: proto.v1.Node
+	(*Region)(nil),                // 258: proto.v1.Region
+	(*CloudInitTemplate)(nil),     // 259: proto.v1.CloudInitTemplate
+	(Distro)(0),                   // 260: proto.v1.Distro
+	(*VMTemplate)(nil),            // 261: proto.v1.VMTemplate
+	(PricingModel)(0),             // 262: proto.v1.PricingModel
+	(ChargeTiming)(0),             // 263: proto.v1.ChargeTiming
+	(BillingPeriod)(0),            // 264: proto.v1.BillingPeriod
+	(MetricAggregation)(0),        // 265: proto.v1.MetricAggregation
+	(ProductType)(0),              // 266: proto.v1.ProductType
+	(TierMode)(0),                 // 267: proto.v1.TierMode
+	(*Network)(nil),               // 268: proto.v1.Network
+	(AllocationStrategy)(0),       // 269: proto.v1.AllocationStrategy
+	(*Prefix)(nil),                // 270: proto.v1.Prefix
+	(*IPAllocation)(nil),          // 271: proto.v1.IPAllocation
+	(BillingType)(0),              // 272: proto.v1.BillingType
+	(AssetType)(0),                // 273: proto.v1.AssetType
+	(AddonType)(0),                // 274: proto.v1.AddonType
+	(ComplianceReason)(0),         // 275: proto.v1.ComplianceReason
+	(ComplianceActor)(0),          // 276: proto.v1.ComplianceActor
+	(TicketStatus)(0),             // 277: proto.v1.TicketStatus
+	(CaseType)(0),                 // 278: proto.v1.CaseType
+	(TicketPriority)(0),           // 279: proto.v1.TicketPriority
+	(*timestamppb.Timestamp)(nil), // 280: google.protobuf.Timestamp
 }
 var file_proto_v1_provider_msgs_proto_depIdxs = []int32{
-	302, // 0: proto.v1.CreateDomainRequest.verification_type:type_name -> proto.v1.VerificationType
-	303, // 1: proto.v1.GetDomainResponse.domain:type_name -> proto.v1.Domain
-	304, // 2: proto.v1.CreateAgentRequest.gateway_region:type_name -> proto.v1.AgentGatewayRegion
-	305, // 3: proto.v1.CreateAgentRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
-	306, // 4: proto.v1.GetAgentResponse.agent:type_name -> proto.v1.Agent
-	305, // 5: proto.v1.UpdateAgentRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
-	306, // 6: proto.v1.UpdateAgentResponse.agent:type_name -> proto.v1.Agent
-	304, // 7: proto.v1.ListAgentsRequest.gateway_region:type_name -> proto.v1.AgentGatewayRegion
-	19,  // 8: proto.v1.ListAgentsResponse.agents:type_name -> proto.v1.GetAgentResponse
-	307, // 9: proto.v1.UploadInboundPeeringConfigResponse.inbound_peering_state:type_name -> proto.v1.InboundPeeringState
-	305, // 10: proto.v1.CreatePlatformRequest.driver:type_name -> proto.v1.PlatformDriver
-	308, // 11: proto.v1.GetPlatformResponse.platform:type_name -> proto.v1.Platform
-	308, // 12: proto.v1.UpdatePlatformResponse.platform:type_name -> proto.v1.Platform
-	309, // 13: proto.v1.ListPlatformsRequest.service_status:type_name -> proto.v1.ServiceStatus
-	308, // 14: proto.v1.ListPlatformsResponse.platforms:type_name -> proto.v1.Platform
-	310, // 15: proto.v1.CreateNodeRequest.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
-	311, // 16: proto.v1.CreateNodeRequest.compute_type:type_name -> proto.v1.NodeComputeType
-	312, // 17: proto.v1.CreateNodeRequest.metadata:type_name -> google.protobuf.Struct
-	313, // 18: proto.v1.GetNodeResponse.node:type_name -> proto.v1.Node
-	310, // 19: proto.v1.UpdateNodeRequest.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
-	311, // 20: proto.v1.UpdateNodeRequest.compute_type:type_name -> proto.v1.NodeComputeType
-	312, // 21: proto.v1.UpdateNodeRequest.metadata:type_name -> google.protobuf.Struct
-	313, // 22: proto.v1.UpdateNodeResponse.node:type_name -> proto.v1.Node
-	0,   // 23: proto.v1.NodeCPUMapCPU.cpu_status:type_name -> proto.v1.NodeCPUStatus
-	311, // 24: proto.v1.GetNodeCPUMapResponse.compute_type:type_name -> proto.v1.NodeComputeType
-	46,  // 25: proto.v1.GetNodeCPUMapResponse.numa_nodes:type_name -> proto.v1.NodeCPUMapNUMA
-	45,  // 26: proto.v1.GetNodeCPUMapResponse.cpus:type_name -> proto.v1.NodeCPUMapCPU
-	46,  // 27: proto.v1.ValidateNodeTopologyResponse.numa_summary:type_name -> proto.v1.NodeCPUMapNUMA
-	50,  // 28: proto.v1.ValidateNodeTopologyResponse.warnings:type_name -> proto.v1.ValidateNodeTopologyWarning
-	309, // 29: proto.v1.ListNodesRequest.service_status:type_name -> proto.v1.ServiceStatus
-	313, // 30: proto.v1.NodeWithExpandedRegion.node:type_name -> proto.v1.Node
-	314, // 31: proto.v1.NodeWithExpandedRegion.expanded_region:type_name -> proto.v1.Region
-	54,  // 32: proto.v1.ListNodesResponse.nodes:type_name -> proto.v1.NodeWithExpandedRegion
-	314, // 33: proto.v1.ListRegionsResponse.regions:type_name -> proto.v1.Region
-	62,  // 34: proto.v1.Country.cities:type_name -> proto.v1.City
-	61,  // 35: proto.v1.ListCountriesCitiesResponse.countries:type_name -> proto.v1.Country
-	63,  // 36: proto.v1.ListDatacentersResponse.datacenters:type_name -> proto.v1.DatacenterInfo
-	315, // 37: proto.v1.GetCloudInitTemplateResponse.cloud_init_template:type_name -> proto.v1.CloudInitTemplate
-	315, // 38: proto.v1.UpdateCloudInitTemplateResponse.cloud_init_template:type_name -> proto.v1.CloudInitTemplate
-	315, // 39: proto.v1.ListCloudInitTemplatesResponse.cloud_init_templates:type_name -> proto.v1.CloudInitTemplate
-	316, // 40: proto.v1.CreateVMTemplateRequest.distro:type_name -> proto.v1.Distro
-	317, // 41: proto.v1.GetVMTemplateResponse.vm_template:type_name -> proto.v1.VMTemplate
-	316, // 42: proto.v1.UpdateVMTemplateRequest.distro:type_name -> proto.v1.Distro
-	317, // 43: proto.v1.UpdateVMTemplateResponse.vm_template:type_name -> proto.v1.VMTemplate
-	317, // 44: proto.v1.ListVMTemplatesResponse.vm_templates:type_name -> proto.v1.VMTemplate
-	88,  // 45: proto.v1.CalculatePlanPricingRequest.plan_config:type_name -> proto.v1.PlanPricingConfig
-	91,  // 46: proto.v1.CalculatePlanPricingRequest.instances:type_name -> proto.v1.ResourceInstanceInput
-	93,  // 47: proto.v1.CalculatePlanPricingRequest.calc_config:type_name -> proto.v1.PricingCalculationConfig
-	311, // 48: proto.v1.AssignableNodeView.compute_type:type_name -> proto.v1.NodeComputeType
-	86,  // 49: proto.v1.ListAssignableNodesForPlanResponse.nodes:type_name -> proto.v1.AssignableNodeView
-	89,  // 50: proto.v1.PlanPricingConfig.prices:type_name -> proto.v1.PlanPriceInput
-	318, // 51: proto.v1.PlanPriceInput.pricing_model:type_name -> proto.v1.PricingModel
-	319, // 52: proto.v1.PlanPriceInput.charge_timing:type_name -> proto.v1.ChargeTiming
-	320, // 53: proto.v1.PlanPriceInput.billing_period:type_name -> proto.v1.BillingPeriod
-	321, // 54: proto.v1.PlanPriceInput.metric_aggregation:type_name -> proto.v1.MetricAggregation
-	90,  // 55: proto.v1.PlanPriceInput.tiers:type_name -> proto.v1.PricingTierInput
-	322, // 56: proto.v1.PlanPriceInput.product_type:type_name -> proto.v1.ProductType
-	312, // 57: proto.v1.PlanPriceInput.pricing_formula:type_name -> google.protobuf.Struct
-	323, // 58: proto.v1.PricingTierInput.tier_type:type_name -> proto.v1.TierMode
-	297, // 59: proto.v1.ResourceInstanceInput.usage:type_name -> proto.v1.ResourceInstanceInput.UsageEntry
-	92,  // 60: proto.v1.ResourceInstanceInput.addons:type_name -> proto.v1.AddonInput
-	298, // 61: proto.v1.AddonInput.usage:type_name -> proto.v1.AddonInput.UsageEntry
-	299, // 62: proto.v1.PricingCalculationConfig.overage_rates:type_name -> proto.v1.PricingCalculationConfig.OverageRatesEntry
-	95,  // 63: proto.v1.CalculatePlanPricingResponse.line_items:type_name -> proto.v1.PricingLineItem
-	300, // 64: proto.v1.CalculatePlanPricingResponse.pooled_allowances:type_name -> proto.v1.CalculatePlanPricingResponse.PooledAllowancesEntry
-	301, // 65: proto.v1.CalculatePlanPricingResponse.pooled_usage:type_name -> proto.v1.CalculatePlanPricingResponse.PooledUsageEntry
-	312, // 66: proto.v1.CalculatePlanPricingResponse.debug:type_name -> google.protobuf.Struct
-	312, // 67: proto.v1.CreateConnectAccountRequest.metadata:type_name -> google.protobuf.Struct
-	118, // 68: proto.v1.CreateConnectAccountResponse.account:type_name -> proto.v1.ConnectAccount
-	118, // 69: proto.v1.GetConnectAccountResponse.account:type_name -> proto.v1.ConnectAccount
-	118, // 70: proto.v1.CompleteConnectOAuthResponse.account:type_name -> proto.v1.ConnectAccount
-	104, // 71: proto.v1.ConnectTaxSettingsDetails.head_office:type_name -> proto.v1.ConnectTaxAddress
-	105, // 72: proto.v1.GetConnectTaxSettingsResponse.settings:type_name -> proto.v1.ConnectTaxSettingsDetails
-	104, // 73: proto.v1.UpdateConnectTaxSettingsRequest.head_office:type_name -> proto.v1.ConnectTaxAddress
-	105, // 74: proto.v1.UpdateConnectTaxSettingsResponse.settings:type_name -> proto.v1.ConnectTaxSettingsDetails
-	109, // 75: proto.v1.ListConnectTaxRegistrationsResponse.registrations:type_name -> proto.v1.ConnectTaxRegistration
-	109, // 76: proto.v1.CreateConnectTaxRegistrationResponse.registration:type_name -> proto.v1.ConnectTaxRegistration
-	109, // 77: proto.v1.ExpireConnectTaxRegistrationResponse.registration:type_name -> proto.v1.ConnectTaxRegistration
-	1,   // 78: proto.v1.ProviderOnboardingStep.code:type_name -> proto.v1.ProviderOnboardingStepCode
-	115, // 79: proto.v1.GetProviderOnboardingChecklistResponse.steps:type_name -> proto.v1.ProviderOnboardingStep
-	1,   // 80: proto.v1.GetProviderOnboardingChecklistResponse.next_step:type_name -> proto.v1.ProviderOnboardingStepCode
-	312, // 81: proto.v1.ConnectAccount.metadata:type_name -> google.protobuf.Struct
-	324, // 82: proto.v1.ConnectAccount.created_at:type_name -> google.protobuf.Timestamp
-	122, // 83: proto.v1.CreateManualPayoutResponse.payout:type_name -> proto.v1.ManualPayout
-	122, // 84: proto.v1.GetManualPayoutResponse.payout:type_name -> proto.v1.ManualPayout
-	324, // 85: proto.v1.ManualPayout.created_at:type_name -> google.protobuf.Timestamp
-	324, // 86: proto.v1.ManualPayout.updated_at:type_name -> google.protobuf.Timestamp
-	2,   // 87: proto.v1.PayoutInvoice.payout_status:type_name -> proto.v1.PayoutStatus
-	324, // 88: proto.v1.PayoutInvoice.processed_at:type_name -> google.protobuf.Timestamp
-	324, // 89: proto.v1.PayoutInvoice.completed_at:type_name -> google.protobuf.Timestamp
-	324, // 90: proto.v1.PayoutInvoice.failed_at:type_name -> google.protobuf.Timestamp
-	324, // 91: proto.v1.PayoutInvoice.last_retry_at:type_name -> google.protobuf.Timestamp
-	312, // 92: proto.v1.PayoutInvoice.metadata:type_name -> google.protobuf.Struct
-	325, // 93: proto.v1.PayoutInvoice.status:type_name -> proto.v1.Status
-	326, // 94: proto.v1.PayoutInvoice.timestamps:type_name -> proto.v1.Timestamps
-	2,   // 95: proto.v1.ListPayoutInvoicesRequest.status:type_name -> proto.v1.PayoutStatus
-	123, // 96: proto.v1.ListPayoutInvoicesResponse.payout_invoices:type_name -> proto.v1.PayoutInvoice
-	123, // 97: proto.v1.GetPayoutInvoiceResponse.payout_invoice:type_name -> proto.v1.PayoutInvoice
-	327, // 98: proto.v1.GetPayoutInvoiceResponse.invoices:type_name -> proto.v1.Invoice
-	324, // 99: proto.v1.GetProviderRevenueRequest.start_date:type_name -> google.protobuf.Timestamp
-	324, // 100: proto.v1.GetProviderRevenueRequest.end_date:type_name -> google.protobuf.Timestamp
-	129, // 101: proto.v1.ProviderRevenueWaterfall.gross_sales:type_name -> proto.v1.MoneyAmount
-	129, // 102: proto.v1.ProviderRevenueWaterfall.gross_sales_settled:type_name -> proto.v1.MoneyAmount
-	129, // 103: proto.v1.ProviderRevenueWaterfall.platform_fee:type_name -> proto.v1.MoneyAmount
-	129, // 104: proto.v1.ProviderRevenueWaterfall.platform_fee_settled:type_name -> proto.v1.MoneyAmount
-	129, // 105: proto.v1.ProviderRevenueWaterfall.removed_processing_fee:type_name -> proto.v1.MoneyAmount
-	129, // 106: proto.v1.ProviderRevenueWaterfall.currency_conversion_fee:type_name -> proto.v1.MoneyAmount
-	129, // 107: proto.v1.ProviderRevenueWaterfall.refunds:type_name -> proto.v1.MoneyAmount
-	129, // 108: proto.v1.ProviderRevenueWaterfall.refunds_settled:type_name -> proto.v1.MoneyAmount
-	129, // 109: proto.v1.ProviderRevenueWaterfall.net_profit:type_name -> proto.v1.MoneyAmount
-	324, // 110: proto.v1.RemovedPayActivityEvent.at:type_name -> google.protobuf.Timestamp
-	129, // 111: proto.v1.RemovedPayTransaction.amount:type_name -> proto.v1.MoneyAmount
-	324, // 112: proto.v1.RemovedPayTransaction.created_at:type_name -> google.protobuf.Timestamp
-	324, // 113: proto.v1.RemovedPayTransaction.refunded_at:type_name -> google.protobuf.Timestamp
-	129, // 114: proto.v1.RemovedPayTransaction.payment_amount_settled:type_name -> proto.v1.MoneyAmount
-	129, // 115: proto.v1.RemovedPayTransaction.platform_fee:type_name -> proto.v1.MoneyAmount
-	129, // 116: proto.v1.RemovedPayTransaction.removed_processing_fee:type_name -> proto.v1.MoneyAmount
-	129, // 117: proto.v1.RemovedPayTransaction.currency_conversion_fee:type_name -> proto.v1.MoneyAmount
-	129, // 118: proto.v1.RemovedPayTransaction.net_amount:type_name -> proto.v1.MoneyAmount
-	131, // 119: proto.v1.RemovedPayTransaction.activity:type_name -> proto.v1.RemovedPayActivityEvent
-	132, // 120: proto.v1.RemovedPayTransaction.payment_method_details:type_name -> proto.v1.RemovedPayPaymentMethodDetails
-	129, // 121: proto.v1.RemovedPayTransaction.fees_total_settled:type_name -> proto.v1.MoneyAmount
-	129, // 122: proto.v1.RemovedPayTransaction.platform_fee_settled:type_name -> proto.v1.MoneyAmount
-	324, // 123: proto.v1.GetProviderRevenueResponse.start_date:type_name -> google.protobuf.Timestamp
-	324, // 124: proto.v1.GetProviderRevenueResponse.end_date:type_name -> google.protobuf.Timestamp
-	130, // 125: proto.v1.GetProviderRevenueResponse.waterfall:type_name -> proto.v1.ProviderRevenueWaterfall
-	133, // 126: proto.v1.GetProviderRevenueResponse.transactions:type_name -> proto.v1.RemovedPayTransaction
-	3,   // 127: proto.v1.PayoutConfiguration.schedule_type:type_name -> proto.v1.PayoutScheduleType
-	135, // 128: proto.v1.GetPayoutConfigurationResponse.configuration:type_name -> proto.v1.PayoutConfiguration
-	3,   // 129: proto.v1.UpdatePayoutConfigurationRequest.schedule_type:type_name -> proto.v1.PayoutScheduleType
-	328, // 130: proto.v1.CreateNetworkResponse.network:type_name -> proto.v1.Network
-	328, // 131: proto.v1.GetNetworkResponse.network:type_name -> proto.v1.Network
-	328, // 132: proto.v1.UpdateNetworkResponse.network:type_name -> proto.v1.Network
-	328, // 133: proto.v1.ListNetworksResponse.networks:type_name -> proto.v1.Network
-	328, // 134: proto.v1.GetNodeNetworkResponse.network:type_name -> proto.v1.Network
-	313, // 135: proto.v1.ListNetworkNodesResponse.nodes:type_name -> proto.v1.Node
-	329, // 136: proto.v1.CreatePrefixRequest.allocation_strategy:type_name -> proto.v1.AllocationStrategy
-	330, // 137: proto.v1.CreatePrefixResponse.prefix:type_name -> proto.v1.Prefix
-	330, // 138: proto.v1.GetPrefixResponse.prefix:type_name -> proto.v1.Prefix
-	329, // 139: proto.v1.UpdatePrefixRequest.allocation_strategy:type_name -> proto.v1.AllocationStrategy
-	330, // 140: proto.v1.UpdatePrefixResponse.prefix:type_name -> proto.v1.Prefix
-	330, // 141: proto.v1.ListPrefixesResponse.prefixes:type_name -> proto.v1.Prefix
-	331, // 142: proto.v1.AllocateIPResponse.allocation:type_name -> proto.v1.IPAllocation
-	330, // 143: proto.v1.AllocateIPResponse.prefix:type_name -> proto.v1.Prefix
-	328, // 144: proto.v1.AllocateIPResponse.network:type_name -> proto.v1.Network
-	331, // 145: proto.v1.ListAllocationsResponse.allocations:type_name -> proto.v1.IPAllocation
-	177, // 146: proto.v1.ListDashboardInfrastructureResponse.by_node:type_name -> proto.v1.ProviderDashboardNodeRollup
-	332, // 147: proto.v1.DashboardSummaryPlanBreakdown.billing_type:type_name -> proto.v1.BillingType
-	332, // 148: proto.v1.DashboardSummaryAddonBreakdown.billing_type:type_name -> proto.v1.BillingType
-	181, // 149: proto.v1.GetDashboardSummaryResponse.tickets:type_name -> proto.v1.DashboardSummaryTickets
-	182, // 150: proto.v1.GetDashboardSummaryResponse.by_region:type_name -> proto.v1.DashboardSummaryRegionBreakdown
-	183, // 151: proto.v1.GetDashboardSummaryResponse.plan_breakdown:type_name -> proto.v1.DashboardSummaryPlanBreakdown
-	184, // 152: proto.v1.GetDashboardSummaryResponse.addon_breakdown:type_name -> proto.v1.DashboardSummaryAddonBreakdown
-	332, // 153: proto.v1.ProviderDashboardPlanSubscriptionStat.billing_type:type_name -> proto.v1.BillingType
-	320, // 154: proto.v1.ProviderDashboardPlanSubscriptionStat.billing_period:type_name -> proto.v1.BillingPeriod
-	333, // 155: proto.v1.ProviderDashboardPlanSubscriptionStat.asset_type:type_name -> proto.v1.AssetType
-	334, // 156: proto.v1.ProviderDashboardAddonCatalogRow.addon_type:type_name -> proto.v1.AddonType
-	332, // 157: proto.v1.ProviderDashboardAddonCatalogRow.billing_type:type_name -> proto.v1.BillingType
-	318, // 158: proto.v1.ProviderDashboardAddonCatalogRow.pricing_model:type_name -> proto.v1.PricingModel
-	186, // 159: proto.v1.ListDashboardPlanSubscriptionStatsResponse.plans:type_name -> proto.v1.ProviderDashboardPlanSubscriptionStat
-	187, // 160: proto.v1.ListDashboardAddonCatalogStatsResponse.addon_catalog:type_name -> proto.v1.ProviderDashboardAddonCatalogRow
-	316, // 161: proto.v1.DashboardVirtualMachineRow.distro:type_name -> proto.v1.Distro
-	335, // 162: proto.v1.DashboardVirtualMachineRow.compliance_reason:type_name -> proto.v1.ComplianceReason
-	336, // 163: proto.v1.DashboardVirtualMachineRow.compliance_actor:type_name -> proto.v1.ComplianceActor
-	194, // 164: proto.v1.ListDashboardVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.DashboardVirtualMachineRow
-	335, // 165: proto.v1.SuspendProviderCustomerVirtualMachineRequest.reason:type_name -> proto.v1.ComplianceReason
-	335, // 166: proto.v1.BlockProviderCustomerPurchasesRequest.reason:type_name -> proto.v1.ComplianceReason
-	201, // 167: proto.v1.GetDashboardAssetSalesTimeseriesResponse.assets_sold_per_day:type_name -> proto.v1.DashboardAssetSalesDayBucket
-	204, // 168: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse.buckets:type_name -> proto.v1.DashboardCustomerAcquisitionDayBucket
-	207, // 169: proto.v1.DashboardBillingSalesDayBucket.plan_slices:type_name -> proto.v1.DashboardBillingProductSlice
-	207, // 170: proto.v1.DashboardBillingSalesDayBucket.addon_slices:type_name -> proto.v1.DashboardBillingProductSlice
-	207, // 171: proto.v1.DashboardBillingSalesDayBucket.plan_slices_by_plan_code:type_name -> proto.v1.DashboardBillingProductSlice
-	210, // 172: proto.v1.GetDashboardBillingSalesResponse.days:type_name -> proto.v1.DashboardBillingSalesDayBucket
-	209, // 173: proto.v1.GetDashboardBillingSalesResponse.revenue_by_customer:type_name -> proto.v1.DashboardBillingCustomerRevenue
-	208, // 174: proto.v1.GetDashboardBillingSalesResponse.commercial_health:type_name -> proto.v1.DashboardBillingCommercialHealth
-	337, // 175: proto.v1.DashboardTicketStatisticsByStatus.ticket_status:type_name -> proto.v1.TicketStatus
-	338, // 176: proto.v1.DashboardTicketStatisticsByCaseType.case_type:type_name -> proto.v1.CaseType
-	339, // 177: proto.v1.DashboardTicketStatisticsByPriority.priority:type_name -> proto.v1.TicketPriority
-	324, // 178: proto.v1.ListDashboardTicketStatisticsRequest.from_time:type_name -> google.protobuf.Timestamp
-	324, // 179: proto.v1.ListDashboardTicketStatisticsRequest.to_time:type_name -> google.protobuf.Timestamp
-	213, // 180: proto.v1.ListDashboardTicketStatisticsResponse.by_status:type_name -> proto.v1.DashboardTicketStatisticsByStatus
-	214, // 181: proto.v1.ListDashboardTicketStatisticsResponse.by_case_type:type_name -> proto.v1.DashboardTicketStatisticsByCaseType
-	215, // 182: proto.v1.ListDashboardTicketStatisticsResponse.by_priority:type_name -> proto.v1.DashboardTicketStatisticsByPriority
-	216, // 183: proto.v1.ListDashboardTicketStatisticsResponse.tickets_created_per_day:type_name -> proto.v1.DashboardTicketStatisticsDayBucket
-	4,   // 184: proto.v1.ListDashboardIpamAssignmentsRequest.ip_family:type_name -> proto.v1.DashboardIpamAssignmentIpFamily
-	222, // 185: proto.v1.ListDashboardIpamAssignmentsResponse.assignments:type_name -> proto.v1.DashboardIpamAssignmentRow
-	223, // 186: proto.v1.DashboardIpamNetworkRollup.nodes:type_name -> proto.v1.DashboardIpamNodeRollup
-	224, // 187: proto.v1.DashboardIpamNetworkRollup.prefix_summaries:type_name -> proto.v1.DashboardIpamNetworkPrefixSummary
-	225, // 188: proto.v1.ListDashboardIpamResponse.networks:type_name -> proto.v1.DashboardIpamNetworkRollup
-	5,   // 189: proto.v1.ListProviderCustomersRequest.activity_filter:type_name -> proto.v1.ProviderCustomerActivityFilter
-	324, // 190: proto.v1.ProviderCustomerRow.last_login_time:type_name -> google.protobuf.Timestamp
-	6,   // 191: proto.v1.ProviderCustomerRow.vm_activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
-	336, // 192: proto.v1.ProviderCustomerRow.purchases_blocked_actor:type_name -> proto.v1.ComplianceActor
-	228, // 193: proto.v1.ListProviderCustomersResponse.customers:type_name -> proto.v1.ProviderCustomerRow
-	228, // 194: proto.v1.GetProviderCustomerResponse.customer:type_name -> proto.v1.ProviderCustomerRow
-	7,   // 195: proto.v1.ListProviderCustomerAssetsRequest.asset_type:type_name -> proto.v1.ProviderCustomerAssetType
-	6,   // 196: proto.v1.ListProviderCustomerAssetsRequest.activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
-	7,   // 197: proto.v1.ProviderCustomerAssetRow.asset_type:type_name -> proto.v1.ProviderCustomerAssetType
-	6,   // 198: proto.v1.ProviderCustomerAssetRow.activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
-	324, // 199: proto.v1.ProviderCustomerAssetRow.created_at:type_name -> google.protobuf.Timestamp
-	324, // 200: proto.v1.ProviderCustomerAssetRow.delete_time:type_name -> google.protobuf.Timestamp
-	335, // 201: proto.v1.ProviderCustomerAssetRow.compliance_reason:type_name -> proto.v1.ComplianceReason
-	336, // 202: proto.v1.ProviderCustomerAssetRow.compliance_actor:type_name -> proto.v1.ComplianceActor
-	235, // 203: proto.v1.ListProviderCustomerAssetsResponse.assets:type_name -> proto.v1.ProviderCustomerAssetRow
-	8,   // 204: proto.v1.NodePlacementRegionOverride.strategy:type_name -> proto.v1.NodePlacementStrategy
-	8,   // 205: proto.v1.NodePlacementPolicy.default_strategy:type_name -> proto.v1.NodePlacementStrategy
-	237, // 206: proto.v1.NodePlacementPolicy.region_overrides:type_name -> proto.v1.NodePlacementRegionOverride
-	238, // 207: proto.v1.GetNodePlacementPolicyResponse.policy:type_name -> proto.v1.NodePlacementPolicy
-	8,   // 208: proto.v1.UpdateNodePlacementPolicyRequest.default_strategy:type_name -> proto.v1.NodePlacementStrategy
-	237, // 209: proto.v1.UpdateNodePlacementPolicyRequest.region_overrides:type_name -> proto.v1.NodePlacementRegionOverride
-	238, // 210: proto.v1.UpdateNodePlacementPolicyResponse.policy:type_name -> proto.v1.NodePlacementPolicy
-	324, // 211: proto.v1.ProviderReviewListItem.create_time:type_name -> google.protobuf.Timestamp
-	324, // 212: proto.v1.ProviderReviewListItem.update_time:type_name -> google.protobuf.Timestamp
-	324, // 213: proto.v1.ProviderReviewListItem.provider_replied_at:type_name -> google.protobuf.Timestamp
-	243, // 214: proto.v1.ListProviderReviewsResponse.reviews:type_name -> proto.v1.ProviderReviewListItem
-	246, // 215: proto.v1.ListProviderReviewsResponse.provider_star_summary:type_name -> proto.v1.ProviderReviewStarSummary
-	243, // 216: proto.v1.CreateProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
-	243, // 217: proto.v1.UpdateProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
-	243, // 218: proto.v1.DeleteProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
-	253, // 219: proto.v1.PreflightCheckView.sub_checks:type_name -> proto.v1.PreflightCheckView
-	253, // 220: proto.v1.PreflightNodeView.checks:type_name -> proto.v1.PreflightCheckView
-	253, // 221: proto.v1.PreflightPlatformView.checks:type_name -> proto.v1.PreflightCheckView
-	254, // 222: proto.v1.PreflightPlatformView.node:type_name -> proto.v1.PreflightNodeView
-	253, // 223: proto.v1.PreflightAgentView.checks:type_name -> proto.v1.PreflightCheckView
-	255, // 224: proto.v1.PreflightAgentView.platform:type_name -> proto.v1.PreflightPlatformView
-	256, // 225: proto.v1.PreflightInfrastructureView.agent:type_name -> proto.v1.PreflightAgentView
-	253, // 226: proto.v1.PlanPreflightView.plan_checks:type_name -> proto.v1.PreflightCheckView
-	257, // 227: proto.v1.PlanPreflightView.infrastructure:type_name -> proto.v1.PreflightInfrastructureView
-	332, // 228: proto.v1.PlanPreflightView.billing_type:type_name -> proto.v1.BillingType
-	258, // 229: proto.v1.ListPreflightChecksResponse.plans:type_name -> proto.v1.PlanPreflightView
-	261, // 230: proto.v1.PlanLiveValidationView.checks:type_name -> proto.v1.LiveValidationCheckView
-	324, // 231: proto.v1.PlanLiveValidationView.checked_at:type_name -> google.protobuf.Timestamp
-	324, // 232: proto.v1.PlanLiveValidationView.started_at:type_name -> google.protobuf.Timestamp
-	263, // 233: proto.v1.GetPlanLiveValidationResponse.validation:type_name -> proto.v1.PlanLiveValidationView
-	262, // 234: proto.v1.ListEligibleNodesForPlanResponse.nodes:type_name -> proto.v1.PlanLiveValidationNodeView
-	263, // 235: proto.v1.ListPlanLiveValidationsResponse.validations:type_name -> proto.v1.PlanLiveValidationView
-	324, // 236: proto.v1.PlanLiveValidationBenchmarkView.create_time:type_name -> google.protobuf.Timestamp
-	312, // 237: proto.v1.PlanLiveValidationBenchmarkView.cpu:type_name -> google.protobuf.Struct
-	312, // 238: proto.v1.PlanLiveValidationBenchmarkView.memory:type_name -> google.protobuf.Struct
-	312, // 239: proto.v1.PlanLiveValidationBenchmarkView.storage:type_name -> google.protobuf.Struct
-	312, // 240: proto.v1.PlanLiveValidationBenchmarkView.network:type_name -> google.protobuf.Struct
-	312, // 241: proto.v1.PlanLiveValidationBenchmarkView.misc:type_name -> google.protobuf.Struct
-	273, // 242: proto.v1.ListPlanLiveValidationBenchmarksResponse.benchmarks:type_name -> proto.v1.PlanLiveValidationBenchmarkView
-	276, // 243: proto.v1.GetSmtpOutboundProviderPolicyResponse.policy:type_name -> proto.v1.SmtpOutboundProviderPolicy
-	9,   // 244: proto.v1.VirtualMachineSmtpOutboundPolicyView.action:type_name -> proto.v1.SmtpOutboundVmAction
-	279, // 245: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse.policies:type_name -> proto.v1.VirtualMachineSmtpOutboundPolicyView
-	9,   // 246: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest.action:type_name -> proto.v1.SmtpOutboundVmAction
-	324, // 247: proto.v1.RemovedCredential.create_time:type_name -> google.protobuf.Timestamp
-	324, // 248: proto.v1.RemovedCredential.expires_at:type_name -> google.protobuf.Timestamp
-	324, // 249: proto.v1.RemovedCredential.revoked_at:type_name -> google.protobuf.Timestamp
-	324, // 250: proto.v1.RemovedCredential.last_used_at:type_name -> google.protobuf.Timestamp
-	324, // 251: proto.v1.CreateRemovedCredentialRequest.expires_at:type_name -> google.protobuf.Timestamp
-	283, // 252: proto.v1.CreateRemovedCredentialResponse.credential:type_name -> proto.v1.RemovedCredential
-	283, // 253: proto.v1.ListRemovedCredentialsResponse.credentials:type_name -> proto.v1.RemovedCredential
-	340, // 254: proto.v1.ListRemovedScriptsRequest.subject:type_name -> proto.v1.HookSubject
-	341, // 255: proto.v1.ListRemovedScriptsResponse.hook_scripts:type_name -> proto.v1.RemovedScript
-	342, // 256: proto.v1.UpsertRemovedScriptRequest.hook:type_name -> proto.v1.LifecycleHook
-	340, // 257: proto.v1.UpsertRemovedScriptRequest.subject:type_name -> proto.v1.HookSubject
-	339, // 258: proto.v1.ProviderTicketNotificationPolicy.min_priority:type_name -> proto.v1.TicketPriority
-	294, // 259: proto.v1.GetProviderTicketNotificationPolicyResponse.policy:type_name -> proto.v1.ProviderTicketNotificationPolicy
-	294, // 260: proto.v1.UpdateProviderTicketNotificationPolicyRequest.policy:type_name -> proto.v1.ProviderTicketNotificationPolicy
-	261, // [261:261] is the sub-list for method output_type
-	261, // [261:261] is the sub-list for method input_type
-	261, // [261:261] is the sub-list for extension type_name
-	261, // [261:261] is the sub-list for extension extendee
-	0,   // [0:261] is the sub-list for field type_name
+	247, // 0: proto.v1.CreateDomainRequest.verification_type:type_name -> proto.v1.VerificationType
+	248, // 1: proto.v1.GetDomainResponse.domain:type_name -> proto.v1.Domain
+	249, // 2: proto.v1.CreateAgentRequest.gateway_region:type_name -> proto.v1.AgentGatewayRegion
+	250, // 3: proto.v1.CreateAgentRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
+	251, // 4: proto.v1.GetAgentResponse.agent:type_name -> proto.v1.Agent
+	250, // 5: proto.v1.UpdateAgentRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
+	251, // 6: proto.v1.UpdateAgentResponse.agent:type_name -> proto.v1.Agent
+	249, // 7: proto.v1.ListAgentsRequest.gateway_region:type_name -> proto.v1.AgentGatewayRegion
+	15,  // 8: proto.v1.ListAgentsResponse.agents:type_name -> proto.v1.GetAgentResponse
+	250, // 9: proto.v1.CreatePlatformRequest.driver:type_name -> proto.v1.PlatformDriver
+	252, // 10: proto.v1.GetPlatformResponse.platform:type_name -> proto.v1.Platform
+	252, // 11: proto.v1.UpdatePlatformResponse.platform:type_name -> proto.v1.Platform
+	253, // 12: proto.v1.ListPlatformsRequest.service_status:type_name -> proto.v1.ServiceStatus
+	252, // 13: proto.v1.ListPlatformsResponse.platforms:type_name -> proto.v1.Platform
+	254, // 14: proto.v1.CreateNodeRequest.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
+	255, // 15: proto.v1.CreateNodeRequest.compute_type:type_name -> proto.v1.NodeComputeType
+	256, // 16: proto.v1.CreateNodeRequest.metadata:type_name -> google.protobuf.Struct
+	257, // 17: proto.v1.GetNodeResponse.node:type_name -> proto.v1.Node
+	254, // 18: proto.v1.UpdateNodeRequest.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
+	255, // 19: proto.v1.UpdateNodeRequest.compute_type:type_name -> proto.v1.NodeComputeType
+	256, // 20: proto.v1.UpdateNodeRequest.metadata:type_name -> google.protobuf.Struct
+	257, // 21: proto.v1.UpdateNodeResponse.node:type_name -> proto.v1.Node
+	0,   // 22: proto.v1.NodeCPUMapCPU.cpu_status:type_name -> proto.v1.NodeCPUStatus
+	255, // 23: proto.v1.GetNodeCPUMapResponse.compute_type:type_name -> proto.v1.NodeComputeType
+	40,  // 24: proto.v1.GetNodeCPUMapResponse.numa_nodes:type_name -> proto.v1.NodeCPUMapNUMA
+	39,  // 25: proto.v1.GetNodeCPUMapResponse.cpus:type_name -> proto.v1.NodeCPUMapCPU
+	40,  // 26: proto.v1.ValidateNodeTopologyResponse.numa_summary:type_name -> proto.v1.NodeCPUMapNUMA
+	44,  // 27: proto.v1.ValidateNodeTopologyResponse.warnings:type_name -> proto.v1.ValidateNodeTopologyWarning
+	253, // 28: proto.v1.ListNodesRequest.service_status:type_name -> proto.v1.ServiceStatus
+	257, // 29: proto.v1.NodeWithExpandedRegion.node:type_name -> proto.v1.Node
+	258, // 30: proto.v1.NodeWithExpandedRegion.expanded_region:type_name -> proto.v1.Region
+	48,  // 31: proto.v1.ListNodesResponse.nodes:type_name -> proto.v1.NodeWithExpandedRegion
+	258, // 32: proto.v1.ListRegionsResponse.regions:type_name -> proto.v1.Region
+	56,  // 33: proto.v1.Country.cities:type_name -> proto.v1.City
+	55,  // 34: proto.v1.ListCountriesCitiesResponse.countries:type_name -> proto.v1.Country
+	57,  // 35: proto.v1.ListDatacentersResponse.datacenters:type_name -> proto.v1.DatacenterInfo
+	259, // 36: proto.v1.GetCloudInitTemplateResponse.cloud_init_template:type_name -> proto.v1.CloudInitTemplate
+	259, // 37: proto.v1.UpdateCloudInitTemplateResponse.cloud_init_template:type_name -> proto.v1.CloudInitTemplate
+	259, // 38: proto.v1.ListCloudInitTemplatesResponse.cloud_init_templates:type_name -> proto.v1.CloudInitTemplate
+	260, // 39: proto.v1.CreateVMTemplateRequest.distro:type_name -> proto.v1.Distro
+	261, // 40: proto.v1.GetVMTemplateResponse.vm_template:type_name -> proto.v1.VMTemplate
+	260, // 41: proto.v1.UpdateVMTemplateRequest.distro:type_name -> proto.v1.Distro
+	261, // 42: proto.v1.UpdateVMTemplateResponse.vm_template:type_name -> proto.v1.VMTemplate
+	261, // 43: proto.v1.ListVMTemplatesResponse.vm_templates:type_name -> proto.v1.VMTemplate
+	82,  // 44: proto.v1.CalculatePlanPricingRequest.plan_config:type_name -> proto.v1.PlanPricingConfig
+	85,  // 45: proto.v1.CalculatePlanPricingRequest.instances:type_name -> proto.v1.ResourceInstanceInput
+	87,  // 46: proto.v1.CalculatePlanPricingRequest.calc_config:type_name -> proto.v1.PricingCalculationConfig
+	255, // 47: proto.v1.AssignableNodeView.compute_type:type_name -> proto.v1.NodeComputeType
+	80,  // 48: proto.v1.ListAssignableNodesForPlanResponse.nodes:type_name -> proto.v1.AssignableNodeView
+	83,  // 49: proto.v1.PlanPricingConfig.prices:type_name -> proto.v1.PlanPriceInput
+	262, // 50: proto.v1.PlanPriceInput.pricing_model:type_name -> proto.v1.PricingModel
+	263, // 51: proto.v1.PlanPriceInput.charge_timing:type_name -> proto.v1.ChargeTiming
+	264, // 52: proto.v1.PlanPriceInput.billing_period:type_name -> proto.v1.BillingPeriod
+	265, // 53: proto.v1.PlanPriceInput.metric_aggregation:type_name -> proto.v1.MetricAggregation
+	84,  // 54: proto.v1.PlanPriceInput.tiers:type_name -> proto.v1.PricingTierInput
+	266, // 55: proto.v1.PlanPriceInput.product_type:type_name -> proto.v1.ProductType
+	256, // 56: proto.v1.PlanPriceInput.pricing_formula:type_name -> google.protobuf.Struct
+	267, // 57: proto.v1.PricingTierInput.tier_type:type_name -> proto.v1.TierMode
+	242, // 58: proto.v1.ResourceInstanceInput.usage:type_name -> proto.v1.ResourceInstanceInput.UsageEntry
+	86,  // 59: proto.v1.ResourceInstanceInput.addons:type_name -> proto.v1.AddonInput
+	243, // 60: proto.v1.AddonInput.usage:type_name -> proto.v1.AddonInput.UsageEntry
+	244, // 61: proto.v1.PricingCalculationConfig.overage_rates:type_name -> proto.v1.PricingCalculationConfig.OverageRatesEntry
+	89,  // 62: proto.v1.CalculatePlanPricingResponse.line_items:type_name -> proto.v1.PricingLineItem
+	245, // 63: proto.v1.CalculatePlanPricingResponse.pooled_allowances:type_name -> proto.v1.CalculatePlanPricingResponse.PooledAllowancesEntry
+	246, // 64: proto.v1.CalculatePlanPricingResponse.pooled_usage:type_name -> proto.v1.CalculatePlanPricingResponse.PooledUsageEntry
+	256, // 65: proto.v1.CalculatePlanPricingResponse.debug:type_name -> google.protobuf.Struct
+	1,   // 66: proto.v1.ProviderOnboardingStep.code:type_name -> proto.v1.ProviderOnboardingStepCode
+	90,  // 67: proto.v1.GetProviderOnboardingChecklistResponse.steps:type_name -> proto.v1.ProviderOnboardingStep
+	1,   // 68: proto.v1.GetProviderOnboardingChecklistResponse.next_step:type_name -> proto.v1.ProviderOnboardingStepCode
+	268, // 69: proto.v1.CreateNetworkResponse.network:type_name -> proto.v1.Network
+	268, // 70: proto.v1.GetNetworkResponse.network:type_name -> proto.v1.Network
+	268, // 71: proto.v1.UpdateNetworkResponse.network:type_name -> proto.v1.Network
+	268, // 72: proto.v1.ListNetworksResponse.networks:type_name -> proto.v1.Network
+	268, // 73: proto.v1.GetNodeNetworkResponse.network:type_name -> proto.v1.Network
+	257, // 74: proto.v1.ListNetworkNodesResponse.nodes:type_name -> proto.v1.Node
+	269, // 75: proto.v1.CreatePrefixRequest.allocation_strategy:type_name -> proto.v1.AllocationStrategy
+	270, // 76: proto.v1.CreatePrefixResponse.prefix:type_name -> proto.v1.Prefix
+	270, // 77: proto.v1.GetPrefixResponse.prefix:type_name -> proto.v1.Prefix
+	269, // 78: proto.v1.UpdatePrefixRequest.allocation_strategy:type_name -> proto.v1.AllocationStrategy
+	270, // 79: proto.v1.UpdatePrefixResponse.prefix:type_name -> proto.v1.Prefix
+	270, // 80: proto.v1.ListPrefixesResponse.prefixes:type_name -> proto.v1.Prefix
+	271, // 81: proto.v1.AllocateIPResponse.allocation:type_name -> proto.v1.IPAllocation
+	270, // 82: proto.v1.AllocateIPResponse.prefix:type_name -> proto.v1.Prefix
+	268, // 83: proto.v1.AllocateIPResponse.network:type_name -> proto.v1.Network
+	271, // 84: proto.v1.ListAllocationsResponse.allocations:type_name -> proto.v1.IPAllocation
+	133, // 85: proto.v1.ListDashboardInfrastructureResponse.by_node:type_name -> proto.v1.ProviderDashboardNodeRollup
+	272, // 86: proto.v1.DashboardSummaryPlanBreakdown.billing_type:type_name -> proto.v1.BillingType
+	272, // 87: proto.v1.DashboardSummaryAddonBreakdown.billing_type:type_name -> proto.v1.BillingType
+	137, // 88: proto.v1.GetDashboardSummaryResponse.tickets:type_name -> proto.v1.DashboardSummaryTickets
+	138, // 89: proto.v1.GetDashboardSummaryResponse.by_region:type_name -> proto.v1.DashboardSummaryRegionBreakdown
+	139, // 90: proto.v1.GetDashboardSummaryResponse.plan_breakdown:type_name -> proto.v1.DashboardSummaryPlanBreakdown
+	140, // 91: proto.v1.GetDashboardSummaryResponse.addon_breakdown:type_name -> proto.v1.DashboardSummaryAddonBreakdown
+	272, // 92: proto.v1.ProviderDashboardPlanSubscriptionStat.billing_type:type_name -> proto.v1.BillingType
+	264, // 93: proto.v1.ProviderDashboardPlanSubscriptionStat.billing_period:type_name -> proto.v1.BillingPeriod
+	273, // 94: proto.v1.ProviderDashboardPlanSubscriptionStat.asset_type:type_name -> proto.v1.AssetType
+	274, // 95: proto.v1.ProviderDashboardAddonCatalogRow.addon_type:type_name -> proto.v1.AddonType
+	272, // 96: proto.v1.ProviderDashboardAddonCatalogRow.billing_type:type_name -> proto.v1.BillingType
+	262, // 97: proto.v1.ProviderDashboardAddonCatalogRow.pricing_model:type_name -> proto.v1.PricingModel
+	142, // 98: proto.v1.ListDashboardPlanSubscriptionStatsResponse.plans:type_name -> proto.v1.ProviderDashboardPlanSubscriptionStat
+	143, // 99: proto.v1.ListDashboardAddonCatalogStatsResponse.addon_catalog:type_name -> proto.v1.ProviderDashboardAddonCatalogRow
+	260, // 100: proto.v1.DashboardVirtualMachineRow.distro:type_name -> proto.v1.Distro
+	275, // 101: proto.v1.DashboardVirtualMachineRow.compliance_reason:type_name -> proto.v1.ComplianceReason
+	276, // 102: proto.v1.DashboardVirtualMachineRow.compliance_actor:type_name -> proto.v1.ComplianceActor
+	150, // 103: proto.v1.ListDashboardVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.DashboardVirtualMachineRow
+	275, // 104: proto.v1.SuspendProviderCustomerVirtualMachineRequest.reason:type_name -> proto.v1.ComplianceReason
+	275, // 105: proto.v1.BlockProviderCustomerPurchasesRequest.reason:type_name -> proto.v1.ComplianceReason
+	157, // 106: proto.v1.GetDashboardAssetSalesTimeseriesResponse.assets_sold_per_day:type_name -> proto.v1.DashboardAssetSalesDayBucket
+	160, // 107: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse.buckets:type_name -> proto.v1.DashboardCustomerAcquisitionDayBucket
+	163, // 108: proto.v1.DashboardBillingSalesDayBucket.plan_slices:type_name -> proto.v1.DashboardBillingProductSlice
+	163, // 109: proto.v1.DashboardBillingSalesDayBucket.addon_slices:type_name -> proto.v1.DashboardBillingProductSlice
+	163, // 110: proto.v1.DashboardBillingSalesDayBucket.plan_slices_by_plan_code:type_name -> proto.v1.DashboardBillingProductSlice
+	166, // 111: proto.v1.GetDashboardBillingSalesResponse.days:type_name -> proto.v1.DashboardBillingSalesDayBucket
+	165, // 112: proto.v1.GetDashboardBillingSalesResponse.revenue_by_customer:type_name -> proto.v1.DashboardBillingCustomerRevenue
+	164, // 113: proto.v1.GetDashboardBillingSalesResponse.commercial_health:type_name -> proto.v1.DashboardBillingCommercialHealth
+	277, // 114: proto.v1.DashboardTicketStatisticsByStatus.ticket_status:type_name -> proto.v1.TicketStatus
+	278, // 115: proto.v1.DashboardTicketStatisticsByCaseType.case_type:type_name -> proto.v1.CaseType
+	279, // 116: proto.v1.DashboardTicketStatisticsByPriority.priority:type_name -> proto.v1.TicketPriority
+	280, // 117: proto.v1.ListDashboardTicketStatisticsRequest.from_time:type_name -> google.protobuf.Timestamp
+	280, // 118: proto.v1.ListDashboardTicketStatisticsRequest.to_time:type_name -> google.protobuf.Timestamp
+	169, // 119: proto.v1.ListDashboardTicketStatisticsResponse.by_status:type_name -> proto.v1.DashboardTicketStatisticsByStatus
+	170, // 120: proto.v1.ListDashboardTicketStatisticsResponse.by_case_type:type_name -> proto.v1.DashboardTicketStatisticsByCaseType
+	171, // 121: proto.v1.ListDashboardTicketStatisticsResponse.by_priority:type_name -> proto.v1.DashboardTicketStatisticsByPriority
+	172, // 122: proto.v1.ListDashboardTicketStatisticsResponse.tickets_created_per_day:type_name -> proto.v1.DashboardTicketStatisticsDayBucket
+	2,   // 123: proto.v1.ListDashboardIpamAssignmentsRequest.ip_family:type_name -> proto.v1.DashboardIpamAssignmentIpFamily
+	178, // 124: proto.v1.ListDashboardIpamAssignmentsResponse.assignments:type_name -> proto.v1.DashboardIpamAssignmentRow
+	179, // 125: proto.v1.DashboardIpamNetworkRollup.nodes:type_name -> proto.v1.DashboardIpamNodeRollup
+	180, // 126: proto.v1.DashboardIpamNetworkRollup.prefix_summaries:type_name -> proto.v1.DashboardIpamNetworkPrefixSummary
+	181, // 127: proto.v1.ListDashboardIpamResponse.networks:type_name -> proto.v1.DashboardIpamNetworkRollup
+	3,   // 128: proto.v1.ListProviderCustomersRequest.activity_filter:type_name -> proto.v1.ProviderCustomerActivityFilter
+	280, // 129: proto.v1.ProviderCustomerRow.last_login_time:type_name -> google.protobuf.Timestamp
+	4,   // 130: proto.v1.ProviderCustomerRow.vm_activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
+	276, // 131: proto.v1.ProviderCustomerRow.purchases_blocked_actor:type_name -> proto.v1.ComplianceActor
+	184, // 132: proto.v1.ListProviderCustomersResponse.customers:type_name -> proto.v1.ProviderCustomerRow
+	184, // 133: proto.v1.GetProviderCustomerResponse.customer:type_name -> proto.v1.ProviderCustomerRow
+	5,   // 134: proto.v1.ListProviderCustomerAssetsRequest.asset_type:type_name -> proto.v1.ProviderCustomerAssetType
+	4,   // 135: proto.v1.ListProviderCustomerAssetsRequest.activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
+	5,   // 136: proto.v1.ProviderCustomerAssetRow.asset_type:type_name -> proto.v1.ProviderCustomerAssetType
+	4,   // 137: proto.v1.ProviderCustomerAssetRow.activity_status:type_name -> proto.v1.ProviderCustomerVmActivityStatus
+	280, // 138: proto.v1.ProviderCustomerAssetRow.created_at:type_name -> google.protobuf.Timestamp
+	280, // 139: proto.v1.ProviderCustomerAssetRow.delete_time:type_name -> google.protobuf.Timestamp
+	275, // 140: proto.v1.ProviderCustomerAssetRow.compliance_reason:type_name -> proto.v1.ComplianceReason
+	276, // 141: proto.v1.ProviderCustomerAssetRow.compliance_actor:type_name -> proto.v1.ComplianceActor
+	191, // 142: proto.v1.ListProviderCustomerAssetsResponse.assets:type_name -> proto.v1.ProviderCustomerAssetRow
+	6,   // 143: proto.v1.NodePlacementRegionOverride.strategy:type_name -> proto.v1.NodePlacementStrategy
+	6,   // 144: proto.v1.NodePlacementPolicy.default_strategy:type_name -> proto.v1.NodePlacementStrategy
+	193, // 145: proto.v1.NodePlacementPolicy.region_overrides:type_name -> proto.v1.NodePlacementRegionOverride
+	194, // 146: proto.v1.GetNodePlacementPolicyResponse.policy:type_name -> proto.v1.NodePlacementPolicy
+	6,   // 147: proto.v1.UpdateNodePlacementPolicyRequest.default_strategy:type_name -> proto.v1.NodePlacementStrategy
+	193, // 148: proto.v1.UpdateNodePlacementPolicyRequest.region_overrides:type_name -> proto.v1.NodePlacementRegionOverride
+	194, // 149: proto.v1.UpdateNodePlacementPolicyResponse.policy:type_name -> proto.v1.NodePlacementPolicy
+	280, // 150: proto.v1.ProviderReviewListItem.create_time:type_name -> google.protobuf.Timestamp
+	280, // 151: proto.v1.ProviderReviewListItem.update_time:type_name -> google.protobuf.Timestamp
+	280, // 152: proto.v1.ProviderReviewListItem.provider_replied_at:type_name -> google.protobuf.Timestamp
+	199, // 153: proto.v1.ListProviderReviewsResponse.reviews:type_name -> proto.v1.ProviderReviewListItem
+	202, // 154: proto.v1.ListProviderReviewsResponse.provider_star_summary:type_name -> proto.v1.ProviderReviewStarSummary
+	199, // 155: proto.v1.CreateProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
+	199, // 156: proto.v1.UpdateProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
+	199, // 157: proto.v1.DeleteProviderReviewReplyResponse.review:type_name -> proto.v1.ProviderReviewListItem
+	209, // 158: proto.v1.PreflightCheckView.sub_checks:type_name -> proto.v1.PreflightCheckView
+	209, // 159: proto.v1.PreflightNodeView.checks:type_name -> proto.v1.PreflightCheckView
+	209, // 160: proto.v1.PreflightPlatformView.checks:type_name -> proto.v1.PreflightCheckView
+	210, // 161: proto.v1.PreflightPlatformView.node:type_name -> proto.v1.PreflightNodeView
+	209, // 162: proto.v1.PreflightAgentView.checks:type_name -> proto.v1.PreflightCheckView
+	211, // 163: proto.v1.PreflightAgentView.platform:type_name -> proto.v1.PreflightPlatformView
+	212, // 164: proto.v1.PreflightInfrastructureView.agent:type_name -> proto.v1.PreflightAgentView
+	209, // 165: proto.v1.PlanPreflightView.plan_checks:type_name -> proto.v1.PreflightCheckView
+	213, // 166: proto.v1.PlanPreflightView.infrastructure:type_name -> proto.v1.PreflightInfrastructureView
+	272, // 167: proto.v1.PlanPreflightView.billing_type:type_name -> proto.v1.BillingType
+	214, // 168: proto.v1.ListPreflightChecksResponse.plans:type_name -> proto.v1.PlanPreflightView
+	217, // 169: proto.v1.PlanLiveValidationView.checks:type_name -> proto.v1.LiveValidationCheckView
+	280, // 170: proto.v1.PlanLiveValidationView.checked_at:type_name -> google.protobuf.Timestamp
+	280, // 171: proto.v1.PlanLiveValidationView.started_at:type_name -> google.protobuf.Timestamp
+	219, // 172: proto.v1.GetPlanLiveValidationResponse.validation:type_name -> proto.v1.PlanLiveValidationView
+	218, // 173: proto.v1.ListEligibleNodesForPlanResponse.nodes:type_name -> proto.v1.PlanLiveValidationNodeView
+	219, // 174: proto.v1.ListPlanLiveValidationsResponse.validations:type_name -> proto.v1.PlanLiveValidationView
+	280, // 175: proto.v1.PlanLiveValidationBenchmarkView.create_time:type_name -> google.protobuf.Timestamp
+	256, // 176: proto.v1.PlanLiveValidationBenchmarkView.cpu:type_name -> google.protobuf.Struct
+	256, // 177: proto.v1.PlanLiveValidationBenchmarkView.memory:type_name -> google.protobuf.Struct
+	256, // 178: proto.v1.PlanLiveValidationBenchmarkView.storage:type_name -> google.protobuf.Struct
+	256, // 179: proto.v1.PlanLiveValidationBenchmarkView.network:type_name -> google.protobuf.Struct
+	256, // 180: proto.v1.PlanLiveValidationBenchmarkView.misc:type_name -> google.protobuf.Struct
+	229, // 181: proto.v1.ListPlanLiveValidationBenchmarksResponse.benchmarks:type_name -> proto.v1.PlanLiveValidationBenchmarkView
+	232, // 182: proto.v1.GetSmtpOutboundProviderPolicyResponse.policy:type_name -> proto.v1.SmtpOutboundProviderPolicy
+	7,   // 183: proto.v1.VirtualMachineSmtpOutboundPolicyView.action:type_name -> proto.v1.SmtpOutboundVmAction
+	235, // 184: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse.policies:type_name -> proto.v1.VirtualMachineSmtpOutboundPolicyView
+	7,   // 185: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest.action:type_name -> proto.v1.SmtpOutboundVmAction
+	279, // 186: proto.v1.ProviderTicketNotificationPolicy.min_priority:type_name -> proto.v1.TicketPriority
+	239, // 187: proto.v1.GetProviderTicketNotificationPolicyResponse.policy:type_name -> proto.v1.ProviderTicketNotificationPolicy
+	239, // 188: proto.v1.UpdateProviderTicketNotificationPolicyRequest.policy:type_name -> proto.v1.ProviderTicketNotificationPolicy
+	189, // [189:189] is the sub-list for method output_type
+	189, // [189:189] is the sub-list for method input_type
+	189, // [189:189] is the sub-list for extension type_name
+	189, // [189:189] is the sub-list for extension extendee
+	0,   // [0:189] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_provider_msgs_proto_init() }
@@ -22472,54 +17963,43 @@ func file_proto_v1_provider_msgs_proto_init() {
 	file_proto_v1_provider_proto_init()
 	file_proto_v1_subscription_proto_init()
 	file_proto_v1_subscription_msgs_proto_init()
-	file_proto_v1_provider_msgs_proto_msgTypes[24].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[33].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[44].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[64].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[72].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[74].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[20].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[29].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[40].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[60].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[68].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[70].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[75].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[76].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[77].OneofWrappers = []any{}
 	file_proto_v1_provider_msgs_proto_msgTypes[79].OneofWrappers = []any{}
 	file_proto_v1_provider_msgs_proto_msgTypes[80].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[81].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[83].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[84].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[86].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[108].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[109].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[111].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[112].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[113].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[114].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[118].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[124].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[127].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[126].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[137].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[139].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[141].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[145].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[147].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[150].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[153].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[159].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[167].OneofWrappers = []any{}
 	file_proto_v1_provider_msgs_proto_msgTypes[168].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[179].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[181].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[183].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[187].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[189].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[192].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[195].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[201].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[209].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[210].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[217].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[224].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[249].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[253].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[254].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[261].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[264].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[270].OneofWrappers = []any{}
-	file_proto_v1_provider_msgs_proto_msgTypes[282].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[175].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[182].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[207].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[211].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[212].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[219].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[222].OneofWrappers = []any{}
+	file_proto_v1_provider_msgs_proto_msgTypes[228].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_provider_msgs_proto_rawDesc), len(file_proto_v1_provider_msgs_proto_rawDesc)),
-			NumEnums:      10,
-			NumMessages:   292,
+			NumEnums:      8,
+			NumMessages:   239,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

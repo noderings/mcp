@@ -69,3 +69,7 @@ Thumbs.db
 
 # Graphify scratch stays local.
 graphify-out/
+
+# Proto strip script
+__pycache__/
+*.pyc

@@ -1154,6 +1154,10 @@ message PricingLineItem {
   string currency = 6;
 }
 
+// Connect Account messages
+
+// Structured address for Connect tax head office.
+
 // Provider self-serve onboarding checklist (provider orgs only).
 enum ProviderOnboardingStepCode {
   reserved 3;
@@ -1203,6 +1207,8 @@ message GetProviderOnboardingChecklistResponse {
   int32 completed_count = 5;
   int32 total_count = 6;
 }
+
+// Revenue Reporting
 
 message MoneyAmount {
   string amount = 1; // Decimal string, e.g. "11.00"

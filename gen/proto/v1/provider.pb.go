@@ -693,117 +693,6 @@ func (IPAllocationStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_provider_proto_rawDescGZIP(), []int{12}
 }
 
-// LifecycleHook is the VM operation that triggers a provider hook script.
-type HookSubject int32
-
-const (
-	HookSubject_HOOK_SUBJECT_UNSPECIFIED HookSubject = 0
-	HookSubject_HOOK_SUBJECT_VM          HookSubject = 1
-	HookSubject_HOOK_SUBJECT_GAMESERVER  HookSubject = 2
-)
-
-// Enum value maps for HookSubject.
-var (
-	HookSubject_name = map[int32]string{
-		0: "HOOK_SUBJECT_UNSPECIFIED",
-		1: "HOOK_SUBJECT_VM",
-		2: "HOOK_SUBJECT_GAMESERVER",
-	}
-	HookSubject_value = map[string]int32{
-		"HOOK_SUBJECT_UNSPECIFIED": 0,
-		"HOOK_SUBJECT_VM":          1,
-		"HOOK_SUBJECT_GAMESERVER":  2,
-	}
-)
-
-func (x HookSubject) Enum() *HookSubject {
-	p := new(HookSubject)
-	*p = x
-	return p
-}
-
-func (x HookSubject) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (HookSubject) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[13].Descriptor()
-}
-
-func (HookSubject) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[13]
-}
-
-func (x HookSubject) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use HookSubject.Descriptor instead.
-func (HookSubject) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{13}
-}
-
-type LifecycleHook int32
-
-const (
-	LifecycleHook_LIFECYCLE_HOOK_UNSPECIFIED LifecycleHook = 0
-	LifecycleHook_LIFECYCLE_HOOK_CREATED     LifecycleHook = 1
-	LifecycleHook_LIFECYCLE_HOOK_STARTED     LifecycleHook = 2
-	LifecycleHook_LIFECYCLE_HOOK_STOPPED     LifecycleHook = 3
-	LifecycleHook_LIFECYCLE_HOOK_DELETED     LifecycleHook = 4
-	LifecycleHook_LIFECYCLE_HOOK_RESTARTED   LifecycleHook = 5
-	LifecycleHook_LIFECYCLE_HOOK_REINSTALLED LifecycleHook = 6
-)
-
-// Enum value maps for LifecycleHook.
-var (
-	LifecycleHook_name = map[int32]string{
-		0: "LIFECYCLE_HOOK_UNSPECIFIED",
-		1: "LIFECYCLE_HOOK_CREATED",
-		2: "LIFECYCLE_HOOK_STARTED",
-		3: "LIFECYCLE_HOOK_STOPPED",
-		4: "LIFECYCLE_HOOK_DELETED",
-		5: "LIFECYCLE_HOOK_RESTARTED",
-		6: "LIFECYCLE_HOOK_REINSTALLED",
-	}
-	LifecycleHook_value = map[string]int32{
-		"LIFECYCLE_HOOK_UNSPECIFIED": 0,
-		"LIFECYCLE_HOOK_CREATED":     1,
-		"LIFECYCLE_HOOK_STARTED":     2,
-		"LIFECYCLE_HOOK_STOPPED":     3,
-		"LIFECYCLE_HOOK_DELETED":     4,
-		"LIFECYCLE_HOOK_RESTARTED":   5,
-		"LIFECYCLE_HOOK_REINSTALLED": 6,
-	}
-)
-
-func (x LifecycleHook) Enum() *LifecycleHook {
-	p := new(LifecycleHook)
-	*p = x
-	return p
-}
-
-func (x LifecycleHook) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (LifecycleHook) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_provider_proto_enumTypes[14].Descriptor()
-}
-
-func (LifecycleHook) Type() protoreflect.EnumType {
-	return &file_proto_v1_provider_proto_enumTypes[14]
-}
-
-func (x LifecycleHook) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use LifecycleHook.Descriptor instead.
-func (LifecycleHook) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{14}
-}
-
 type Domain struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Fields
@@ -1829,7 +1718,6 @@ type CloudInitTemplate struct {
 	// Fields
 	Id          string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name        string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	RemovedData    string `protobuf:"bytes,3,opt,name=removed_data,json=removedData,proto3" json:"removed_data,omitempty"`
 	VendorData  string `protobuf:"bytes,4,opt,name=vendor_data,json=vendorData,proto3" json:"vendor_data,omitempty"`
 	NetworkData string `protobuf:"bytes,5,opt,name=network_data,json=networkData,proto3" json:"network_data,omitempty"`
 	Storage     string `protobuf:"bytes,10,opt,name=storage,proto3" json:"storage,omitempty"` // Default: "local"
@@ -1884,13 +1772,6 @@ func (x *CloudInitTemplate) GetId() string {
 func (x *CloudInitTemplate) GetName() string {
 	if x != nil {
 		return x.Name
-	}
-	return ""
-}
-
-func (x *CloudInitTemplate) GetRemovedData() string {
-	if x != nil {
-		return x.RemovedData
 	}
 	return ""
 }
@@ -1964,13 +1845,11 @@ type VMTemplate struct {
 	CloudInitTemplateName string `protobuf:"bytes,8,opt,name=cloud_init_template_name,json=cloudInitTemplateName,proto3" json:"cloud_init_template_name,omitempty"`
 	PlatformName          string `protobuf:"bytes,9,opt,name=platform_name,json=platformName,proto3" json:"platform_name,omitempty"`
 	// Metadata
-	Metadata   *structpb.Struct `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status     Status           `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps *Timestamps      `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// Proxmox cpu= guest CPU model for VMs cloned from this template. Default: host.
-	RemovedCpuType string `protobuf:"bytes,13,opt,name=removed_cpu_type,json=proxmoxCpuType,proto3" json:"removed_cpu_type,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	Metadata      *structpb.Struct `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Status        Status           `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps    *Timestamps      `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *VMTemplate) Reset() {
@@ -2085,13 +1964,6 @@ func (x *VMTemplate) GetTimestamps() *Timestamps {
 		return x.Timestamps
 	}
 	return nil
-}
-
-func (x *VMTemplate) GetRemovedCpuType() string {
-	if x != nil {
-		return x.RemovedCpuType
-	}
-	return ""
 }
 
 type Network struct {
@@ -2514,108 +2386,6 @@ func (x *IPAllocation) GetAllocationKind() string {
 	return ""
 }
 
-// RemovedScript is a provider-owned Python script run after a VM lifecycle event.
-type RemovedScript struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Hook           LifecycleHook          `protobuf:"varint,2,opt,name=hook,proto3,enum=proto.v1.LifecycleHook" json:"hook,omitempty"`
-	Script         string                 `protobuf:"bytes,3,opt,name=script,proto3" json:"script,omitempty"`
-	Enabled        bool                   `protobuf:"varint,4,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	OrganizationId string                 `protobuf:"bytes,5,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	Status         Status                 `protobuf:"varint,6,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps     *Timestamps            `protobuf:"bytes,7,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	// Unspecified is stored and returned as VM so existing scripts stay VM scripts.
-	Subject       HookSubject `protobuf:"varint,8,opt,name=subject,proto3,enum=proto.v1.HookSubject" json:"subject,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RemovedScript) Reset() {
-	*x = RemovedScript{}
-	mi := &file_proto_v1_provider_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemovedScript) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemovedScript) ProtoMessage() {}
-
-func (x *RemovedScript) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_provider_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemovedScript.ProtoReflect.Descriptor instead.
-func (*RemovedScript) Descriptor() ([]byte, []int) {
-	return file_proto_v1_provider_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *RemovedScript) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *RemovedScript) GetHook() LifecycleHook {
-	if x != nil {
-		return x.Hook
-	}
-	return LifecycleHook_LIFECYCLE_HOOK_UNSPECIFIED
-}
-
-func (x *RemovedScript) GetScript() string {
-	if x != nil {
-		return x.Script
-	}
-	return ""
-}
-
-func (x *RemovedScript) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *RemovedScript) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *RemovedScript) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *RemovedScript) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-func (x *RemovedScript) GetSubject() HookSubject {
-	if x != nil {
-		return x.Subject
-	}
-	return HookSubject_HOOK_SUBJECT_UNSPECIFIED
-}
-
 var File_proto_v1_provider_proto protoreflect.FileDescriptor
 
 const file_proto_v1_provider_proto_rawDesc = "" +
@@ -2745,13 +2515,11 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"datacenter\x88\x01\x01B\r\n" +
 	"\v_timestampsB\x0f\n" +
 	"\r_city_countryB\r\n" +
-	"\v_datacenter\"\xab\x04\n" +
+	"\v_datacenter\"\x88\x04\n" +
 	"\x11CloudInitTemplate\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12'\n" +
-	"\tuser_data\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\buserData\x12+\n" +
+	"\xc8\x01\x01r\x05\x10\x03\x18\xff\x01R\x04name\x12+\n" +
 	"\vvendor_data\x18\x04 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x03R\n" +
 	"vendorData\x12-\n" +
@@ -2766,7 +2534,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"timestamps\x18\t \x01(\v2\x14.proto.v1.TimestampsR\n" +
 	"timestamps\x12\x1f\n" +
 	"\vis_template\x18\v \x01(\bR\n" +
-	"isTemplate\"\x9a\x06\n" +
+	"isTemplateJ\x04\b\x03\x10\x04\"\xea\x05\n" +
 	"\n" +
 	"VMTemplate\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
@@ -2785,9 +2553,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"\x06status\x18\v \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
 	"\n" +
 	"timestamps\x18\f \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\x124\n" +
-	"\x10removed_cpu_type\x18\r \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x00r\x02\x18@R\x0eproxmoxCpuType\"\xb2\x04\n" +
+	"timestampsJ\x04\b\r\x10\x0e\"\xb2\x04\n" +
 	"\aNetwork\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vdns_servers\x18\x02 \x03(\tR\n" +
@@ -2838,19 +2604,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"timestamps\x18\a \x01(\v2\x14.proto.v1.TimestampsR\n" +
 	"timestamps\x12%\n" +
 	"\x0eallocated_cidr\x18\b \x01(\tR\rallocatedCidr\x12'\n" +
-	"\x0fallocation_kind\x18\t \x01(\tR\x0eallocationKind\"\xd6\x02\n" +
-	"\n" +
-	"RemovedScript\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
-	"\x04hook\x18\x02 \x01(\x0e2\x17.proto.v1.LifecycleHookB\b\xbaH\x05\x82\x01\x02\x10\x01R\x04hook\x12#\n" +
-	"\x06script\x18\x03 \x01(\tB\v\xbaH\br\x06\x10\x01\x18\x80\x80\x04R\x06script\x12\x18\n" +
-	"\aenabled\x18\x04 \x01(\bR\aenabled\x121\n" +
-	"\x0forganization_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x0eorganizationId\x12(\n" +
-	"\x06status\x18\x06 \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
-	"\n" +
-	"timestamps\x18\a \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\x12/\n" +
-	"\asubject\x18\b \x01(\x0e2\x15.proto.v1.HookSubjectR\asubject*m\n" +
+	"\x0fallocation_kind\x18\t \x01(\tR\x0eallocationKind*m\n" +
 	"\x10VerificationType\x12!\n" +
 	"\x1dVERIFICATION_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15VERIFICATION_TYPE_DNS\x10\x01\x12\x1b\n" +
@@ -2912,19 +2666,7 @@ const file_proto_v1_provider_proto_rawDesc = "" +
 	"\x12IPAllocationStatus\x12$\n" +
 	" IP_ALLOCATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bIP_ALLOCATION_STATUS_ACTIVE\x10\x01\x12!\n" +
-	"\x1dIP_ALLOCATION_STATUS_RELEASED\x10\x02*]\n" +
-	"\vHookSubject\x12\x1c\n" +
-	"\x18HOOK_SUBJECT_UNSPECIFIED\x10\x00\x12\x13\n" +
-	"\x0fHOOK_SUBJECT_VM\x10\x01\x12\x1b\n" +
-	"\x17HOOK_SUBJECT_GAMESERVER\x10\x02*\xdd\x01\n" +
-	"\rLifecycleHook\x12\x1e\n" +
-	"\x1aLIFECYCLE_HOOK_UNSPECIFIED\x10\x00\x12\x1a\n" +
-	"\x16LIFECYCLE_HOOK_CREATED\x10\x01\x12\x1a\n" +
-	"\x16LIFECYCLE_HOOK_STARTED\x10\x02\x12\x1a\n" +
-	"\x16LIFECYCLE_HOOK_STOPPED\x10\x03\x12\x1a\n" +
-	"\x16LIFECYCLE_HOOK_DELETED\x10\x04\x12\x1c\n" +
-	"\x18LIFECYCLE_HOOK_RESTARTED\x10\x05\x12\x1e\n" +
-	"\x1aLIFECYCLE_HOOK_REINSTALLED\x10\x06B\x8d\x01\n" +
+	"\x1dIP_ALLOCATION_STATUS_RELEASED\x10\x02B\x8d\x01\n" +
 	"\fcom.proto.v1B\rProviderProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var (
@@ -2939,8 +2681,8 @@ func file_proto_v1_provider_proto_rawDescGZIP() []byte {
 	return file_proto_v1_provider_proto_rawDescData
 }
 
-var file_proto_v1_provider_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
-var file_proto_v1_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_proto_v1_provider_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
+var file_proto_v1_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_proto_v1_provider_proto_goTypes = []any{
 	(VerificationType)(0),         // 0: proto.v1.VerificationType
 	(AgentType)(0),                // 1: proto.v1.AgentType
@@ -2955,85 +2697,78 @@ var file_proto_v1_provider_proto_goTypes = []any{
 	(IPVersion)(0),                // 10: proto.v1.IPVersion
 	(AllocationStrategy)(0),       // 11: proto.v1.AllocationStrategy
 	(IPAllocationStatus)(0),       // 12: proto.v1.IPAllocationStatus
-	(HookSubject)(0),              // 13: proto.v1.HookSubject
-	(LifecycleHook)(0),            // 14: proto.v1.LifecycleHook
-	(*Domain)(nil),                // 15: proto.v1.Domain
-	(*Agent)(nil),                 // 16: proto.v1.Agent
-	(*Platform)(nil),              // 17: proto.v1.Platform
-	(*StoragePool)(nil),           // 18: proto.v1.StoragePool
-	(*NodeInventory)(nil),         // 19: proto.v1.NodeInventory
-	(*Node)(nil),                  // 20: proto.v1.Node
-	(*CityCountry)(nil),           // 21: proto.v1.CityCountry
-	(*Datacenter)(nil),            // 22: proto.v1.Datacenter
-	(*Region)(nil),                // 23: proto.v1.Region
-	(*CloudInitTemplate)(nil),     // 24: proto.v1.CloudInitTemplate
-	(*VMTemplate)(nil),            // 25: proto.v1.VMTemplate
-	(*Network)(nil),               // 26: proto.v1.Network
-	(*NetworkNode)(nil),           // 27: proto.v1.NetworkNode
-	(*Prefix)(nil),                // 28: proto.v1.Prefix
-	(*IPAllocation)(nil),          // 29: proto.v1.IPAllocation
-	(*RemovedScript)(nil),            // 30: proto.v1.RemovedScript
-	(*structpb.Struct)(nil),       // 31: google.protobuf.Struct
-	(Status)(0),                   // 32: proto.v1.Status
-	(*Timestamps)(nil),            // 33: proto.v1.Timestamps
-	(ServiceStatus)(0),            // 34: proto.v1.ServiceStatus
-	(Distro)(0),                   // 35: proto.v1.Distro
+	(*Domain)(nil),                // 13: proto.v1.Domain
+	(*Agent)(nil),                 // 14: proto.v1.Agent
+	(*Platform)(nil),              // 15: proto.v1.Platform
+	(*StoragePool)(nil),           // 16: proto.v1.StoragePool
+	(*NodeInventory)(nil),         // 17: proto.v1.NodeInventory
+	(*Node)(nil),                  // 18: proto.v1.Node
+	(*CityCountry)(nil),           // 19: proto.v1.CityCountry
+	(*Datacenter)(nil),            // 20: proto.v1.Datacenter
+	(*Region)(nil),                // 21: proto.v1.Region
+	(*CloudInitTemplate)(nil),     // 22: proto.v1.CloudInitTemplate
+	(*VMTemplate)(nil),            // 23: proto.v1.VMTemplate
+	(*Network)(nil),               // 24: proto.v1.Network
+	(*NetworkNode)(nil),           // 25: proto.v1.NetworkNode
+	(*Prefix)(nil),                // 26: proto.v1.Prefix
+	(*IPAllocation)(nil),          // 27: proto.v1.IPAllocation
+	(*structpb.Struct)(nil),       // 28: google.protobuf.Struct
+	(Status)(0),                   // 29: proto.v1.Status
+	(*Timestamps)(nil),            // 30: proto.v1.Timestamps
+	(ServiceStatus)(0),            // 31: proto.v1.ServiceStatus
+	(Distro)(0),                   // 32: proto.v1.Distro
 }
 var file_proto_v1_provider_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.Domain.verification_type:type_name -> proto.v1.VerificationType
-	31, // 1: proto.v1.Domain.metadata:type_name -> google.protobuf.Struct
-	32, // 2: proto.v1.Domain.status:type_name -> proto.v1.Status
-	33, // 3: proto.v1.Domain.timestamps:type_name -> proto.v1.Timestamps
+	28, // 1: proto.v1.Domain.metadata:type_name -> google.protobuf.Struct
+	29, // 2: proto.v1.Domain.status:type_name -> proto.v1.Status
+	30, // 3: proto.v1.Domain.timestamps:type_name -> proto.v1.Timestamps
 	2,  // 4: proto.v1.Agent.gateway_region:type_name -> proto.v1.AgentGatewayRegion
-	31, // 5: proto.v1.Agent.metadata:type_name -> google.protobuf.Struct
-	32, // 6: proto.v1.Agent.status:type_name -> proto.v1.Status
-	33, // 7: proto.v1.Agent.timestamps:type_name -> proto.v1.Timestamps
+	28, // 5: proto.v1.Agent.metadata:type_name -> google.protobuf.Struct
+	29, // 6: proto.v1.Agent.status:type_name -> proto.v1.Status
+	30, // 7: proto.v1.Agent.timestamps:type_name -> proto.v1.Timestamps
 	3,  // 8: proto.v1.Agent.inbound_peering_state:type_name -> proto.v1.InboundPeeringState
-	34, // 9: proto.v1.Agent.service_status:type_name -> proto.v1.ServiceStatus
+	31, // 9: proto.v1.Agent.service_status:type_name -> proto.v1.ServiceStatus
 	7,  // 10: proto.v1.Agent.hypervisor_driver:type_name -> proto.v1.PlatformDriver
 	7,  // 11: proto.v1.Platform.driver:type_name -> proto.v1.PlatformDriver
-	34, // 12: proto.v1.Platform.service_status:type_name -> proto.v1.ServiceStatus
-	31, // 13: proto.v1.Platform.metadata:type_name -> google.protobuf.Struct
-	32, // 14: proto.v1.Platform.status:type_name -> proto.v1.Status
-	33, // 15: proto.v1.Platform.timestamps:type_name -> proto.v1.Timestamps
+	31, // 12: proto.v1.Platform.service_status:type_name -> proto.v1.ServiceStatus
+	28, // 13: proto.v1.Platform.metadata:type_name -> google.protobuf.Struct
+	29, // 14: proto.v1.Platform.status:type_name -> proto.v1.Status
+	30, // 15: proto.v1.Platform.timestamps:type_name -> proto.v1.Timestamps
 	8,  // 16: proto.v1.Platform.kind:type_name -> proto.v1.PlatformKind
 	5,  // 17: proto.v1.NodeInventory.cpu_type:type_name -> proto.v1.CPUType
-	18, // 18: proto.v1.NodeInventory.storage_pools:type_name -> proto.v1.StoragePool
-	34, // 19: proto.v1.Node.service_status:type_name -> proto.v1.ServiceStatus
-	19, // 20: proto.v1.Node.inventory:type_name -> proto.v1.NodeInventory
-	31, // 21: proto.v1.Node.metadata:type_name -> google.protobuf.Struct
-	32, // 22: proto.v1.Node.status:type_name -> proto.v1.Status
-	33, // 23: proto.v1.Node.timestamps:type_name -> proto.v1.Timestamps
+	16, // 18: proto.v1.NodeInventory.storage_pools:type_name -> proto.v1.StoragePool
+	31, // 19: proto.v1.Node.service_status:type_name -> proto.v1.ServiceStatus
+	17, // 20: proto.v1.Node.inventory:type_name -> proto.v1.NodeInventory
+	28, // 21: proto.v1.Node.metadata:type_name -> google.protobuf.Struct
+	29, // 22: proto.v1.Node.status:type_name -> proto.v1.Status
+	30, // 23: proto.v1.Node.timestamps:type_name -> proto.v1.Timestamps
 	9,  // 24: proto.v1.Node.backup_storage_compression:type_name -> proto.v1.BackupStorageCompression
 	6,  // 25: proto.v1.Node.compute_type:type_name -> proto.v1.NodeComputeType
-	33, // 26: proto.v1.Region.timestamps:type_name -> proto.v1.Timestamps
-	21, // 27: proto.v1.Region.city_country:type_name -> proto.v1.CityCountry
-	22, // 28: proto.v1.Region.datacenter:type_name -> proto.v1.Datacenter
-	31, // 29: proto.v1.CloudInitTemplate.metadata:type_name -> google.protobuf.Struct
-	32, // 30: proto.v1.CloudInitTemplate.status:type_name -> proto.v1.Status
-	33, // 31: proto.v1.CloudInitTemplate.timestamps:type_name -> proto.v1.Timestamps
-	35, // 32: proto.v1.VMTemplate.distro:type_name -> proto.v1.Distro
-	31, // 33: proto.v1.VMTemplate.metadata:type_name -> google.protobuf.Struct
-	32, // 34: proto.v1.VMTemplate.status:type_name -> proto.v1.Status
-	33, // 35: proto.v1.VMTemplate.timestamps:type_name -> proto.v1.Timestamps
-	31, // 36: proto.v1.Network.metadata:type_name -> google.protobuf.Struct
-	32, // 37: proto.v1.Network.status:type_name -> proto.v1.Status
-	33, // 38: proto.v1.Network.timestamps:type_name -> proto.v1.Timestamps
-	27, // 39: proto.v1.Network.nodes:type_name -> proto.v1.NetworkNode
+	30, // 26: proto.v1.Region.timestamps:type_name -> proto.v1.Timestamps
+	19, // 27: proto.v1.Region.city_country:type_name -> proto.v1.CityCountry
+	20, // 28: proto.v1.Region.datacenter:type_name -> proto.v1.Datacenter
+	28, // 29: proto.v1.CloudInitTemplate.metadata:type_name -> google.protobuf.Struct
+	29, // 30: proto.v1.CloudInitTemplate.status:type_name -> proto.v1.Status
+	30, // 31: proto.v1.CloudInitTemplate.timestamps:type_name -> proto.v1.Timestamps
+	32, // 32: proto.v1.VMTemplate.distro:type_name -> proto.v1.Distro
+	28, // 33: proto.v1.VMTemplate.metadata:type_name -> google.protobuf.Struct
+	29, // 34: proto.v1.VMTemplate.status:type_name -> proto.v1.Status
+	30, // 35: proto.v1.VMTemplate.timestamps:type_name -> proto.v1.Timestamps
+	28, // 36: proto.v1.Network.metadata:type_name -> google.protobuf.Struct
+	29, // 37: proto.v1.Network.status:type_name -> proto.v1.Status
+	30, // 38: proto.v1.Network.timestamps:type_name -> proto.v1.Timestamps
+	25, // 39: proto.v1.Network.nodes:type_name -> proto.v1.NetworkNode
 	11, // 40: proto.v1.Prefix.allocation_strategy:type_name -> proto.v1.AllocationStrategy
-	31, // 41: proto.v1.Prefix.metadata:type_name -> google.protobuf.Struct
-	33, // 42: proto.v1.Prefix.timestamps:type_name -> proto.v1.Timestamps
+	28, // 41: proto.v1.Prefix.metadata:type_name -> google.protobuf.Struct
+	30, // 42: proto.v1.Prefix.timestamps:type_name -> proto.v1.Timestamps
 	12, // 43: proto.v1.IPAllocation.status:type_name -> proto.v1.IPAllocationStatus
-	33, // 44: proto.v1.IPAllocation.timestamps:type_name -> proto.v1.Timestamps
-	14, // 45: proto.v1.RemovedScript.hook:type_name -> proto.v1.LifecycleHook
-	32, // 46: proto.v1.RemovedScript.status:type_name -> proto.v1.Status
-	33, // 47: proto.v1.RemovedScript.timestamps:type_name -> proto.v1.Timestamps
-	13, // 48: proto.v1.RemovedScript.subject:type_name -> proto.v1.HookSubject
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	30, // 44: proto.v1.IPAllocation.timestamps:type_name -> proto.v1.Timestamps
+	45, // [45:45] is the sub-list for method output_type
+	45, // [45:45] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_provider_proto_init() }
@@ -3048,8 +2783,8 @@ func file_proto_v1_provider_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_provider_proto_rawDesc), len(file_proto_v1_provider_proto_rawDesc)),
-			NumEnums:      15,
-			NumMessages:   16,
+			NumEnums:      13,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

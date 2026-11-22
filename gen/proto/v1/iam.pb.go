@@ -419,7 +419,6 @@ type User struct {
 	// Fields
 	Id              string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Email           string `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	Removed        string `protobuf:"bytes,3,opt,name=removed,proto3" json:"removed,omitempty"`
 	FirstName       string `protobuf:"bytes,4,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	LastName        string `protobuf:"bytes,5,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
 	IsVerified      bool   `protobuf:"varint,6,opt,name=is_verified,json=isVerified,proto3" json:"is_verified,omitempty"`
@@ -477,13 +476,6 @@ func (x *User) GetId() string {
 func (x *User) GetEmail() string {
 	if x != nil {
 		return x.Email
-	}
-	return ""
-}
-
-func (x *User) GetRemoved() string {
-	if x != nil {
-		return x.Removed
 	}
 	return ""
 }
@@ -1428,12 +1420,11 @@ const file_proto_v1_iam_proto_rawDesc = "" +
 	"isVerified\x121\n" +
 	"\x10review_requested\x18\x16 \x01(\bB\x06\xbaH\x03\xc8\x01\x00R\x0freviewRequested\x12$\n" +
 	"\tonboarded\x18\x17 \x01(\bB\x06\xbaH\x03\xc8\x01\x00R\tonboarded\x12M\n" +
-	"\x11hypervisor_driver\x18\x18 \x01(\x0e2\x18.proto.v1.PlatformDriverB\x06\xbaH\x03\xc8\x01\x00R\x10hypervisorDriver\"\xcd\x04\n" +
+	"\x11hypervisor_driver\x18\x18 \x01(\x0e2\x18.proto.v1.PlatformDriverB\x06\xbaH\x03\xc8\x01\x00R\x10hypervisorDriver\"\xaa\x04\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\x05email\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x04\x18\x80\x02R\x05email\x12'\n" +
-	"\bremoved\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x00r\x03\x18\x80\x01R\bremoved\x12)\n" +
+	"\xc8\x01\x01r\x05\x10\x04\x18\x80\x02R\x05email\x12)\n" +
 	"\n" +
 	"first_name\x18\x04 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x182R\tfirstName\x12'\n" +
@@ -1452,7 +1443,7 @@ const file_proto_v1_iam_proto_rawDesc = "" +
 	"\x06status\x18\r \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
 	"\n" +
 	"timestamps\x18\x0e \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\"o\n" +
+	"timestampsJ\x04\b\x03\x10\x04\"o\n" +
 	"\vUserSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1d\n" +

@@ -1131,7 +1131,6 @@ type RegisterUserRequest struct {
 	FirstName string                 `protobuf:"bytes,1,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
 	LastName  string                 `protobuf:"bytes,2,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
 	Email     string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
-	Removed  string                 `protobuf:"bytes,4,opt,name=removed,proto3" json:"removed,omitempty"`
 	// Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled).
 	TurnstileToken string `protobuf:"bytes,5,opt,name=turnstile_token,json=turnstileToken,proto3" json:"turnstile_token,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -1189,200 +1188,9 @@ func (x *RegisterUserRequest) GetEmail() string {
 	return ""
 }
 
-func (x *RegisterUserRequest) GetRemoved() string {
-	if x != nil {
-		return x.Removed
-	}
-	return ""
-}
-
 func (x *RegisterUserRequest) GetTurnstileToken() string {
 	if x != nil {
 		return x.TurnstileToken
-	}
-	return ""
-}
-
-type LoginRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Email    string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	Removed string                 `protobuf:"bytes,2,opt,name=removed,proto3" json:"removed,omitempty"`
-	// Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled).
-	TurnstileToken string `protobuf:"bytes,3,opt,name=turnstile_token,json=turnstileToken,proto3" json:"turnstile_token,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *LoginRequest) Reset() {
-	*x = LoginRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LoginRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LoginRequest) ProtoMessage() {}
-
-func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
-func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *LoginRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *LoginRequest) GetRemoved() string {
-	if x != nil {
-		return x.Removed
-	}
-	return ""
-}
-
-func (x *LoginRequest) GetTurnstileToken() string {
-	if x != nil {
-		return x.TurnstileToken
-	}
-	return ""
-}
-
-type LoginResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Present when MFA is not required (or after LoginMfaVerify succeeds).
-	Token          string `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
-	OrganizationId string `protobuf:"bytes,2,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// When true, token/organization_id are empty and removed_session_id must be used with LoginMfaVerify.
-	MfaRequired    bool   `protobuf:"varint,3,opt,name=mfa_required,json=mfaRequired,proto3" json:"mfa_required,omitempty"`
-	LoginSessionId string `protobuf:"bytes,4,opt,name=removed_session_id,json=loginSessionId,proto3" json:"removed_session_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *LoginResponse) Reset() {
-	*x = LoginResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LoginResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LoginResponse) ProtoMessage() {}
-
-func (x *LoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
-func (*LoginResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *LoginResponse) GetToken() string {
-	if x != nil {
-		return x.Token
-	}
-	return ""
-}
-
-func (x *LoginResponse) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *LoginResponse) GetMfaRequired() bool {
-	if x != nil {
-		return x.MfaRequired
-	}
-	return false
-}
-
-func (x *LoginResponse) GetLoginSessionId() string {
-	if x != nil {
-		return x.LoginSessionId
-	}
-	return ""
-}
-
-type LoginMfaVerifyRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	LoginSessionId string                 `protobuf:"bytes,1,opt,name=removed_session_id,json=loginSessionId,proto3" json:"removed_session_id,omitempty"`
-	// Authenticator TOTP code or a one-time recovery code.
-	Code          string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LoginMfaVerifyRequest) Reset() {
-	*x = LoginMfaVerifyRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LoginMfaVerifyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LoginMfaVerifyRequest) ProtoMessage() {}
-
-func (x *LoginMfaVerifyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LoginMfaVerifyRequest.ProtoReflect.Descriptor instead.
-func (*LoginMfaVerifyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *LoginMfaVerifyRequest) GetLoginSessionId() string {
-	if x != nil {
-		return x.LoginSessionId
-	}
-	return ""
-}
-
-func (x *LoginMfaVerifyRequest) GetCode() string {
-	if x != nil {
-		return x.Code
 	}
 	return ""
 }
@@ -1395,7 +1203,7 @@ type EnrollMfaTotpRequest struct {
 
 func (x *EnrollMfaTotpRequest) Reset() {
 	*x = EnrollMfaTotpRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1407,7 +1215,7 @@ func (x *EnrollMfaTotpRequest) String() string {
 func (*EnrollMfaTotpRequest) ProtoMessage() {}
 
 func (x *EnrollMfaTotpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1420,7 +1228,7 @@ func (x *EnrollMfaTotpRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollMfaTotpRequest.ProtoReflect.Descriptor instead.
 func (*EnrollMfaTotpRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{20}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{17}
 }
 
 type EnrollMfaTotpResponse struct {
@@ -1434,7 +1242,7 @@ type EnrollMfaTotpResponse struct {
 
 func (x *EnrollMfaTotpResponse) Reset() {
 	*x = EnrollMfaTotpResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1446,7 +1254,7 @@ func (x *EnrollMfaTotpResponse) String() string {
 func (*EnrollMfaTotpResponse) ProtoMessage() {}
 
 func (x *EnrollMfaTotpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1459,7 +1267,7 @@ func (x *EnrollMfaTotpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnrollMfaTotpResponse.ProtoReflect.Descriptor instead.
 func (*EnrollMfaTotpResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{21}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *EnrollMfaTotpResponse) GetOtpauthUrl() string {
@@ -1485,7 +1293,7 @@ type VerifyMfaEnrollmentRequest struct {
 
 func (x *VerifyMfaEnrollmentRequest) Reset() {
 	*x = VerifyMfaEnrollmentRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1497,7 +1305,7 @@ func (x *VerifyMfaEnrollmentRequest) String() string {
 func (*VerifyMfaEnrollmentRequest) ProtoMessage() {}
 
 func (x *VerifyMfaEnrollmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1510,7 +1318,7 @@ func (x *VerifyMfaEnrollmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyMfaEnrollmentRequest.ProtoReflect.Descriptor instead.
 func (*VerifyMfaEnrollmentRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{22}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *VerifyMfaEnrollmentRequest) GetCode() string {
@@ -1529,7 +1337,7 @@ type VerifyMfaEnrollmentResponse struct {
 
 func (x *VerifyMfaEnrollmentResponse) Reset() {
 	*x = VerifyMfaEnrollmentResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +1349,7 @@ func (x *VerifyMfaEnrollmentResponse) String() string {
 func (*VerifyMfaEnrollmentResponse) ProtoMessage() {}
 
 func (x *VerifyMfaEnrollmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +1362,7 @@ func (x *VerifyMfaEnrollmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyMfaEnrollmentResponse.ProtoReflect.Descriptor instead.
 func (*VerifyMfaEnrollmentResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{23}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *VerifyMfaEnrollmentResponse) GetBackupCodes() []string {
@@ -1572,7 +1380,7 @@ type GetMfaStatusRequest struct {
 
 func (x *GetMfaStatusRequest) Reset() {
 	*x = GetMfaStatusRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1584,7 +1392,7 @@ func (x *GetMfaStatusRequest) String() string {
 func (*GetMfaStatusRequest) ProtoMessage() {}
 
 func (x *GetMfaStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1597,7 +1405,7 @@ func (x *GetMfaStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMfaStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetMfaStatusRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{24}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{21}
 }
 
 type GetMfaStatusResponse struct {
@@ -1611,7 +1419,7 @@ type GetMfaStatusResponse struct {
 
 func (x *GetMfaStatusResponse) Reset() {
 	*x = GetMfaStatusResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1623,7 +1431,7 @@ func (x *GetMfaStatusResponse) String() string {
 func (*GetMfaStatusResponse) ProtoMessage() {}
 
 func (x *GetMfaStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1636,7 +1444,7 @@ func (x *GetMfaStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMfaStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetMfaStatusResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{25}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetMfaStatusResponse) GetEnabled() bool {
@@ -1662,8 +1470,6 @@ func (x *GetMfaStatusResponse) GetBackupCodesRemaining() int32 {
 
 type DisableMfaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required when the user has a local removed.
-	Removed string `protobuf:"bytes,1,opt,name=removed,proto3" json:"removed,omitempty"`
 	// Current TOTP or an unused recovery code.
 	Code          string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1672,7 +1478,7 @@ type DisableMfaRequest struct {
 
 func (x *DisableMfaRequest) Reset() {
 	*x = DisableMfaRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1684,7 +1490,7 @@ func (x *DisableMfaRequest) String() string {
 func (*DisableMfaRequest) ProtoMessage() {}
 
 func (x *DisableMfaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1697,14 +1503,7 @@ func (x *DisableMfaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableMfaRequest.ProtoReflect.Descriptor instead.
 func (*DisableMfaRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *DisableMfaRequest) GetRemoved() string {
-	if x != nil {
-		return x.Removed
-	}
-	return ""
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DisableMfaRequest) GetCode() string {
@@ -1723,7 +1522,7 @@ type RegenerateMfaBackupCodesRequest struct {
 
 func (x *RegenerateMfaBackupCodesRequest) Reset() {
 	*x = RegenerateMfaBackupCodesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1735,7 +1534,7 @@ func (x *RegenerateMfaBackupCodesRequest) String() string {
 func (*RegenerateMfaBackupCodesRequest) ProtoMessage() {}
 
 func (x *RegenerateMfaBackupCodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1748,7 +1547,7 @@ func (x *RegenerateMfaBackupCodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegenerateMfaBackupCodesRequest.ProtoReflect.Descriptor instead.
 func (*RegenerateMfaBackupCodesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{27}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RegenerateMfaBackupCodesRequest) GetCode() string {
@@ -1767,7 +1566,7 @@ type RegenerateMfaBackupCodesResponse struct {
 
 func (x *RegenerateMfaBackupCodesResponse) Reset() {
 	*x = RegenerateMfaBackupCodesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1779,7 +1578,7 @@ func (x *RegenerateMfaBackupCodesResponse) String() string {
 func (*RegenerateMfaBackupCodesResponse) ProtoMessage() {}
 
 func (x *RegenerateMfaBackupCodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1792,7 +1591,7 @@ func (x *RegenerateMfaBackupCodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegenerateMfaBackupCodesResponse.ProtoReflect.Descriptor instead.
 func (*RegenerateMfaBackupCodesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{28}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RegenerateMfaBackupCodesResponse) GetBackupCodes() []string {
@@ -1811,7 +1610,7 @@ type ExchangeSSOCodeRequest struct {
 
 func (x *ExchangeSSOCodeRequest) Reset() {
 	*x = ExchangeSSOCodeRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1823,7 +1622,7 @@ func (x *ExchangeSSOCodeRequest) String() string {
 func (*ExchangeSSOCodeRequest) ProtoMessage() {}
 
 func (x *ExchangeSSOCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1836,7 +1635,7 @@ func (x *ExchangeSSOCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExchangeSSOCodeRequest.ProtoReflect.Descriptor instead.
 func (*ExchangeSSOCodeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{29}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ExchangeSSOCodeRequest) GetCode() string {
@@ -1849,14 +1648,13 @@ func (x *ExchangeSSOCodeRequest) GetCode() string {
 type CompleteSSOLinkRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ticket        string                 `protobuf:"bytes,1,opt,name=ticket,proto3" json:"ticket,omitempty"`
-	Removed      string                 `protobuf:"bytes,2,opt,name=removed,proto3" json:"removed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CompleteSSOLinkRequest) Reset() {
 	*x = CompleteSSOLinkRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1868,7 +1666,7 @@ func (x *CompleteSSOLinkRequest) String() string {
 func (*CompleteSSOLinkRequest) ProtoMessage() {}
 
 func (x *CompleteSSOLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1881,19 +1679,12 @@ func (x *CompleteSSOLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteSSOLinkRequest.ProtoReflect.Descriptor instead.
 func (*CompleteSSOLinkRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{30}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CompleteSSOLinkRequest) GetTicket() string {
 	if x != nil {
 		return x.Ticket
-	}
-	return ""
-}
-
-func (x *CompleteSSOLinkRequest) GetRemoved() string {
-	if x != nil {
-		return x.Removed
 	}
 	return ""
 }
@@ -1909,7 +1700,7 @@ type LinkedIdentity struct {
 
 func (x *LinkedIdentity) Reset() {
 	*x = LinkedIdentity{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1921,7 +1712,7 @@ func (x *LinkedIdentity) String() string {
 func (*LinkedIdentity) ProtoMessage() {}
 
 func (x *LinkedIdentity) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1934,7 +1725,7 @@ func (x *LinkedIdentity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LinkedIdentity.ProtoReflect.Descriptor instead.
 func (*LinkedIdentity) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{31}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *LinkedIdentity) GetProvider() string {
@@ -1959,17 +1750,15 @@ func (x *LinkedIdentity) GetCreateTime() *timestamppb.Timestamp {
 }
 
 type ListLinkedIdentitiesResponse struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	Identities []*LinkedIdentity      `protobuf:"bytes,1,rep,name=identities,proto3" json:"identities,omitempty"`
-	// True when the user has a local removed (can unlink their last SSO identity).
-	HasRemoved   bool `protobuf:"varint,2,opt,name=removed_flag,json=hasRemoved,proto3" json:"removed_flag,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Identities    []*LinkedIdentity      `protobuf:"bytes,1,rep,name=identities,proto3" json:"identities,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListLinkedIdentitiesResponse) Reset() {
 	*x = ListLinkedIdentitiesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1981,7 +1770,7 @@ func (x *ListLinkedIdentitiesResponse) String() string {
 func (*ListLinkedIdentitiesResponse) ProtoMessage() {}
 
 func (x *ListLinkedIdentitiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1994,7 +1783,7 @@ func (x *ListLinkedIdentitiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListLinkedIdentitiesResponse.ProtoReflect.Descriptor instead.
 func (*ListLinkedIdentitiesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{32}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListLinkedIdentitiesResponse) GetIdentities() []*LinkedIdentity {
@@ -2002,13 +1791,6 @@ func (x *ListLinkedIdentitiesResponse) GetIdentities() []*LinkedIdentity {
 		return x.Identities
 	}
 	return nil
-}
-
-func (x *ListLinkedIdentitiesResponse) GetHasRemoved() bool {
-	if x != nil {
-		return x.HasRemoved
-	}
-	return false
 }
 
 type UnlinkIdentityRequest struct {
@@ -2020,7 +1802,7 @@ type UnlinkIdentityRequest struct {
 
 func (x *UnlinkIdentityRequest) Reset() {
 	*x = UnlinkIdentityRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2032,7 +1814,7 @@ func (x *UnlinkIdentityRequest) String() string {
 func (*UnlinkIdentityRequest) ProtoMessage() {}
 
 func (x *UnlinkIdentityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2045,7 +1827,7 @@ func (x *UnlinkIdentityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnlinkIdentityRequest.ProtoReflect.Descriptor instead.
 func (*UnlinkIdentityRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{33}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *UnlinkIdentityRequest) GetProvider() string {
@@ -2064,7 +1846,7 @@ type LogoutRequest struct {
 
 func (x *LogoutRequest) Reset() {
 	*x = LogoutRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2076,7 +1858,7 @@ func (x *LogoutRequest) String() string {
 func (*LogoutRequest) ProtoMessage() {}
 
 func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2089,7 +1871,7 @@ func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutRequest.ProtoReflect.Descriptor instead.
 func (*LogoutRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{34}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *LogoutRequest) GetInvalidateAll() bool {
@@ -2097,216 +1879,6 @@ func (x *LogoutRequest) GetInvalidateAll() bool {
 		return x.InvalidateAll
 	}
 	return false
-}
-
-type ChangeRemovedRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	OldRemoved   string                 `protobuf:"bytes,1,opt,name=removed_field,json=oldRemoved,proto3" json:"removed_field,omitempty"`
-	NewRemoved   string                 `protobuf:"bytes,2,opt,name=removed_field,json=newRemoved,proto3" json:"removed_field,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ChangeRemovedRequest) Reset() {
-	*x = ChangeRemovedRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ChangeRemovedRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ChangeRemovedRequest) ProtoMessage() {}
-
-func (x *ChangeRemovedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ChangeRemovedRequest.ProtoReflect.Descriptor instead.
-func (*ChangeRemovedRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *ChangeRemovedRequest) GetOldRemoved() string {
-	if x != nil {
-		return x.OldRemoved
-	}
-	return ""
-}
-
-func (x *ChangeRemovedRequest) GetNewRemoved() string {
-	if x != nil {
-		return x.NewRemoved
-	}
-	return ""
-}
-
-// SetRemoved is for removedless (SSO-only) accounts that have never set a local removed.
-type SetRemovedRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	NewRemoved   string                 `protobuf:"bytes,1,opt,name=removed_field,json=newRemoved,proto3" json:"removed_field,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SetRemovedRequest) Reset() {
-	*x = SetRemovedRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SetRemovedRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SetRemovedRequest) ProtoMessage() {}
-
-func (x *SetRemovedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SetRemovedRequest.ProtoReflect.Descriptor instead.
-func (*SetRemovedRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *SetRemovedRequest) GetNewRemoved() string {
-	if x != nil {
-		return x.NewRemoved
-	}
-	return ""
-}
-
-type ResetRemovedRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	ResetToken    string                 `protobuf:"bytes,2,opt,name=reset_token,json=resetToken,proto3" json:"reset_token,omitempty"`
-	NewRemoved   string                 `protobuf:"bytes,3,opt,name=removed_field,json=newRemoved,proto3" json:"removed_field,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResetRemovedRequest) Reset() {
-	*x = ResetRemovedRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[37]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResetRemovedRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResetRemovedRequest) ProtoMessage() {}
-
-func (x *ResetRemovedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[37]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResetRemovedRequest.ProtoReflect.Descriptor instead.
-func (*ResetRemovedRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *ResetRemovedRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *ResetRemovedRequest) GetResetToken() string {
-	if x != nil {
-		return x.ResetToken
-	}
-	return ""
-}
-
-func (x *ResetRemovedRequest) GetNewRemoved() string {
-	if x != nil {
-		return x.NewRemoved
-	}
-	return ""
-}
-
-type ForgotRemovedRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Email string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	// Cloudflare Turnstile token from the client widget (optional unless auth.turnstile is enabled).
-	TurnstileToken string `protobuf:"bytes,2,opt,name=turnstile_token,json=turnstileToken,proto3" json:"turnstile_token,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ForgotRemovedRequest) Reset() {
-	*x = ForgotRemovedRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[38]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ForgotRemovedRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ForgotRemovedRequest) ProtoMessage() {}
-
-func (x *ForgotRemovedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[38]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ForgotRemovedRequest.ProtoReflect.Descriptor instead.
-func (*ForgotRemovedRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{38}
-}
-
-func (x *ForgotRemovedRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *ForgotRemovedRequest) GetTurnstileToken() string {
-	if x != nil {
-		return x.TurnstileToken
-	}
-	return ""
 }
 
 type VerifyEmailRequest struct {
@@ -2319,7 +1891,7 @@ type VerifyEmailRequest struct {
 
 func (x *VerifyEmailRequest) Reset() {
 	*x = VerifyEmailRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2331,7 +1903,7 @@ func (x *VerifyEmailRequest) String() string {
 func (*VerifyEmailRequest) ProtoMessage() {}
 
 func (x *VerifyEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2344,7 +1916,7 @@ func (x *VerifyEmailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyEmailRequest.ProtoReflect.Descriptor instead.
 func (*VerifyEmailRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{39}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *VerifyEmailRequest) GetUserId() string {
@@ -2372,7 +1944,7 @@ type ResendVerificationEmailRequest struct {
 
 func (x *ResendVerificationEmailRequest) Reset() {
 	*x = ResendVerificationEmailRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2384,7 +1956,7 @@ func (x *ResendVerificationEmailRequest) String() string {
 func (*ResendVerificationEmailRequest) ProtoMessage() {}
 
 func (x *ResendVerificationEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2397,7 +1969,7 @@ func (x *ResendVerificationEmailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResendVerificationEmailRequest.ProtoReflect.Descriptor instead.
 func (*ResendVerificationEmailRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{40}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ResendVerificationEmailRequest) GetEmail() string {
@@ -2425,7 +1997,7 @@ type CreateGroupRequest struct {
 
 func (x *CreateGroupRequest) Reset() {
 	*x = CreateGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[41]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2437,7 +2009,7 @@ func (x *CreateGroupRequest) String() string {
 func (*CreateGroupRequest) ProtoMessage() {}
 
 func (x *CreateGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[41]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2450,7 +2022,7 @@ func (x *CreateGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{41}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateGroupRequest) GetName() string {
@@ -2483,7 +2055,7 @@ type CreateGroupResponse struct {
 
 func (x *CreateGroupResponse) Reset() {
 	*x = CreateGroupResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[42]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2495,7 +2067,7 @@ func (x *CreateGroupResponse) String() string {
 func (*CreateGroupResponse) ProtoMessage() {}
 
 func (x *CreateGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[42]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2508,7 +2080,7 @@ func (x *CreateGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGroupResponse.ProtoReflect.Descriptor instead.
 func (*CreateGroupResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{42}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CreateGroupResponse) GetGroup() *Group {
@@ -2527,7 +2099,7 @@ type GetGroupRequest struct {
 
 func (x *GetGroupRequest) Reset() {
 	*x = GetGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[43]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2539,7 +2111,7 @@ func (x *GetGroupRequest) String() string {
 func (*GetGroupRequest) ProtoMessage() {}
 
 func (x *GetGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[43]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2552,7 +2124,7 @@ func (x *GetGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{43}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetGroupRequest) GetId() string {
@@ -2571,7 +2143,7 @@ type GetGroupResponse struct {
 
 func (x *GetGroupResponse) Reset() {
 	*x = GetGroupResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[44]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2583,7 +2155,7 @@ func (x *GetGroupResponse) String() string {
 func (*GetGroupResponse) ProtoMessage() {}
 
 func (x *GetGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[44]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2596,7 +2168,7 @@ func (x *GetGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupResponse.ProtoReflect.Descriptor instead.
 func (*GetGroupResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{44}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetGroupResponse) GetGroup() *Group {
@@ -2618,7 +2190,7 @@ type UpdateGroupRequest struct {
 
 func (x *UpdateGroupRequest) Reset() {
 	*x = UpdateGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[45]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2630,7 +2202,7 @@ func (x *UpdateGroupRequest) String() string {
 func (*UpdateGroupRequest) ProtoMessage() {}
 
 func (x *UpdateGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[45]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2643,7 +2215,7 @@ func (x *UpdateGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateGroupRequest.ProtoReflect.Descriptor instead.
 func (*UpdateGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{45}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UpdateGroupRequest) GetId() string {
@@ -2683,7 +2255,7 @@ type UpdateGroupResponse struct {
 
 func (x *UpdateGroupResponse) Reset() {
 	*x = UpdateGroupResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[46]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2695,7 +2267,7 @@ func (x *UpdateGroupResponse) String() string {
 func (*UpdateGroupResponse) ProtoMessage() {}
 
 func (x *UpdateGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[46]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2708,7 +2280,7 @@ func (x *UpdateGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateGroupResponse.ProtoReflect.Descriptor instead.
 func (*UpdateGroupResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{46}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *UpdateGroupResponse) GetGroup() *Group {
@@ -2727,7 +2299,7 @@ type DeleteGroupRequest struct {
 
 func (x *DeleteGroupRequest) Reset() {
 	*x = DeleteGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[47]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2739,7 +2311,7 @@ func (x *DeleteGroupRequest) String() string {
 func (*DeleteGroupRequest) ProtoMessage() {}
 
 func (x *DeleteGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[47]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2752,7 +2324,7 @@ func (x *DeleteGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{47}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DeleteGroupRequest) GetId() string {
@@ -2775,7 +2347,7 @@ type ListGroupsRequest struct {
 
 func (x *ListGroupsRequest) Reset() {
 	*x = ListGroupsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[48]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2787,7 +2359,7 @@ func (x *ListGroupsRequest) String() string {
 func (*ListGroupsRequest) ProtoMessage() {}
 
 func (x *ListGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[48]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2800,7 +2372,7 @@ func (x *ListGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{48}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListGroupsRequest) GetPage() int32 {
@@ -2848,7 +2420,7 @@ type ListGroupsResponse struct {
 
 func (x *ListGroupsResponse) Reset() {
 	*x = ListGroupsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[49]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2860,7 +2432,7 @@ func (x *ListGroupsResponse) String() string {
 func (*ListGroupsResponse) ProtoMessage() {}
 
 func (x *ListGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[49]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2873,7 +2445,7 @@ func (x *ListGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{49}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListGroupsResponse) GetGroups() []*Group {
@@ -2900,7 +2472,7 @@ type AddUserToGroupRequest struct {
 
 func (x *AddUserToGroupRequest) Reset() {
 	*x = AddUserToGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[50]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2912,7 +2484,7 @@ func (x *AddUserToGroupRequest) String() string {
 func (*AddUserToGroupRequest) ProtoMessage() {}
 
 func (x *AddUserToGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[50]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2925,7 +2497,7 @@ func (x *AddUserToGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddUserToGroupRequest.ProtoReflect.Descriptor instead.
 func (*AddUserToGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{50}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AddUserToGroupRequest) GetGroupId() string {
@@ -2952,7 +2524,7 @@ type RemoveUserFromGroupRequest struct {
 
 func (x *RemoveUserFromGroupRequest) Reset() {
 	*x = RemoveUserFromGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[51]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2964,7 +2536,7 @@ func (x *RemoveUserFromGroupRequest) String() string {
 func (*RemoveUserFromGroupRequest) ProtoMessage() {}
 
 func (x *RemoveUserFromGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[51]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2977,7 +2549,7 @@ func (x *RemoveUserFromGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveUserFromGroupRequest.ProtoReflect.Descriptor instead.
 func (*RemoveUserFromGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{51}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *RemoveUserFromGroupRequest) GetGroupId() string {
@@ -3004,7 +2576,7 @@ type AddServiceAccountToGroupRequest struct {
 
 func (x *AddServiceAccountToGroupRequest) Reset() {
 	*x = AddServiceAccountToGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[52]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3016,7 +2588,7 @@ func (x *AddServiceAccountToGroupRequest) String() string {
 func (*AddServiceAccountToGroupRequest) ProtoMessage() {}
 
 func (x *AddServiceAccountToGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[52]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3029,7 +2601,7 @@ func (x *AddServiceAccountToGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddServiceAccountToGroupRequest.ProtoReflect.Descriptor instead.
 func (*AddServiceAccountToGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{52}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AddServiceAccountToGroupRequest) GetGroupId() string {
@@ -3056,7 +2628,7 @@ type RemoveServiceAccountFromGroupRequest struct {
 
 func (x *RemoveServiceAccountFromGroupRequest) Reset() {
 	*x = RemoveServiceAccountFromGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[53]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3068,7 +2640,7 @@ func (x *RemoveServiceAccountFromGroupRequest) String() string {
 func (*RemoveServiceAccountFromGroupRequest) ProtoMessage() {}
 
 func (x *RemoveServiceAccountFromGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[53]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3081,7 +2653,7 @@ func (x *RemoveServiceAccountFromGroupRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use RemoveServiceAccountFromGroupRequest.ProtoReflect.Descriptor instead.
 func (*RemoveServiceAccountFromGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{53}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *RemoveServiceAccountFromGroupRequest) GetGroupId() string {
@@ -3110,7 +2682,7 @@ type CreateRoleRequest struct {
 
 func (x *CreateRoleRequest) Reset() {
 	*x = CreateRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[54]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3122,7 +2694,7 @@ func (x *CreateRoleRequest) String() string {
 func (*CreateRoleRequest) ProtoMessage() {}
 
 func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[54]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3135,7 +2707,7 @@ func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleRequest.ProtoReflect.Descriptor instead.
 func (*CreateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{54}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *CreateRoleRequest) GetName() string {
@@ -3179,7 +2751,7 @@ type UpdateRoleRequest struct {
 
 func (x *UpdateRoleRequest) Reset() {
 	*x = UpdateRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[55]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3191,7 +2763,7 @@ func (x *UpdateRoleRequest) String() string {
 func (*UpdateRoleRequest) ProtoMessage() {}
 
 func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[55]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3204,7 +2776,7 @@ func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{55}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UpdateRoleRequest) GetId() string {
@@ -3251,7 +2823,7 @@ type UpdateRoleResponse struct {
 
 func (x *UpdateRoleResponse) Reset() {
 	*x = UpdateRoleResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[56]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3263,7 +2835,7 @@ func (x *UpdateRoleResponse) String() string {
 func (*UpdateRoleResponse) ProtoMessage() {}
 
 func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[56]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3276,7 +2848,7 @@ func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{56}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *UpdateRoleResponse) GetRole() *Role {
@@ -3295,7 +2867,7 @@ type DeleteRoleRequest struct {
 
 func (x *DeleteRoleRequest) Reset() {
 	*x = DeleteRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[57]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3307,7 +2879,7 @@ func (x *DeleteRoleRequest) String() string {
 func (*DeleteRoleRequest) ProtoMessage() {}
 
 func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[57]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3320,7 +2892,7 @@ func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{57}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DeleteRoleRequest) GetId() string {
@@ -3339,7 +2911,7 @@ type RestoreRoleRequest struct {
 
 func (x *RestoreRoleRequest) Reset() {
 	*x = RestoreRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[58]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3351,7 +2923,7 @@ func (x *RestoreRoleRequest) String() string {
 func (*RestoreRoleRequest) ProtoMessage() {}
 
 func (x *RestoreRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[58]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3364,7 +2936,7 @@ func (x *RestoreRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreRoleRequest.ProtoReflect.Descriptor instead.
 func (*RestoreRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{58}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *RestoreRoleRequest) GetId() string {
@@ -3383,7 +2955,7 @@ type RestoreRoleResponse struct {
 
 func (x *RestoreRoleResponse) Reset() {
 	*x = RestoreRoleResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[59]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3395,7 +2967,7 @@ func (x *RestoreRoleResponse) String() string {
 func (*RestoreRoleResponse) ProtoMessage() {}
 
 func (x *RestoreRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[59]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3408,7 +2980,7 @@ func (x *RestoreRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreRoleResponse.ProtoReflect.Descriptor instead.
 func (*RestoreRoleResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{59}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *RestoreRoleResponse) GetRole() *Role {
@@ -3427,7 +2999,7 @@ type HardDeleteRoleRequest struct {
 
 func (x *HardDeleteRoleRequest) Reset() {
 	*x = HardDeleteRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[60]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3439,7 +3011,7 @@ func (x *HardDeleteRoleRequest) String() string {
 func (*HardDeleteRoleRequest) ProtoMessage() {}
 
 func (x *HardDeleteRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[60]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3452,7 +3024,7 @@ func (x *HardDeleteRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HardDeleteRoleRequest.ProtoReflect.Descriptor instead.
 func (*HardDeleteRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{60}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *HardDeleteRoleRequest) GetId() string {
@@ -3471,7 +3043,7 @@ type BatchDeleteRolesRequest struct {
 
 func (x *BatchDeleteRolesRequest) Reset() {
 	*x = BatchDeleteRolesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[61]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3483,7 +3055,7 @@ func (x *BatchDeleteRolesRequest) String() string {
 func (*BatchDeleteRolesRequest) ProtoMessage() {}
 
 func (x *BatchDeleteRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[61]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3496,7 +3068,7 @@ func (x *BatchDeleteRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchDeleteRolesRequest.ProtoReflect.Descriptor instead.
 func (*BatchDeleteRolesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{61}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *BatchDeleteRolesRequest) GetIds() []string {
@@ -3518,7 +3090,7 @@ type ListRolesRequest struct {
 
 func (x *ListRolesRequest) Reset() {
 	*x = ListRolesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[62]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3530,7 +3102,7 @@ func (x *ListRolesRequest) String() string {
 func (*ListRolesRequest) ProtoMessage() {}
 
 func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[62]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3543,7 +3115,7 @@ func (x *ListRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesRequest.ProtoReflect.Descriptor instead.
 func (*ListRolesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{62}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListRolesRequest) GetPage() int32 {
@@ -3584,7 +3156,7 @@ type ListRolesResponse struct {
 
 func (x *ListRolesResponse) Reset() {
 	*x = ListRolesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[63]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3596,7 +3168,7 @@ func (x *ListRolesResponse) String() string {
 func (*ListRolesResponse) ProtoMessage() {}
 
 func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[63]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3609,7 +3181,7 @@ func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListRolesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{63}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListRolesResponse) GetRoles() []*Role {
@@ -3635,7 +3207,7 @@ type SearchRolesRequest struct {
 
 func (x *SearchRolesRequest) Reset() {
 	*x = SearchRolesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[64]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3647,7 +3219,7 @@ func (x *SearchRolesRequest) String() string {
 func (*SearchRolesRequest) ProtoMessage() {}
 
 func (x *SearchRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[64]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3660,7 +3232,7 @@ func (x *SearchRolesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchRolesRequest.ProtoReflect.Descriptor instead.
 func (*SearchRolesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{64}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SearchRolesRequest) GetQuery() string {
@@ -3679,7 +3251,7 @@ type SearchRolesResponse struct {
 
 func (x *SearchRolesResponse) Reset() {
 	*x = SearchRolesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[65]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3691,7 +3263,7 @@ func (x *SearchRolesResponse) String() string {
 func (*SearchRolesResponse) ProtoMessage() {}
 
 func (x *SearchRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[65]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3704,7 +3276,7 @@ func (x *SearchRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchRolesResponse.ProtoReflect.Descriptor instead.
 func (*SearchRolesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{65}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SearchRolesResponse) GetRoles() []*Role {
@@ -3724,7 +3296,7 @@ type ReplaceRoleForGroupRequest struct {
 
 func (x *ReplaceRoleForGroupRequest) Reset() {
 	*x = ReplaceRoleForGroupRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[66]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3736,7 +3308,7 @@ func (x *ReplaceRoleForGroupRequest) String() string {
 func (*ReplaceRoleForGroupRequest) ProtoMessage() {}
 
 func (x *ReplaceRoleForGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[66]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3749,7 +3321,7 @@ func (x *ReplaceRoleForGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceRoleForGroupRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceRoleForGroupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{66}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ReplaceRoleForGroupRequest) GetRoleId() string {
@@ -3776,7 +3348,7 @@ type ReplaceRoleForUserRequest struct {
 
 func (x *ReplaceRoleForUserRequest) Reset() {
 	*x = ReplaceRoleForUserRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[67]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3788,7 +3360,7 @@ func (x *ReplaceRoleForUserRequest) String() string {
 func (*ReplaceRoleForUserRequest) ProtoMessage() {}
 
 func (x *ReplaceRoleForUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[67]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3801,7 +3373,7 @@ func (x *ReplaceRoleForUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceRoleForUserRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceRoleForUserRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{67}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ReplaceRoleForUserRequest) GetRoleId() string {
@@ -3828,7 +3400,7 @@ type ReplaceRoleForServiceAccountRequest struct {
 
 func (x *ReplaceRoleForServiceAccountRequest) Reset() {
 	*x = ReplaceRoleForServiceAccountRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[68]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3840,7 +3412,7 @@ func (x *ReplaceRoleForServiceAccountRequest) String() string {
 func (*ReplaceRoleForServiceAccountRequest) ProtoMessage() {}
 
 func (x *ReplaceRoleForServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[68]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3853,7 +3425,7 @@ func (x *ReplaceRoleForServiceAccountRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ReplaceRoleForServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceRoleForServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{68}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ReplaceRoleForServiceAccountRequest) GetRoleId() string {
@@ -3881,7 +3453,7 @@ type ListPermissionsRequest struct {
 
 func (x *ListPermissionsRequest) Reset() {
 	*x = ListPermissionsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[69]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3893,7 +3465,7 @@ func (x *ListPermissionsRequest) String() string {
 func (*ListPermissionsRequest) ProtoMessage() {}
 
 func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[69]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3906,7 +3478,7 @@ func (x *ListPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{69}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ListPermissionsRequest) GetPage() int32 {
@@ -3940,7 +3512,7 @@ type ListPermissionsResponse struct {
 
 func (x *ListPermissionsResponse) Reset() {
 	*x = ListPermissionsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[70]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3952,7 +3524,7 @@ func (x *ListPermissionsResponse) String() string {
 func (*ListPermissionsResponse) ProtoMessage() {}
 
 func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[70]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3965,7 +3537,7 @@ func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{70}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListPermissionsResponse) GetPermissions() []*Permission {
@@ -3991,7 +3563,7 @@ type ListEffectivePermissionsRequest struct {
 
 func (x *ListEffectivePermissionsRequest) Reset() {
 	*x = ListEffectivePermissionsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[71]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4003,7 +3575,7 @@ func (x *ListEffectivePermissionsRequest) String() string {
 func (*ListEffectivePermissionsRequest) ProtoMessage() {}
 
 func (x *ListEffectivePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[71]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4016,7 +3588,7 @@ func (x *ListEffectivePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEffectivePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*ListEffectivePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{71}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListEffectivePermissionsRequest) GetUserIds() []string {
@@ -4036,7 +3608,7 @@ type EffectivePermissions struct {
 
 func (x *EffectivePermissions) Reset() {
 	*x = EffectivePermissions{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[72]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4048,7 +3620,7 @@ func (x *EffectivePermissions) String() string {
 func (*EffectivePermissions) ProtoMessage() {}
 
 func (x *EffectivePermissions) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[72]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4061,7 +3633,7 @@ func (x *EffectivePermissions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectivePermissions.ProtoReflect.Descriptor instead.
 func (*EffectivePermissions) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{72}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EffectivePermissions) GetPermissions() []*Permission {
@@ -4088,7 +3660,7 @@ type ListEffectivePermissionsResponse struct {
 
 func (x *ListEffectivePermissionsResponse) Reset() {
 	*x = ListEffectivePermissionsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[73]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4100,7 +3672,7 @@ func (x *ListEffectivePermissionsResponse) String() string {
 func (*ListEffectivePermissionsResponse) ProtoMessage() {}
 
 func (x *ListEffectivePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[73]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4113,7 +3685,7 @@ func (x *ListEffectivePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEffectivePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListEffectivePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{73}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *ListEffectivePermissionsResponse) GetEffectivePermissions() map[string]*EffectivePermissions {
@@ -4140,7 +3712,7 @@ type AssignPermissionToRoleRequest struct {
 
 func (x *AssignPermissionToRoleRequest) Reset() {
 	*x = AssignPermissionToRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[74]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4152,7 +3724,7 @@ func (x *AssignPermissionToRoleRequest) String() string {
 func (*AssignPermissionToRoleRequest) ProtoMessage() {}
 
 func (x *AssignPermissionToRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[74]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4165,7 +3737,7 @@ func (x *AssignPermissionToRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AssignPermissionToRoleRequest.ProtoReflect.Descriptor instead.
 func (*AssignPermissionToRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{74}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *AssignPermissionToRoleRequest) GetPermissionIds() []string {
@@ -4192,7 +3764,7 @@ type RemovePermissionFromRoleRequest struct {
 
 func (x *RemovePermissionFromRoleRequest) Reset() {
 	*x = RemovePermissionFromRoleRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[75]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4204,7 +3776,7 @@ func (x *RemovePermissionFromRoleRequest) String() string {
 func (*RemovePermissionFromRoleRequest) ProtoMessage() {}
 
 func (x *RemovePermissionFromRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[75]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4217,7 +3789,7 @@ func (x *RemovePermissionFromRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePermissionFromRoleRequest.ProtoReflect.Descriptor instead.
 func (*RemovePermissionFromRoleRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{75}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RemovePermissionFromRoleRequest) GetPermissionIds() []string {
@@ -4248,7 +3820,7 @@ type CreateInviteRequest struct {
 
 func (x *CreateInviteRequest) Reset() {
 	*x = CreateInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[76]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4260,7 +3832,7 @@ func (x *CreateInviteRequest) String() string {
 func (*CreateInviteRequest) ProtoMessage() {}
 
 func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[76]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4273,7 +3845,7 @@ func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteRequest.ProtoReflect.Descriptor instead.
 func (*CreateInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{76}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CreateInviteRequest) GetInviteeEmails() []string {
@@ -4333,7 +3905,7 @@ type DeleteInviteRequest struct {
 
 func (x *DeleteInviteRequest) Reset() {
 	*x = DeleteInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[77]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4345,7 +3917,7 @@ func (x *DeleteInviteRequest) String() string {
 func (*DeleteInviteRequest) ProtoMessage() {}
 
 func (x *DeleteInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[77]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4358,7 +3930,7 @@ func (x *DeleteInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInviteRequest.ProtoReflect.Descriptor instead.
 func (*DeleteInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{77}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DeleteInviteRequest) GetId() string {
@@ -4380,7 +3952,7 @@ type ListInvitesRequest struct {
 
 func (x *ListInvitesRequest) Reset() {
 	*x = ListInvitesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[78]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4392,7 +3964,7 @@ func (x *ListInvitesRequest) String() string {
 func (*ListInvitesRequest) ProtoMessage() {}
 
 func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[78]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4405,7 +3977,7 @@ func (x *ListInvitesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesRequest.ProtoReflect.Descriptor instead.
 func (*ListInvitesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{78}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ListInvitesRequest) GetPage() int32 {
@@ -4446,7 +4018,7 @@ type ListInvitesResponse struct {
 
 func (x *ListInvitesResponse) Reset() {
 	*x = ListInvitesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[79]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4458,7 +4030,7 @@ func (x *ListInvitesResponse) String() string {
 func (*ListInvitesResponse) ProtoMessage() {}
 
 func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[79]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4471,7 +4043,7 @@ func (x *ListInvitesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInvitesResponse.ProtoReflect.Descriptor instead.
 func (*ListInvitesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{79}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListInvitesResponse) GetInvites() []*Invite {
@@ -4498,7 +4070,7 @@ type ListMyInvitesRequest struct {
 
 func (x *ListMyInvitesRequest) Reset() {
 	*x = ListMyInvitesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[80]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4510,7 +4082,7 @@ func (x *ListMyInvitesRequest) String() string {
 func (*ListMyInvitesRequest) ProtoMessage() {}
 
 func (x *ListMyInvitesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[80]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4523,7 +4095,7 @@ func (x *ListMyInvitesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyInvitesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyInvitesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{80}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListMyInvitesRequest) GetPage() int32 {
@@ -4550,7 +4122,7 @@ type ListMyInvitesResponse struct {
 
 func (x *ListMyInvitesResponse) Reset() {
 	*x = ListMyInvitesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[81]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4562,7 +4134,7 @@ func (x *ListMyInvitesResponse) String() string {
 func (*ListMyInvitesResponse) ProtoMessage() {}
 
 func (x *ListMyInvitesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[81]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4575,7 +4147,7 @@ func (x *ListMyInvitesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyInvitesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyInvitesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{81}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListMyInvitesResponse) GetInvites() []*Invite {
@@ -4601,7 +4173,7 @@ type AcceptInviteRequest struct {
 
 func (x *AcceptInviteRequest) Reset() {
 	*x = AcceptInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[82]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +4185,7 @@ func (x *AcceptInviteRequest) String() string {
 func (*AcceptInviteRequest) ProtoMessage() {}
 
 func (x *AcceptInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[82]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4626,7 +4198,7 @@ func (x *AcceptInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptInviteRequest.ProtoReflect.Descriptor instead.
 func (*AcceptInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{82}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AcceptInviteRequest) GetInviteId() string {
@@ -4645,7 +4217,7 @@ type DeclineInviteRequest struct {
 
 func (x *DeclineInviteRequest) Reset() {
 	*x = DeclineInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[83]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4657,7 +4229,7 @@ func (x *DeclineInviteRequest) String() string {
 func (*DeclineInviteRequest) ProtoMessage() {}
 
 func (x *DeclineInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[83]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4670,7 +4242,7 @@ func (x *DeclineInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeclineInviteRequest.ProtoReflect.Descriptor instead.
 func (*DeclineInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{83}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *DeclineInviteRequest) GetInviteId() string {
@@ -4689,7 +4261,7 @@ type ResendInviteRequest struct {
 
 func (x *ResendInviteRequest) Reset() {
 	*x = ResendInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[84]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4701,7 +4273,7 @@ func (x *ResendInviteRequest) String() string {
 func (*ResendInviteRequest) ProtoMessage() {}
 
 func (x *ResendInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[84]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4714,7 +4286,7 @@ func (x *ResendInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResendInviteRequest.ProtoReflect.Descriptor instead.
 func (*ResendInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{84}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ResendInviteRequest) GetInviteId() string {
@@ -4738,7 +4310,7 @@ type UpdateInviteRequest struct {
 
 func (x *UpdateInviteRequest) Reset() {
 	*x = UpdateInviteRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[85]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4750,7 +4322,7 @@ func (x *UpdateInviteRequest) String() string {
 func (*UpdateInviteRequest) ProtoMessage() {}
 
 func (x *UpdateInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[85]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4763,7 +4335,7 @@ func (x *UpdateInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInviteRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInviteRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{85}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *UpdateInviteRequest) GetInviteId() string {
@@ -4824,7 +4396,7 @@ type CreateSecretRequest struct {
 
 func (x *CreateSecretRequest) Reset() {
 	*x = CreateSecretRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[86]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4836,7 +4408,7 @@ func (x *CreateSecretRequest) String() string {
 func (*CreateSecretRequest) ProtoMessage() {}
 
 func (x *CreateSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[86]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4849,7 +4421,7 @@ func (x *CreateSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSecretRequest.ProtoReflect.Descriptor instead.
 func (*CreateSecretRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{86}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *CreateSecretRequest) GetKey() string {
@@ -4875,7 +4447,7 @@ type CreateSecretResponse struct {
 
 func (x *CreateSecretResponse) Reset() {
 	*x = CreateSecretResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[87]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4887,7 +4459,7 @@ func (x *CreateSecretResponse) String() string {
 func (*CreateSecretResponse) ProtoMessage() {}
 
 func (x *CreateSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[87]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4900,7 +4472,7 @@ func (x *CreateSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSecretResponse.ProtoReflect.Descriptor instead.
 func (*CreateSecretResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{87}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CreateSecretResponse) GetSecret() *Secret {
@@ -4919,7 +4491,7 @@ type GetSecretRequest struct {
 
 func (x *GetSecretRequest) Reset() {
 	*x = GetSecretRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[88]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4931,7 +4503,7 @@ func (x *GetSecretRequest) String() string {
 func (*GetSecretRequest) ProtoMessage() {}
 
 func (x *GetSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[88]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4944,7 +4516,7 @@ func (x *GetSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSecretRequest.ProtoReflect.Descriptor instead.
 func (*GetSecretRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{88}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *GetSecretRequest) GetId() string {
@@ -4963,7 +4535,7 @@ type GetSecretResponse struct {
 
 func (x *GetSecretResponse) Reset() {
 	*x = GetSecretResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[89]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4975,7 +4547,7 @@ func (x *GetSecretResponse) String() string {
 func (*GetSecretResponse) ProtoMessage() {}
 
 func (x *GetSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[89]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4988,7 +4560,7 @@ func (x *GetSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSecretResponse.ProtoReflect.Descriptor instead.
 func (*GetSecretResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{89}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GetSecretResponse) GetSecret() *Secret {
@@ -5008,7 +4580,7 @@ type UpdateSecretRequest struct {
 
 func (x *UpdateSecretRequest) Reset() {
 	*x = UpdateSecretRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[90]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5020,7 +4592,7 @@ func (x *UpdateSecretRequest) String() string {
 func (*UpdateSecretRequest) ProtoMessage() {}
 
 func (x *UpdateSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[90]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5033,7 +4605,7 @@ func (x *UpdateSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSecretRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSecretRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{90}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *UpdateSecretRequest) GetId() string {
@@ -5059,7 +4631,7 @@ type DeleteSecretRequest struct {
 
 func (x *DeleteSecretRequest) Reset() {
 	*x = DeleteSecretRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[91]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5071,7 +4643,7 @@ func (x *DeleteSecretRequest) String() string {
 func (*DeleteSecretRequest) ProtoMessage() {}
 
 func (x *DeleteSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[91]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5084,7 +4656,7 @@ func (x *DeleteSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSecretRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSecretRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{91}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *DeleteSecretRequest) GetId() string {
@@ -5104,7 +4676,7 @@ type ListSecretsRequest struct {
 
 func (x *ListSecretsRequest) Reset() {
 	*x = ListSecretsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[92]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5116,7 +4688,7 @@ func (x *ListSecretsRequest) String() string {
 func (*ListSecretsRequest) ProtoMessage() {}
 
 func (x *ListSecretsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[92]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5129,7 +4701,7 @@ func (x *ListSecretsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecretsRequest.ProtoReflect.Descriptor instead.
 func (*ListSecretsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{92}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListSecretsRequest) GetPage() int32 {
@@ -5156,7 +4728,7 @@ type ListSecretsResponse struct {
 
 func (x *ListSecretsResponse) Reset() {
 	*x = ListSecretsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[93]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5168,7 +4740,7 @@ func (x *ListSecretsResponse) String() string {
 func (*ListSecretsResponse) ProtoMessage() {}
 
 func (x *ListSecretsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[93]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5181,7 +4753,7 @@ func (x *ListSecretsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecretsResponse.ProtoReflect.Descriptor instead.
 func (*ListSecretsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{93}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ListSecretsResponse) GetSecrets() []*Secret {
@@ -5208,7 +4780,7 @@ type CreateEnvironmentVariableRequest struct {
 
 func (x *CreateEnvironmentVariableRequest) Reset() {
 	*x = CreateEnvironmentVariableRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[94]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5220,7 +4792,7 @@ func (x *CreateEnvironmentVariableRequest) String() string {
 func (*CreateEnvironmentVariableRequest) ProtoMessage() {}
 
 func (x *CreateEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[94]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5233,7 +4805,7 @@ func (x *CreateEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEnvironmentVariableRequest.ProtoReflect.Descriptor instead.
 func (*CreateEnvironmentVariableRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{94}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreateEnvironmentVariableRequest) GetKey() string {
@@ -5259,7 +4831,7 @@ type GetEnvironmentVariableRequest struct {
 
 func (x *GetEnvironmentVariableRequest) Reset() {
 	*x = GetEnvironmentVariableRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[95]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5271,7 +4843,7 @@ func (x *GetEnvironmentVariableRequest) String() string {
 func (*GetEnvironmentVariableRequest) ProtoMessage() {}
 
 func (x *GetEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[95]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5284,7 +4856,7 @@ func (x *GetEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEnvironmentVariableRequest.ProtoReflect.Descriptor instead.
 func (*GetEnvironmentVariableRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{95}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetEnvironmentVariableRequest) GetId() string {
@@ -5303,7 +4875,7 @@ type GetEnvironmentVariableResponse struct {
 
 func (x *GetEnvironmentVariableResponse) Reset() {
 	*x = GetEnvironmentVariableResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[96]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5315,7 +4887,7 @@ func (x *GetEnvironmentVariableResponse) String() string {
 func (*GetEnvironmentVariableResponse) ProtoMessage() {}
 
 func (x *GetEnvironmentVariableResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[96]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5328,7 +4900,7 @@ func (x *GetEnvironmentVariableResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEnvironmentVariableResponse.ProtoReflect.Descriptor instead.
 func (*GetEnvironmentVariableResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{96}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *GetEnvironmentVariableResponse) GetEnvironmentVariable() *EnvironmentVariable {
@@ -5348,7 +4920,7 @@ type UpdateEnvironmentVariableRequest struct {
 
 func (x *UpdateEnvironmentVariableRequest) Reset() {
 	*x = UpdateEnvironmentVariableRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[97]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5360,7 +4932,7 @@ func (x *UpdateEnvironmentVariableRequest) String() string {
 func (*UpdateEnvironmentVariableRequest) ProtoMessage() {}
 
 func (x *UpdateEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[97]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5373,7 +4945,7 @@ func (x *UpdateEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEnvironmentVariableRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEnvironmentVariableRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{97}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *UpdateEnvironmentVariableRequest) GetId() string {
@@ -5399,7 +4971,7 @@ type DeleteEnvironmentVariableRequest struct {
 
 func (x *DeleteEnvironmentVariableRequest) Reset() {
 	*x = DeleteEnvironmentVariableRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[98]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5411,7 +4983,7 @@ func (x *DeleteEnvironmentVariableRequest) String() string {
 func (*DeleteEnvironmentVariableRequest) ProtoMessage() {}
 
 func (x *DeleteEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[98]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5424,7 +4996,7 @@ func (x *DeleteEnvironmentVariableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEnvironmentVariableRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEnvironmentVariableRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{98}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DeleteEnvironmentVariableRequest) GetId() string {
@@ -5445,7 +5017,7 @@ type ListEnvironmentVariablesRequest struct {
 
 func (x *ListEnvironmentVariablesRequest) Reset() {
 	*x = ListEnvironmentVariablesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[99]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5457,7 +5029,7 @@ func (x *ListEnvironmentVariablesRequest) String() string {
 func (*ListEnvironmentVariablesRequest) ProtoMessage() {}
 
 func (x *ListEnvironmentVariablesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[99]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5470,7 +5042,7 @@ func (x *ListEnvironmentVariablesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEnvironmentVariablesRequest.ProtoReflect.Descriptor instead.
 func (*ListEnvironmentVariablesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{99}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListEnvironmentVariablesRequest) GetPage() int32 {
@@ -5504,7 +5076,7 @@ type ListEnvironmentVariablesResponse struct {
 
 func (x *ListEnvironmentVariablesResponse) Reset() {
 	*x = ListEnvironmentVariablesResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[100]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5516,7 +5088,7 @@ func (x *ListEnvironmentVariablesResponse) String() string {
 func (*ListEnvironmentVariablesResponse) ProtoMessage() {}
 
 func (x *ListEnvironmentVariablesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[100]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5529,7 +5101,7 @@ func (x *ListEnvironmentVariablesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEnvironmentVariablesResponse.ProtoReflect.Descriptor instead.
 func (*ListEnvironmentVariablesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{100}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ListEnvironmentVariablesResponse) GetEnvironmentVariables() []*EnvironmentVariable {
@@ -5562,7 +5134,7 @@ type SSHKey struct {
 
 func (x *SSHKey) Reset() {
 	*x = SSHKey{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[101]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5574,7 +5146,7 @@ func (x *SSHKey) String() string {
 func (*SSHKey) ProtoMessage() {}
 
 func (x *SSHKey) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[101]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5587,7 +5159,7 @@ func (x *SSHKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SSHKey.ProtoReflect.Descriptor instead.
 func (*SSHKey) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{101}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SSHKey) GetId() string {
@@ -5649,7 +5221,7 @@ type CreateSSHKeyRequest struct {
 
 func (x *CreateSSHKeyRequest) Reset() {
 	*x = CreateSSHKeyRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[102]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5661,7 +5233,7 @@ func (x *CreateSSHKeyRequest) String() string {
 func (*CreateSSHKeyRequest) ProtoMessage() {}
 
 func (x *CreateSSHKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[102]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5674,7 +5246,7 @@ func (x *CreateSSHKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSSHKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateSSHKeyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{102}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *CreateSSHKeyRequest) GetPublicKey() string {
@@ -5700,7 +5272,7 @@ type CreateSSHKeyResponse struct {
 
 func (x *CreateSSHKeyResponse) Reset() {
 	*x = CreateSSHKeyResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[103]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5712,7 +5284,7 @@ func (x *CreateSSHKeyResponse) String() string {
 func (*CreateSSHKeyResponse) ProtoMessage() {}
 
 func (x *CreateSSHKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[103]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5725,7 +5297,7 @@ func (x *CreateSSHKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSSHKeyResponse.ProtoReflect.Descriptor instead.
 func (*CreateSSHKeyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{103}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *CreateSSHKeyResponse) GetSshKey() *SSHKey {
@@ -5744,7 +5316,7 @@ type GetSSHKeyRequest struct {
 
 func (x *GetSSHKeyRequest) Reset() {
 	*x = GetSSHKeyRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[104]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5756,7 +5328,7 @@ func (x *GetSSHKeyRequest) String() string {
 func (*GetSSHKeyRequest) ProtoMessage() {}
 
 func (x *GetSSHKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[104]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5769,7 +5341,7 @@ func (x *GetSSHKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSHKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetSSHKeyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{104}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *GetSSHKeyRequest) GetId() string {
@@ -5788,7 +5360,7 @@ type GetSSHKeyResponse struct {
 
 func (x *GetSSHKeyResponse) Reset() {
 	*x = GetSSHKeyResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[105]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5800,7 +5372,7 @@ func (x *GetSSHKeyResponse) String() string {
 func (*GetSSHKeyResponse) ProtoMessage() {}
 
 func (x *GetSSHKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[105]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5813,7 +5385,7 @@ func (x *GetSSHKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSSHKeyResponse.ProtoReflect.Descriptor instead.
 func (*GetSSHKeyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{105}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *GetSSHKeyResponse) GetSshKey() *SSHKey {
@@ -5832,7 +5404,7 @@ type DeleteSSHKeyRequest struct {
 
 func (x *DeleteSSHKeyRequest) Reset() {
 	*x = DeleteSSHKeyRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[106]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5844,7 +5416,7 @@ func (x *DeleteSSHKeyRequest) String() string {
 func (*DeleteSSHKeyRequest) ProtoMessage() {}
 
 func (x *DeleteSSHKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[106]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5857,7 +5429,7 @@ func (x *DeleteSSHKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSSHKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSSHKeyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{106}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *DeleteSSHKeyRequest) GetId() string {
@@ -5877,7 +5449,7 @@ type ListSSHKeysRequest struct {
 
 func (x *ListSSHKeysRequest) Reset() {
 	*x = ListSSHKeysRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[107]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5889,7 +5461,7 @@ func (x *ListSSHKeysRequest) String() string {
 func (*ListSSHKeysRequest) ProtoMessage() {}
 
 func (x *ListSSHKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[107]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5902,7 +5474,7 @@ func (x *ListSSHKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSSHKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListSSHKeysRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{107}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListSSHKeysRequest) GetPage() int32 {
@@ -5931,7 +5503,7 @@ type ListSSHKeysResponse struct {
 
 func (x *ListSSHKeysResponse) Reset() {
 	*x = ListSSHKeysResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[108]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5943,7 +5515,7 @@ func (x *ListSSHKeysResponse) String() string {
 func (*ListSSHKeysResponse) ProtoMessage() {}
 
 func (x *ListSSHKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[108]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5956,7 +5528,7 @@ func (x *ListSSHKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSSHKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListSSHKeysResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{108}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *ListSSHKeysResponse) GetSshKeys() []*SSHKey {
@@ -5999,7 +5571,7 @@ type CreateServiceAccountRequest struct {
 
 func (x *CreateServiceAccountRequest) Reset() {
 	*x = CreateServiceAccountRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[109]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6011,7 +5583,7 @@ func (x *CreateServiceAccountRequest) String() string {
 func (*CreateServiceAccountRequest) ProtoMessage() {}
 
 func (x *CreateServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[109]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6024,7 +5596,7 @@ func (x *CreateServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*CreateServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{109}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *CreateServiceAccountRequest) GetName() string {
@@ -6069,7 +5641,7 @@ type ServiceAccountResponse struct {
 
 func (x *ServiceAccountResponse) Reset() {
 	*x = ServiceAccountResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[110]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6081,7 +5653,7 @@ func (x *ServiceAccountResponse) String() string {
 func (*ServiceAccountResponse) ProtoMessage() {}
 
 func (x *ServiceAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[110]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6094,7 +5666,7 @@ func (x *ServiceAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServiceAccountResponse.ProtoReflect.Descriptor instead.
 func (*ServiceAccountResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{110}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ServiceAccountResponse) GetId() string {
@@ -6197,7 +5769,7 @@ type GetServiceAccountRequest struct {
 
 func (x *GetServiceAccountRequest) Reset() {
 	*x = GetServiceAccountRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[111]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6209,7 +5781,7 @@ func (x *GetServiceAccountRequest) String() string {
 func (*GetServiceAccountRequest) ProtoMessage() {}
 
 func (x *GetServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[111]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6222,7 +5794,7 @@ func (x *GetServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*GetServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{111}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *GetServiceAccountRequest) GetId() string {
@@ -6243,7 +5815,7 @@ type ListServiceAccountsRequest struct {
 
 func (x *ListServiceAccountsRequest) Reset() {
 	*x = ListServiceAccountsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[112]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6255,7 +5827,7 @@ func (x *ListServiceAccountsRequest) String() string {
 func (*ListServiceAccountsRequest) ProtoMessage() {}
 
 func (x *ListServiceAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[112]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6268,7 +5840,7 @@ func (x *ListServiceAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{112}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListServiceAccountsRequest) GetIncludeInactive() bool {
@@ -6304,7 +5876,7 @@ type ListServiceAccountsResponse struct {
 
 func (x *ListServiceAccountsResponse) Reset() {
 	*x = ListServiceAccountsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[113]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6316,7 +5888,7 @@ func (x *ListServiceAccountsResponse) String() string {
 func (*ListServiceAccountsResponse) ProtoMessage() {}
 
 func (x *ListServiceAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[113]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6329,7 +5901,7 @@ func (x *ListServiceAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{113}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ListServiceAccountsResponse) GetServiceAccounts() []*ServiceAccountResponse {
@@ -6373,7 +5945,7 @@ type UpdateServiceAccountRequest struct {
 
 func (x *UpdateServiceAccountRequest) Reset() {
 	*x = UpdateServiceAccountRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[114]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6385,7 +5957,7 @@ func (x *UpdateServiceAccountRequest) String() string {
 func (*UpdateServiceAccountRequest) ProtoMessage() {}
 
 func (x *UpdateServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[114]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6398,7 +5970,7 @@ func (x *UpdateServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*UpdateServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{114}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *UpdateServiceAccountRequest) GetId() string {
@@ -6445,7 +6017,7 @@ type DeleteServiceAccountRequest struct {
 
 func (x *DeleteServiceAccountRequest) Reset() {
 	*x = DeleteServiceAccountRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[115]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6457,7 +6029,7 @@ func (x *DeleteServiceAccountRequest) String() string {
 func (*DeleteServiceAccountRequest) ProtoMessage() {}
 
 func (x *DeleteServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[115]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6470,7 +6042,7 @@ func (x *DeleteServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*DeleteServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{115}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *DeleteServiceAccountRequest) GetId() string {
@@ -6491,7 +6063,7 @@ type GenerateServiceAccountTokenRequest struct {
 
 func (x *GenerateServiceAccountTokenRequest) Reset() {
 	*x = GenerateServiceAccountTokenRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[116]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6503,7 +6075,7 @@ func (x *GenerateServiceAccountTokenRequest) String() string {
 func (*GenerateServiceAccountTokenRequest) ProtoMessage() {}
 
 func (x *GenerateServiceAccountTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[116]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6516,7 +6088,7 @@ func (x *GenerateServiceAccountTokenRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GenerateServiceAccountTokenRequest.ProtoReflect.Descriptor instead.
 func (*GenerateServiceAccountTokenRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{116}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *GenerateServiceAccountTokenRequest) GetServiceAccountId() string {
@@ -6553,7 +6125,7 @@ type GenerateServiceAccountTokenResponse struct {
 
 func (x *GenerateServiceAccountTokenResponse) Reset() {
 	*x = GenerateServiceAccountTokenResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[117]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6565,7 +6137,7 @@ func (x *GenerateServiceAccountTokenResponse) String() string {
 func (*GenerateServiceAccountTokenResponse) ProtoMessage() {}
 
 func (x *GenerateServiceAccountTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[117]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6578,7 +6150,7 @@ func (x *GenerateServiceAccountTokenResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GenerateServiceAccountTokenResponse.ProtoReflect.Descriptor instead.
 func (*GenerateServiceAccountTokenResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{117}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *GenerateServiceAccountTokenResponse) GetToken() string {
@@ -6628,7 +6200,7 @@ type ListServiceAccountTokensRequest struct {
 
 func (x *ListServiceAccountTokensRequest) Reset() {
 	*x = ListServiceAccountTokensRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[118]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6640,7 +6212,7 @@ func (x *ListServiceAccountTokensRequest) String() string {
 func (*ListServiceAccountTokensRequest) ProtoMessage() {}
 
 func (x *ListServiceAccountTokensRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[118]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6653,7 +6225,7 @@ func (x *ListServiceAccountTokensRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountTokensRequest.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountTokensRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{118}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ListServiceAccountTokensRequest) GetServiceAccountId() string {
@@ -6696,7 +6268,7 @@ type ListServiceAccountTokensResponse struct {
 
 func (x *ListServiceAccountTokensResponse) Reset() {
 	*x = ListServiceAccountTokensResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[119]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6708,7 +6280,7 @@ func (x *ListServiceAccountTokensResponse) String() string {
 func (*ListServiceAccountTokensResponse) ProtoMessage() {}
 
 func (x *ListServiceAccountTokensResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[119]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6721,7 +6293,7 @@ func (x *ListServiceAccountTokensResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountTokensResponse.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountTokensResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{119}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ListServiceAccountTokensResponse) GetTokens() []*ServiceAccountTokenInfo {
@@ -6768,7 +6340,7 @@ type ServiceAccountTokenInfo struct {
 
 func (x *ServiceAccountTokenInfo) Reset() {
 	*x = ServiceAccountTokenInfo{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[120]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6780,7 +6352,7 @@ func (x *ServiceAccountTokenInfo) String() string {
 func (*ServiceAccountTokenInfo) ProtoMessage() {}
 
 func (x *ServiceAccountTokenInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[120]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6793,7 +6365,7 @@ func (x *ServiceAccountTokenInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServiceAccountTokenInfo.ProtoReflect.Descriptor instead.
 func (*ServiceAccountTokenInfo) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{120}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ServiceAccountTokenInfo) GetTokenId() string {
@@ -6861,7 +6433,7 @@ type RevokeServiceAccountTokenRequest struct {
 
 func (x *RevokeServiceAccountTokenRequest) Reset() {
 	*x = RevokeServiceAccountTokenRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[121]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6873,7 +6445,7 @@ func (x *RevokeServiceAccountTokenRequest) String() string {
 func (*RevokeServiceAccountTokenRequest) ProtoMessage() {}
 
 func (x *RevokeServiceAccountTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[121]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6886,7 +6458,7 @@ func (x *RevokeServiceAccountTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeServiceAccountTokenRequest.ProtoReflect.Descriptor instead.
 func (*RevokeServiceAccountTokenRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{121}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *RevokeServiceAccountTokenRequest) GetTokenId() string {
@@ -6912,7 +6484,7 @@ type AuthorizeRequest struct {
 
 func (x *AuthorizeRequest) Reset() {
 	*x = AuthorizeRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[122]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6924,7 +6496,7 @@ func (x *AuthorizeRequest) String() string {
 func (*AuthorizeRequest) ProtoMessage() {}
 
 func (x *AuthorizeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[122]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6937,7 +6509,7 @@ func (x *AuthorizeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeRequest.ProtoReflect.Descriptor instead.
 func (*AuthorizeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{122}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *AuthorizeRequest) GetClientId() string {
@@ -7000,7 +6572,7 @@ type AuthorizeResponse struct {
 
 func (x *AuthorizeResponse) Reset() {
 	*x = AuthorizeResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[123]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7012,7 +6584,7 @@ func (x *AuthorizeResponse) String() string {
 func (*AuthorizeResponse) ProtoMessage() {}
 
 func (x *AuthorizeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[123]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7025,7 +6597,7 @@ func (x *AuthorizeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorizeResponse.ProtoReflect.Descriptor instead.
 func (*AuthorizeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{123}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *AuthorizeResponse) GetAuthorizationUrl() string {
@@ -7050,21 +6622,21 @@ func (x *AuthorizeResponse) GetState() string {
 }
 
 type TokenRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	GrantType     string                 `protobuf:"bytes,1,opt,name=grant_type,json=grantType,proto3" json:"grant_type,omitempty"`
-	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`                                  // Required for authorization_code grant
-	RedirectUri   string                 `protobuf:"bytes,3,opt,name=redirect_uri,json=redirectUri,proto3" json:"redirect_uri,omitempty"` // Required for authorization_code grant
-	ClientId      string                 `protobuf:"bytes,4,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	ClientSecret  string                 `protobuf:"bytes,5,opt,name=removed_secret,json=clientSecret,proto3" json:"removed_secret,omitempty"` // Optional for public clients
-	CodeVerifier  string                 `protobuf:"bytes,6,opt,name=code_verifier,json=codeVerifier,proto3" json:"code_verifier,omitempty"` // Required for PKCE
-	RefreshToken  string                 `protobuf:"bytes,7,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"` // Required for refresh_token grant
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	GrantType   string                 `protobuf:"bytes,1,opt,name=grant_type,json=grantType,proto3" json:"grant_type,omitempty"`
+	Code        string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`                                  // Required for authorization_code grant
+	RedirectUri string                 `protobuf:"bytes,3,opt,name=redirect_uri,json=redirectUri,proto3" json:"redirect_uri,omitempty"` // Required for authorization_code grant
+	ClientId    string                 `protobuf:"bytes,4,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	// Optional for public clients
+	CodeVerifier  string `protobuf:"bytes,6,opt,name=code_verifier,json=codeVerifier,proto3" json:"code_verifier,omitempty"` // Required for PKCE
+	RefreshToken  string `protobuf:"bytes,7,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"` // Required for refresh_token grant
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TokenRequest) Reset() {
 	*x = TokenRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[124]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7076,7 +6648,7 @@ func (x *TokenRequest) String() string {
 func (*TokenRequest) ProtoMessage() {}
 
 func (x *TokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[124]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7089,7 +6661,7 @@ func (x *TokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenRequest.ProtoReflect.Descriptor instead.
 func (*TokenRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{124}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *TokenRequest) GetGrantType() string {
@@ -7116,13 +6688,6 @@ func (x *TokenRequest) GetRedirectUri() string {
 func (x *TokenRequest) GetClientId() string {
 	if x != nil {
 		return x.ClientId
-	}
-	return ""
-}
-
-func (x *TokenRequest) GetClientSecret() string {
-	if x != nil {
-		return x.ClientSecret
 	}
 	return ""
 }
@@ -7154,7 +6719,7 @@ type TokenResponse struct {
 
 func (x *TokenResponse) Reset() {
 	*x = TokenResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[125]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7166,7 +6731,7 @@ func (x *TokenResponse) String() string {
 func (*TokenResponse) ProtoMessage() {}
 
 func (x *TokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[125]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7179,7 +6744,7 @@ func (x *TokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenResponse.ProtoReflect.Descriptor instead.
 func (*TokenResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{125}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *TokenResponse) GetAccessToken() string {
@@ -7220,15 +6785,14 @@ func (x *TokenResponse) GetScope() string {
 type RefreshTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
-	ClientId      string                 `protobuf:"bytes,2,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	ClientSecret  string                 `protobuf:"bytes,3,opt,name=removed_secret,json=clientSecret,proto3" json:"removed_secret,omitempty"` // Optional for public clients
+	ClientId      string                 `protobuf:"bytes,2,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"` // Optional for public clients
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RefreshTokenRequest) Reset() {
 	*x = RefreshTokenRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[126]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7240,7 +6804,7 @@ func (x *RefreshTokenRequest) String() string {
 func (*RefreshTokenRequest) ProtoMessage() {}
 
 func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[126]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7253,7 +6817,7 @@ func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenRequest.ProtoReflect.Descriptor instead.
 func (*RefreshTokenRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{126}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *RefreshTokenRequest) GetRefreshToken() string {
@@ -7270,13 +6834,6 @@ func (x *RefreshTokenRequest) GetClientId() string {
 	return ""
 }
 
-func (x *RefreshTokenRequest) GetClientSecret() string {
-	if x != nil {
-		return x.ClientSecret
-	}
-	return ""
-}
-
 type RevokeTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
@@ -7288,7 +6845,7 @@ type RevokeTokenRequest struct {
 
 func (x *RevokeTokenRequest) Reset() {
 	*x = RevokeTokenRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[127]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7300,7 +6857,7 @@ func (x *RevokeTokenRequest) String() string {
 func (*RevokeTokenRequest) ProtoMessage() {}
 
 func (x *RevokeTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[127]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7313,7 +6870,7 @@ func (x *RevokeTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeTokenRequest.ProtoReflect.Descriptor instead.
 func (*RevokeTokenRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{127}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *RevokeTokenRequest) GetToken() string {
@@ -7351,7 +6908,7 @@ type CreateOAuth2ClientRequest struct {
 
 func (x *CreateOAuth2ClientRequest) Reset() {
 	*x = CreateOAuth2ClientRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[128]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7363,7 +6920,7 @@ func (x *CreateOAuth2ClientRequest) String() string {
 func (*CreateOAuth2ClientRequest) ProtoMessage() {}
 
 func (x *CreateOAuth2ClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[128]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7376,7 +6933,7 @@ func (x *CreateOAuth2ClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOAuth2ClientRequest.ProtoReflect.Descriptor instead.
 func (*CreateOAuth2ClientRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{128}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *CreateOAuth2ClientRequest) GetName() string {
@@ -7422,19 +6979,19 @@ func (x *CreateOAuth2ClientRequest) GetRequiresPkce() bool {
 }
 
 type CreateOAuth2ClientResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
-	ClientSecret  string                 `protobuf:"bytes,2,opt,name=removed_secret,json=clientSecret,proto3" json:"removed_secret,omitempty"` // Only for confidential clients
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	RedirectUris  []string               `protobuf:"bytes,4,rep,name=redirect_uris,json=redirectUris,proto3" json:"redirect_uris,omitempty"`
-	Scopes        []string               `protobuf:"bytes,5,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ClientId string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	// Only for confidential clients
+	Name          string   `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	RedirectUris  []string `protobuf:"bytes,4,rep,name=redirect_uris,json=redirectUris,proto3" json:"redirect_uris,omitempty"`
+	Scopes        []string `protobuf:"bytes,5,rep,name=scopes,proto3" json:"scopes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateOAuth2ClientResponse) Reset() {
 	*x = CreateOAuth2ClientResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[129]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7446,7 +7003,7 @@ func (x *CreateOAuth2ClientResponse) String() string {
 func (*CreateOAuth2ClientResponse) ProtoMessage() {}
 
 func (x *CreateOAuth2ClientResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[129]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7459,19 +7016,12 @@ func (x *CreateOAuth2ClientResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOAuth2ClientResponse.ProtoReflect.Descriptor instead.
 func (*CreateOAuth2ClientResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{129}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *CreateOAuth2ClientResponse) GetClientId() string {
 	if x != nil {
 		return x.ClientId
-	}
-	return ""
-}
-
-func (x *CreateOAuth2ClientResponse) GetClientSecret() string {
-	if x != nil {
-		return x.ClientSecret
 	}
 	return ""
 }
@@ -7507,7 +7057,7 @@ type ListOAuth2ClientsRequest struct {
 
 func (x *ListOAuth2ClientsRequest) Reset() {
 	*x = ListOAuth2ClientsRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[130]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7519,7 +7069,7 @@ func (x *ListOAuth2ClientsRequest) String() string {
 func (*ListOAuth2ClientsRequest) ProtoMessage() {}
 
 func (x *ListOAuth2ClientsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[130]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7532,7 +7082,7 @@ func (x *ListOAuth2ClientsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOAuth2ClientsRequest.ProtoReflect.Descriptor instead.
 func (*ListOAuth2ClientsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{130}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ListOAuth2ClientsRequest) GetPage() int32 {
@@ -7561,7 +7111,7 @@ type ListOAuth2ClientsResponse struct {
 
 func (x *ListOAuth2ClientsResponse) Reset() {
 	*x = ListOAuth2ClientsResponse{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[131]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7573,7 +7123,7 @@ func (x *ListOAuth2ClientsResponse) String() string {
 func (*ListOAuth2ClientsResponse) ProtoMessage() {}
 
 func (x *ListOAuth2ClientsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[131]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7586,7 +7136,7 @@ func (x *ListOAuth2ClientsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOAuth2ClientsResponse.ProtoReflect.Descriptor instead.
 func (*ListOAuth2ClientsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{131}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ListOAuth2ClientsResponse) GetClients() []*OAuth2Client {
@@ -7633,7 +7183,7 @@ type OAuth2Client struct {
 
 func (x *OAuth2Client) Reset() {
 	*x = OAuth2Client{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[132]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7645,7 +7195,7 @@ func (x *OAuth2Client) String() string {
 func (*OAuth2Client) ProtoMessage() {}
 
 func (x *OAuth2Client) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[132]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7658,7 +7208,7 @@ func (x *OAuth2Client) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuth2Client.ProtoReflect.Descriptor instead.
 func (*OAuth2Client) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{132}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *OAuth2Client) GetClientId() string {
@@ -7726,7 +7276,7 @@ type DeleteOAuth2ClientRequest struct {
 
 func (x *DeleteOAuth2ClientRequest) Reset() {
 	*x = DeleteOAuth2ClientRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[133]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7738,7 +7288,7 @@ func (x *DeleteOAuth2ClientRequest) String() string {
 func (*DeleteOAuth2ClientRequest) ProtoMessage() {}
 
 func (x *DeleteOAuth2ClientRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[133]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7751,7 +7301,7 @@ func (x *DeleteOAuth2ClientRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteOAuth2ClientRequest.ProtoReflect.Descriptor instead.
 func (*DeleteOAuth2ClientRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{133}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *DeleteOAuth2ClientRequest) GetClientId() string {
@@ -7772,7 +7322,7 @@ type SuspendPlatformVirtualMachineRequest struct {
 
 func (x *SuspendPlatformVirtualMachineRequest) Reset() {
 	*x = SuspendPlatformVirtualMachineRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7784,7 +7334,7 @@ func (x *SuspendPlatformVirtualMachineRequest) String() string {
 func (*SuspendPlatformVirtualMachineRequest) ProtoMessage() {}
 
 func (x *SuspendPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7797,7 +7347,7 @@ func (x *SuspendPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SuspendPlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*SuspendPlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{134}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *SuspendPlatformVirtualMachineRequest) GetVirtualMachineId() string {
@@ -7830,7 +7380,7 @@ type UnblockPlatformVirtualMachineRequest struct {
 
 func (x *UnblockPlatformVirtualMachineRequest) Reset() {
 	*x = UnblockPlatformVirtualMachineRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7842,7 +7392,7 @@ func (x *UnblockPlatformVirtualMachineRequest) String() string {
 func (*UnblockPlatformVirtualMachineRequest) ProtoMessage() {}
 
 func (x *UnblockPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7855,7 +7405,7 @@ func (x *UnblockPlatformVirtualMachineRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UnblockPlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*UnblockPlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{135}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *UnblockPlatformVirtualMachineRequest) GetVirtualMachineId() string {
@@ -7874,7 +7424,7 @@ type DeletePlatformVirtualMachineRequest struct {
 
 func (x *DeletePlatformVirtualMachineRequest) Reset() {
 	*x = DeletePlatformVirtualMachineRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[136]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7886,7 +7436,7 @@ func (x *DeletePlatformVirtualMachineRequest) String() string {
 func (*DeletePlatformVirtualMachineRequest) ProtoMessage() {}
 
 func (x *DeletePlatformVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[136]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7899,7 +7449,7 @@ func (x *DeletePlatformVirtualMachineRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeletePlatformVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*DeletePlatformVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{136}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *DeletePlatformVirtualMachineRequest) GetVirtualMachineId() string {
@@ -7921,7 +7471,7 @@ type BlockOrganizationPurchasesRequest struct {
 
 func (x *BlockOrganizationPurchasesRequest) Reset() {
 	*x = BlockOrganizationPurchasesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[137]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7933,7 +7483,7 @@ func (x *BlockOrganizationPurchasesRequest) String() string {
 func (*BlockOrganizationPurchasesRequest) ProtoMessage() {}
 
 func (x *BlockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[137]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7946,7 +7496,7 @@ func (x *BlockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BlockOrganizationPurchasesRequest.ProtoReflect.Descriptor instead.
 func (*BlockOrganizationPurchasesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{137}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *BlockOrganizationPurchasesRequest) GetOrganizationId() string {
@@ -7987,7 +7537,7 @@ type UnblockOrganizationPurchasesRequest struct {
 
 func (x *UnblockOrganizationPurchasesRequest) Reset() {
 	*x = UnblockOrganizationPurchasesRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[138]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7999,7 +7549,7 @@ func (x *UnblockOrganizationPurchasesRequest) String() string {
 func (*UnblockOrganizationPurchasesRequest) ProtoMessage() {}
 
 func (x *UnblockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[138]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8012,7 +7562,7 @@ func (x *UnblockOrganizationPurchasesRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UnblockOrganizationPurchasesRequest.ProtoReflect.Descriptor instead.
 func (*UnblockOrganizationPurchasesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{138}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *UnblockOrganizationPurchasesRequest) GetOrganizationId() string {
@@ -8040,7 +7590,7 @@ type BanUserRequest struct {
 
 func (x *BanUserRequest) Reset() {
 	*x = BanUserRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[139]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8052,7 +7602,7 @@ func (x *BanUserRequest) String() string {
 func (*BanUserRequest) ProtoMessage() {}
 
 func (x *BanUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[139]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8065,7 +7615,7 @@ func (x *BanUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BanUserRequest.ProtoReflect.Descriptor instead.
 func (*BanUserRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{139}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *BanUserRequest) GetUserId() string {
@@ -8098,7 +7648,7 @@ type UnbanUserRequest struct {
 
 func (x *UnbanUserRequest) Reset() {
 	*x = UnbanUserRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[140]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8110,7 +7660,7 @@ func (x *UnbanUserRequest) String() string {
 func (*UnbanUserRequest) ProtoMessage() {}
 
 func (x *UnbanUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[140]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8123,7 +7673,7 @@ func (x *UnbanUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbanUserRequest.ProtoReflect.Descriptor instead.
 func (*UnbanUserRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{140}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *UnbanUserRequest) GetUserId() string {
@@ -8144,7 +7694,7 @@ type BanOrganizationRequest struct {
 
 func (x *BanOrganizationRequest) Reset() {
 	*x = BanOrganizationRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[141]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8156,7 +7706,7 @@ func (x *BanOrganizationRequest) String() string {
 func (*BanOrganizationRequest) ProtoMessage() {}
 
 func (x *BanOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[141]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8169,7 +7719,7 @@ func (x *BanOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BanOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*BanOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{141}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *BanOrganizationRequest) GetOrganizationId() string {
@@ -8202,7 +7752,7 @@ type UnbanOrganizationRequest struct {
 
 func (x *UnbanOrganizationRequest) Reset() {
 	*x = UnbanOrganizationRequest{}
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[142]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8214,7 +7764,7 @@ func (x *UnbanOrganizationRequest) String() string {
 func (*UnbanOrganizationRequest) ProtoMessage() {}
 
 func (x *UnbanOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_iam_msgs_proto_msgTypes[142]
+	mi := &file_proto_v1_iam_msgs_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8227,7 +7777,7 @@ func (x *UnbanOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbanOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*UnbanOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{142}
+	return file_proto_v1_iam_msgs_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *UnbanOrganizationRequest) GetOrganizationId() string {
@@ -8362,7 +7912,7 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\x11ListUsersResponse\x12$\n" +
 	"\x05users\x18\x01 \x03(\v2\x0e.proto.v1.UserR\x05users\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount\"\xec\x01\n" +
+	"totalCount\"\xca\x01\n" +
 	"\x13RegisterUserRequest\x12,\n" +
 	"\n" +
 	"first_name\x18\x01 \x01(\tB\r\xbaH\n" +
@@ -8370,25 +7920,8 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\tlast_name\x18\x02 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\blastName\x12 \n" +
 	"\x05email\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x12&\n" +
-	"\bremoved\x18\x04 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\bremoved\x121\n" +
-	"\x0fturnstile_token\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\x0eturnstileToken\"\x8b\x01\n" +
-	"\fLoginRequest\x12 \n" +
-	"\x05email\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x12&\n" +
-	"\bremoved\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\bremoved\x121\n" +
-	"\x0fturnstile_token\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\x0eturnstileToken\"\x9b\x01\n" +
-	"\rLoginResponse\x12\x14\n" +
-	"\x05token\x18\x01 \x01(\tR\x05token\x12'\n" +
-	"\x0forganization_id\x18\x02 \x01(\tR\x0eorganizationId\x12!\n" +
-	"\fmfa_required\x18\x03 \x01(\bR\vmfaRequired\x12(\n" +
-	"\x10removed_session_id\x18\x04 \x01(\tR\x0eloginSessionId\"r\n" +
-	"\x15LoginMfaVerifyRequest\x127\n" +
-	"\x10removed_session_id\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x10\x18\x80\x01R\x0eloginSessionId\x12 \n" +
-	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x06\x18 R\x04code\"\x16\n" +
+	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x121\n" +
+	"\x0fturnstile_token\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\x0eturnstileTokenJ\x04\b\x04\x10\x05\"\x16\n" +
 	"\x14EnrollMfaTotpRequest\"`\n" +
 	"\x15EnrollMfaTotpResponse\x12'\n" +
 	"\votpauth_url\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
@@ -8402,56 +7935,32 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\x14GetMfaStatusResponse\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12!\n" +
 	"\ffactor_label\x18\x02 \x01(\tR\vfactorLabel\x124\n" +
-	"\x16backup_codes_remaining\x18\x03 \x01(\x05R\x14backupCodesRemaining\"Q\n" +
-	"\x11DisableMfaRequest\x12\x1a\n" +
-	"\bremoved\x18\x01 \x01(\tR\bremoved\x12 \n" +
-	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x06\x18 R\x04code\"C\n" +
+	"\x16backup_codes_remaining\x18\x03 \x01(\x05R\x14backupCodesRemaining\";\n" +
+	"\x11DisableMfaRequest\x12 \n" +
+	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x06\x18 R\x04codeJ\x04\b\x01\x10\x02\"C\n" +
 	"\x1fRegenerateMfaBackupCodesRequest\x12 \n" +
 	"\x04code\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x06\x18\fR\x04code\"E\n" +
 	" RegenerateMfaBackupCodesResponse\x12!\n" +
 	"\fbackup_codes\x18\x01 \x03(\tR\vbackupCodes\";\n" +
 	"\x16ExchangeSSOCodeRequest\x12!\n" +
 	"\x04code\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x10\x18\x80\x01R\x04code\"g\n" +
+	"\xc8\x01\x01r\x05\x10\x10\x18\x80\x01R\x04code\"E\n" +
 	"\x16CompleteSSOLinkRequest\x12%\n" +
 	"\x06ticket\x18\x01 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x10\x18\x80\x01R\x06ticket\x12&\n" +
-	"\bremoved\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\bremoved\"\x8f\x01\n" +
+	"\xc8\x01\x01r\x05\x10\x10\x18\x80\x01R\x06ticketJ\x04\b\x02\x10\x03\"\x8f\x01\n" +
 	"\x0eLinkedIdentity\x12\"\n" +
 	"\bprovider\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\bprovider\x12\x1c\n" +
 	"\x05email\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05email\x12;\n" +
 	"\vcreate_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"createTime\"{\n" +
+	"createTime\"^\n" +
 	"\x1cListLinkedIdentitiesResponse\x128\n" +
 	"\n" +
 	"identities\x18\x01 \x03(\v2\x18.proto.v1.LinkedIdentityR\n" +
-	"identities\x12!\n" +
-	"\fremoved_flag\x18\x02 \x01(\bR\vhasRemoved\"A\n" +
+	"identitiesJ\x04\b\x02\x10\x03\"A\n" +
 	"\x15UnlinkIdentityRequest\x12(\n" +
 	"\bprovider\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18 R\bprovider\">\n" +
 	"\rLogoutRequest\x12-\n" +
-	"\x0einvalidate_all\x18\x01 \x01(\bB\x06\xbaH\x03\xc8\x01\x00R\rinvalidateAll\"u\n" +
-	"\x15ChangeRemovedRequest\x12-\n" +
-	"\fremoved_field\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\voldRemoved\x12-\n" +
-	"\fremoved_field\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\vnewRemoved\"C\n" +
-	"\x12SetRemovedRequest\x12-\n" +
-	"\fremoved_field\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\vnewRemoved\"\x94\x01\n" +
-	"\x14ResetRemovedRequest\x12 \n" +
-	"\x05email\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x12+\n" +
-	"\vreset_token\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\n" +
-	"resetToken\x12-\n" +
-	"\fremoved_field\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\bR\vnewRemoved\"l\n" +
-	"\x15ForgotRemovedRequest\x12 \n" +
-	"\x05email\x18\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02`\x01R\x05email\x121\n" +
-	"\x0fturnstile_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\x0eturnstileToken\"\xa2\x01\n" +
+	"\x0einvalidate_all\x18\x01 \x01(\bB\x06\xbaH\x03\xc8\x01\x00R\rinvalidateAll\"\xa2\x01\n" +
 	"\x12VerifyEmailRequest\x12p\n" +
 	"\auser_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06userId\x12\x1a\n" +
 	"\x04code\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\"u\n" +
@@ -8802,7 +8311,7 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\x11AuthorizeResponse\x12+\n" +
 	"\x11authorization_url\x18\x01 \x01(\tR\x10authorizationUrl\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
-	"\x05state\x18\x03 \x01(\tR\x05state\"\x88\x02\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\"\xe9\x01\n" +
 	"\fTokenRequest\x12)\n" +
 	"\n" +
 	"grant_type\x18\x01 \x01(\tB\n" +
@@ -8811,9 +8320,8 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\fredirect_uri\x18\x03 \x01(\tR\vredirectUri\x12'\n" +
 	"\tclient_id\x18\x04 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\bclientId\x12#\n" +
-	"\rremoved_secret\x18\x05 \x01(\tR\fclientSecret\x12#\n" +
 	"\rcode_verifier\x18\x06 \x01(\tR\fcodeVerifier\x12#\n" +
-	"\rrefresh_token\x18\a \x01(\tR\frefreshToken\"\xab\x01\n" +
+	"\rrefresh_token\x18\a \x01(\tR\frefreshTokenJ\x04\b\x05\x10\x06\"\xab\x01\n" +
 	"\rTokenResponse\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12\x1d\n" +
 	"\n" +
@@ -8821,13 +8329,12 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\n" +
 	"expires_in\x18\x03 \x01(\x03R\texpiresIn\x12#\n" +
 	"\rrefresh_token\x18\x04 \x01(\tR\frefreshToken\x12\x14\n" +
-	"\x05scope\x18\x05 \x01(\tR\x05scope\"\x94\x01\n" +
+	"\x05scope\x18\x05 \x01(\tR\x05scope\"u\n" +
 	"\x13RefreshTokenRequest\x12/\n" +
 	"\rrefresh_token\x18\x01 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\frefreshToken\x12'\n" +
 	"\tclient_id\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\bclientId\x12#\n" +
-	"\rremoved_secret\x18\x03 \x01(\tR\fclientSecret\"\x87\x01\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\bclientIdJ\x04\b\x03\x10\x04\"\x87\x01\n" +
 	"\x12RevokeTokenRequest\x12 \n" +
 	"\x05token\x18\x01 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\x05token\x12&\n" +
@@ -8843,13 +8350,12 @@ const file_proto_v1_iam_msgs_proto_rawDesc = "" +
 	"\vclient_type\x18\x05 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x10\x01R\n" +
 	"clientType\x12#\n" +
-	"\rrequires_pkce\x18\x06 \x01(\bR\frequiresPkce\"\xaf\x01\n" +
+	"\rrequires_pkce\x18\x06 \x01(\bR\frequiresPkce\"\x90\x01\n" +
 	"\x1aCreateOAuth2ClientResponse\x12\x1b\n" +
-	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12#\n" +
-	"\rremoved_secret\x18\x02 \x01(\tR\fclientSecret\x12\x12\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12#\n" +
 	"\rredirect_uris\x18\x04 \x03(\tR\fredirectUris\x12\x16\n" +
-	"\x06scopes\x18\x05 \x03(\tR\x06scopes\"n\n" +
+	"\x06scopes\x18\x05 \x03(\tR\x06scopesJ\x04\b\x02\x10\x03\"n\n" +
 	"\x18ListOAuth2ClientsRequest\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\xc8\x01\x00\x1a\x02(\x00R\x04page\x122\n" +
@@ -8925,7 +8431,7 @@ func file_proto_v1_iam_msgs_proto_rawDescGZIP() []byte {
 	return file_proto_v1_iam_msgs_proto_rawDescData
 }
 
-var file_proto_v1_iam_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 144)
+var file_proto_v1_iam_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 137)
 var file_proto_v1_iam_msgs_proto_goTypes = []any{
 	(*CreateOrganizationRequest)(nil),            // 0: proto.v1.CreateOrganizationRequest
 	(*GetOrganizationRequest)(nil),               // 1: proto.v1.GetOrganizationRequest
@@ -8944,200 +8450,193 @@ var file_proto_v1_iam_msgs_proto_goTypes = []any{
 	(*ListUsersRequest)(nil),                     // 14: proto.v1.ListUsersRequest
 	(*ListUsersResponse)(nil),                    // 15: proto.v1.ListUsersResponse
 	(*RegisterUserRequest)(nil),                  // 16: proto.v1.RegisterUserRequest
-	(*LoginRequest)(nil),                         // 17: proto.v1.LoginRequest
-	(*LoginResponse)(nil),                        // 18: proto.v1.LoginResponse
-	(*LoginMfaVerifyRequest)(nil),                // 19: proto.v1.LoginMfaVerifyRequest
-	(*EnrollMfaTotpRequest)(nil),                 // 20: proto.v1.EnrollMfaTotpRequest
-	(*EnrollMfaTotpResponse)(nil),                // 21: proto.v1.EnrollMfaTotpResponse
-	(*VerifyMfaEnrollmentRequest)(nil),           // 22: proto.v1.VerifyMfaEnrollmentRequest
-	(*VerifyMfaEnrollmentResponse)(nil),          // 23: proto.v1.VerifyMfaEnrollmentResponse
-	(*GetMfaStatusRequest)(nil),                  // 24: proto.v1.GetMfaStatusRequest
-	(*GetMfaStatusResponse)(nil),                 // 25: proto.v1.GetMfaStatusResponse
-	(*DisableMfaRequest)(nil),                    // 26: proto.v1.DisableMfaRequest
-	(*RegenerateMfaBackupCodesRequest)(nil),      // 27: proto.v1.RegenerateMfaBackupCodesRequest
-	(*RegenerateMfaBackupCodesResponse)(nil),     // 28: proto.v1.RegenerateMfaBackupCodesResponse
-	(*ExchangeSSOCodeRequest)(nil),               // 29: proto.v1.ExchangeSSOCodeRequest
-	(*CompleteSSOLinkRequest)(nil),               // 30: proto.v1.CompleteSSOLinkRequest
-	(*LinkedIdentity)(nil),                       // 31: proto.v1.LinkedIdentity
-	(*ListLinkedIdentitiesResponse)(nil),         // 32: proto.v1.ListLinkedIdentitiesResponse
-	(*UnlinkIdentityRequest)(nil),                // 33: proto.v1.UnlinkIdentityRequest
-	(*LogoutRequest)(nil),                        // 34: proto.v1.LogoutRequest
-	(*ChangeRemovedRequest)(nil),                // 35: proto.v1.ChangeRemovedRequest
-	(*SetRemovedRequest)(nil),                   // 36: proto.v1.SetRemovedRequest
-	(*ResetRemovedRequest)(nil),                 // 37: proto.v1.ResetRemovedRequest
-	(*ForgotRemovedRequest)(nil),                // 38: proto.v1.ForgotRemovedRequest
-	(*VerifyEmailRequest)(nil),                   // 39: proto.v1.VerifyEmailRequest
-	(*ResendVerificationEmailRequest)(nil),       // 40: proto.v1.ResendVerificationEmailRequest
-	(*CreateGroupRequest)(nil),                   // 41: proto.v1.CreateGroupRequest
-	(*CreateGroupResponse)(nil),                  // 42: proto.v1.CreateGroupResponse
-	(*GetGroupRequest)(nil),                      // 43: proto.v1.GetGroupRequest
-	(*GetGroupResponse)(nil),                     // 44: proto.v1.GetGroupResponse
-	(*UpdateGroupRequest)(nil),                   // 45: proto.v1.UpdateGroupRequest
-	(*UpdateGroupResponse)(nil),                  // 46: proto.v1.UpdateGroupResponse
-	(*DeleteGroupRequest)(nil),                   // 47: proto.v1.DeleteGroupRequest
-	(*ListGroupsRequest)(nil),                    // 48: proto.v1.ListGroupsRequest
-	(*ListGroupsResponse)(nil),                   // 49: proto.v1.ListGroupsResponse
-	(*AddUserToGroupRequest)(nil),                // 50: proto.v1.AddUserToGroupRequest
-	(*RemoveUserFromGroupRequest)(nil),           // 51: proto.v1.RemoveUserFromGroupRequest
-	(*AddServiceAccountToGroupRequest)(nil),      // 52: proto.v1.AddServiceAccountToGroupRequest
-	(*RemoveServiceAccountFromGroupRequest)(nil), // 53: proto.v1.RemoveServiceAccountFromGroupRequest
-	(*CreateRoleRequest)(nil),                    // 54: proto.v1.CreateRoleRequest
-	(*UpdateRoleRequest)(nil),                    // 55: proto.v1.UpdateRoleRequest
-	(*UpdateRoleResponse)(nil),                   // 56: proto.v1.UpdateRoleResponse
-	(*DeleteRoleRequest)(nil),                    // 57: proto.v1.DeleteRoleRequest
-	(*RestoreRoleRequest)(nil),                   // 58: proto.v1.RestoreRoleRequest
-	(*RestoreRoleResponse)(nil),                  // 59: proto.v1.RestoreRoleResponse
-	(*HardDeleteRoleRequest)(nil),                // 60: proto.v1.HardDeleteRoleRequest
-	(*BatchDeleteRolesRequest)(nil),              // 61: proto.v1.BatchDeleteRolesRequest
-	(*ListRolesRequest)(nil),                     // 62: proto.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),                    // 63: proto.v1.ListRolesResponse
-	(*SearchRolesRequest)(nil),                   // 64: proto.v1.SearchRolesRequest
-	(*SearchRolesResponse)(nil),                  // 65: proto.v1.SearchRolesResponse
-	(*ReplaceRoleForGroupRequest)(nil),           // 66: proto.v1.ReplaceRoleForGroupRequest
-	(*ReplaceRoleForUserRequest)(nil),            // 67: proto.v1.ReplaceRoleForUserRequest
-	(*ReplaceRoleForServiceAccountRequest)(nil),  // 68: proto.v1.ReplaceRoleForServiceAccountRequest
-	(*ListPermissionsRequest)(nil),               // 69: proto.v1.ListPermissionsRequest
-	(*ListPermissionsResponse)(nil),              // 70: proto.v1.ListPermissionsResponse
-	(*ListEffectivePermissionsRequest)(nil),      // 71: proto.v1.ListEffectivePermissionsRequest
-	(*EffectivePermissions)(nil),                 // 72: proto.v1.EffectivePermissions
-	(*ListEffectivePermissionsResponse)(nil),     // 73: proto.v1.ListEffectivePermissionsResponse
-	(*AssignPermissionToRoleRequest)(nil),        // 74: proto.v1.AssignPermissionToRoleRequest
-	(*RemovePermissionFromRoleRequest)(nil),      // 75: proto.v1.RemovePermissionFromRoleRequest
-	(*CreateInviteRequest)(nil),                  // 76: proto.v1.CreateInviteRequest
-	(*DeleteInviteRequest)(nil),                  // 77: proto.v1.DeleteInviteRequest
-	(*ListInvitesRequest)(nil),                   // 78: proto.v1.ListInvitesRequest
-	(*ListInvitesResponse)(nil),                  // 79: proto.v1.ListInvitesResponse
-	(*ListMyInvitesRequest)(nil),                 // 80: proto.v1.ListMyInvitesRequest
-	(*ListMyInvitesResponse)(nil),                // 81: proto.v1.ListMyInvitesResponse
-	(*AcceptInviteRequest)(nil),                  // 82: proto.v1.AcceptInviteRequest
-	(*DeclineInviteRequest)(nil),                 // 83: proto.v1.DeclineInviteRequest
-	(*ResendInviteRequest)(nil),                  // 84: proto.v1.ResendInviteRequest
-	(*UpdateInviteRequest)(nil),                  // 85: proto.v1.UpdateInviteRequest
-	(*CreateSecretRequest)(nil),                  // 86: proto.v1.CreateSecretRequest
-	(*CreateSecretResponse)(nil),                 // 87: proto.v1.CreateSecretResponse
-	(*GetSecretRequest)(nil),                     // 88: proto.v1.GetSecretRequest
-	(*GetSecretResponse)(nil),                    // 89: proto.v1.GetSecretResponse
-	(*UpdateSecretRequest)(nil),                  // 90: proto.v1.UpdateSecretRequest
-	(*DeleteSecretRequest)(nil),                  // 91: proto.v1.DeleteSecretRequest
-	(*ListSecretsRequest)(nil),                   // 92: proto.v1.ListSecretsRequest
-	(*ListSecretsResponse)(nil),                  // 93: proto.v1.ListSecretsResponse
-	(*CreateEnvironmentVariableRequest)(nil),     // 94: proto.v1.CreateEnvironmentVariableRequest
-	(*GetEnvironmentVariableRequest)(nil),        // 95: proto.v1.GetEnvironmentVariableRequest
-	(*GetEnvironmentVariableResponse)(nil),       // 96: proto.v1.GetEnvironmentVariableResponse
-	(*UpdateEnvironmentVariableRequest)(nil),     // 97: proto.v1.UpdateEnvironmentVariableRequest
-	(*DeleteEnvironmentVariableRequest)(nil),     // 98: proto.v1.DeleteEnvironmentVariableRequest
-	(*ListEnvironmentVariablesRequest)(nil),      // 99: proto.v1.ListEnvironmentVariablesRequest
-	(*ListEnvironmentVariablesResponse)(nil),     // 100: proto.v1.ListEnvironmentVariablesResponse
-	(*SSHKey)(nil),                               // 101: proto.v1.SSHKey
-	(*CreateSSHKeyRequest)(nil),                  // 102: proto.v1.CreateSSHKeyRequest
-	(*CreateSSHKeyResponse)(nil),                 // 103: proto.v1.CreateSSHKeyResponse
-	(*GetSSHKeyRequest)(nil),                     // 104: proto.v1.GetSSHKeyRequest
-	(*GetSSHKeyResponse)(nil),                    // 105: proto.v1.GetSSHKeyResponse
-	(*DeleteSSHKeyRequest)(nil),                  // 106: proto.v1.DeleteSSHKeyRequest
-	(*ListSSHKeysRequest)(nil),                   // 107: proto.v1.ListSSHKeysRequest
-	(*ListSSHKeysResponse)(nil),                  // 108: proto.v1.ListSSHKeysResponse
-	(*CreateServiceAccountRequest)(nil),          // 109: proto.v1.CreateServiceAccountRequest
-	(*ServiceAccountResponse)(nil),               // 110: proto.v1.ServiceAccountResponse
-	(*GetServiceAccountRequest)(nil),             // 111: proto.v1.GetServiceAccountRequest
-	(*ListServiceAccountsRequest)(nil),           // 112: proto.v1.ListServiceAccountsRequest
-	(*ListServiceAccountsResponse)(nil),          // 113: proto.v1.ListServiceAccountsResponse
-	(*UpdateServiceAccountRequest)(nil),          // 114: proto.v1.UpdateServiceAccountRequest
-	(*DeleteServiceAccountRequest)(nil),          // 115: proto.v1.DeleteServiceAccountRequest
-	(*GenerateServiceAccountTokenRequest)(nil),   // 116: proto.v1.GenerateServiceAccountTokenRequest
-	(*GenerateServiceAccountTokenResponse)(nil),  // 117: proto.v1.GenerateServiceAccountTokenResponse
-	(*ListServiceAccountTokensRequest)(nil),      // 118: proto.v1.ListServiceAccountTokensRequest
-	(*ListServiceAccountTokensResponse)(nil),     // 119: proto.v1.ListServiceAccountTokensResponse
-	(*ServiceAccountTokenInfo)(nil),              // 120: proto.v1.ServiceAccountTokenInfo
-	(*RevokeServiceAccountTokenRequest)(nil),     // 121: proto.v1.RevokeServiceAccountTokenRequest
-	(*AuthorizeRequest)(nil),                     // 122: proto.v1.AuthorizeRequest
-	(*AuthorizeResponse)(nil),                    // 123: proto.v1.AuthorizeResponse
-	(*TokenRequest)(nil),                         // 124: proto.v1.TokenRequest
-	(*TokenResponse)(nil),                        // 125: proto.v1.TokenResponse
-	(*RefreshTokenRequest)(nil),                  // 126: proto.v1.RefreshTokenRequest
-	(*RevokeTokenRequest)(nil),                   // 127: proto.v1.RevokeTokenRequest
-	(*CreateOAuth2ClientRequest)(nil),            // 128: proto.v1.CreateOAuth2ClientRequest
-	(*CreateOAuth2ClientResponse)(nil),           // 129: proto.v1.CreateOAuth2ClientResponse
-	(*ListOAuth2ClientsRequest)(nil),             // 130: proto.v1.ListOAuth2ClientsRequest
-	(*ListOAuth2ClientsResponse)(nil),            // 131: proto.v1.ListOAuth2ClientsResponse
-	(*OAuth2Client)(nil),                         // 132: proto.v1.OAuth2Client
-	(*DeleteOAuth2ClientRequest)(nil),            // 133: proto.v1.DeleteOAuth2ClientRequest
-	(*SuspendPlatformVirtualMachineRequest)(nil), // 134: proto.v1.SuspendPlatformVirtualMachineRequest
-	(*UnblockPlatformVirtualMachineRequest)(nil), // 135: proto.v1.UnblockPlatformVirtualMachineRequest
-	(*DeletePlatformVirtualMachineRequest)(nil),  // 136: proto.v1.DeletePlatformVirtualMachineRequest
-	(*BlockOrganizationPurchasesRequest)(nil),    // 137: proto.v1.BlockOrganizationPurchasesRequest
-	(*UnblockOrganizationPurchasesRequest)(nil),  // 138: proto.v1.UnblockOrganizationPurchasesRequest
-	(*BanUserRequest)(nil),                       // 139: proto.v1.BanUserRequest
-	(*UnbanUserRequest)(nil),                     // 140: proto.v1.UnbanUserRequest
-	(*BanOrganizationRequest)(nil),               // 141: proto.v1.BanOrganizationRequest
-	(*UnbanOrganizationRequest)(nil),             // 142: proto.v1.UnbanOrganizationRequest
-	nil,                                          // 143: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
-	(OrganizationType)(0),                        // 144: proto.v1.OrganizationType
-	(PlatformDriver)(0),                          // 145: proto.v1.PlatformDriver
-	(*Organization)(nil),                         // 146: proto.v1.Organization
-	(*User)(nil),                                 // 147: proto.v1.User
-	(Status)(0),                                  // 148: proto.v1.Status
-	(*timestamppb.Timestamp)(nil),                // 149: google.protobuf.Timestamp
-	(*Group)(nil),                                // 150: proto.v1.Group
-	(*Role)(nil),                                 // 151: proto.v1.Role
-	(*Permission)(nil),                           // 152: proto.v1.Permission
-	(*Invite)(nil),                               // 153: proto.v1.Invite
-	(*Secret)(nil),                               // 154: proto.v1.Secret
-	(*EnvironmentVariable)(nil),                  // 155: proto.v1.EnvironmentVariable
-	(*Timestamps)(nil),                           // 156: proto.v1.Timestamps
-	(ComplianceReason)(0),                        // 157: proto.v1.ComplianceReason
+	(*EnrollMfaTotpRequest)(nil),                 // 17: proto.v1.EnrollMfaTotpRequest
+	(*EnrollMfaTotpResponse)(nil),                // 18: proto.v1.EnrollMfaTotpResponse
+	(*VerifyMfaEnrollmentRequest)(nil),           // 19: proto.v1.VerifyMfaEnrollmentRequest
+	(*VerifyMfaEnrollmentResponse)(nil),          // 20: proto.v1.VerifyMfaEnrollmentResponse
+	(*GetMfaStatusRequest)(nil),                  // 21: proto.v1.GetMfaStatusRequest
+	(*GetMfaStatusResponse)(nil),                 // 22: proto.v1.GetMfaStatusResponse
+	(*DisableMfaRequest)(nil),                    // 23: proto.v1.DisableMfaRequest
+	(*RegenerateMfaBackupCodesRequest)(nil),      // 24: proto.v1.RegenerateMfaBackupCodesRequest
+	(*RegenerateMfaBackupCodesResponse)(nil),     // 25: proto.v1.RegenerateMfaBackupCodesResponse
+	(*ExchangeSSOCodeRequest)(nil),               // 26: proto.v1.ExchangeSSOCodeRequest
+	(*CompleteSSOLinkRequest)(nil),               // 27: proto.v1.CompleteSSOLinkRequest
+	(*LinkedIdentity)(nil),                       // 28: proto.v1.LinkedIdentity
+	(*ListLinkedIdentitiesResponse)(nil),         // 29: proto.v1.ListLinkedIdentitiesResponse
+	(*UnlinkIdentityRequest)(nil),                // 30: proto.v1.UnlinkIdentityRequest
+	(*LogoutRequest)(nil),                        // 31: proto.v1.LogoutRequest
+	(*VerifyEmailRequest)(nil),                   // 32: proto.v1.VerifyEmailRequest
+	(*ResendVerificationEmailRequest)(nil),       // 33: proto.v1.ResendVerificationEmailRequest
+	(*CreateGroupRequest)(nil),                   // 34: proto.v1.CreateGroupRequest
+	(*CreateGroupResponse)(nil),                  // 35: proto.v1.CreateGroupResponse
+	(*GetGroupRequest)(nil),                      // 36: proto.v1.GetGroupRequest
+	(*GetGroupResponse)(nil),                     // 37: proto.v1.GetGroupResponse
+	(*UpdateGroupRequest)(nil),                   // 38: proto.v1.UpdateGroupRequest
+	(*UpdateGroupResponse)(nil),                  // 39: proto.v1.UpdateGroupResponse
+	(*DeleteGroupRequest)(nil),                   // 40: proto.v1.DeleteGroupRequest
+	(*ListGroupsRequest)(nil),                    // 41: proto.v1.ListGroupsRequest
+	(*ListGroupsResponse)(nil),                   // 42: proto.v1.ListGroupsResponse
+	(*AddUserToGroupRequest)(nil),                // 43: proto.v1.AddUserToGroupRequest
+	(*RemoveUserFromGroupRequest)(nil),           // 44: proto.v1.RemoveUserFromGroupRequest
+	(*AddServiceAccountToGroupRequest)(nil),      // 45: proto.v1.AddServiceAccountToGroupRequest
+	(*RemoveServiceAccountFromGroupRequest)(nil), // 46: proto.v1.RemoveServiceAccountFromGroupRequest
+	(*CreateRoleRequest)(nil),                    // 47: proto.v1.CreateRoleRequest
+	(*UpdateRoleRequest)(nil),                    // 48: proto.v1.UpdateRoleRequest
+	(*UpdateRoleResponse)(nil),                   // 49: proto.v1.UpdateRoleResponse
+	(*DeleteRoleRequest)(nil),                    // 50: proto.v1.DeleteRoleRequest
+	(*RestoreRoleRequest)(nil),                   // 51: proto.v1.RestoreRoleRequest
+	(*RestoreRoleResponse)(nil),                  // 52: proto.v1.RestoreRoleResponse
+	(*HardDeleteRoleRequest)(nil),                // 53: proto.v1.HardDeleteRoleRequest
+	(*BatchDeleteRolesRequest)(nil),              // 54: proto.v1.BatchDeleteRolesRequest
+	(*ListRolesRequest)(nil),                     // 55: proto.v1.ListRolesRequest
+	(*ListRolesResponse)(nil),                    // 56: proto.v1.ListRolesResponse
+	(*SearchRolesRequest)(nil),                   // 57: proto.v1.SearchRolesRequest
+	(*SearchRolesResponse)(nil),                  // 58: proto.v1.SearchRolesResponse
+	(*ReplaceRoleForGroupRequest)(nil),           // 59: proto.v1.ReplaceRoleForGroupRequest
+	(*ReplaceRoleForUserRequest)(nil),            // 60: proto.v1.ReplaceRoleForUserRequest
+	(*ReplaceRoleForServiceAccountRequest)(nil),  // 61: proto.v1.ReplaceRoleForServiceAccountRequest
+	(*ListPermissionsRequest)(nil),               // 62: proto.v1.ListPermissionsRequest
+	(*ListPermissionsResponse)(nil),              // 63: proto.v1.ListPermissionsResponse
+	(*ListEffectivePermissionsRequest)(nil),      // 64: proto.v1.ListEffectivePermissionsRequest
+	(*EffectivePermissions)(nil),                 // 65: proto.v1.EffectivePermissions
+	(*ListEffectivePermissionsResponse)(nil),     // 66: proto.v1.ListEffectivePermissionsResponse
+	(*AssignPermissionToRoleRequest)(nil),        // 67: proto.v1.AssignPermissionToRoleRequest
+	(*RemovePermissionFromRoleRequest)(nil),      // 68: proto.v1.RemovePermissionFromRoleRequest
+	(*CreateInviteRequest)(nil),                  // 69: proto.v1.CreateInviteRequest
+	(*DeleteInviteRequest)(nil),                  // 70: proto.v1.DeleteInviteRequest
+	(*ListInvitesRequest)(nil),                   // 71: proto.v1.ListInvitesRequest
+	(*ListInvitesResponse)(nil),                  // 72: proto.v1.ListInvitesResponse
+	(*ListMyInvitesRequest)(nil),                 // 73: proto.v1.ListMyInvitesRequest
+	(*ListMyInvitesResponse)(nil),                // 74: proto.v1.ListMyInvitesResponse
+	(*AcceptInviteRequest)(nil),                  // 75: proto.v1.AcceptInviteRequest
+	(*DeclineInviteRequest)(nil),                 // 76: proto.v1.DeclineInviteRequest
+	(*ResendInviteRequest)(nil),                  // 77: proto.v1.ResendInviteRequest
+	(*UpdateInviteRequest)(nil),                  // 78: proto.v1.UpdateInviteRequest
+	(*CreateSecretRequest)(nil),                  // 79: proto.v1.CreateSecretRequest
+	(*CreateSecretResponse)(nil),                 // 80: proto.v1.CreateSecretResponse
+	(*GetSecretRequest)(nil),                     // 81: proto.v1.GetSecretRequest
+	(*GetSecretResponse)(nil),                    // 82: proto.v1.GetSecretResponse
+	(*UpdateSecretRequest)(nil),                  // 83: proto.v1.UpdateSecretRequest
+	(*DeleteSecretRequest)(nil),                  // 84: proto.v1.DeleteSecretRequest
+	(*ListSecretsRequest)(nil),                   // 85: proto.v1.ListSecretsRequest
+	(*ListSecretsResponse)(nil),                  // 86: proto.v1.ListSecretsResponse
+	(*CreateEnvironmentVariableRequest)(nil),     // 87: proto.v1.CreateEnvironmentVariableRequest
+	(*GetEnvironmentVariableRequest)(nil),        // 88: proto.v1.GetEnvironmentVariableRequest
+	(*GetEnvironmentVariableResponse)(nil),       // 89: proto.v1.GetEnvironmentVariableResponse
+	(*UpdateEnvironmentVariableRequest)(nil),     // 90: proto.v1.UpdateEnvironmentVariableRequest
+	(*DeleteEnvironmentVariableRequest)(nil),     // 91: proto.v1.DeleteEnvironmentVariableRequest
+	(*ListEnvironmentVariablesRequest)(nil),      // 92: proto.v1.ListEnvironmentVariablesRequest
+	(*ListEnvironmentVariablesResponse)(nil),     // 93: proto.v1.ListEnvironmentVariablesResponse
+	(*SSHKey)(nil),                               // 94: proto.v1.SSHKey
+	(*CreateSSHKeyRequest)(nil),                  // 95: proto.v1.CreateSSHKeyRequest
+	(*CreateSSHKeyResponse)(nil),                 // 96: proto.v1.CreateSSHKeyResponse
+	(*GetSSHKeyRequest)(nil),                     // 97: proto.v1.GetSSHKeyRequest
+	(*GetSSHKeyResponse)(nil),                    // 98: proto.v1.GetSSHKeyResponse
+	(*DeleteSSHKeyRequest)(nil),                  // 99: proto.v1.DeleteSSHKeyRequest
+	(*ListSSHKeysRequest)(nil),                   // 100: proto.v1.ListSSHKeysRequest
+	(*ListSSHKeysResponse)(nil),                  // 101: proto.v1.ListSSHKeysResponse
+	(*CreateServiceAccountRequest)(nil),          // 102: proto.v1.CreateServiceAccountRequest
+	(*ServiceAccountResponse)(nil),               // 103: proto.v1.ServiceAccountResponse
+	(*GetServiceAccountRequest)(nil),             // 104: proto.v1.GetServiceAccountRequest
+	(*ListServiceAccountsRequest)(nil),           // 105: proto.v1.ListServiceAccountsRequest
+	(*ListServiceAccountsResponse)(nil),          // 106: proto.v1.ListServiceAccountsResponse
+	(*UpdateServiceAccountRequest)(nil),          // 107: proto.v1.UpdateServiceAccountRequest
+	(*DeleteServiceAccountRequest)(nil),          // 108: proto.v1.DeleteServiceAccountRequest
+	(*GenerateServiceAccountTokenRequest)(nil),   // 109: proto.v1.GenerateServiceAccountTokenRequest
+	(*GenerateServiceAccountTokenResponse)(nil),  // 110: proto.v1.GenerateServiceAccountTokenResponse
+	(*ListServiceAccountTokensRequest)(nil),      // 111: proto.v1.ListServiceAccountTokensRequest
+	(*ListServiceAccountTokensResponse)(nil),     // 112: proto.v1.ListServiceAccountTokensResponse
+	(*ServiceAccountTokenInfo)(nil),              // 113: proto.v1.ServiceAccountTokenInfo
+	(*RevokeServiceAccountTokenRequest)(nil),     // 114: proto.v1.RevokeServiceAccountTokenRequest
+	(*AuthorizeRequest)(nil),                     // 115: proto.v1.AuthorizeRequest
+	(*AuthorizeResponse)(nil),                    // 116: proto.v1.AuthorizeResponse
+	(*TokenRequest)(nil),                         // 117: proto.v1.TokenRequest
+	(*TokenResponse)(nil),                        // 118: proto.v1.TokenResponse
+	(*RefreshTokenRequest)(nil),                  // 119: proto.v1.RefreshTokenRequest
+	(*RevokeTokenRequest)(nil),                   // 120: proto.v1.RevokeTokenRequest
+	(*CreateOAuth2ClientRequest)(nil),            // 121: proto.v1.CreateOAuth2ClientRequest
+	(*CreateOAuth2ClientResponse)(nil),           // 122: proto.v1.CreateOAuth2ClientResponse
+	(*ListOAuth2ClientsRequest)(nil),             // 123: proto.v1.ListOAuth2ClientsRequest
+	(*ListOAuth2ClientsResponse)(nil),            // 124: proto.v1.ListOAuth2ClientsResponse
+	(*OAuth2Client)(nil),                         // 125: proto.v1.OAuth2Client
+	(*DeleteOAuth2ClientRequest)(nil),            // 126: proto.v1.DeleteOAuth2ClientRequest
+	(*SuspendPlatformVirtualMachineRequest)(nil), // 127: proto.v1.SuspendPlatformVirtualMachineRequest
+	(*UnblockPlatformVirtualMachineRequest)(nil), // 128: proto.v1.UnblockPlatformVirtualMachineRequest
+	(*DeletePlatformVirtualMachineRequest)(nil),  // 129: proto.v1.DeletePlatformVirtualMachineRequest
+	(*BlockOrganizationPurchasesRequest)(nil),    // 130: proto.v1.BlockOrganizationPurchasesRequest
+	(*UnblockOrganizationPurchasesRequest)(nil),  // 131: proto.v1.UnblockOrganizationPurchasesRequest
+	(*BanUserRequest)(nil),                       // 132: proto.v1.BanUserRequest
+	(*UnbanUserRequest)(nil),                     // 133: proto.v1.UnbanUserRequest
+	(*BanOrganizationRequest)(nil),               // 134: proto.v1.BanOrganizationRequest
+	(*UnbanOrganizationRequest)(nil),             // 135: proto.v1.UnbanOrganizationRequest
+	nil,                                          // 136: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
+	(OrganizationType)(0),                        // 137: proto.v1.OrganizationType
+	(PlatformDriver)(0),                          // 138: proto.v1.PlatformDriver
+	(*Organization)(nil),                         // 139: proto.v1.Organization
+	(*User)(nil),                                 // 140: proto.v1.User
+	(Status)(0),                                  // 141: proto.v1.Status
+	(*timestamppb.Timestamp)(nil),                // 142: google.protobuf.Timestamp
+	(*Group)(nil),                                // 143: proto.v1.Group
+	(*Role)(nil),                                 // 144: proto.v1.Role
+	(*Permission)(nil),                           // 145: proto.v1.Permission
+	(*Invite)(nil),                               // 146: proto.v1.Invite
+	(*Secret)(nil),                               // 147: proto.v1.Secret
+	(*EnvironmentVariable)(nil),                  // 148: proto.v1.EnvironmentVariable
+	(*Timestamps)(nil),                           // 149: proto.v1.Timestamps
+	(ComplianceReason)(0),                        // 150: proto.v1.ComplianceReason
 }
 var file_proto_v1_iam_msgs_proto_depIdxs = []int32{
-	144, // 0: proto.v1.CreateOrganizationRequest.type:type_name -> proto.v1.OrganizationType
-	145, // 1: proto.v1.CreateOrganizationRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
-	146, // 2: proto.v1.GetOrganizationResponse.organization:type_name -> proto.v1.Organization
-	146, // 3: proto.v1.UpdateOrganizationResponse.organization:type_name -> proto.v1.Organization
-	146, // 4: proto.v1.ListOrganizationsResponse.organizations:type_name -> proto.v1.Organization
+	137, // 0: proto.v1.CreateOrganizationRequest.type:type_name -> proto.v1.OrganizationType
+	138, // 1: proto.v1.CreateOrganizationRequest.hypervisor_driver:type_name -> proto.v1.PlatformDriver
+	139, // 2: proto.v1.GetOrganizationResponse.organization:type_name -> proto.v1.Organization
+	139, // 3: proto.v1.UpdateOrganizationResponse.organization:type_name -> proto.v1.Organization
+	139, // 4: proto.v1.ListOrganizationsResponse.organizations:type_name -> proto.v1.Organization
 	8,   // 5: proto.v1.GetActiveSessionsResponse.sessions:type_name -> proto.v1.SessionInfo
-	147, // 6: proto.v1.GetUserResponse.user:type_name -> proto.v1.User
-	147, // 7: proto.v1.UpdateUserResponse.user:type_name -> proto.v1.User
-	148, // 8: proto.v1.ListUsersRequest.filter_status:type_name -> proto.v1.Status
-	147, // 9: proto.v1.ListUsersResponse.users:type_name -> proto.v1.User
-	149, // 10: proto.v1.LinkedIdentity.create_time:type_name -> google.protobuf.Timestamp
-	31,  // 11: proto.v1.ListLinkedIdentitiesResponse.identities:type_name -> proto.v1.LinkedIdentity
-	150, // 12: proto.v1.CreateGroupResponse.group:type_name -> proto.v1.Group
-	150, // 13: proto.v1.GetGroupResponse.group:type_name -> proto.v1.Group
-	150, // 14: proto.v1.UpdateGroupResponse.group:type_name -> proto.v1.Group
-	148, // 15: proto.v1.ListGroupsRequest.filter_status:type_name -> proto.v1.Status
-	150, // 16: proto.v1.ListGroupsResponse.groups:type_name -> proto.v1.Group
-	151, // 17: proto.v1.UpdateRoleResponse.role:type_name -> proto.v1.Role
-	151, // 18: proto.v1.RestoreRoleResponse.role:type_name -> proto.v1.Role
-	151, // 19: proto.v1.ListRolesResponse.roles:type_name -> proto.v1.Role
-	151, // 20: proto.v1.SearchRolesResponse.roles:type_name -> proto.v1.Role
-	152, // 21: proto.v1.ListPermissionsResponse.permissions:type_name -> proto.v1.Permission
-	152, // 22: proto.v1.EffectivePermissions.permissions:type_name -> proto.v1.Permission
-	143, // 23: proto.v1.ListEffectivePermissionsResponse.effective_permissions:type_name -> proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
-	153, // 24: proto.v1.ListInvitesResponse.invites:type_name -> proto.v1.Invite
-	153, // 25: proto.v1.ListMyInvitesResponse.invites:type_name -> proto.v1.Invite
-	154, // 26: proto.v1.CreateSecretResponse.secret:type_name -> proto.v1.Secret
-	154, // 27: proto.v1.GetSecretResponse.secret:type_name -> proto.v1.Secret
-	154, // 28: proto.v1.ListSecretsResponse.secrets:type_name -> proto.v1.Secret
-	155, // 29: proto.v1.GetEnvironmentVariableResponse.environment_variable:type_name -> proto.v1.EnvironmentVariable
-	155, // 30: proto.v1.ListEnvironmentVariablesResponse.environment_variables:type_name -> proto.v1.EnvironmentVariable
-	156, // 31: proto.v1.SSHKey.timestamps:type_name -> proto.v1.Timestamps
-	101, // 32: proto.v1.CreateSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
-	101, // 33: proto.v1.GetSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
-	101, // 34: proto.v1.ListSSHKeysResponse.ssh_keys:type_name -> proto.v1.SSHKey
-	149, // 35: proto.v1.ServiceAccountResponse.created_at:type_name -> google.protobuf.Timestamp
-	149, // 36: proto.v1.ServiceAccountResponse.updated_at:type_name -> google.protobuf.Timestamp
-	149, // 37: proto.v1.ServiceAccountResponse.last_used_at:type_name -> google.protobuf.Timestamp
-	110, // 38: proto.v1.ListServiceAccountsResponse.service_accounts:type_name -> proto.v1.ServiceAccountResponse
-	149, // 39: proto.v1.GenerateServiceAccountTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	149, // 40: proto.v1.GenerateServiceAccountTokenResponse.created_at:type_name -> google.protobuf.Timestamp
-	120, // 41: proto.v1.ListServiceAccountTokensResponse.tokens:type_name -> proto.v1.ServiceAccountTokenInfo
-	149, // 42: proto.v1.ServiceAccountTokenInfo.created_at:type_name -> google.protobuf.Timestamp
-	149, // 43: proto.v1.ServiceAccountTokenInfo.expires_at:type_name -> google.protobuf.Timestamp
-	149, // 44: proto.v1.ServiceAccountTokenInfo.last_used_at:type_name -> google.protobuf.Timestamp
-	132, // 45: proto.v1.ListOAuth2ClientsResponse.clients:type_name -> proto.v1.OAuth2Client
-	157, // 46: proto.v1.SuspendPlatformVirtualMachineRequest.reason:type_name -> proto.v1.ComplianceReason
-	157, // 47: proto.v1.BlockOrganizationPurchasesRequest.reason:type_name -> proto.v1.ComplianceReason
-	157, // 48: proto.v1.BanUserRequest.reason:type_name -> proto.v1.ComplianceReason
-	157, // 49: proto.v1.BanOrganizationRequest.reason:type_name -> proto.v1.ComplianceReason
-	72,  // 50: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry.value:type_name -> proto.v1.EffectivePermissions
+	140, // 6: proto.v1.GetUserResponse.user:type_name -> proto.v1.User
+	140, // 7: proto.v1.UpdateUserResponse.user:type_name -> proto.v1.User
+	141, // 8: proto.v1.ListUsersRequest.filter_status:type_name -> proto.v1.Status
+	140, // 9: proto.v1.ListUsersResponse.users:type_name -> proto.v1.User
+	142, // 10: proto.v1.LinkedIdentity.create_time:type_name -> google.protobuf.Timestamp
+	28,  // 11: proto.v1.ListLinkedIdentitiesResponse.identities:type_name -> proto.v1.LinkedIdentity
+	143, // 12: proto.v1.CreateGroupResponse.group:type_name -> proto.v1.Group
+	143, // 13: proto.v1.GetGroupResponse.group:type_name -> proto.v1.Group
+	143, // 14: proto.v1.UpdateGroupResponse.group:type_name -> proto.v1.Group
+	141, // 15: proto.v1.ListGroupsRequest.filter_status:type_name -> proto.v1.Status
+	143, // 16: proto.v1.ListGroupsResponse.groups:type_name -> proto.v1.Group
+	144, // 17: proto.v1.UpdateRoleResponse.role:type_name -> proto.v1.Role
+	144, // 18: proto.v1.RestoreRoleResponse.role:type_name -> proto.v1.Role
+	144, // 19: proto.v1.ListRolesResponse.roles:type_name -> proto.v1.Role
+	144, // 20: proto.v1.SearchRolesResponse.roles:type_name -> proto.v1.Role
+	145, // 21: proto.v1.ListPermissionsResponse.permissions:type_name -> proto.v1.Permission
+	145, // 22: proto.v1.EffectivePermissions.permissions:type_name -> proto.v1.Permission
+	136, // 23: proto.v1.ListEffectivePermissionsResponse.effective_permissions:type_name -> proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry
+	146, // 24: proto.v1.ListInvitesResponse.invites:type_name -> proto.v1.Invite
+	146, // 25: proto.v1.ListMyInvitesResponse.invites:type_name -> proto.v1.Invite
+	147, // 26: proto.v1.CreateSecretResponse.secret:type_name -> proto.v1.Secret
+	147, // 27: proto.v1.GetSecretResponse.secret:type_name -> proto.v1.Secret
+	147, // 28: proto.v1.ListSecretsResponse.secrets:type_name -> proto.v1.Secret
+	148, // 29: proto.v1.GetEnvironmentVariableResponse.environment_variable:type_name -> proto.v1.EnvironmentVariable
+	148, // 30: proto.v1.ListEnvironmentVariablesResponse.environment_variables:type_name -> proto.v1.EnvironmentVariable
+	149, // 31: proto.v1.SSHKey.timestamps:type_name -> proto.v1.Timestamps
+	94,  // 32: proto.v1.CreateSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
+	94,  // 33: proto.v1.GetSSHKeyResponse.ssh_key:type_name -> proto.v1.SSHKey
+	94,  // 34: proto.v1.ListSSHKeysResponse.ssh_keys:type_name -> proto.v1.SSHKey
+	142, // 35: proto.v1.ServiceAccountResponse.created_at:type_name -> google.protobuf.Timestamp
+	142, // 36: proto.v1.ServiceAccountResponse.updated_at:type_name -> google.protobuf.Timestamp
+	142, // 37: proto.v1.ServiceAccountResponse.last_used_at:type_name -> google.protobuf.Timestamp
+	103, // 38: proto.v1.ListServiceAccountsResponse.service_accounts:type_name -> proto.v1.ServiceAccountResponse
+	142, // 39: proto.v1.GenerateServiceAccountTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	142, // 40: proto.v1.GenerateServiceAccountTokenResponse.created_at:type_name -> google.protobuf.Timestamp
+	113, // 41: proto.v1.ListServiceAccountTokensResponse.tokens:type_name -> proto.v1.ServiceAccountTokenInfo
+	142, // 42: proto.v1.ServiceAccountTokenInfo.created_at:type_name -> google.protobuf.Timestamp
+	142, // 43: proto.v1.ServiceAccountTokenInfo.expires_at:type_name -> google.protobuf.Timestamp
+	142, // 44: proto.v1.ServiceAccountTokenInfo.last_used_at:type_name -> google.protobuf.Timestamp
+	125, // 45: proto.v1.ListOAuth2ClientsResponse.clients:type_name -> proto.v1.OAuth2Client
+	150, // 46: proto.v1.SuspendPlatformVirtualMachineRequest.reason:type_name -> proto.v1.ComplianceReason
+	150, // 47: proto.v1.BlockOrganizationPurchasesRequest.reason:type_name -> proto.v1.ComplianceReason
+	150, // 48: proto.v1.BanUserRequest.reason:type_name -> proto.v1.ComplianceReason
+	150, // 49: proto.v1.BanOrganizationRequest.reason:type_name -> proto.v1.ComplianceReason
+	65,  // 50: proto.v1.ListEffectivePermissionsResponse.EffectivePermissionsEntry.value:type_name -> proto.v1.EffectivePermissions
 	51,  // [51:51] is the sub-list for method output_type
 	51,  // [51:51] is the sub-list for method input_type
 	51,  // [51:51] is the sub-list for extension type_name
@@ -9156,30 +8655,30 @@ func file_proto_v1_iam_msgs_proto_init() {
 	file_proto_v1_provider_proto_init()
 	file_proto_v1_iam_msgs_proto_msgTypes[0].OneofWrappers = []any{}
 	file_proto_v1_iam_msgs_proto_msgTypes[3].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[76].OneofWrappers = []any{
+	file_proto_v1_iam_msgs_proto_msgTypes[69].OneofWrappers = []any{
 		(*CreateInviteRequest_GroupId)(nil),
 		(*CreateInviteRequest_RoleId)(nil),
 	}
-	file_proto_v1_iam_msgs_proto_msgTypes[85].OneofWrappers = []any{
+	file_proto_v1_iam_msgs_proto_msgTypes[78].OneofWrappers = []any{
 		(*UpdateInviteRequest_RoleId)(nil),
 		(*UpdateInviteRequest_GroupId)(nil),
 	}
-	file_proto_v1_iam_msgs_proto_msgTypes[101].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[114].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[116].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[120].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[94].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[107].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[109].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[113].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[127].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[130].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[131].OneofWrappers = []any{}
+	file_proto_v1_iam_msgs_proto_msgTypes[132].OneofWrappers = []any{}
 	file_proto_v1_iam_msgs_proto_msgTypes[134].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[137].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[138].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[139].OneofWrappers = []any{}
-	file_proto_v1_iam_msgs_proto_msgTypes[141].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_iam_msgs_proto_rawDesc), len(file_proto_v1_iam_msgs_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   144,
+			NumMessages:   137,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

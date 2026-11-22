@@ -15,9 +15,10 @@ fi
 
 # MCP does not call these domains. Drop them so a full backend sync cannot
 # publish gameserver, notification, or roadmap into this module.
-# client, provider, iam, and subscription stay. client.proto and
-# provider_msgs.proto import subscription, and iam imports provider, so those
-# files cannot be removed without a protobuf split in the backend.
+# client, provider, iam, and subscription stay because their files import each
+# other. scripts/proto-public-surface.py then removes unused credential,
+# session, webhook, hook-script, and console fields. Removed field numbers
+# are reserved.
 EXCLUDE=(
   gameserver.proto
   gameserver_msgs.proto
@@ -41,6 +42,8 @@ find "${DST}" -name '*.proto' -print0 | while IFS= read -r -d '' f; do
   sed -i.bak 's|option go_package = "github.com/noderings/backend/proto/v1";|option go_package = "github.com/noderings/mcp/gen/proto/v1";|g' "$f"
   rm -f "${f}.bak"
 done
+
+python3 "${ROOT}/scripts/proto-public-surface.py" "${DST}"
 
 # Mirror buf module config (deps) from backend when present.
 if [[ -f "${BACKEND_DIR}/buf.yaml" ]]; then

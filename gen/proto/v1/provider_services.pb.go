@@ -33,7 +33,7 @@ const file_proto_v1_provider_services_proto_rawDesc = "" +
 	"\tGetDomain\x12\x1a.proto.v1.GetDomainRequest\x1a\x1b.proto.v1.GetDomainResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/domain\x12a\n" +
 	"\fDeleteDomain\x12\x1d.proto.v1.DeleteDomainRequest\x1a\x19.proto.v1.SuccessResponse\"\x17\x82\xd3\xe4\x93\x02\x11*\x0f/v1/domain/{id}\x12h\n" +
-	"\fVerifyDomain\x12\x1d.proto.v1.VerifyDomainRequest\x1a\x19.proto.v1.SuccessResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/domain/verify/{id}2\xdf\a\n" +
+	"\fVerifyDomain\x12\x1d.proto.v1.VerifyDomainRequest\x1a\x19.proto.v1.SuccessResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/domain/verify/{id}2\x8d\x05\n" +
 	"\fAgentService\x12^\n" +
 	"\vCreateAgent\x12\x1c.proto.v1.CreateAgentRequest\x1a\x1a.proto.v1.GetAgentResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
 	"/v1/agents\x12Z\n" +
@@ -43,14 +43,7 @@ const file_proto_v1_provider_services_proto_rawDesc = "" +
 	"\n" +
 	"ListAgents\x12\x1b.proto.v1.ListAgentsRequest\x1a\x1c.proto.v1.ListAgentsResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/agents\x12\x9a\x01\n" +
-	"\x15GeneratePeeringConfig\x12&.proto.v1.GeneratePeeringConfigRequest\x1a'.proto.v1.GeneratePeeringConfigResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/v1/agents/{id}:generatePeeringConfig\x12\x9e\x01\n" +
-	"\x16GenerateInstallCommand\x12'.proto.v1.GenerateInstallCommandRequest\x1a(.proto.v1.GenerateInstallCommandResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/v1/agents/{id}:generateInstallCommand\x12\xae\x01\n" +
-	"\x1aUploadInboundPeeringConfig\x12+.proto.v1.UploadInboundPeeringConfigRequest\x1a,.proto.v1.UploadInboundPeeringConfigResponse\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/v1/agents/{id}:uploadInboundPeeringConfig2\xbf\x05\n" +
-	"\x18MetricsCredentialService\x12\xa7\x01\n" +
-	"\x1cCreateRemovedCredential\x12-.proto.v1.CreateRemovedCredentialRequest\x1a..proto.v1.CreateRemovedCredentialResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/v1/metrics-write-credentials\x12\xa1\x01\n" +
-	"\x1bListRemovedCredentials\x12,.proto.v1.ListRemovedCredentialsRequest\x1a-.proto.v1.ListRemovedCredentialsResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/v1/metrics-write-credentials\x12\x9e\x01\n" +
-	"\x1cRevokeRemovedCredential\x12-.proto.v1.RevokeRemovedCredentialRequest\x1a\x19.proto.v1.SuccessResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/v1/metrics-write-credentials/{id}:revoke\x12\xb3\x01\n" +
-	"\x1cRotateRemovedCredential\x12-.proto.v1.RotateRemovedCredentialRequest\x1a..proto.v1.CreateRemovedCredentialResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/v1/metrics-write-credentials/{id}:rotate2\xa3\x06\n" +
+	"\x15GeneratePeeringConfig\x12&.proto.v1.GeneratePeeringConfigRequest\x1a'.proto.v1.GeneratePeeringConfigResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/v1/agents/{id}:generatePeeringConfig2\xa3\x06\n" +
 	"\x0fPlatformService\x12e\n" +
 	"\x0eCreatePlatform\x12\x1f.proto.v1.CreatePlatformRequest\x1a\x19.proto.v1.SuccessResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/v1/platform\x12z\n" +
 	"\vAssignAgent\x12\x1c.proto.v1.AssignAgentRequest\x1a\x19.proto.v1.SuccessResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/v1/platforms/{platform_id}:AssignAgent\x12\x80\x01\n" +
@@ -100,32 +93,9 @@ const file_proto_v1_provider_services_proto_rawDesc = "" +
 	"\n" +
 	"DeletePlan\x12\x1b.proto.v1.DeletePlanRequest\x1a\x19.proto.v1.SuccessResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/v1/plans/{id}\x12\x85\x01\n" +
 	"\x14CalculatePlanPricing\x12%.proto.v1.CalculatePlanPricingRequest\x1a&.proto.v1.CalculatePlanPricingResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/plans:calculate\x12\xa4\x01\n" +
-	"\x1aListAssignableNodesForPlan\x12+.proto.v1.ListAssignableNodesForPlanRequest\x1a,.proto.v1.ListAssignableNodesForPlanResponse\"+\x82\xd3\xe4\x93\x02%\x12#/v1/provider/plans/assignable-nodes2\xf7\f\n" +
-	"\x16ProviderConnectService\x12\x8e\x01\n" +
-	"\x14CreateConnectAccount\x12%.proto.v1.CreateConnectAccountRequest\x1a&.proto.v1.CreateConnectAccountResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/v1/provider/connect/account\x12v\n" +
-	"\x11GetConnectAccount\x12\x16.google.protobuf.Empty\x1a#.proto.v1.GetConnectAccountResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/v1/provider/connect/account\x12s\n" +
-	"\x18DisconnectConnectAccount\x12\x16.google.protobuf.Empty\x1a\x19.proto.v1.SuccessResponse\"$\x82\xd3\xe4\x93\x02\x1e*\x1c/v1/provider/connect/account\x12\x89\x01\n" +
-	"\x11StartConnectOAuth\x12\".proto.v1.StartConnectOAuthRequest\x1a#.proto.v1.StartConnectOAuthResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /v1/provider/connect/oauth:start\x12\x95\x01\n" +
-	"\x14CompleteConnectOAuth\x12%.proto.v1.CompleteConnectOAuthRequest\x1a&.proto.v1.CompleteConnectOAuthResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/v1/provider/connect/oauth:complete\x12\x89\x01\n" +
-	"\x17CreateConnectTaxSession\x12\x16.google.protobuf.Empty\x1a).proto.v1.CreateConnectTaxSessionResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /v1/provider/connect/tax-session\x12\x83\x01\n" +
-	"\x15GetConnectTaxSettings\x12\x16.google.protobuf.Empty\x1a'.proto.v1.GetConnectTaxSettingsResponse\")\x82\xd3\xe4\x93\x02#\x12!/v1/provider/connect/tax-settings\x12\x9f\x01\n" +
-	"\x18UpdateConnectTaxSettings\x12).proto.v1.UpdateConnectTaxSettingsRequest\x1a*.proto.v1.UpdateConnectTaxSettingsResponse\",\x82\xd3\xe4\x93\x02&:\x01*\x1a!/v1/provider/connect/tax-settings\x12\x94\x01\n" +
-	"\x1bListConnectTaxRegistrations\x12\x16.google.protobuf.Empty\x1a-.proto.v1.ListConnectTaxRegistrationsResponse\".\x82\xd3\xe4\x93\x02(\x12&/v1/provider/connect/tax-registrations\x12\xb0\x01\n" +
-	"\x1cCreateConnectTaxRegistration\x12-.proto.v1.CreateConnectTaxRegistrationRequest\x1a..proto.v1.CreateConnectTaxRegistrationResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/v1/provider/connect/tax-registrations\x12\xbc\x01\n" +
-	"\x1cExpireConnectTaxRegistration\x12-.proto.v1.ExpireConnectTaxRegistrationRequest\x1a..proto.v1.ExpireConnectTaxRegistrationResponse\"=\x82\xd3\xe4\x93\x027:\x01*\"2/v1/provider/connect/tax-registrations/{id}/expire2\xcc\x01\n" +
+	"\x1aListAssignableNodesForPlan\x12+.proto.v1.ListAssignableNodesForPlanRequest\x1a,.proto.v1.ListAssignableNodesForPlanResponse\"+\x82\xd3\xe4\x93\x02%\x12#/v1/provider/plans/assignable-nodes2\xcc\x01\n" +
 	"\x19ProviderOnboardingService\x12\xae\x01\n" +
-	"\x1eGetProviderOnboardingChecklist\x12/.proto.v1.GetProviderOnboardingChecklistRequest\x1a0.proto.v1.GetProviderOnboardingChecklistResponse\")\x82\xd3\xe4\x93\x02#\x12!/v1/provider/onboarding/checklist2\xfd\x02\n" +
-	"\x13ManualPayoutService\x12\x86\x01\n" +
-	"\x12CreateManualPayout\x12#.proto.v1.CreateManualPayoutRequest\x1a$.proto.v1.CreateManualPayoutResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/v1/provider/manual-payout\x12p\n" +
-	"\x0fGetManualPayout\x12\x16.google.protobuf.Empty\x1a!.proto.v1.GetManualPayoutResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/provider/manual-payout\x12k\n" +
-	"\x12DeleteManualPayout\x12\x16.google.protobuf.Empty\x1a\x19.proto.v1.SuccessResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/v1/provider/manual-payout2\xa4\x03\n" +
-	"\x14PayoutInvoiceService\x12\x85\x01\n" +
-	"\x12ListPayoutInvoices\x12#.proto.v1.ListPayoutInvoicesRequest\x1a$.proto.v1.ListPayoutInvoicesResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/v1/provider/payout-invoices\x12\x84\x01\n" +
-	"\x10GetPayoutInvoice\x12!.proto.v1.GetPayoutInvoiceRequest\x1a\".proto.v1.GetPayoutInvoiceResponse\")\x82\xd3\xe4\x93\x02#\x12!/v1/provider/payout-invoices/{id}\x12}\n" +
-	"\x12GetProviderRevenue\x12#.proto.v1.GetProviderRevenueRequest\x1a$.proto.v1.GetProviderRevenueResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/provider/revenue2\xc6\x02\n" +
-	"\x1aPayoutConfigurationService\x12\x85\x01\n" +
-	"\x16GetPayoutConfiguration\x12\x16.google.protobuf.Empty\x1a(.proto.v1.GetPayoutConfigurationResponse\")\x82\xd3\xe4\x93\x02#\x12!/v1/provider/payout-configuration\x12\x9f\x01\n" +
-	"\x19UpdatePayoutConfiguration\x12*.proto.v1.UpdatePayoutConfigurationRequest\x1a(.proto.v1.GetPayoutConfigurationResponse\",\x82\xd3\xe4\x93\x02&:\x01*\x1a!/v1/provider/payout-configuration2\x8d\x17\n" +
+	"\x1eGetProviderOnboardingChecklist\x12/.proto.v1.GetProviderOnboardingChecklistRequest\x1a0.proto.v1.GetProviderOnboardingChecklistResponse\")\x82\xd3\xe4\x93\x02#\x12!/v1/provider/onboarding/checklist2\x8d\x17\n" +
 	"\vIPAMService\x12h\n" +
 	"\rCreateNetwork\x12\x1e.proto.v1.CreateNetworkRequest\x1a\x19.proto.v1.SuccessResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/ipam/networks\x12g\n" +
 	"\n" +
@@ -196,11 +166,7 @@ const file_proto_v1_provider_services_proto_rawDesc = "" +
 	"\x1dGetSmtpOutboundProviderPolicy\x12\x16.google.protobuf.Empty\x1a/.proto.v1.GetSmtpOutboundProviderPolicyResponse\"1\x82\xd3\xe4\x93\x02+\x12)/v1/provider/network/smtp-outbound-policy\x12\xbc\x01\n" +
 	" UpdateSmtpOutboundProviderPolicy\x121.proto.v1.UpdateSmtpOutboundProviderPolicyRequest\x1a/.proto.v1.GetSmtpOutboundProviderPolicyResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\x1a)/v1/provider/network/smtp-outbound-policy\x12\xd0\x01\n" +
 	"&ListVirtualMachineSmtpOutboundPolicies\x127.proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest\x1a8.proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse\"3\x82\xd3\xe4\x93\x02-\x12+/v1/provider/network/smtp-outbound-policies\x12\xde\x01\n" +
-	"&UpdateVirtualMachineSmtpOutboundPolicy\x127.proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest\x1a..proto.v1.VirtualMachineSmtpOutboundPolicyView\"K\x82\xd3\xe4\x93\x02E:\x01*\x1a@/v1/provider/network/smtp-outbound-policies/{virtual_machine_id}2\xe0\x02\n" +
-	"\x11RemovedScriptService\x12p\n" +
-	"\x0fListRemovedScripts\x12 .proto.v1.ListRemovedScriptsRequest\x1a!.proto.v1.ListRemovedScriptsResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/hook-scripts\x12h\n" +
-	"\x10UpsertRemovedScript\x12!.proto.v1.UpsertRemovedScriptRequest\x1a\x14.proto.v1.RemovedScript\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/v1/hook-scripts\x12o\n" +
-	"\x10DeleteRemovedScript\x12!.proto.v1.DeleteRemovedScriptRequest\x1a\x19.proto.v1.SuccessResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/v1/hook-scripts/{id}2\xb2\x04\n" +
+	"&UpdateVirtualMachineSmtpOutboundPolicy\x127.proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest\x1a..proto.v1.VirtualMachineSmtpOutboundPolicyView\"K\x82\xd3\xe4\x93\x02E:\x01*\x1a@/v1/provider/network/smtp-outbound-policies/{virtual_machine_id}2\xb2\x04\n" +
 	"!ProviderTicketNotificationService\x12\xa5\x01\n" +
 	"#GetProviderTicketNotificationPolicy\x12\x16.google.protobuf.Empty\x1a5.proto.v1.GetProviderTicketNotificationPolicyResponse\"/\x82\xd3\xe4\x93\x02)\x12'/v1/provider/ticket-notification-policy\x12\xcc\x01\n" +
 	"&UpdateProviderTicketNotificationPolicy\x127.proto.v1.UpdateProviderTicketNotificationPolicyRequest\x1a5.proto.v1.GetProviderTicketNotificationPolicyResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\x1a'/v1/provider/ticket-notification-policy\x12\x95\x01\n" +
@@ -225,219 +191,177 @@ var file_proto_v1_provider_services_proto_goTypes = []any{
 	(*DeleteAgentRequest)(nil),                                // 7: proto.v1.DeleteAgentRequest
 	(*ListAgentsRequest)(nil),                                 // 8: proto.v1.ListAgentsRequest
 	(*GeneratePeeringConfigRequest)(nil),                      // 9: proto.v1.GeneratePeeringConfigRequest
-	(*GenerateInstallCommandRequest)(nil),                     // 10: proto.v1.GenerateInstallCommandRequest
-	(*UploadInboundPeeringConfigRequest)(nil),                 // 11: proto.v1.UploadInboundPeeringConfigRequest
-	(*CreateRemovedCredentialRequest)(nil),               // 12: proto.v1.CreateRemovedCredentialRequest
-	(*ListRemovedCredentialsRequest)(nil),                // 13: proto.v1.ListRemovedCredentialsRequest
-	(*RevokeRemovedCredentialRequest)(nil),               // 14: proto.v1.RevokeRemovedCredentialRequest
-	(*RotateRemovedCredentialRequest)(nil),               // 15: proto.v1.RotateRemovedCredentialRequest
-	(*CreatePlatformRequest)(nil),                             // 16: proto.v1.CreatePlatformRequest
-	(*AssignAgentRequest)(nil),                                // 17: proto.v1.AssignAgentRequest
-	(*UnassignAgentRequest)(nil),                              // 18: proto.v1.UnassignAgentRequest
-	(*GetPlatformRequest)(nil),                                // 19: proto.v1.GetPlatformRequest
-	(*UpdatePlatformRequest)(nil),                             // 20: proto.v1.UpdatePlatformRequest
-	(*DeletePlatformRequest)(nil),                             // 21: proto.v1.DeletePlatformRequest
-	(*ListPlatformsRequest)(nil),                              // 22: proto.v1.ListPlatformsRequest
-	(*CreateNodeRequest)(nil),                                 // 23: proto.v1.CreateNodeRequest
-	(*GetNodeRequest)(nil),                                    // 24: proto.v1.GetNodeRequest
-	(*UpdateNodeRequest)(nil),                                 // 25: proto.v1.UpdateNodeRequest
-	(*DeleteNodeRequest)(nil),                                 // 26: proto.v1.DeleteNodeRequest
-	(*ListNodesRequest)(nil),                                  // 27: proto.v1.ListNodesRequest
-	(*GetNodeCPUMapRequest)(nil),                              // 28: proto.v1.GetNodeCPUMapRequest
-	(*ValidateNodeTopologyRequest)(nil),                       // 29: proto.v1.ValidateNodeTopologyRequest
-	(*CreateRegionRequest)(nil),                               // 30: proto.v1.CreateRegionRequest
-	(*DeleteRegionRequest)(nil),                               // 31: proto.v1.DeleteRegionRequest
-	(*GetRegionRequest)(nil),                                  // 32: proto.v1.GetRegionRequest
-	(*ListRegionsRequest)(nil),                                // 33: proto.v1.ListRegionsRequest
-	(*ListCountriesCitiesRequest)(nil),                        // 34: proto.v1.ListCountriesCitiesRequest
-	(*ListDatacentersRequest)(nil),                            // 35: proto.v1.ListDatacentersRequest
-	(*GetNodePlacementPolicyRequest)(nil),                     // 36: proto.v1.GetNodePlacementPolicyRequest
-	(*UpdateNodePlacementPolicyRequest)(nil),                  // 37: proto.v1.UpdateNodePlacementPolicyRequest
-	(*CreateVMTemplateRequest)(nil),                           // 38: proto.v1.CreateVMTemplateRequest
-	(*GetVMTemplateRequest)(nil),                              // 39: proto.v1.GetVMTemplateRequest
-	(*UpdateVMTemplateRequest)(nil),                           // 40: proto.v1.UpdateVMTemplateRequest
-	(*DeleteVMTemplateRequest)(nil),                           // 41: proto.v1.DeleteVMTemplateRequest
-	(*ListVMTemplatesRequest)(nil),                            // 42: proto.v1.ListVMTemplatesRequest
-	(*CreateCloudInitTemplateRequest)(nil),                    // 43: proto.v1.CreateCloudInitTemplateRequest
-	(*GetCloudInitTemplateRequest)(nil),                       // 44: proto.v1.GetCloudInitTemplateRequest
-	(*UpdateCloudInitTemplateRequest)(nil),                    // 45: proto.v1.UpdateCloudInitTemplateRequest
-	(*DeleteCloudInitTemplateRequest)(nil),                    // 46: proto.v1.DeleteCloudInitTemplateRequest
-	(*ListCloudInitTemplatesRequest)(nil),                     // 47: proto.v1.ListCloudInitTemplatesRequest
-	(*CreatePlanRequest)(nil),                                 // 48: proto.v1.CreatePlanRequest
-	(*UpdatePlanRequest)(nil),                                 // 49: proto.v1.UpdatePlanRequest
-	(*DeletePlanRequest)(nil),                                 // 50: proto.v1.DeletePlanRequest
-	(*CalculatePlanPricingRequest)(nil),                       // 51: proto.v1.CalculatePlanPricingRequest
-	(*ListAssignableNodesForPlanRequest)(nil),                 // 52: proto.v1.ListAssignableNodesForPlanRequest
-	(*CreateConnectAccountRequest)(nil),                       // 53: proto.v1.CreateConnectAccountRequest
-	(*emptypb.Empty)(nil),                                     // 54: google.protobuf.Empty
-	(*StartConnectOAuthRequest)(nil),                          // 55: proto.v1.StartConnectOAuthRequest
-	(*CompleteConnectOAuthRequest)(nil),                       // 56: proto.v1.CompleteConnectOAuthRequest
-	(*UpdateConnectTaxSettingsRequest)(nil),                   // 57: proto.v1.UpdateConnectTaxSettingsRequest
-	(*CreateConnectTaxRegistrationRequest)(nil),               // 58: proto.v1.CreateConnectTaxRegistrationRequest
-	(*ExpireConnectTaxRegistrationRequest)(nil),               // 59: proto.v1.ExpireConnectTaxRegistrationRequest
-	(*GetProviderOnboardingChecklistRequest)(nil),             // 60: proto.v1.GetProviderOnboardingChecklistRequest
-	(*CreateManualPayoutRequest)(nil),                         // 61: proto.v1.CreateManualPayoutRequest
-	(*ListPayoutInvoicesRequest)(nil),                         // 62: proto.v1.ListPayoutInvoicesRequest
-	(*GetPayoutInvoiceRequest)(nil),                           // 63: proto.v1.GetPayoutInvoiceRequest
-	(*GetProviderRevenueRequest)(nil),                         // 64: proto.v1.GetProviderRevenueRequest
-	(*UpdatePayoutConfigurationRequest)(nil),                  // 65: proto.v1.UpdatePayoutConfigurationRequest
-	(*CreateNetworkRequest)(nil),                              // 66: proto.v1.CreateNetworkRequest
-	(*GetNetworkRequest)(nil),                                 // 67: proto.v1.GetNetworkRequest
-	(*UpdateNetworkRequest)(nil),                              // 68: proto.v1.UpdateNetworkRequest
-	(*DeleteNetworkRequest)(nil),                              // 69: proto.v1.DeleteNetworkRequest
-	(*ListNetworksRequest)(nil),                               // 70: proto.v1.ListNetworksRequest
-	(*AssignNetworkToNodeRequest)(nil),                        // 71: proto.v1.AssignNetworkToNodeRequest
-	(*UnassignNetworkFromNodeRequest)(nil),                    // 72: proto.v1.UnassignNetworkFromNodeRequest
-	(*GetNodeNetworkRequest)(nil),                             // 73: proto.v1.GetNodeNetworkRequest
-	(*ListNetworkNodesRequest)(nil),                           // 74: proto.v1.ListNetworkNodesRequest
-	(*CreatePrefixRequest)(nil),                               // 75: proto.v1.CreatePrefixRequest
-	(*GetPrefixRequest)(nil),                                  // 76: proto.v1.GetPrefixRequest
-	(*UpdatePrefixRequest)(nil),                               // 77: proto.v1.UpdatePrefixRequest
-	(*DeletePrefixRequest)(nil),                               // 78: proto.v1.DeletePrefixRequest
-	(*ListPrefixesRequest)(nil),                               // 79: proto.v1.ListPrefixesRequest
-	(*ListAllocationsRequest)(nil),                            // 80: proto.v1.ListAllocationsRequest
-	(*AddReservedIPRequest)(nil),                              // 81: proto.v1.AddReservedIPRequest
-	(*RemoveReservedIPRequest)(nil),                           // 82: proto.v1.RemoveReservedIPRequest
-	(*ReserveAllPrefixIPsRequest)(nil),                        // 83: proto.v1.ReserveAllPrefixIPsRequest
-	(*ClearAllPrefixReservedIPsRequest)(nil),                  // 84: proto.v1.ClearAllPrefixReservedIPsRequest
-	(*AddReservedPrefixRequest)(nil),                          // 85: proto.v1.AddReservedPrefixRequest
-	(*RemoveReservedPrefixRequest)(nil),                       // 86: proto.v1.RemoveReservedPrefixRequest
-	(*GetPrefixUtilizationRequest)(nil),                       // 87: proto.v1.GetPrefixUtilizationRequest
-	(*ListAvailableIPsRequest)(nil),                           // 88: proto.v1.ListAvailableIPsRequest
-	(*ListDashboardInfrastructureRequest)(nil),                // 89: proto.v1.ListDashboardInfrastructureRequest
-	(*GetDashboardSummaryRequest)(nil),                        // 90: proto.v1.GetDashboardSummaryRequest
-	(*ListDashboardVirtualMachinesRequest)(nil),               // 91: proto.v1.ListDashboardVirtualMachinesRequest
-	(*GetDashboardAssetSalesTimeseriesRequest)(nil),           // 92: proto.v1.GetDashboardAssetSalesTimeseriesRequest
-	(*GetDashboardCustomerAcquisitionTimeseriesRequest)(nil),  // 93: proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
-	(*ListDashboardTicketStatisticsRequest)(nil),              // 94: proto.v1.ListDashboardTicketStatisticsRequest
-	(*ListDashboardIpamRequest)(nil),                          // 95: proto.v1.ListDashboardIpamRequest
-	(*ListDashboardIpamAssignmentsRequest)(nil),               // 96: proto.v1.ListDashboardIpamAssignmentsRequest
-	(*ListDashboardPlanSubscriptionStatsRequest)(nil),         // 97: proto.v1.ListDashboardPlanSubscriptionStatsRequest
-	(*ListDashboardAddonCatalogStatsRequest)(nil),             // 98: proto.v1.ListDashboardAddonCatalogStatsRequest
-	(*GetDashboardBillingSalesRequest)(nil),                   // 99: proto.v1.GetDashboardBillingSalesRequest
-	(*ListProviderCustomersRequest)(nil),                      // 100: proto.v1.ListProviderCustomersRequest
-	(*GetProviderCustomerRequest)(nil),                        // 101: proto.v1.GetProviderCustomerRequest
-	(*ListProviderCustomerAssetsRequest)(nil),                 // 102: proto.v1.ListProviderCustomerAssetsRequest
-	(*ProviderOperateCustomerVirtualMachineRequest)(nil),      // 103: proto.v1.ProviderOperateCustomerVirtualMachineRequest
-	(*SuspendProviderCustomerVirtualMachineRequest)(nil),      // 104: proto.v1.SuspendProviderCustomerVirtualMachineRequest
-	(*UnblockProviderCustomerVirtualMachineRequest)(nil),      // 105: proto.v1.UnblockProviderCustomerVirtualMachineRequest
-	(*BlockProviderCustomerPurchasesRequest)(nil),             // 106: proto.v1.BlockProviderCustomerPurchasesRequest
-	(*UnblockProviderCustomerPurchasesRequest)(nil),           // 107: proto.v1.UnblockProviderCustomerPurchasesRequest
-	(*ListPreflightChecksRequest)(nil),                        // 108: proto.v1.ListPreflightChecksRequest
-	(*StartPlanLiveValidationRequest)(nil),                    // 109: proto.v1.StartPlanLiveValidationRequest
-	(*GetPlanLiveValidationRequest)(nil),                      // 110: proto.v1.GetPlanLiveValidationRequest
-	(*DeletePlanLiveValidationRequest)(nil),                   // 111: proto.v1.DeletePlanLiveValidationRequest
-	(*ListEligibleNodesForPlanRequest)(nil),                   // 112: proto.v1.ListEligibleNodesForPlanRequest
-	(*ListPlanLiveValidationsRequest)(nil),                    // 113: proto.v1.ListPlanLiveValidationsRequest
-	(*ListPlanLiveValidationBenchmarksRequest)(nil),           // 114: proto.v1.ListPlanLiveValidationBenchmarksRequest
-	(*ListProviderReviewsRequest)(nil),                        // 115: proto.v1.ListProviderReviewsRequest
-	(*CreateProviderReviewReplyRequest)(nil),                  // 116: proto.v1.CreateProviderReviewReplyRequest
-	(*UpdateProviderReviewReplyRequest)(nil),                  // 117: proto.v1.UpdateProviderReviewReplyRequest
-	(*DeleteProviderReviewReplyRequest)(nil),                  // 118: proto.v1.DeleteProviderReviewReplyRequest
-	(*UpdateSmtpOutboundProviderPolicyRequest)(nil),           // 119: proto.v1.UpdateSmtpOutboundProviderPolicyRequest
-	(*ListVirtualMachineSmtpOutboundPoliciesRequest)(nil),     // 120: proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
-	(*UpdateVirtualMachineSmtpOutboundPolicyRequest)(nil),     // 121: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
-	(*ListRemovedScriptsRequest)(nil),                            // 122: proto.v1.ListRemovedScriptsRequest
-	(*UpsertRemovedScriptRequest)(nil),                           // 123: proto.v1.UpsertRemovedScriptRequest
-	(*DeleteRemovedScriptRequest)(nil),                           // 124: proto.v1.DeleteRemovedScriptRequest
-	(*UpdateProviderTicketNotificationPolicyRequest)(nil),     // 125: proto.v1.UpdateProviderTicketNotificationPolicyRequest
-	(*UpdateMyStorefrontRequest)(nil),                         // 126: proto.v1.UpdateMyStorefrontRequest
-	(*SuccessResponse)(nil),                                   // 127: proto.v1.SuccessResponse
-	(*GetDomainResponse)(nil),                                 // 128: proto.v1.GetDomainResponse
-	(*GetAgentResponse)(nil),                                  // 129: proto.v1.GetAgentResponse
-	(*UpdateAgentResponse)(nil),                               // 130: proto.v1.UpdateAgentResponse
-	(*ListAgentsResponse)(nil),                                // 131: proto.v1.ListAgentsResponse
-	(*GeneratePeeringConfigResponse)(nil),                     // 132: proto.v1.GeneratePeeringConfigResponse
-	(*GenerateInstallCommandResponse)(nil),                    // 133: proto.v1.GenerateInstallCommandResponse
-	(*UploadInboundPeeringConfigResponse)(nil),                // 134: proto.v1.UploadInboundPeeringConfigResponse
-	(*CreateRemovedCredentialResponse)(nil),              // 135: proto.v1.CreateRemovedCredentialResponse
-	(*ListRemovedCredentialsResponse)(nil),               // 136: proto.v1.ListRemovedCredentialsResponse
-	(*GetPlatformResponse)(nil),                               // 137: proto.v1.GetPlatformResponse
-	(*UpdatePlatformResponse)(nil),                            // 138: proto.v1.UpdatePlatformResponse
-	(*ListPlatformsResponse)(nil),                             // 139: proto.v1.ListPlatformsResponse
-	(*GetNodeResponse)(nil),                                   // 140: proto.v1.GetNodeResponse
-	(*UpdateNodeResponse)(nil),                                // 141: proto.v1.UpdateNodeResponse
-	(*ListNodesResponse)(nil),                                 // 142: proto.v1.ListNodesResponse
-	(*GetNodeCPUMapResponse)(nil),                             // 143: proto.v1.GetNodeCPUMapResponse
-	(*ValidateNodeTopologyResponse)(nil),                      // 144: proto.v1.ValidateNodeTopologyResponse
-	(*Region)(nil),                                            // 145: proto.v1.Region
-	(*ListRegionsResponse)(nil),                               // 146: proto.v1.ListRegionsResponse
-	(*ListCountriesCitiesResponse)(nil),                       // 147: proto.v1.ListCountriesCitiesResponse
-	(*ListDatacentersResponse)(nil),                           // 148: proto.v1.ListDatacentersResponse
-	(*GetNodePlacementPolicyResponse)(nil),                    // 149: proto.v1.GetNodePlacementPolicyResponse
-	(*UpdateNodePlacementPolicyResponse)(nil),                 // 150: proto.v1.UpdateNodePlacementPolicyResponse
-	(*GetVMTemplateResponse)(nil),                             // 151: proto.v1.GetVMTemplateResponse
-	(*UpdateVMTemplateResponse)(nil),                          // 152: proto.v1.UpdateVMTemplateResponse
-	(*ListVMTemplatesResponse)(nil),                           // 153: proto.v1.ListVMTemplatesResponse
-	(*GetCloudInitTemplateResponse)(nil),                      // 154: proto.v1.GetCloudInitTemplateResponse
-	(*UpdateCloudInitTemplateResponse)(nil),                   // 155: proto.v1.UpdateCloudInitTemplateResponse
-	(*ListCloudInitTemplatesResponse)(nil),                    // 156: proto.v1.ListCloudInitTemplatesResponse
-	(*CalculatePlanPricingResponse)(nil),                      // 157: proto.v1.CalculatePlanPricingResponse
-	(*ListAssignableNodesForPlanResponse)(nil),                // 158: proto.v1.ListAssignableNodesForPlanResponse
-	(*CreateConnectAccountResponse)(nil),                      // 159: proto.v1.CreateConnectAccountResponse
-	(*GetConnectAccountResponse)(nil),                         // 160: proto.v1.GetConnectAccountResponse
-	(*StartConnectOAuthResponse)(nil),                         // 161: proto.v1.StartConnectOAuthResponse
-	(*CompleteConnectOAuthResponse)(nil),                      // 162: proto.v1.CompleteConnectOAuthResponse
-	(*CreateConnectTaxSessionResponse)(nil),                   // 163: proto.v1.CreateConnectTaxSessionResponse
-	(*GetConnectTaxSettingsResponse)(nil),                     // 164: proto.v1.GetConnectTaxSettingsResponse
-	(*UpdateConnectTaxSettingsResponse)(nil),                  // 165: proto.v1.UpdateConnectTaxSettingsResponse
-	(*ListConnectTaxRegistrationsResponse)(nil),               // 166: proto.v1.ListConnectTaxRegistrationsResponse
-	(*CreateConnectTaxRegistrationResponse)(nil),              // 167: proto.v1.CreateConnectTaxRegistrationResponse
-	(*ExpireConnectTaxRegistrationResponse)(nil),              // 168: proto.v1.ExpireConnectTaxRegistrationResponse
-	(*GetProviderOnboardingChecklistResponse)(nil),            // 169: proto.v1.GetProviderOnboardingChecklistResponse
-	(*CreateManualPayoutResponse)(nil),                        // 170: proto.v1.CreateManualPayoutResponse
-	(*GetManualPayoutResponse)(nil),                           // 171: proto.v1.GetManualPayoutResponse
-	(*ListPayoutInvoicesResponse)(nil),                        // 172: proto.v1.ListPayoutInvoicesResponse
-	(*GetPayoutInvoiceResponse)(nil),                          // 173: proto.v1.GetPayoutInvoiceResponse
-	(*GetProviderRevenueResponse)(nil),                        // 174: proto.v1.GetProviderRevenueResponse
-	(*GetPayoutConfigurationResponse)(nil),                    // 175: proto.v1.GetPayoutConfigurationResponse
-	(*GetNetworkResponse)(nil),                                // 176: proto.v1.GetNetworkResponse
-	(*UpdateNetworkResponse)(nil),                             // 177: proto.v1.UpdateNetworkResponse
-	(*ListNetworksResponse)(nil),                              // 178: proto.v1.ListNetworksResponse
-	(*GetNodeNetworkResponse)(nil),                            // 179: proto.v1.GetNodeNetworkResponse
-	(*ListNetworkNodesResponse)(nil),                          // 180: proto.v1.ListNetworkNodesResponse
-	(*GetPrefixResponse)(nil),                                 // 181: proto.v1.GetPrefixResponse
-	(*UpdatePrefixResponse)(nil),                              // 182: proto.v1.UpdatePrefixResponse
-	(*ListPrefixesResponse)(nil),                              // 183: proto.v1.ListPrefixesResponse
-	(*ListAllocationsResponse)(nil),                           // 184: proto.v1.ListAllocationsResponse
-	(*GetPrefixUtilizationResponse)(nil),                      // 185: proto.v1.GetPrefixUtilizationResponse
-	(*ListAvailableIPsResponse)(nil),                          // 186: proto.v1.ListAvailableIPsResponse
-	(*ListDashboardInfrastructureResponse)(nil),               // 187: proto.v1.ListDashboardInfrastructureResponse
-	(*GetDashboardSummaryResponse)(nil),                       // 188: proto.v1.GetDashboardSummaryResponse
-	(*ListDashboardVirtualMachinesResponse)(nil),              // 189: proto.v1.ListDashboardVirtualMachinesResponse
-	(*GetDashboardAssetSalesTimeseriesResponse)(nil),          // 190: proto.v1.GetDashboardAssetSalesTimeseriesResponse
-	(*GetDashboardCustomerAcquisitionTimeseriesResponse)(nil), // 191: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
-	(*ListDashboardTicketStatisticsResponse)(nil),             // 192: proto.v1.ListDashboardTicketStatisticsResponse
-	(*ListDashboardIpamResponse)(nil),                         // 193: proto.v1.ListDashboardIpamResponse
-	(*ListDashboardIpamAssignmentsResponse)(nil),              // 194: proto.v1.ListDashboardIpamAssignmentsResponse
-	(*ListDashboardPlanSubscriptionStatsResponse)(nil),        // 195: proto.v1.ListDashboardPlanSubscriptionStatsResponse
-	(*ListDashboardAddonCatalogStatsResponse)(nil),            // 196: proto.v1.ListDashboardAddonCatalogStatsResponse
-	(*GetDashboardBillingSalesResponse)(nil),                  // 197: proto.v1.GetDashboardBillingSalesResponse
-	(*ProviderDashboardPlansTabStats)(nil),                    // 198: proto.v1.ProviderDashboardPlansTabStats
-	(*ListProviderCustomersResponse)(nil),                     // 199: proto.v1.ListProviderCustomersResponse
-	(*GetProviderCustomerStatsResponse)(nil),                  // 200: proto.v1.GetProviderCustomerStatsResponse
-	(*GetProviderCustomerResponse)(nil),                       // 201: proto.v1.GetProviderCustomerResponse
-	(*GetProviderCustomerBillingResponse)(nil),                // 202: proto.v1.GetProviderCustomerBillingResponse
-	(*ListProviderCustomerAssetsResponse)(nil),                // 203: proto.v1.ListProviderCustomerAssetsResponse
-	(*VirtualMachine)(nil),                                    // 204: proto.v1.VirtualMachine
-	(*ListPreflightChecksResponse)(nil),                       // 205: proto.v1.ListPreflightChecksResponse
-	(*StartPlanLiveValidationResponse)(nil),                   // 206: proto.v1.StartPlanLiveValidationResponse
-	(*GetPlanLiveValidationResponse)(nil),                     // 207: proto.v1.GetPlanLiveValidationResponse
-	(*ListEligibleNodesForPlanResponse)(nil),                  // 208: proto.v1.ListEligibleNodesForPlanResponse
-	(*ListPlanLiveValidationsResponse)(nil),                   // 209: proto.v1.ListPlanLiveValidationsResponse
-	(*ListPlanLiveValidationBenchmarksResponse)(nil),          // 210: proto.v1.ListPlanLiveValidationBenchmarksResponse
-	(*ListProviderReviewsResponse)(nil),                       // 211: proto.v1.ListProviderReviewsResponse
-	(*CreateProviderReviewReplyResponse)(nil),                 // 212: proto.v1.CreateProviderReviewReplyResponse
-	(*UpdateProviderReviewReplyResponse)(nil),                 // 213: proto.v1.UpdateProviderReviewReplyResponse
-	(*DeleteProviderReviewReplyResponse)(nil),                 // 214: proto.v1.DeleteProviderReviewReplyResponse
-	(*GetSmtpOutboundProviderPolicyResponse)(nil),             // 215: proto.v1.GetSmtpOutboundProviderPolicyResponse
-	(*ListVirtualMachineSmtpOutboundPoliciesResponse)(nil),    // 216: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
-	(*VirtualMachineSmtpOutboundPolicyView)(nil),              // 217: proto.v1.VirtualMachineSmtpOutboundPolicyView
-	(*ListRemovedScriptsResponse)(nil),                           // 218: proto.v1.ListRemovedScriptsResponse
-	(*RemovedScript)(nil),                                        // 219: proto.v1.RemovedScript
-	(*GetProviderTicketNotificationPolicyResponse)(nil),       // 220: proto.v1.GetProviderTicketNotificationPolicyResponse
-	(*GetMyStorefrontResponse)(nil),                           // 221: proto.v1.GetMyStorefrontResponse
-	(*PreviewMyStorefrontResponse)(nil),                       // 222: proto.v1.PreviewMyStorefrontResponse
+	(*CreatePlatformRequest)(nil),                             // 10: proto.v1.CreatePlatformRequest
+	(*AssignAgentRequest)(nil),                                // 11: proto.v1.AssignAgentRequest
+	(*UnassignAgentRequest)(nil),                              // 12: proto.v1.UnassignAgentRequest
+	(*GetPlatformRequest)(nil),                                // 13: proto.v1.GetPlatformRequest
+	(*UpdatePlatformRequest)(nil),                             // 14: proto.v1.UpdatePlatformRequest
+	(*DeletePlatformRequest)(nil),                             // 15: proto.v1.DeletePlatformRequest
+	(*ListPlatformsRequest)(nil),                              // 16: proto.v1.ListPlatformsRequest
+	(*CreateNodeRequest)(nil),                                 // 17: proto.v1.CreateNodeRequest
+	(*GetNodeRequest)(nil),                                    // 18: proto.v1.GetNodeRequest
+	(*UpdateNodeRequest)(nil),                                 // 19: proto.v1.UpdateNodeRequest
+	(*DeleteNodeRequest)(nil),                                 // 20: proto.v1.DeleteNodeRequest
+	(*ListNodesRequest)(nil),                                  // 21: proto.v1.ListNodesRequest
+	(*GetNodeCPUMapRequest)(nil),                              // 22: proto.v1.GetNodeCPUMapRequest
+	(*ValidateNodeTopologyRequest)(nil),                       // 23: proto.v1.ValidateNodeTopologyRequest
+	(*CreateRegionRequest)(nil),                               // 24: proto.v1.CreateRegionRequest
+	(*DeleteRegionRequest)(nil),                               // 25: proto.v1.DeleteRegionRequest
+	(*GetRegionRequest)(nil),                                  // 26: proto.v1.GetRegionRequest
+	(*ListRegionsRequest)(nil),                                // 27: proto.v1.ListRegionsRequest
+	(*ListCountriesCitiesRequest)(nil),                        // 28: proto.v1.ListCountriesCitiesRequest
+	(*ListDatacentersRequest)(nil),                            // 29: proto.v1.ListDatacentersRequest
+	(*GetNodePlacementPolicyRequest)(nil),                     // 30: proto.v1.GetNodePlacementPolicyRequest
+	(*UpdateNodePlacementPolicyRequest)(nil),                  // 31: proto.v1.UpdateNodePlacementPolicyRequest
+	(*CreateVMTemplateRequest)(nil),                           // 32: proto.v1.CreateVMTemplateRequest
+	(*GetVMTemplateRequest)(nil),                              // 33: proto.v1.GetVMTemplateRequest
+	(*UpdateVMTemplateRequest)(nil),                           // 34: proto.v1.UpdateVMTemplateRequest
+	(*DeleteVMTemplateRequest)(nil),                           // 35: proto.v1.DeleteVMTemplateRequest
+	(*ListVMTemplatesRequest)(nil),                            // 36: proto.v1.ListVMTemplatesRequest
+	(*CreateCloudInitTemplateRequest)(nil),                    // 37: proto.v1.CreateCloudInitTemplateRequest
+	(*GetCloudInitTemplateRequest)(nil),                       // 38: proto.v1.GetCloudInitTemplateRequest
+	(*UpdateCloudInitTemplateRequest)(nil),                    // 39: proto.v1.UpdateCloudInitTemplateRequest
+	(*DeleteCloudInitTemplateRequest)(nil),                    // 40: proto.v1.DeleteCloudInitTemplateRequest
+	(*ListCloudInitTemplatesRequest)(nil),                     // 41: proto.v1.ListCloudInitTemplatesRequest
+	(*CreatePlanRequest)(nil),                                 // 42: proto.v1.CreatePlanRequest
+	(*UpdatePlanRequest)(nil),                                 // 43: proto.v1.UpdatePlanRequest
+	(*DeletePlanRequest)(nil),                                 // 44: proto.v1.DeletePlanRequest
+	(*CalculatePlanPricingRequest)(nil),                       // 45: proto.v1.CalculatePlanPricingRequest
+	(*ListAssignableNodesForPlanRequest)(nil),                 // 46: proto.v1.ListAssignableNodesForPlanRequest
+	(*GetProviderOnboardingChecklistRequest)(nil),             // 47: proto.v1.GetProviderOnboardingChecklistRequest
+	(*CreateNetworkRequest)(nil),                              // 48: proto.v1.CreateNetworkRequest
+	(*GetNetworkRequest)(nil),                                 // 49: proto.v1.GetNetworkRequest
+	(*UpdateNetworkRequest)(nil),                              // 50: proto.v1.UpdateNetworkRequest
+	(*DeleteNetworkRequest)(nil),                              // 51: proto.v1.DeleteNetworkRequest
+	(*ListNetworksRequest)(nil),                               // 52: proto.v1.ListNetworksRequest
+	(*AssignNetworkToNodeRequest)(nil),                        // 53: proto.v1.AssignNetworkToNodeRequest
+	(*UnassignNetworkFromNodeRequest)(nil),                    // 54: proto.v1.UnassignNetworkFromNodeRequest
+	(*GetNodeNetworkRequest)(nil),                             // 55: proto.v1.GetNodeNetworkRequest
+	(*ListNetworkNodesRequest)(nil),                           // 56: proto.v1.ListNetworkNodesRequest
+	(*CreatePrefixRequest)(nil),                               // 57: proto.v1.CreatePrefixRequest
+	(*GetPrefixRequest)(nil),                                  // 58: proto.v1.GetPrefixRequest
+	(*UpdatePrefixRequest)(nil),                               // 59: proto.v1.UpdatePrefixRequest
+	(*DeletePrefixRequest)(nil),                               // 60: proto.v1.DeletePrefixRequest
+	(*ListPrefixesRequest)(nil),                               // 61: proto.v1.ListPrefixesRequest
+	(*ListAllocationsRequest)(nil),                            // 62: proto.v1.ListAllocationsRequest
+	(*AddReservedIPRequest)(nil),                              // 63: proto.v1.AddReservedIPRequest
+	(*RemoveReservedIPRequest)(nil),                           // 64: proto.v1.RemoveReservedIPRequest
+	(*ReserveAllPrefixIPsRequest)(nil),                        // 65: proto.v1.ReserveAllPrefixIPsRequest
+	(*ClearAllPrefixReservedIPsRequest)(nil),                  // 66: proto.v1.ClearAllPrefixReservedIPsRequest
+	(*AddReservedPrefixRequest)(nil),                          // 67: proto.v1.AddReservedPrefixRequest
+	(*RemoveReservedPrefixRequest)(nil),                       // 68: proto.v1.RemoveReservedPrefixRequest
+	(*GetPrefixUtilizationRequest)(nil),                       // 69: proto.v1.GetPrefixUtilizationRequest
+	(*ListAvailableIPsRequest)(nil),                           // 70: proto.v1.ListAvailableIPsRequest
+	(*ListDashboardInfrastructureRequest)(nil),                // 71: proto.v1.ListDashboardInfrastructureRequest
+	(*GetDashboardSummaryRequest)(nil),                        // 72: proto.v1.GetDashboardSummaryRequest
+	(*ListDashboardVirtualMachinesRequest)(nil),               // 73: proto.v1.ListDashboardVirtualMachinesRequest
+	(*GetDashboardAssetSalesTimeseriesRequest)(nil),           // 74: proto.v1.GetDashboardAssetSalesTimeseriesRequest
+	(*GetDashboardCustomerAcquisitionTimeseriesRequest)(nil),  // 75: proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
+	(*ListDashboardTicketStatisticsRequest)(nil),              // 76: proto.v1.ListDashboardTicketStatisticsRequest
+	(*ListDashboardIpamRequest)(nil),                          // 77: proto.v1.ListDashboardIpamRequest
+	(*ListDashboardIpamAssignmentsRequest)(nil),               // 78: proto.v1.ListDashboardIpamAssignmentsRequest
+	(*ListDashboardPlanSubscriptionStatsRequest)(nil),         // 79: proto.v1.ListDashboardPlanSubscriptionStatsRequest
+	(*ListDashboardAddonCatalogStatsRequest)(nil),             // 80: proto.v1.ListDashboardAddonCatalogStatsRequest
+	(*GetDashboardBillingSalesRequest)(nil),                   // 81: proto.v1.GetDashboardBillingSalesRequest
+	(*emptypb.Empty)(nil),                                     // 82: google.protobuf.Empty
+	(*ListProviderCustomersRequest)(nil),                      // 83: proto.v1.ListProviderCustomersRequest
+	(*GetProviderCustomerRequest)(nil),                        // 84: proto.v1.GetProviderCustomerRequest
+	(*ListProviderCustomerAssetsRequest)(nil),                 // 85: proto.v1.ListProviderCustomerAssetsRequest
+	(*ProviderOperateCustomerVirtualMachineRequest)(nil),      // 86: proto.v1.ProviderOperateCustomerVirtualMachineRequest
+	(*SuspendProviderCustomerVirtualMachineRequest)(nil),      // 87: proto.v1.SuspendProviderCustomerVirtualMachineRequest
+	(*UnblockProviderCustomerVirtualMachineRequest)(nil),      // 88: proto.v1.UnblockProviderCustomerVirtualMachineRequest
+	(*BlockProviderCustomerPurchasesRequest)(nil),             // 89: proto.v1.BlockProviderCustomerPurchasesRequest
+	(*UnblockProviderCustomerPurchasesRequest)(nil),           // 90: proto.v1.UnblockProviderCustomerPurchasesRequest
+	(*ListPreflightChecksRequest)(nil),                        // 91: proto.v1.ListPreflightChecksRequest
+	(*StartPlanLiveValidationRequest)(nil),                    // 92: proto.v1.StartPlanLiveValidationRequest
+	(*GetPlanLiveValidationRequest)(nil),                      // 93: proto.v1.GetPlanLiveValidationRequest
+	(*DeletePlanLiveValidationRequest)(nil),                   // 94: proto.v1.DeletePlanLiveValidationRequest
+	(*ListEligibleNodesForPlanRequest)(nil),                   // 95: proto.v1.ListEligibleNodesForPlanRequest
+	(*ListPlanLiveValidationsRequest)(nil),                    // 96: proto.v1.ListPlanLiveValidationsRequest
+	(*ListPlanLiveValidationBenchmarksRequest)(nil),           // 97: proto.v1.ListPlanLiveValidationBenchmarksRequest
+	(*ListProviderReviewsRequest)(nil),                        // 98: proto.v1.ListProviderReviewsRequest
+	(*CreateProviderReviewReplyRequest)(nil),                  // 99: proto.v1.CreateProviderReviewReplyRequest
+	(*UpdateProviderReviewReplyRequest)(nil),                  // 100: proto.v1.UpdateProviderReviewReplyRequest
+	(*DeleteProviderReviewReplyRequest)(nil),                  // 101: proto.v1.DeleteProviderReviewReplyRequest
+	(*UpdateSmtpOutboundProviderPolicyRequest)(nil),           // 102: proto.v1.UpdateSmtpOutboundProviderPolicyRequest
+	(*ListVirtualMachineSmtpOutboundPoliciesRequest)(nil),     // 103: proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
+	(*UpdateVirtualMachineSmtpOutboundPolicyRequest)(nil),     // 104: proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
+	(*UpdateProviderTicketNotificationPolicyRequest)(nil),     // 105: proto.v1.UpdateProviderTicketNotificationPolicyRequest
+	(*UpdateMyStorefrontRequest)(nil),                         // 106: proto.v1.UpdateMyStorefrontRequest
+	(*SuccessResponse)(nil),                                   // 107: proto.v1.SuccessResponse
+	(*GetDomainResponse)(nil),                                 // 108: proto.v1.GetDomainResponse
+	(*GetAgentResponse)(nil),                                  // 109: proto.v1.GetAgentResponse
+	(*UpdateAgentResponse)(nil),                               // 110: proto.v1.UpdateAgentResponse
+	(*ListAgentsResponse)(nil),                                // 111: proto.v1.ListAgentsResponse
+	(*GeneratePeeringConfigResponse)(nil),                     // 112: proto.v1.GeneratePeeringConfigResponse
+	(*GetPlatformResponse)(nil),                               // 113: proto.v1.GetPlatformResponse
+	(*UpdatePlatformResponse)(nil),                            // 114: proto.v1.UpdatePlatformResponse
+	(*ListPlatformsResponse)(nil),                             // 115: proto.v1.ListPlatformsResponse
+	(*GetNodeResponse)(nil),                                   // 116: proto.v1.GetNodeResponse
+	(*UpdateNodeResponse)(nil),                                // 117: proto.v1.UpdateNodeResponse
+	(*ListNodesResponse)(nil),                                 // 118: proto.v1.ListNodesResponse
+	(*GetNodeCPUMapResponse)(nil),                             // 119: proto.v1.GetNodeCPUMapResponse
+	(*ValidateNodeTopologyResponse)(nil),                      // 120: proto.v1.ValidateNodeTopologyResponse
+	(*Region)(nil),                                            // 121: proto.v1.Region
+	(*ListRegionsResponse)(nil),                               // 122: proto.v1.ListRegionsResponse
+	(*ListCountriesCitiesResponse)(nil),                       // 123: proto.v1.ListCountriesCitiesResponse
+	(*ListDatacentersResponse)(nil),                           // 124: proto.v1.ListDatacentersResponse
+	(*GetNodePlacementPolicyResponse)(nil),                    // 125: proto.v1.GetNodePlacementPolicyResponse
+	(*UpdateNodePlacementPolicyResponse)(nil),                 // 126: proto.v1.UpdateNodePlacementPolicyResponse
+	(*GetVMTemplateResponse)(nil),                             // 127: proto.v1.GetVMTemplateResponse
+	(*UpdateVMTemplateResponse)(nil),                          // 128: proto.v1.UpdateVMTemplateResponse
+	(*ListVMTemplatesResponse)(nil),                           // 129: proto.v1.ListVMTemplatesResponse
+	(*GetCloudInitTemplateResponse)(nil),                      // 130: proto.v1.GetCloudInitTemplateResponse
+	(*UpdateCloudInitTemplateResponse)(nil),                   // 131: proto.v1.UpdateCloudInitTemplateResponse
+	(*ListCloudInitTemplatesResponse)(nil),                    // 132: proto.v1.ListCloudInitTemplatesResponse
+	(*CalculatePlanPricingResponse)(nil),                      // 133: proto.v1.CalculatePlanPricingResponse
+	(*ListAssignableNodesForPlanResponse)(nil),                // 134: proto.v1.ListAssignableNodesForPlanResponse
+	(*GetProviderOnboardingChecklistResponse)(nil),            // 135: proto.v1.GetProviderOnboardingChecklistResponse
+	(*GetNetworkResponse)(nil),                                // 136: proto.v1.GetNetworkResponse
+	(*UpdateNetworkResponse)(nil),                             // 137: proto.v1.UpdateNetworkResponse
+	(*ListNetworksResponse)(nil),                              // 138: proto.v1.ListNetworksResponse
+	(*GetNodeNetworkResponse)(nil),                            // 139: proto.v1.GetNodeNetworkResponse
+	(*ListNetworkNodesResponse)(nil),                          // 140: proto.v1.ListNetworkNodesResponse
+	(*GetPrefixResponse)(nil),                                 // 141: proto.v1.GetPrefixResponse
+	(*UpdatePrefixResponse)(nil),                              // 142: proto.v1.UpdatePrefixResponse
+	(*ListPrefixesResponse)(nil),                              // 143: proto.v1.ListPrefixesResponse
+	(*ListAllocationsResponse)(nil),                           // 144: proto.v1.ListAllocationsResponse
+	(*GetPrefixUtilizationResponse)(nil),                      // 145: proto.v1.GetPrefixUtilizationResponse
+	(*ListAvailableIPsResponse)(nil),                          // 146: proto.v1.ListAvailableIPsResponse
+	(*ListDashboardInfrastructureResponse)(nil),               // 147: proto.v1.ListDashboardInfrastructureResponse
+	(*GetDashboardSummaryResponse)(nil),                       // 148: proto.v1.GetDashboardSummaryResponse
+	(*ListDashboardVirtualMachinesResponse)(nil),              // 149: proto.v1.ListDashboardVirtualMachinesResponse
+	(*GetDashboardAssetSalesTimeseriesResponse)(nil),          // 150: proto.v1.GetDashboardAssetSalesTimeseriesResponse
+	(*GetDashboardCustomerAcquisitionTimeseriesResponse)(nil), // 151: proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
+	(*ListDashboardTicketStatisticsResponse)(nil),             // 152: proto.v1.ListDashboardTicketStatisticsResponse
+	(*ListDashboardIpamResponse)(nil),                         // 153: proto.v1.ListDashboardIpamResponse
+	(*ListDashboardIpamAssignmentsResponse)(nil),              // 154: proto.v1.ListDashboardIpamAssignmentsResponse
+	(*ListDashboardPlanSubscriptionStatsResponse)(nil),        // 155: proto.v1.ListDashboardPlanSubscriptionStatsResponse
+	(*ListDashboardAddonCatalogStatsResponse)(nil),            // 156: proto.v1.ListDashboardAddonCatalogStatsResponse
+	(*GetDashboardBillingSalesResponse)(nil),                  // 157: proto.v1.GetDashboardBillingSalesResponse
+	(*ProviderDashboardPlansTabStats)(nil),                    // 158: proto.v1.ProviderDashboardPlansTabStats
+	(*ListProviderCustomersResponse)(nil),                     // 159: proto.v1.ListProviderCustomersResponse
+	(*GetProviderCustomerStatsResponse)(nil),                  // 160: proto.v1.GetProviderCustomerStatsResponse
+	(*GetProviderCustomerResponse)(nil),                       // 161: proto.v1.GetProviderCustomerResponse
+	(*GetProviderCustomerBillingResponse)(nil),                // 162: proto.v1.GetProviderCustomerBillingResponse
+	(*ListProviderCustomerAssetsResponse)(nil),                // 163: proto.v1.ListProviderCustomerAssetsResponse
+	(*VirtualMachine)(nil),                                    // 164: proto.v1.VirtualMachine
+	(*ListPreflightChecksResponse)(nil),                       // 165: proto.v1.ListPreflightChecksResponse
+	(*StartPlanLiveValidationResponse)(nil),                   // 166: proto.v1.StartPlanLiveValidationResponse
+	(*GetPlanLiveValidationResponse)(nil),                     // 167: proto.v1.GetPlanLiveValidationResponse
+	(*ListEligibleNodesForPlanResponse)(nil),                  // 168: proto.v1.ListEligibleNodesForPlanResponse
+	(*ListPlanLiveValidationsResponse)(nil),                   // 169: proto.v1.ListPlanLiveValidationsResponse
+	(*ListPlanLiveValidationBenchmarksResponse)(nil),          // 170: proto.v1.ListPlanLiveValidationBenchmarksResponse
+	(*ListProviderReviewsResponse)(nil),                       // 171: proto.v1.ListProviderReviewsResponse
+	(*CreateProviderReviewReplyResponse)(nil),                 // 172: proto.v1.CreateProviderReviewReplyResponse
+	(*UpdateProviderReviewReplyResponse)(nil),                 // 173: proto.v1.UpdateProviderReviewReplyResponse
+	(*DeleteProviderReviewReplyResponse)(nil),                 // 174: proto.v1.DeleteProviderReviewReplyResponse
+	(*GetSmtpOutboundProviderPolicyResponse)(nil),             // 175: proto.v1.GetSmtpOutboundProviderPolicyResponse
+	(*ListVirtualMachineSmtpOutboundPoliciesResponse)(nil),    // 176: proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
+	(*VirtualMachineSmtpOutboundPolicyView)(nil),              // 177: proto.v1.VirtualMachineSmtpOutboundPolicyView
+	(*GetProviderTicketNotificationPolicyResponse)(nil),       // 178: proto.v1.GetProviderTicketNotificationPolicyResponse
+	(*GetMyStorefrontResponse)(nil),                           // 179: proto.v1.GetMyStorefrontResponse
+	(*PreviewMyStorefrontResponse)(nil),                       // 180: proto.v1.PreviewMyStorefrontResponse
 }
 var file_proto_v1_provider_services_proto_depIdxs = []int32{
 	0,   // 0: proto.v1.DomainService.CreateDomain:input_type -> proto.v1.CreateDomainRequest
@@ -450,292 +374,236 @@ var file_proto_v1_provider_services_proto_depIdxs = []int32{
 	7,   // 7: proto.v1.AgentService.DeleteAgent:input_type -> proto.v1.DeleteAgentRequest
 	8,   // 8: proto.v1.AgentService.ListAgents:input_type -> proto.v1.ListAgentsRequest
 	9,   // 9: proto.v1.AgentService.GeneratePeeringConfig:input_type -> proto.v1.GeneratePeeringConfigRequest
-	10,  // 10: proto.v1.AgentService.GenerateInstallCommand:input_type -> proto.v1.GenerateInstallCommandRequest
-	11,  // 11: proto.v1.AgentService.UploadInboundPeeringConfig:input_type -> proto.v1.UploadInboundPeeringConfigRequest
-	12,  // 12: proto.v1.MetricsCredentialService.CreateRemovedCredential:input_type -> proto.v1.CreateRemovedCredentialRequest
-	13,  // 13: proto.v1.MetricsCredentialService.ListRemovedCredentials:input_type -> proto.v1.ListRemovedCredentialsRequest
-	14,  // 14: proto.v1.MetricsCredentialService.RevokeRemovedCredential:input_type -> proto.v1.RevokeRemovedCredentialRequest
-	15,  // 15: proto.v1.MetricsCredentialService.RotateRemovedCredential:input_type -> proto.v1.RotateRemovedCredentialRequest
-	16,  // 16: proto.v1.PlatformService.CreatePlatform:input_type -> proto.v1.CreatePlatformRequest
-	17,  // 17: proto.v1.PlatformService.AssignAgent:input_type -> proto.v1.AssignAgentRequest
-	18,  // 18: proto.v1.PlatformService.UnassignAgent:input_type -> proto.v1.UnassignAgentRequest
-	19,  // 19: proto.v1.PlatformService.GetPlatform:input_type -> proto.v1.GetPlatformRequest
-	20,  // 20: proto.v1.PlatformService.UpdatePlatform:input_type -> proto.v1.UpdatePlatformRequest
-	21,  // 21: proto.v1.PlatformService.DeletePlatform:input_type -> proto.v1.DeletePlatformRequest
-	22,  // 22: proto.v1.PlatformService.ListPlatforms:input_type -> proto.v1.ListPlatformsRequest
-	23,  // 23: proto.v1.NodeService.CreateNode:input_type -> proto.v1.CreateNodeRequest
-	24,  // 24: proto.v1.NodeService.GetNode:input_type -> proto.v1.GetNodeRequest
-	25,  // 25: proto.v1.NodeService.UpdateNode:input_type -> proto.v1.UpdateNodeRequest
-	26,  // 26: proto.v1.NodeService.DeleteNode:input_type -> proto.v1.DeleteNodeRequest
-	27,  // 27: proto.v1.NodeService.ListNodes:input_type -> proto.v1.ListNodesRequest
-	28,  // 28: proto.v1.NodeService.GetNodeCPUMap:input_type -> proto.v1.GetNodeCPUMapRequest
-	29,  // 29: proto.v1.NodeService.ValidateNodeTopology:input_type -> proto.v1.ValidateNodeTopologyRequest
-	30,  // 30: proto.v1.RegionService.CreateRegion:input_type -> proto.v1.CreateRegionRequest
-	31,  // 31: proto.v1.RegionService.DeleteRegion:input_type -> proto.v1.DeleteRegionRequest
-	32,  // 32: proto.v1.RegionService.GetRegion:input_type -> proto.v1.GetRegionRequest
-	33,  // 33: proto.v1.RegionService.ListRegions:input_type -> proto.v1.ListRegionsRequest
-	34,  // 34: proto.v1.RegionService.ListCountriesCities:input_type -> proto.v1.ListCountriesCitiesRequest
-	35,  // 35: proto.v1.RegionService.ListDatacenters:input_type -> proto.v1.ListDatacentersRequest
-	36,  // 36: proto.v1.NodePlacementService.GetNodePlacementPolicy:input_type -> proto.v1.GetNodePlacementPolicyRequest
-	37,  // 37: proto.v1.NodePlacementService.UpdateNodePlacementPolicy:input_type -> proto.v1.UpdateNodePlacementPolicyRequest
-	38,  // 38: proto.v1.VMTemplateService.CreateVMTemplate:input_type -> proto.v1.CreateVMTemplateRequest
-	39,  // 39: proto.v1.VMTemplateService.GetVMTemplate:input_type -> proto.v1.GetVMTemplateRequest
-	40,  // 40: proto.v1.VMTemplateService.UpdateVMTemplate:input_type -> proto.v1.UpdateVMTemplateRequest
-	41,  // 41: proto.v1.VMTemplateService.DeleteVMTemplate:input_type -> proto.v1.DeleteVMTemplateRequest
-	42,  // 42: proto.v1.VMTemplateService.ListVMTemplates:input_type -> proto.v1.ListVMTemplatesRequest
-	43,  // 43: proto.v1.CloudInitTemplateService.CreateCloudInitTemplate:input_type -> proto.v1.CreateCloudInitTemplateRequest
-	44,  // 44: proto.v1.CloudInitTemplateService.GetCloudInitTemplate:input_type -> proto.v1.GetCloudInitTemplateRequest
-	45,  // 45: proto.v1.CloudInitTemplateService.UpdateCloudInitTemplate:input_type -> proto.v1.UpdateCloudInitTemplateRequest
-	46,  // 46: proto.v1.CloudInitTemplateService.DeleteCloudInitTemplate:input_type -> proto.v1.DeleteCloudInitTemplateRequest
-	47,  // 47: proto.v1.CloudInitTemplateService.ListCloudInitTemplates:input_type -> proto.v1.ListCloudInitTemplatesRequest
-	48,  // 48: proto.v1.ProviderPlanService.CreatePlan:input_type -> proto.v1.CreatePlanRequest
-	49,  // 49: proto.v1.ProviderPlanService.UpdatePlan:input_type -> proto.v1.UpdatePlanRequest
-	50,  // 50: proto.v1.ProviderPlanService.DeletePlan:input_type -> proto.v1.DeletePlanRequest
-	51,  // 51: proto.v1.ProviderPlanService.CalculatePlanPricing:input_type -> proto.v1.CalculatePlanPricingRequest
-	52,  // 52: proto.v1.ProviderPlanService.ListAssignableNodesForPlan:input_type -> proto.v1.ListAssignableNodesForPlanRequest
-	53,  // 53: proto.v1.ProviderConnectService.CreateConnectAccount:input_type -> proto.v1.CreateConnectAccountRequest
-	54,  // 54: proto.v1.ProviderConnectService.GetConnectAccount:input_type -> google.protobuf.Empty
-	54,  // 55: proto.v1.ProviderConnectService.DisconnectConnectAccount:input_type -> google.protobuf.Empty
-	55,  // 56: proto.v1.ProviderConnectService.StartConnectOAuth:input_type -> proto.v1.StartConnectOAuthRequest
-	56,  // 57: proto.v1.ProviderConnectService.CompleteConnectOAuth:input_type -> proto.v1.CompleteConnectOAuthRequest
-	54,  // 58: proto.v1.ProviderConnectService.CreateConnectTaxSession:input_type -> google.protobuf.Empty
-	54,  // 59: proto.v1.ProviderConnectService.GetConnectTaxSettings:input_type -> google.protobuf.Empty
-	57,  // 60: proto.v1.ProviderConnectService.UpdateConnectTaxSettings:input_type -> proto.v1.UpdateConnectTaxSettingsRequest
-	54,  // 61: proto.v1.ProviderConnectService.ListConnectTaxRegistrations:input_type -> google.protobuf.Empty
-	58,  // 62: proto.v1.ProviderConnectService.CreateConnectTaxRegistration:input_type -> proto.v1.CreateConnectTaxRegistrationRequest
-	59,  // 63: proto.v1.ProviderConnectService.ExpireConnectTaxRegistration:input_type -> proto.v1.ExpireConnectTaxRegistrationRequest
-	60,  // 64: proto.v1.ProviderOnboardingService.GetProviderOnboardingChecklist:input_type -> proto.v1.GetProviderOnboardingChecklistRequest
-	61,  // 65: proto.v1.ManualPayoutService.CreateManualPayout:input_type -> proto.v1.CreateManualPayoutRequest
-	54,  // 66: proto.v1.ManualPayoutService.GetManualPayout:input_type -> google.protobuf.Empty
-	54,  // 67: proto.v1.ManualPayoutService.DeleteManualPayout:input_type -> google.protobuf.Empty
-	62,  // 68: proto.v1.PayoutInvoiceService.ListPayoutInvoices:input_type -> proto.v1.ListPayoutInvoicesRequest
-	63,  // 69: proto.v1.PayoutInvoiceService.GetPayoutInvoice:input_type -> proto.v1.GetPayoutInvoiceRequest
-	64,  // 70: proto.v1.PayoutInvoiceService.GetProviderRevenue:input_type -> proto.v1.GetProviderRevenueRequest
-	54,  // 71: proto.v1.PayoutConfigurationService.GetPayoutConfiguration:input_type -> google.protobuf.Empty
-	65,  // 72: proto.v1.PayoutConfigurationService.UpdatePayoutConfiguration:input_type -> proto.v1.UpdatePayoutConfigurationRequest
-	66,  // 73: proto.v1.IPAMService.CreateNetwork:input_type -> proto.v1.CreateNetworkRequest
-	67,  // 74: proto.v1.IPAMService.GetNetwork:input_type -> proto.v1.GetNetworkRequest
-	68,  // 75: proto.v1.IPAMService.UpdateNetwork:input_type -> proto.v1.UpdateNetworkRequest
-	69,  // 76: proto.v1.IPAMService.DeleteNetwork:input_type -> proto.v1.DeleteNetworkRequest
-	70,  // 77: proto.v1.IPAMService.ListNetworks:input_type -> proto.v1.ListNetworksRequest
-	71,  // 78: proto.v1.IPAMService.AssignNetworkToNode:input_type -> proto.v1.AssignNetworkToNodeRequest
-	72,  // 79: proto.v1.IPAMService.UnassignNetworkFromNode:input_type -> proto.v1.UnassignNetworkFromNodeRequest
-	73,  // 80: proto.v1.IPAMService.GetNodeNetwork:input_type -> proto.v1.GetNodeNetworkRequest
-	74,  // 81: proto.v1.IPAMService.ListNetworkNodes:input_type -> proto.v1.ListNetworkNodesRequest
-	75,  // 82: proto.v1.IPAMService.CreatePrefix:input_type -> proto.v1.CreatePrefixRequest
-	76,  // 83: proto.v1.IPAMService.GetPrefix:input_type -> proto.v1.GetPrefixRequest
-	77,  // 84: proto.v1.IPAMService.UpdatePrefix:input_type -> proto.v1.UpdatePrefixRequest
-	78,  // 85: proto.v1.IPAMService.DeletePrefix:input_type -> proto.v1.DeletePrefixRequest
-	79,  // 86: proto.v1.IPAMService.ListPrefixes:input_type -> proto.v1.ListPrefixesRequest
-	80,  // 87: proto.v1.IPAMService.ListAllocations:input_type -> proto.v1.ListAllocationsRequest
-	81,  // 88: proto.v1.IPAMService.AddReservedIP:input_type -> proto.v1.AddReservedIPRequest
-	82,  // 89: proto.v1.IPAMService.RemoveReservedIP:input_type -> proto.v1.RemoveReservedIPRequest
-	83,  // 90: proto.v1.IPAMService.ReserveAllPrefixIPs:input_type -> proto.v1.ReserveAllPrefixIPsRequest
-	84,  // 91: proto.v1.IPAMService.ClearAllPrefixReservedIPs:input_type -> proto.v1.ClearAllPrefixReservedIPsRequest
-	85,  // 92: proto.v1.IPAMService.AddReservedPrefix:input_type -> proto.v1.AddReservedPrefixRequest
-	86,  // 93: proto.v1.IPAMService.RemoveReservedPrefix:input_type -> proto.v1.RemoveReservedPrefixRequest
-	87,  // 94: proto.v1.IPAMService.GetPrefixUtilization:input_type -> proto.v1.GetPrefixUtilizationRequest
-	88,  // 95: proto.v1.IPAMService.ListAvailableIPs:input_type -> proto.v1.ListAvailableIPsRequest
-	89,  // 96: proto.v1.ProviderDashboardService.ListDashboardInfrastructure:input_type -> proto.v1.ListDashboardInfrastructureRequest
-	90,  // 97: proto.v1.ProviderDashboardService.GetDashboardSummary:input_type -> proto.v1.GetDashboardSummaryRequest
-	91,  // 98: proto.v1.ProviderDashboardService.ListDashboardVirtualMachines:input_type -> proto.v1.ListDashboardVirtualMachinesRequest
-	92,  // 99: proto.v1.ProviderDashboardService.GetDashboardAssetSalesTimeseries:input_type -> proto.v1.GetDashboardAssetSalesTimeseriesRequest
-	93,  // 100: proto.v1.ProviderDashboardService.GetDashboardCustomerAcquisitionTimeseries:input_type -> proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
-	94,  // 101: proto.v1.ProviderDashboardService.ListDashboardTicketStatistics:input_type -> proto.v1.ListDashboardTicketStatisticsRequest
-	95,  // 102: proto.v1.ProviderDashboardService.ListDashboardIpam:input_type -> proto.v1.ListDashboardIpamRequest
-	96,  // 103: proto.v1.ProviderDashboardService.ListDashboardIpamAssignments:input_type -> proto.v1.ListDashboardIpamAssignmentsRequest
-	97,  // 104: proto.v1.ProviderDashboardService.ListDashboardPlanSubscriptionStats:input_type -> proto.v1.ListDashboardPlanSubscriptionStatsRequest
-	98,  // 105: proto.v1.ProviderDashboardService.ListDashboardAddonCatalogStats:input_type -> proto.v1.ListDashboardAddonCatalogStatsRequest
-	99,  // 106: proto.v1.ProviderDashboardService.GetDashboardBillingSales:input_type -> proto.v1.GetDashboardBillingSalesRequest
-	54,  // 107: proto.v1.ProviderDashboardPlansTabService.GetDashboardPlansTabStats:input_type -> google.protobuf.Empty
-	100, // 108: proto.v1.ProviderCustomerService.ListProviderCustomers:input_type -> proto.v1.ListProviderCustomersRequest
-	54,  // 109: proto.v1.ProviderCustomerService.GetProviderCustomerStats:input_type -> google.protobuf.Empty
-	101, // 110: proto.v1.ProviderCustomerService.GetProviderCustomer:input_type -> proto.v1.GetProviderCustomerRequest
-	101, // 111: proto.v1.ProviderCustomerService.GetProviderCustomerBilling:input_type -> proto.v1.GetProviderCustomerRequest
-	102, // 112: proto.v1.ProviderCustomerService.ListProviderCustomerAssets:input_type -> proto.v1.ListProviderCustomerAssetsRequest
-	103, // 113: proto.v1.ProviderCustomerService.StartProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
-	103, // 114: proto.v1.ProviderCustomerService.StopProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
-	103, // 115: proto.v1.ProviderCustomerService.RestartProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
-	104, // 116: proto.v1.ProviderCustomerService.SuspendProviderCustomerVirtualMachine:input_type -> proto.v1.SuspendProviderCustomerVirtualMachineRequest
-	105, // 117: proto.v1.ProviderCustomerService.UnblockProviderCustomerVirtualMachine:input_type -> proto.v1.UnblockProviderCustomerVirtualMachineRequest
-	106, // 118: proto.v1.ProviderCustomerService.BlockProviderCustomerPurchases:input_type -> proto.v1.BlockProviderCustomerPurchasesRequest
-	107, // 119: proto.v1.ProviderCustomerService.UnblockProviderCustomerPurchases:input_type -> proto.v1.UnblockProviderCustomerPurchasesRequest
-	108, // 120: proto.v1.PreflightService.ListPreflightChecks:input_type -> proto.v1.ListPreflightChecksRequest
-	109, // 121: proto.v1.LiveValidationService.StartPlanLiveValidation:input_type -> proto.v1.StartPlanLiveValidationRequest
-	110, // 122: proto.v1.LiveValidationService.GetPlanLiveValidation:input_type -> proto.v1.GetPlanLiveValidationRequest
-	111, // 123: proto.v1.LiveValidationService.DeletePlanLiveValidation:input_type -> proto.v1.DeletePlanLiveValidationRequest
-	112, // 124: proto.v1.LiveValidationService.ListEligibleNodesForPlan:input_type -> proto.v1.ListEligibleNodesForPlanRequest
-	113, // 125: proto.v1.LiveValidationService.ListPlanLiveValidations:input_type -> proto.v1.ListPlanLiveValidationsRequest
-	114, // 126: proto.v1.LiveValidationService.ListPlanLiveValidationBenchmarks:input_type -> proto.v1.ListPlanLiveValidationBenchmarksRequest
-	115, // 127: proto.v1.ProviderReviewService.ListProviderReviews:input_type -> proto.v1.ListProviderReviewsRequest
-	116, // 128: proto.v1.ProviderReviewService.CreateProviderReviewReply:input_type -> proto.v1.CreateProviderReviewReplyRequest
-	117, // 129: proto.v1.ProviderReviewService.UpdateProviderReviewReply:input_type -> proto.v1.UpdateProviderReviewReplyRequest
-	118, // 130: proto.v1.ProviderReviewService.DeleteProviderReviewReply:input_type -> proto.v1.DeleteProviderReviewReplyRequest
-	54,  // 131: proto.v1.ProviderNetworkService.GetSmtpOutboundProviderPolicy:input_type -> google.protobuf.Empty
-	119, // 132: proto.v1.ProviderNetworkService.UpdateSmtpOutboundProviderPolicy:input_type -> proto.v1.UpdateSmtpOutboundProviderPolicyRequest
-	120, // 133: proto.v1.ProviderNetworkService.ListVirtualMachineSmtpOutboundPolicies:input_type -> proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
-	121, // 134: proto.v1.ProviderNetworkService.UpdateVirtualMachineSmtpOutboundPolicy:input_type -> proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
-	122, // 135: proto.v1.RemovedScriptService.ListRemovedScripts:input_type -> proto.v1.ListRemovedScriptsRequest
-	123, // 136: proto.v1.RemovedScriptService.UpsertRemovedScript:input_type -> proto.v1.UpsertRemovedScriptRequest
-	124, // 137: proto.v1.RemovedScriptService.DeleteRemovedScript:input_type -> proto.v1.DeleteRemovedScriptRequest
-	54,  // 138: proto.v1.ProviderTicketNotificationService.GetProviderTicketNotificationPolicy:input_type -> google.protobuf.Empty
-	125, // 139: proto.v1.ProviderTicketNotificationService.UpdateProviderTicketNotificationPolicy:input_type -> proto.v1.UpdateProviderTicketNotificationPolicyRequest
-	54,  // 140: proto.v1.ProviderTicketNotificationService.SendProviderTicketNotificationTest:input_type -> google.protobuf.Empty
-	54,  // 141: proto.v1.ProviderStorefrontService.GetMyStorefront:input_type -> google.protobuf.Empty
-	126, // 142: proto.v1.ProviderStorefrontService.UpdateMyStorefront:input_type -> proto.v1.UpdateMyStorefrontRequest
-	54,  // 143: proto.v1.ProviderStorefrontService.SubmitMyStorefront:input_type -> google.protobuf.Empty
-	54,  // 144: proto.v1.ProviderStorefrontService.OptInStorefront:input_type -> google.protobuf.Empty
-	54,  // 145: proto.v1.ProviderStorefrontService.OptOutStorefront:input_type -> google.protobuf.Empty
-	54,  // 146: proto.v1.ProviderStorefrontService.PreviewMyStorefront:input_type -> google.protobuf.Empty
-	127, // 147: proto.v1.DomainService.CreateDomain:output_type -> proto.v1.SuccessResponse
-	128, // 148: proto.v1.DomainService.GetDomain:output_type -> proto.v1.GetDomainResponse
-	127, // 149: proto.v1.DomainService.DeleteDomain:output_type -> proto.v1.SuccessResponse
-	127, // 150: proto.v1.DomainService.VerifyDomain:output_type -> proto.v1.SuccessResponse
-	129, // 151: proto.v1.AgentService.CreateAgent:output_type -> proto.v1.GetAgentResponse
-	129, // 152: proto.v1.AgentService.GetAgent:output_type -> proto.v1.GetAgentResponse
-	130, // 153: proto.v1.AgentService.UpdateAgent:output_type -> proto.v1.UpdateAgentResponse
-	127, // 154: proto.v1.AgentService.DeleteAgent:output_type -> proto.v1.SuccessResponse
-	131, // 155: proto.v1.AgentService.ListAgents:output_type -> proto.v1.ListAgentsResponse
-	132, // 156: proto.v1.AgentService.GeneratePeeringConfig:output_type -> proto.v1.GeneratePeeringConfigResponse
-	133, // 157: proto.v1.AgentService.GenerateInstallCommand:output_type -> proto.v1.GenerateInstallCommandResponse
-	134, // 158: proto.v1.AgentService.UploadInboundPeeringConfig:output_type -> proto.v1.UploadInboundPeeringConfigResponse
-	135, // 159: proto.v1.MetricsCredentialService.CreateRemovedCredential:output_type -> proto.v1.CreateRemovedCredentialResponse
-	136, // 160: proto.v1.MetricsCredentialService.ListRemovedCredentials:output_type -> proto.v1.ListRemovedCredentialsResponse
-	127, // 161: proto.v1.MetricsCredentialService.RevokeRemovedCredential:output_type -> proto.v1.SuccessResponse
-	135, // 162: proto.v1.MetricsCredentialService.RotateRemovedCredential:output_type -> proto.v1.CreateRemovedCredentialResponse
-	127, // 163: proto.v1.PlatformService.CreatePlatform:output_type -> proto.v1.SuccessResponse
-	127, // 164: proto.v1.PlatformService.AssignAgent:output_type -> proto.v1.SuccessResponse
-	127, // 165: proto.v1.PlatformService.UnassignAgent:output_type -> proto.v1.SuccessResponse
-	137, // 166: proto.v1.PlatformService.GetPlatform:output_type -> proto.v1.GetPlatformResponse
-	138, // 167: proto.v1.PlatformService.UpdatePlatform:output_type -> proto.v1.UpdatePlatformResponse
-	127, // 168: proto.v1.PlatformService.DeletePlatform:output_type -> proto.v1.SuccessResponse
-	139, // 169: proto.v1.PlatformService.ListPlatforms:output_type -> proto.v1.ListPlatformsResponse
-	127, // 170: proto.v1.NodeService.CreateNode:output_type -> proto.v1.SuccessResponse
-	140, // 171: proto.v1.NodeService.GetNode:output_type -> proto.v1.GetNodeResponse
-	141, // 172: proto.v1.NodeService.UpdateNode:output_type -> proto.v1.UpdateNodeResponse
-	127, // 173: proto.v1.NodeService.DeleteNode:output_type -> proto.v1.SuccessResponse
-	142, // 174: proto.v1.NodeService.ListNodes:output_type -> proto.v1.ListNodesResponse
-	143, // 175: proto.v1.NodeService.GetNodeCPUMap:output_type -> proto.v1.GetNodeCPUMapResponse
-	144, // 176: proto.v1.NodeService.ValidateNodeTopology:output_type -> proto.v1.ValidateNodeTopologyResponse
-	145, // 177: proto.v1.RegionService.CreateRegion:output_type -> proto.v1.Region
-	127, // 178: proto.v1.RegionService.DeleteRegion:output_type -> proto.v1.SuccessResponse
-	145, // 179: proto.v1.RegionService.GetRegion:output_type -> proto.v1.Region
-	146, // 180: proto.v1.RegionService.ListRegions:output_type -> proto.v1.ListRegionsResponse
-	147, // 181: proto.v1.RegionService.ListCountriesCities:output_type -> proto.v1.ListCountriesCitiesResponse
-	148, // 182: proto.v1.RegionService.ListDatacenters:output_type -> proto.v1.ListDatacentersResponse
-	149, // 183: proto.v1.NodePlacementService.GetNodePlacementPolicy:output_type -> proto.v1.GetNodePlacementPolicyResponse
-	150, // 184: proto.v1.NodePlacementService.UpdateNodePlacementPolicy:output_type -> proto.v1.UpdateNodePlacementPolicyResponse
-	127, // 185: proto.v1.VMTemplateService.CreateVMTemplate:output_type -> proto.v1.SuccessResponse
-	151, // 186: proto.v1.VMTemplateService.GetVMTemplate:output_type -> proto.v1.GetVMTemplateResponse
-	152, // 187: proto.v1.VMTemplateService.UpdateVMTemplate:output_type -> proto.v1.UpdateVMTemplateResponse
-	127, // 188: proto.v1.VMTemplateService.DeleteVMTemplate:output_type -> proto.v1.SuccessResponse
-	153, // 189: proto.v1.VMTemplateService.ListVMTemplates:output_type -> proto.v1.ListVMTemplatesResponse
-	127, // 190: proto.v1.CloudInitTemplateService.CreateCloudInitTemplate:output_type -> proto.v1.SuccessResponse
-	154, // 191: proto.v1.CloudInitTemplateService.GetCloudInitTemplate:output_type -> proto.v1.GetCloudInitTemplateResponse
-	155, // 192: proto.v1.CloudInitTemplateService.UpdateCloudInitTemplate:output_type -> proto.v1.UpdateCloudInitTemplateResponse
-	127, // 193: proto.v1.CloudInitTemplateService.DeleteCloudInitTemplate:output_type -> proto.v1.SuccessResponse
-	156, // 194: proto.v1.CloudInitTemplateService.ListCloudInitTemplates:output_type -> proto.v1.ListCloudInitTemplatesResponse
-	127, // 195: proto.v1.ProviderPlanService.CreatePlan:output_type -> proto.v1.SuccessResponse
-	127, // 196: proto.v1.ProviderPlanService.UpdatePlan:output_type -> proto.v1.SuccessResponse
-	127, // 197: proto.v1.ProviderPlanService.DeletePlan:output_type -> proto.v1.SuccessResponse
-	157, // 198: proto.v1.ProviderPlanService.CalculatePlanPricing:output_type -> proto.v1.CalculatePlanPricingResponse
-	158, // 199: proto.v1.ProviderPlanService.ListAssignableNodesForPlan:output_type -> proto.v1.ListAssignableNodesForPlanResponse
-	159, // 200: proto.v1.ProviderConnectService.CreateConnectAccount:output_type -> proto.v1.CreateConnectAccountResponse
-	160, // 201: proto.v1.ProviderConnectService.GetConnectAccount:output_type -> proto.v1.GetConnectAccountResponse
-	127, // 202: proto.v1.ProviderConnectService.DisconnectConnectAccount:output_type -> proto.v1.SuccessResponse
-	161, // 203: proto.v1.ProviderConnectService.StartConnectOAuth:output_type -> proto.v1.StartConnectOAuthResponse
-	162, // 204: proto.v1.ProviderConnectService.CompleteConnectOAuth:output_type -> proto.v1.CompleteConnectOAuthResponse
-	163, // 205: proto.v1.ProviderConnectService.CreateConnectTaxSession:output_type -> proto.v1.CreateConnectTaxSessionResponse
-	164, // 206: proto.v1.ProviderConnectService.GetConnectTaxSettings:output_type -> proto.v1.GetConnectTaxSettingsResponse
-	165, // 207: proto.v1.ProviderConnectService.UpdateConnectTaxSettings:output_type -> proto.v1.UpdateConnectTaxSettingsResponse
-	166, // 208: proto.v1.ProviderConnectService.ListConnectTaxRegistrations:output_type -> proto.v1.ListConnectTaxRegistrationsResponse
-	167, // 209: proto.v1.ProviderConnectService.CreateConnectTaxRegistration:output_type -> proto.v1.CreateConnectTaxRegistrationResponse
-	168, // 210: proto.v1.ProviderConnectService.ExpireConnectTaxRegistration:output_type -> proto.v1.ExpireConnectTaxRegistrationResponse
-	169, // 211: proto.v1.ProviderOnboardingService.GetProviderOnboardingChecklist:output_type -> proto.v1.GetProviderOnboardingChecklistResponse
-	170, // 212: proto.v1.ManualPayoutService.CreateManualPayout:output_type -> proto.v1.CreateManualPayoutResponse
-	171, // 213: proto.v1.ManualPayoutService.GetManualPayout:output_type -> proto.v1.GetManualPayoutResponse
-	127, // 214: proto.v1.ManualPayoutService.DeleteManualPayout:output_type -> proto.v1.SuccessResponse
-	172, // 215: proto.v1.PayoutInvoiceService.ListPayoutInvoices:output_type -> proto.v1.ListPayoutInvoicesResponse
-	173, // 216: proto.v1.PayoutInvoiceService.GetPayoutInvoice:output_type -> proto.v1.GetPayoutInvoiceResponse
-	174, // 217: proto.v1.PayoutInvoiceService.GetProviderRevenue:output_type -> proto.v1.GetProviderRevenueResponse
-	175, // 218: proto.v1.PayoutConfigurationService.GetPayoutConfiguration:output_type -> proto.v1.GetPayoutConfigurationResponse
-	175, // 219: proto.v1.PayoutConfigurationService.UpdatePayoutConfiguration:output_type -> proto.v1.GetPayoutConfigurationResponse
-	127, // 220: proto.v1.IPAMService.CreateNetwork:output_type -> proto.v1.SuccessResponse
-	176, // 221: proto.v1.IPAMService.GetNetwork:output_type -> proto.v1.GetNetworkResponse
-	177, // 222: proto.v1.IPAMService.UpdateNetwork:output_type -> proto.v1.UpdateNetworkResponse
-	127, // 223: proto.v1.IPAMService.DeleteNetwork:output_type -> proto.v1.SuccessResponse
-	178, // 224: proto.v1.IPAMService.ListNetworks:output_type -> proto.v1.ListNetworksResponse
-	127, // 225: proto.v1.IPAMService.AssignNetworkToNode:output_type -> proto.v1.SuccessResponse
-	127, // 226: proto.v1.IPAMService.UnassignNetworkFromNode:output_type -> proto.v1.SuccessResponse
-	179, // 227: proto.v1.IPAMService.GetNodeNetwork:output_type -> proto.v1.GetNodeNetworkResponse
-	180, // 228: proto.v1.IPAMService.ListNetworkNodes:output_type -> proto.v1.ListNetworkNodesResponse
-	127, // 229: proto.v1.IPAMService.CreatePrefix:output_type -> proto.v1.SuccessResponse
-	181, // 230: proto.v1.IPAMService.GetPrefix:output_type -> proto.v1.GetPrefixResponse
-	182, // 231: proto.v1.IPAMService.UpdatePrefix:output_type -> proto.v1.UpdatePrefixResponse
-	127, // 232: proto.v1.IPAMService.DeletePrefix:output_type -> proto.v1.SuccessResponse
-	183, // 233: proto.v1.IPAMService.ListPrefixes:output_type -> proto.v1.ListPrefixesResponse
-	184, // 234: proto.v1.IPAMService.ListAllocations:output_type -> proto.v1.ListAllocationsResponse
-	127, // 235: proto.v1.IPAMService.AddReservedIP:output_type -> proto.v1.SuccessResponse
-	127, // 236: proto.v1.IPAMService.RemoveReservedIP:output_type -> proto.v1.SuccessResponse
-	127, // 237: proto.v1.IPAMService.ReserveAllPrefixIPs:output_type -> proto.v1.SuccessResponse
-	127, // 238: proto.v1.IPAMService.ClearAllPrefixReservedIPs:output_type -> proto.v1.SuccessResponse
-	127, // 239: proto.v1.IPAMService.AddReservedPrefix:output_type -> proto.v1.SuccessResponse
-	127, // 240: proto.v1.IPAMService.RemoveReservedPrefix:output_type -> proto.v1.SuccessResponse
-	185, // 241: proto.v1.IPAMService.GetPrefixUtilization:output_type -> proto.v1.GetPrefixUtilizationResponse
-	186, // 242: proto.v1.IPAMService.ListAvailableIPs:output_type -> proto.v1.ListAvailableIPsResponse
-	187, // 243: proto.v1.ProviderDashboardService.ListDashboardInfrastructure:output_type -> proto.v1.ListDashboardInfrastructureResponse
-	188, // 244: proto.v1.ProviderDashboardService.GetDashboardSummary:output_type -> proto.v1.GetDashboardSummaryResponse
-	189, // 245: proto.v1.ProviderDashboardService.ListDashboardVirtualMachines:output_type -> proto.v1.ListDashboardVirtualMachinesResponse
-	190, // 246: proto.v1.ProviderDashboardService.GetDashboardAssetSalesTimeseries:output_type -> proto.v1.GetDashboardAssetSalesTimeseriesResponse
-	191, // 247: proto.v1.ProviderDashboardService.GetDashboardCustomerAcquisitionTimeseries:output_type -> proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
-	192, // 248: proto.v1.ProviderDashboardService.ListDashboardTicketStatistics:output_type -> proto.v1.ListDashboardTicketStatisticsResponse
-	193, // 249: proto.v1.ProviderDashboardService.ListDashboardIpam:output_type -> proto.v1.ListDashboardIpamResponse
-	194, // 250: proto.v1.ProviderDashboardService.ListDashboardIpamAssignments:output_type -> proto.v1.ListDashboardIpamAssignmentsResponse
-	195, // 251: proto.v1.ProviderDashboardService.ListDashboardPlanSubscriptionStats:output_type -> proto.v1.ListDashboardPlanSubscriptionStatsResponse
-	196, // 252: proto.v1.ProviderDashboardService.ListDashboardAddonCatalogStats:output_type -> proto.v1.ListDashboardAddonCatalogStatsResponse
-	197, // 253: proto.v1.ProviderDashboardService.GetDashboardBillingSales:output_type -> proto.v1.GetDashboardBillingSalesResponse
-	198, // 254: proto.v1.ProviderDashboardPlansTabService.GetDashboardPlansTabStats:output_type -> proto.v1.ProviderDashboardPlansTabStats
-	199, // 255: proto.v1.ProviderCustomerService.ListProviderCustomers:output_type -> proto.v1.ListProviderCustomersResponse
-	200, // 256: proto.v1.ProviderCustomerService.GetProviderCustomerStats:output_type -> proto.v1.GetProviderCustomerStatsResponse
-	201, // 257: proto.v1.ProviderCustomerService.GetProviderCustomer:output_type -> proto.v1.GetProviderCustomerResponse
-	202, // 258: proto.v1.ProviderCustomerService.GetProviderCustomerBilling:output_type -> proto.v1.GetProviderCustomerBillingResponse
-	203, // 259: proto.v1.ProviderCustomerService.ListProviderCustomerAssets:output_type -> proto.v1.ListProviderCustomerAssetsResponse
-	204, // 260: proto.v1.ProviderCustomerService.StartProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
-	204, // 261: proto.v1.ProviderCustomerService.StopProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
-	204, // 262: proto.v1.ProviderCustomerService.RestartProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
-	204, // 263: proto.v1.ProviderCustomerService.SuspendProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
-	204, // 264: proto.v1.ProviderCustomerService.UnblockProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
-	127, // 265: proto.v1.ProviderCustomerService.BlockProviderCustomerPurchases:output_type -> proto.v1.SuccessResponse
-	127, // 266: proto.v1.ProviderCustomerService.UnblockProviderCustomerPurchases:output_type -> proto.v1.SuccessResponse
-	205, // 267: proto.v1.PreflightService.ListPreflightChecks:output_type -> proto.v1.ListPreflightChecksResponse
-	206, // 268: proto.v1.LiveValidationService.StartPlanLiveValidation:output_type -> proto.v1.StartPlanLiveValidationResponse
-	207, // 269: proto.v1.LiveValidationService.GetPlanLiveValidation:output_type -> proto.v1.GetPlanLiveValidationResponse
-	127, // 270: proto.v1.LiveValidationService.DeletePlanLiveValidation:output_type -> proto.v1.SuccessResponse
-	208, // 271: proto.v1.LiveValidationService.ListEligibleNodesForPlan:output_type -> proto.v1.ListEligibleNodesForPlanResponse
-	209, // 272: proto.v1.LiveValidationService.ListPlanLiveValidations:output_type -> proto.v1.ListPlanLiveValidationsResponse
-	210, // 273: proto.v1.LiveValidationService.ListPlanLiveValidationBenchmarks:output_type -> proto.v1.ListPlanLiveValidationBenchmarksResponse
-	211, // 274: proto.v1.ProviderReviewService.ListProviderReviews:output_type -> proto.v1.ListProviderReviewsResponse
-	212, // 275: proto.v1.ProviderReviewService.CreateProviderReviewReply:output_type -> proto.v1.CreateProviderReviewReplyResponse
-	213, // 276: proto.v1.ProviderReviewService.UpdateProviderReviewReply:output_type -> proto.v1.UpdateProviderReviewReplyResponse
-	214, // 277: proto.v1.ProviderReviewService.DeleteProviderReviewReply:output_type -> proto.v1.DeleteProviderReviewReplyResponse
-	215, // 278: proto.v1.ProviderNetworkService.GetSmtpOutboundProviderPolicy:output_type -> proto.v1.GetSmtpOutboundProviderPolicyResponse
-	215, // 279: proto.v1.ProviderNetworkService.UpdateSmtpOutboundProviderPolicy:output_type -> proto.v1.GetSmtpOutboundProviderPolicyResponse
-	216, // 280: proto.v1.ProviderNetworkService.ListVirtualMachineSmtpOutboundPolicies:output_type -> proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
-	217, // 281: proto.v1.ProviderNetworkService.UpdateVirtualMachineSmtpOutboundPolicy:output_type -> proto.v1.VirtualMachineSmtpOutboundPolicyView
-	218, // 282: proto.v1.RemovedScriptService.ListRemovedScripts:output_type -> proto.v1.ListRemovedScriptsResponse
-	219, // 283: proto.v1.RemovedScriptService.UpsertRemovedScript:output_type -> proto.v1.RemovedScript
-	127, // 284: proto.v1.RemovedScriptService.DeleteRemovedScript:output_type -> proto.v1.SuccessResponse
-	220, // 285: proto.v1.ProviderTicketNotificationService.GetProviderTicketNotificationPolicy:output_type -> proto.v1.GetProviderTicketNotificationPolicyResponse
-	220, // 286: proto.v1.ProviderTicketNotificationService.UpdateProviderTicketNotificationPolicy:output_type -> proto.v1.GetProviderTicketNotificationPolicyResponse
-	127, // 287: proto.v1.ProviderTicketNotificationService.SendProviderTicketNotificationTest:output_type -> proto.v1.SuccessResponse
-	221, // 288: proto.v1.ProviderStorefrontService.GetMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
-	221, // 289: proto.v1.ProviderStorefrontService.UpdateMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
-	221, // 290: proto.v1.ProviderStorefrontService.SubmitMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
-	221, // 291: proto.v1.ProviderStorefrontService.OptInStorefront:output_type -> proto.v1.GetMyStorefrontResponse
-	221, // 292: proto.v1.ProviderStorefrontService.OptOutStorefront:output_type -> proto.v1.GetMyStorefrontResponse
-	222, // 293: proto.v1.ProviderStorefrontService.PreviewMyStorefront:output_type -> proto.v1.PreviewMyStorefrontResponse
-	147, // [147:294] is the sub-list for method output_type
-	0,   // [0:147] is the sub-list for method input_type
+	10,  // 10: proto.v1.PlatformService.CreatePlatform:input_type -> proto.v1.CreatePlatformRequest
+	11,  // 11: proto.v1.PlatformService.AssignAgent:input_type -> proto.v1.AssignAgentRequest
+	12,  // 12: proto.v1.PlatformService.UnassignAgent:input_type -> proto.v1.UnassignAgentRequest
+	13,  // 13: proto.v1.PlatformService.GetPlatform:input_type -> proto.v1.GetPlatformRequest
+	14,  // 14: proto.v1.PlatformService.UpdatePlatform:input_type -> proto.v1.UpdatePlatformRequest
+	15,  // 15: proto.v1.PlatformService.DeletePlatform:input_type -> proto.v1.DeletePlatformRequest
+	16,  // 16: proto.v1.PlatformService.ListPlatforms:input_type -> proto.v1.ListPlatformsRequest
+	17,  // 17: proto.v1.NodeService.CreateNode:input_type -> proto.v1.CreateNodeRequest
+	18,  // 18: proto.v1.NodeService.GetNode:input_type -> proto.v1.GetNodeRequest
+	19,  // 19: proto.v1.NodeService.UpdateNode:input_type -> proto.v1.UpdateNodeRequest
+	20,  // 20: proto.v1.NodeService.DeleteNode:input_type -> proto.v1.DeleteNodeRequest
+	21,  // 21: proto.v1.NodeService.ListNodes:input_type -> proto.v1.ListNodesRequest
+	22,  // 22: proto.v1.NodeService.GetNodeCPUMap:input_type -> proto.v1.GetNodeCPUMapRequest
+	23,  // 23: proto.v1.NodeService.ValidateNodeTopology:input_type -> proto.v1.ValidateNodeTopologyRequest
+	24,  // 24: proto.v1.RegionService.CreateRegion:input_type -> proto.v1.CreateRegionRequest
+	25,  // 25: proto.v1.RegionService.DeleteRegion:input_type -> proto.v1.DeleteRegionRequest
+	26,  // 26: proto.v1.RegionService.GetRegion:input_type -> proto.v1.GetRegionRequest
+	27,  // 27: proto.v1.RegionService.ListRegions:input_type -> proto.v1.ListRegionsRequest
+	28,  // 28: proto.v1.RegionService.ListCountriesCities:input_type -> proto.v1.ListCountriesCitiesRequest
+	29,  // 29: proto.v1.RegionService.ListDatacenters:input_type -> proto.v1.ListDatacentersRequest
+	30,  // 30: proto.v1.NodePlacementService.GetNodePlacementPolicy:input_type -> proto.v1.GetNodePlacementPolicyRequest
+	31,  // 31: proto.v1.NodePlacementService.UpdateNodePlacementPolicy:input_type -> proto.v1.UpdateNodePlacementPolicyRequest
+	32,  // 32: proto.v1.VMTemplateService.CreateVMTemplate:input_type -> proto.v1.CreateVMTemplateRequest
+	33,  // 33: proto.v1.VMTemplateService.GetVMTemplate:input_type -> proto.v1.GetVMTemplateRequest
+	34,  // 34: proto.v1.VMTemplateService.UpdateVMTemplate:input_type -> proto.v1.UpdateVMTemplateRequest
+	35,  // 35: proto.v1.VMTemplateService.DeleteVMTemplate:input_type -> proto.v1.DeleteVMTemplateRequest
+	36,  // 36: proto.v1.VMTemplateService.ListVMTemplates:input_type -> proto.v1.ListVMTemplatesRequest
+	37,  // 37: proto.v1.CloudInitTemplateService.CreateCloudInitTemplate:input_type -> proto.v1.CreateCloudInitTemplateRequest
+	38,  // 38: proto.v1.CloudInitTemplateService.GetCloudInitTemplate:input_type -> proto.v1.GetCloudInitTemplateRequest
+	39,  // 39: proto.v1.CloudInitTemplateService.UpdateCloudInitTemplate:input_type -> proto.v1.UpdateCloudInitTemplateRequest
+	40,  // 40: proto.v1.CloudInitTemplateService.DeleteCloudInitTemplate:input_type -> proto.v1.DeleteCloudInitTemplateRequest
+	41,  // 41: proto.v1.CloudInitTemplateService.ListCloudInitTemplates:input_type -> proto.v1.ListCloudInitTemplatesRequest
+	42,  // 42: proto.v1.ProviderPlanService.CreatePlan:input_type -> proto.v1.CreatePlanRequest
+	43,  // 43: proto.v1.ProviderPlanService.UpdatePlan:input_type -> proto.v1.UpdatePlanRequest
+	44,  // 44: proto.v1.ProviderPlanService.DeletePlan:input_type -> proto.v1.DeletePlanRequest
+	45,  // 45: proto.v1.ProviderPlanService.CalculatePlanPricing:input_type -> proto.v1.CalculatePlanPricingRequest
+	46,  // 46: proto.v1.ProviderPlanService.ListAssignableNodesForPlan:input_type -> proto.v1.ListAssignableNodesForPlanRequest
+	47,  // 47: proto.v1.ProviderOnboardingService.GetProviderOnboardingChecklist:input_type -> proto.v1.GetProviderOnboardingChecklistRequest
+	48,  // 48: proto.v1.IPAMService.CreateNetwork:input_type -> proto.v1.CreateNetworkRequest
+	49,  // 49: proto.v1.IPAMService.GetNetwork:input_type -> proto.v1.GetNetworkRequest
+	50,  // 50: proto.v1.IPAMService.UpdateNetwork:input_type -> proto.v1.UpdateNetworkRequest
+	51,  // 51: proto.v1.IPAMService.DeleteNetwork:input_type -> proto.v1.DeleteNetworkRequest
+	52,  // 52: proto.v1.IPAMService.ListNetworks:input_type -> proto.v1.ListNetworksRequest
+	53,  // 53: proto.v1.IPAMService.AssignNetworkToNode:input_type -> proto.v1.AssignNetworkToNodeRequest
+	54,  // 54: proto.v1.IPAMService.UnassignNetworkFromNode:input_type -> proto.v1.UnassignNetworkFromNodeRequest
+	55,  // 55: proto.v1.IPAMService.GetNodeNetwork:input_type -> proto.v1.GetNodeNetworkRequest
+	56,  // 56: proto.v1.IPAMService.ListNetworkNodes:input_type -> proto.v1.ListNetworkNodesRequest
+	57,  // 57: proto.v1.IPAMService.CreatePrefix:input_type -> proto.v1.CreatePrefixRequest
+	58,  // 58: proto.v1.IPAMService.GetPrefix:input_type -> proto.v1.GetPrefixRequest
+	59,  // 59: proto.v1.IPAMService.UpdatePrefix:input_type -> proto.v1.UpdatePrefixRequest
+	60,  // 60: proto.v1.IPAMService.DeletePrefix:input_type -> proto.v1.DeletePrefixRequest
+	61,  // 61: proto.v1.IPAMService.ListPrefixes:input_type -> proto.v1.ListPrefixesRequest
+	62,  // 62: proto.v1.IPAMService.ListAllocations:input_type -> proto.v1.ListAllocationsRequest
+	63,  // 63: proto.v1.IPAMService.AddReservedIP:input_type -> proto.v1.AddReservedIPRequest
+	64,  // 64: proto.v1.IPAMService.RemoveReservedIP:input_type -> proto.v1.RemoveReservedIPRequest
+	65,  // 65: proto.v1.IPAMService.ReserveAllPrefixIPs:input_type -> proto.v1.ReserveAllPrefixIPsRequest
+	66,  // 66: proto.v1.IPAMService.ClearAllPrefixReservedIPs:input_type -> proto.v1.ClearAllPrefixReservedIPsRequest
+	67,  // 67: proto.v1.IPAMService.AddReservedPrefix:input_type -> proto.v1.AddReservedPrefixRequest
+	68,  // 68: proto.v1.IPAMService.RemoveReservedPrefix:input_type -> proto.v1.RemoveReservedPrefixRequest
+	69,  // 69: proto.v1.IPAMService.GetPrefixUtilization:input_type -> proto.v1.GetPrefixUtilizationRequest
+	70,  // 70: proto.v1.IPAMService.ListAvailableIPs:input_type -> proto.v1.ListAvailableIPsRequest
+	71,  // 71: proto.v1.ProviderDashboardService.ListDashboardInfrastructure:input_type -> proto.v1.ListDashboardInfrastructureRequest
+	72,  // 72: proto.v1.ProviderDashboardService.GetDashboardSummary:input_type -> proto.v1.GetDashboardSummaryRequest
+	73,  // 73: proto.v1.ProviderDashboardService.ListDashboardVirtualMachines:input_type -> proto.v1.ListDashboardVirtualMachinesRequest
+	74,  // 74: proto.v1.ProviderDashboardService.GetDashboardAssetSalesTimeseries:input_type -> proto.v1.GetDashboardAssetSalesTimeseriesRequest
+	75,  // 75: proto.v1.ProviderDashboardService.GetDashboardCustomerAcquisitionTimeseries:input_type -> proto.v1.GetDashboardCustomerAcquisitionTimeseriesRequest
+	76,  // 76: proto.v1.ProviderDashboardService.ListDashboardTicketStatistics:input_type -> proto.v1.ListDashboardTicketStatisticsRequest
+	77,  // 77: proto.v1.ProviderDashboardService.ListDashboardIpam:input_type -> proto.v1.ListDashboardIpamRequest
+	78,  // 78: proto.v1.ProviderDashboardService.ListDashboardIpamAssignments:input_type -> proto.v1.ListDashboardIpamAssignmentsRequest
+	79,  // 79: proto.v1.ProviderDashboardService.ListDashboardPlanSubscriptionStats:input_type -> proto.v1.ListDashboardPlanSubscriptionStatsRequest
+	80,  // 80: proto.v1.ProviderDashboardService.ListDashboardAddonCatalogStats:input_type -> proto.v1.ListDashboardAddonCatalogStatsRequest
+	81,  // 81: proto.v1.ProviderDashboardService.GetDashboardBillingSales:input_type -> proto.v1.GetDashboardBillingSalesRequest
+	82,  // 82: proto.v1.ProviderDashboardPlansTabService.GetDashboardPlansTabStats:input_type -> google.protobuf.Empty
+	83,  // 83: proto.v1.ProviderCustomerService.ListProviderCustomers:input_type -> proto.v1.ListProviderCustomersRequest
+	82,  // 84: proto.v1.ProviderCustomerService.GetProviderCustomerStats:input_type -> google.protobuf.Empty
+	84,  // 85: proto.v1.ProviderCustomerService.GetProviderCustomer:input_type -> proto.v1.GetProviderCustomerRequest
+	84,  // 86: proto.v1.ProviderCustomerService.GetProviderCustomerBilling:input_type -> proto.v1.GetProviderCustomerRequest
+	85,  // 87: proto.v1.ProviderCustomerService.ListProviderCustomerAssets:input_type -> proto.v1.ListProviderCustomerAssetsRequest
+	86,  // 88: proto.v1.ProviderCustomerService.StartProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
+	86,  // 89: proto.v1.ProviderCustomerService.StopProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
+	86,  // 90: proto.v1.ProviderCustomerService.RestartProviderCustomerVirtualMachine:input_type -> proto.v1.ProviderOperateCustomerVirtualMachineRequest
+	87,  // 91: proto.v1.ProviderCustomerService.SuspendProviderCustomerVirtualMachine:input_type -> proto.v1.SuspendProviderCustomerVirtualMachineRequest
+	88,  // 92: proto.v1.ProviderCustomerService.UnblockProviderCustomerVirtualMachine:input_type -> proto.v1.UnblockProviderCustomerVirtualMachineRequest
+	89,  // 93: proto.v1.ProviderCustomerService.BlockProviderCustomerPurchases:input_type -> proto.v1.BlockProviderCustomerPurchasesRequest
+	90,  // 94: proto.v1.ProviderCustomerService.UnblockProviderCustomerPurchases:input_type -> proto.v1.UnblockProviderCustomerPurchasesRequest
+	91,  // 95: proto.v1.PreflightService.ListPreflightChecks:input_type -> proto.v1.ListPreflightChecksRequest
+	92,  // 96: proto.v1.LiveValidationService.StartPlanLiveValidation:input_type -> proto.v1.StartPlanLiveValidationRequest
+	93,  // 97: proto.v1.LiveValidationService.GetPlanLiveValidation:input_type -> proto.v1.GetPlanLiveValidationRequest
+	94,  // 98: proto.v1.LiveValidationService.DeletePlanLiveValidation:input_type -> proto.v1.DeletePlanLiveValidationRequest
+	95,  // 99: proto.v1.LiveValidationService.ListEligibleNodesForPlan:input_type -> proto.v1.ListEligibleNodesForPlanRequest
+	96,  // 100: proto.v1.LiveValidationService.ListPlanLiveValidations:input_type -> proto.v1.ListPlanLiveValidationsRequest
+	97,  // 101: proto.v1.LiveValidationService.ListPlanLiveValidationBenchmarks:input_type -> proto.v1.ListPlanLiveValidationBenchmarksRequest
+	98,  // 102: proto.v1.ProviderReviewService.ListProviderReviews:input_type -> proto.v1.ListProviderReviewsRequest
+	99,  // 103: proto.v1.ProviderReviewService.CreateProviderReviewReply:input_type -> proto.v1.CreateProviderReviewReplyRequest
+	100, // 104: proto.v1.ProviderReviewService.UpdateProviderReviewReply:input_type -> proto.v1.UpdateProviderReviewReplyRequest
+	101, // 105: proto.v1.ProviderReviewService.DeleteProviderReviewReply:input_type -> proto.v1.DeleteProviderReviewReplyRequest
+	82,  // 106: proto.v1.ProviderNetworkService.GetSmtpOutboundProviderPolicy:input_type -> google.protobuf.Empty
+	102, // 107: proto.v1.ProviderNetworkService.UpdateSmtpOutboundProviderPolicy:input_type -> proto.v1.UpdateSmtpOutboundProviderPolicyRequest
+	103, // 108: proto.v1.ProviderNetworkService.ListVirtualMachineSmtpOutboundPolicies:input_type -> proto.v1.ListVirtualMachineSmtpOutboundPoliciesRequest
+	104, // 109: proto.v1.ProviderNetworkService.UpdateVirtualMachineSmtpOutboundPolicy:input_type -> proto.v1.UpdateVirtualMachineSmtpOutboundPolicyRequest
+	82,  // 110: proto.v1.ProviderTicketNotificationService.GetProviderTicketNotificationPolicy:input_type -> google.protobuf.Empty
+	105, // 111: proto.v1.ProviderTicketNotificationService.UpdateProviderTicketNotificationPolicy:input_type -> proto.v1.UpdateProviderTicketNotificationPolicyRequest
+	82,  // 112: proto.v1.ProviderTicketNotificationService.SendProviderTicketNotificationTest:input_type -> google.protobuf.Empty
+	82,  // 113: proto.v1.ProviderStorefrontService.GetMyStorefront:input_type -> google.protobuf.Empty
+	106, // 114: proto.v1.ProviderStorefrontService.UpdateMyStorefront:input_type -> proto.v1.UpdateMyStorefrontRequest
+	82,  // 115: proto.v1.ProviderStorefrontService.SubmitMyStorefront:input_type -> google.protobuf.Empty
+	82,  // 116: proto.v1.ProviderStorefrontService.OptInStorefront:input_type -> google.protobuf.Empty
+	82,  // 117: proto.v1.ProviderStorefrontService.OptOutStorefront:input_type -> google.protobuf.Empty
+	82,  // 118: proto.v1.ProviderStorefrontService.PreviewMyStorefront:input_type -> google.protobuf.Empty
+	107, // 119: proto.v1.DomainService.CreateDomain:output_type -> proto.v1.SuccessResponse
+	108, // 120: proto.v1.DomainService.GetDomain:output_type -> proto.v1.GetDomainResponse
+	107, // 121: proto.v1.DomainService.DeleteDomain:output_type -> proto.v1.SuccessResponse
+	107, // 122: proto.v1.DomainService.VerifyDomain:output_type -> proto.v1.SuccessResponse
+	109, // 123: proto.v1.AgentService.CreateAgent:output_type -> proto.v1.GetAgentResponse
+	109, // 124: proto.v1.AgentService.GetAgent:output_type -> proto.v1.GetAgentResponse
+	110, // 125: proto.v1.AgentService.UpdateAgent:output_type -> proto.v1.UpdateAgentResponse
+	107, // 126: proto.v1.AgentService.DeleteAgent:output_type -> proto.v1.SuccessResponse
+	111, // 127: proto.v1.AgentService.ListAgents:output_type -> proto.v1.ListAgentsResponse
+	112, // 128: proto.v1.AgentService.GeneratePeeringConfig:output_type -> proto.v1.GeneratePeeringConfigResponse
+	107, // 129: proto.v1.PlatformService.CreatePlatform:output_type -> proto.v1.SuccessResponse
+	107, // 130: proto.v1.PlatformService.AssignAgent:output_type -> proto.v1.SuccessResponse
+	107, // 131: proto.v1.PlatformService.UnassignAgent:output_type -> proto.v1.SuccessResponse
+	113, // 132: proto.v1.PlatformService.GetPlatform:output_type -> proto.v1.GetPlatformResponse
+	114, // 133: proto.v1.PlatformService.UpdatePlatform:output_type -> proto.v1.UpdatePlatformResponse
+	107, // 134: proto.v1.PlatformService.DeletePlatform:output_type -> proto.v1.SuccessResponse
+	115, // 135: proto.v1.PlatformService.ListPlatforms:output_type -> proto.v1.ListPlatformsResponse
+	107, // 136: proto.v1.NodeService.CreateNode:output_type -> proto.v1.SuccessResponse
+	116, // 137: proto.v1.NodeService.GetNode:output_type -> proto.v1.GetNodeResponse
+	117, // 138: proto.v1.NodeService.UpdateNode:output_type -> proto.v1.UpdateNodeResponse
+	107, // 139: proto.v1.NodeService.DeleteNode:output_type -> proto.v1.SuccessResponse
+	118, // 140: proto.v1.NodeService.ListNodes:output_type -> proto.v1.ListNodesResponse
+	119, // 141: proto.v1.NodeService.GetNodeCPUMap:output_type -> proto.v1.GetNodeCPUMapResponse
+	120, // 142: proto.v1.NodeService.ValidateNodeTopology:output_type -> proto.v1.ValidateNodeTopologyResponse
+	121, // 143: proto.v1.RegionService.CreateRegion:output_type -> proto.v1.Region
+	107, // 144: proto.v1.RegionService.DeleteRegion:output_type -> proto.v1.SuccessResponse
+	121, // 145: proto.v1.RegionService.GetRegion:output_type -> proto.v1.Region
+	122, // 146: proto.v1.RegionService.ListRegions:output_type -> proto.v1.ListRegionsResponse
+	123, // 147: proto.v1.RegionService.ListCountriesCities:output_type -> proto.v1.ListCountriesCitiesResponse
+	124, // 148: proto.v1.RegionService.ListDatacenters:output_type -> proto.v1.ListDatacentersResponse
+	125, // 149: proto.v1.NodePlacementService.GetNodePlacementPolicy:output_type -> proto.v1.GetNodePlacementPolicyResponse
+	126, // 150: proto.v1.NodePlacementService.UpdateNodePlacementPolicy:output_type -> proto.v1.UpdateNodePlacementPolicyResponse
+	107, // 151: proto.v1.VMTemplateService.CreateVMTemplate:output_type -> proto.v1.SuccessResponse
+	127, // 152: proto.v1.VMTemplateService.GetVMTemplate:output_type -> proto.v1.GetVMTemplateResponse
+	128, // 153: proto.v1.VMTemplateService.UpdateVMTemplate:output_type -> proto.v1.UpdateVMTemplateResponse
+	107, // 154: proto.v1.VMTemplateService.DeleteVMTemplate:output_type -> proto.v1.SuccessResponse
+	129, // 155: proto.v1.VMTemplateService.ListVMTemplates:output_type -> proto.v1.ListVMTemplatesResponse
+	107, // 156: proto.v1.CloudInitTemplateService.CreateCloudInitTemplate:output_type -> proto.v1.SuccessResponse
+	130, // 157: proto.v1.CloudInitTemplateService.GetCloudInitTemplate:output_type -> proto.v1.GetCloudInitTemplateResponse
+	131, // 158: proto.v1.CloudInitTemplateService.UpdateCloudInitTemplate:output_type -> proto.v1.UpdateCloudInitTemplateResponse
+	107, // 159: proto.v1.CloudInitTemplateService.DeleteCloudInitTemplate:output_type -> proto.v1.SuccessResponse
+	132, // 160: proto.v1.CloudInitTemplateService.ListCloudInitTemplates:output_type -> proto.v1.ListCloudInitTemplatesResponse
+	107, // 161: proto.v1.ProviderPlanService.CreatePlan:output_type -> proto.v1.SuccessResponse
+	107, // 162: proto.v1.ProviderPlanService.UpdatePlan:output_type -> proto.v1.SuccessResponse
+	107, // 163: proto.v1.ProviderPlanService.DeletePlan:output_type -> proto.v1.SuccessResponse
+	133, // 164: proto.v1.ProviderPlanService.CalculatePlanPricing:output_type -> proto.v1.CalculatePlanPricingResponse
+	134, // 165: proto.v1.ProviderPlanService.ListAssignableNodesForPlan:output_type -> proto.v1.ListAssignableNodesForPlanResponse
+	135, // 166: proto.v1.ProviderOnboardingService.GetProviderOnboardingChecklist:output_type -> proto.v1.GetProviderOnboardingChecklistResponse
+	107, // 167: proto.v1.IPAMService.CreateNetwork:output_type -> proto.v1.SuccessResponse
+	136, // 168: proto.v1.IPAMService.GetNetwork:output_type -> proto.v1.GetNetworkResponse
+	137, // 169: proto.v1.IPAMService.UpdateNetwork:output_type -> proto.v1.UpdateNetworkResponse
+	107, // 170: proto.v1.IPAMService.DeleteNetwork:output_type -> proto.v1.SuccessResponse
+	138, // 171: proto.v1.IPAMService.ListNetworks:output_type -> proto.v1.ListNetworksResponse
+	107, // 172: proto.v1.IPAMService.AssignNetworkToNode:output_type -> proto.v1.SuccessResponse
+	107, // 173: proto.v1.IPAMService.UnassignNetworkFromNode:output_type -> proto.v1.SuccessResponse
+	139, // 174: proto.v1.IPAMService.GetNodeNetwork:output_type -> proto.v1.GetNodeNetworkResponse
+	140, // 175: proto.v1.IPAMService.ListNetworkNodes:output_type -> proto.v1.ListNetworkNodesResponse
+	107, // 176: proto.v1.IPAMService.CreatePrefix:output_type -> proto.v1.SuccessResponse
+	141, // 177: proto.v1.IPAMService.GetPrefix:output_type -> proto.v1.GetPrefixResponse
+	142, // 178: proto.v1.IPAMService.UpdatePrefix:output_type -> proto.v1.UpdatePrefixResponse
+	107, // 179: proto.v1.IPAMService.DeletePrefix:output_type -> proto.v1.SuccessResponse
+	143, // 180: proto.v1.IPAMService.ListPrefixes:output_type -> proto.v1.ListPrefixesResponse
+	144, // 181: proto.v1.IPAMService.ListAllocations:output_type -> proto.v1.ListAllocationsResponse
+	107, // 182: proto.v1.IPAMService.AddReservedIP:output_type -> proto.v1.SuccessResponse
+	107, // 183: proto.v1.IPAMService.RemoveReservedIP:output_type -> proto.v1.SuccessResponse
+	107, // 184: proto.v1.IPAMService.ReserveAllPrefixIPs:output_type -> proto.v1.SuccessResponse
+	107, // 185: proto.v1.IPAMService.ClearAllPrefixReservedIPs:output_type -> proto.v1.SuccessResponse
+	107, // 186: proto.v1.IPAMService.AddReservedPrefix:output_type -> proto.v1.SuccessResponse
+	107, // 187: proto.v1.IPAMService.RemoveReservedPrefix:output_type -> proto.v1.SuccessResponse
+	145, // 188: proto.v1.IPAMService.GetPrefixUtilization:output_type -> proto.v1.GetPrefixUtilizationResponse
+	146, // 189: proto.v1.IPAMService.ListAvailableIPs:output_type -> proto.v1.ListAvailableIPsResponse
+	147, // 190: proto.v1.ProviderDashboardService.ListDashboardInfrastructure:output_type -> proto.v1.ListDashboardInfrastructureResponse
+	148, // 191: proto.v1.ProviderDashboardService.GetDashboardSummary:output_type -> proto.v1.GetDashboardSummaryResponse
+	149, // 192: proto.v1.ProviderDashboardService.ListDashboardVirtualMachines:output_type -> proto.v1.ListDashboardVirtualMachinesResponse
+	150, // 193: proto.v1.ProviderDashboardService.GetDashboardAssetSalesTimeseries:output_type -> proto.v1.GetDashboardAssetSalesTimeseriesResponse
+	151, // 194: proto.v1.ProviderDashboardService.GetDashboardCustomerAcquisitionTimeseries:output_type -> proto.v1.GetDashboardCustomerAcquisitionTimeseriesResponse
+	152, // 195: proto.v1.ProviderDashboardService.ListDashboardTicketStatistics:output_type -> proto.v1.ListDashboardTicketStatisticsResponse
+	153, // 196: proto.v1.ProviderDashboardService.ListDashboardIpam:output_type -> proto.v1.ListDashboardIpamResponse
+	154, // 197: proto.v1.ProviderDashboardService.ListDashboardIpamAssignments:output_type -> proto.v1.ListDashboardIpamAssignmentsResponse
+	155, // 198: proto.v1.ProviderDashboardService.ListDashboardPlanSubscriptionStats:output_type -> proto.v1.ListDashboardPlanSubscriptionStatsResponse
+	156, // 199: proto.v1.ProviderDashboardService.ListDashboardAddonCatalogStats:output_type -> proto.v1.ListDashboardAddonCatalogStatsResponse
+	157, // 200: proto.v1.ProviderDashboardService.GetDashboardBillingSales:output_type -> proto.v1.GetDashboardBillingSalesResponse
+	158, // 201: proto.v1.ProviderDashboardPlansTabService.GetDashboardPlansTabStats:output_type -> proto.v1.ProviderDashboardPlansTabStats
+	159, // 202: proto.v1.ProviderCustomerService.ListProviderCustomers:output_type -> proto.v1.ListProviderCustomersResponse
+	160, // 203: proto.v1.ProviderCustomerService.GetProviderCustomerStats:output_type -> proto.v1.GetProviderCustomerStatsResponse
+	161, // 204: proto.v1.ProviderCustomerService.GetProviderCustomer:output_type -> proto.v1.GetProviderCustomerResponse
+	162, // 205: proto.v1.ProviderCustomerService.GetProviderCustomerBilling:output_type -> proto.v1.GetProviderCustomerBillingResponse
+	163, // 206: proto.v1.ProviderCustomerService.ListProviderCustomerAssets:output_type -> proto.v1.ListProviderCustomerAssetsResponse
+	164, // 207: proto.v1.ProviderCustomerService.StartProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
+	164, // 208: proto.v1.ProviderCustomerService.StopProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
+	164, // 209: proto.v1.ProviderCustomerService.RestartProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
+	164, // 210: proto.v1.ProviderCustomerService.SuspendProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
+	164, // 211: proto.v1.ProviderCustomerService.UnblockProviderCustomerVirtualMachine:output_type -> proto.v1.VirtualMachine
+	107, // 212: proto.v1.ProviderCustomerService.BlockProviderCustomerPurchases:output_type -> proto.v1.SuccessResponse
+	107, // 213: proto.v1.ProviderCustomerService.UnblockProviderCustomerPurchases:output_type -> proto.v1.SuccessResponse
+	165, // 214: proto.v1.PreflightService.ListPreflightChecks:output_type -> proto.v1.ListPreflightChecksResponse
+	166, // 215: proto.v1.LiveValidationService.StartPlanLiveValidation:output_type -> proto.v1.StartPlanLiveValidationResponse
+	167, // 216: proto.v1.LiveValidationService.GetPlanLiveValidation:output_type -> proto.v1.GetPlanLiveValidationResponse
+	107, // 217: proto.v1.LiveValidationService.DeletePlanLiveValidation:output_type -> proto.v1.SuccessResponse
+	168, // 218: proto.v1.LiveValidationService.ListEligibleNodesForPlan:output_type -> proto.v1.ListEligibleNodesForPlanResponse
+	169, // 219: proto.v1.LiveValidationService.ListPlanLiveValidations:output_type -> proto.v1.ListPlanLiveValidationsResponse
+	170, // 220: proto.v1.LiveValidationService.ListPlanLiveValidationBenchmarks:output_type -> proto.v1.ListPlanLiveValidationBenchmarksResponse
+	171, // 221: proto.v1.ProviderReviewService.ListProviderReviews:output_type -> proto.v1.ListProviderReviewsResponse
+	172, // 222: proto.v1.ProviderReviewService.CreateProviderReviewReply:output_type -> proto.v1.CreateProviderReviewReplyResponse
+	173, // 223: proto.v1.ProviderReviewService.UpdateProviderReviewReply:output_type -> proto.v1.UpdateProviderReviewReplyResponse
+	174, // 224: proto.v1.ProviderReviewService.DeleteProviderReviewReply:output_type -> proto.v1.DeleteProviderReviewReplyResponse
+	175, // 225: proto.v1.ProviderNetworkService.GetSmtpOutboundProviderPolicy:output_type -> proto.v1.GetSmtpOutboundProviderPolicyResponse
+	175, // 226: proto.v1.ProviderNetworkService.UpdateSmtpOutboundProviderPolicy:output_type -> proto.v1.GetSmtpOutboundProviderPolicyResponse
+	176, // 227: proto.v1.ProviderNetworkService.ListVirtualMachineSmtpOutboundPolicies:output_type -> proto.v1.ListVirtualMachineSmtpOutboundPoliciesResponse
+	177, // 228: proto.v1.ProviderNetworkService.UpdateVirtualMachineSmtpOutboundPolicy:output_type -> proto.v1.VirtualMachineSmtpOutboundPolicyView
+	178, // 229: proto.v1.ProviderTicketNotificationService.GetProviderTicketNotificationPolicy:output_type -> proto.v1.GetProviderTicketNotificationPolicyResponse
+	178, // 230: proto.v1.ProviderTicketNotificationService.UpdateProviderTicketNotificationPolicy:output_type -> proto.v1.GetProviderTicketNotificationPolicyResponse
+	107, // 231: proto.v1.ProviderTicketNotificationService.SendProviderTicketNotificationTest:output_type -> proto.v1.SuccessResponse
+	179, // 232: proto.v1.ProviderStorefrontService.GetMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
+	179, // 233: proto.v1.ProviderStorefrontService.UpdateMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
+	179, // 234: proto.v1.ProviderStorefrontService.SubmitMyStorefront:output_type -> proto.v1.GetMyStorefrontResponse
+	179, // 235: proto.v1.ProviderStorefrontService.OptInStorefront:output_type -> proto.v1.GetMyStorefrontResponse
+	179, // 236: proto.v1.ProviderStorefrontService.OptOutStorefront:output_type -> proto.v1.GetMyStorefrontResponse
+	180, // 237: proto.v1.ProviderStorefrontService.PreviewMyStorefront:output_type -> proto.v1.PreviewMyStorefrontResponse
+	119, // [119:238] is the sub-list for method output_type
+	0,   // [0:119] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name
@@ -760,7 +628,7 @@ func file_proto_v1_provider_services_proto_init() {
 			NumEnums:      0,
 			NumMessages:   0,
 			NumExtensions: 0,
-			NumServices:   26,
+			NumServices:   20,
 		},
 		GoTypes:           file_proto_v1_provider_services_proto_goTypes,
 		DependencyIndexes: file_proto_v1_provider_services_proto_depIdxs,

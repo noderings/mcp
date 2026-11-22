@@ -42,7 +42,7 @@ authenticated `context.Context` only; they do not implement transport auth.
 
 - **Public contract:** vendored `proto/v1`, generated with Buf into `gen/proto/v1`.
 - **Maintainer sync:** `make proto-sync` from a backend checkout, then `make generate`. See [generate.md](generate.md).
-- **Vendored surface:** client, provider, IAM, and subscription. Gameserver, notification, and roadmap are dropped. The four kept domains stay because their files import each other; see [generate.md](generate.md).
+- **Vendored surface:** client, provider, IAM, and subscription, with VNC, password, Stripe Connect, payout, and Proxmox CPU fields removed. Gameserver, notification, and roadmap are dropped. See [generate.md](generate.md).
 - **Do not** use frontend `npm run api:update` / `openapi.v3.json` for Go types.
 - **Do not** `import backend/...`.
 

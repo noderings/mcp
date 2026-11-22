@@ -33,7 +33,7 @@ const file_proto_v1_iam_services_proto_rawDesc = "" +
 	"\x0fGetOrganization\x12 .proto.v1.GetOrganizationRequest\x1a!.proto.v1.GetOrganizationResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/organization\x12}\n" +
 	"\x12UpdateOrganization\x12#.proto.v1.UpdateOrganizationRequest\x1a$.proto.v1.UpdateOrganizationResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*2\x11/v1/organizations\x12b\n" +
 	"\x12DeleteOrganization\x12\x16.google.protobuf.Empty\x1a\x19.proto.v1.SuccessResponse\"\x19\x82\xd3\xe4\x93\x02\x13*\x11/v1/organizations\x12w\n" +
-	"\x11ListOrganizations\x12\".proto.v1.ListOrganizationsRequest\x1a#.proto.v1.ListOrganizationsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/organizations2\xe7\x14\n" +
+	"\x11ListOrganizations\x12\".proto.v1.ListOrganizationsRequest\x1a#.proto.v1.ListOrganizationsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/organizations2\x8b\x0e\n" +
 	"\vUserService\x12V\n" +
 	"\aGetUser\x12\x18.proto.v1.GetUserRequest\x1a\x19.proto.v1.GetUserResponse\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/v1/users/{id}\x12b\n" +
 	"\n" +
@@ -41,25 +41,17 @@ const file_proto_v1_iam_services_proto_rawDesc = "" +
 	"\n" +
 	"DeleteUser\x12\x1b.proto.v1.DeleteUserRequest\x1a\x19.proto.v1.SuccessResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/v1/users/{id}\x12W\n" +
 	"\tListUsers\x12\x1a.proto.v1.ListUsersRequest\x1a\x1b.proto.v1.ListUsersResponse\"\x11\x82\xd3\xe4\x93\x02\v\x12\t/v1/users\x12f\n" +
-	"\fRegisterUser\x12\x1d.proto.v1.RegisterUserRequest\x1a\x19.proto.v1.SuccessResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/auth/register\x12S\n" +
-	"\x05Login\x12\x16.proto.v1.LoginRequest\x1a\x17.proto.v1.LoginResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/login\x12i\n" +
-	"\x0eLoginMfaVerify\x12\x1f.proto.v1.LoginMfaVerifyRequest\x1a\x17.proto.v1.LoginResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/v1/auth/login/mfa\x12p\n" +
+	"\fRegisterUser\x12\x1d.proto.v1.RegisterUserRequest\x1a\x19.proto.v1.SuccessResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/auth/register\x12p\n" +
 	"\rEnrollMfaTotp\x12\x1e.proto.v1.EnrollMfaTotpRequest\x1a\x1f.proto.v1.EnrollMfaTotpResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/auth/mfa/enroll\x12\x8d\x01\n" +
 	"\x13VerifyMfaEnrollment\x12$.proto.v1.VerifyMfaEnrollmentRequest\x1a%.proto.v1.VerifyMfaEnrollmentResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/v1/auth/mfa/verify-enrollment\x12j\n" +
 	"\fGetMfaStatus\x12\x1d.proto.v1.GetMfaStatusRequest\x1a\x1e.proto.v1.GetMfaStatusResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/auth/mfa/status\x12e\n" +
 	"\n" +
 	"DisableMfa\x12\x1b.proto.v1.DisableMfaRequest\x1a\x19.proto.v1.SuccessResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/auth/mfa/disable\x12\xa2\x01\n" +
 	"\x18RegenerateMfaBackupCodes\x12).proto.v1.RegenerateMfaBackupCodesRequest\x1a*.proto.v1.RegenerateMfaBackupCodesResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/v1/auth/mfa/backup-codes/regenerate\x12X\n" +
-	"\x06Logout\x12\x17.proto.v1.LogoutRequest\x1a\x19.proto.v1.SuccessResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12q\n" +
-	"\x0eChangeRemoved\x12\x1f.proto.v1.ChangeRemovedRequest\x1a\x19.proto.v1.SuccessResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/v1/auth/change-removed\x12h\n" +
-	"\vSetRemoved\x12\x1c.proto.v1.SetRemovedRequest\x1a\x19.proto.v1.SuccessResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/v1/auth/set-removed\x12n\n" +
-	"\rResetRemoved\x12\x1e.proto.v1.ResetRemovedRequest\x1a\x19.proto.v1.SuccessResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/v1/auth/reset-removed\x12q\n" +
-	"\x0eForgotRemoved\x12\x1f.proto.v1.ForgotRemovedRequest\x1a\x19.proto.v1.SuccessResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/v1/auth/forgot-removed\x12e\n" +
+	"\x06Logout\x12\x17.proto.v1.LogoutRequest\x1a\x19.proto.v1.SuccessResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12e\n" +
 	"\vVerifyEmail\x12\x1c.proto.v1.VerifyEmailRequest\x1a\x19.proto.v1.SuccessResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/auth/verify-email\x12\x8d\x01\n" +
 	"\x17ResendVerificationEmail\x12(.proto.v1.ResendVerificationEmailRequest\x1a\x19.proto.v1.SuccessResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/v1/auth/resend-verification-email\x12k\n" +
-	"\x11GetActiveSessions\x12\x16.google.protobuf.Empty\x1a#.proto.v1.GetActiveSessionsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/auth/sessions\x12n\n" +
-	"\x0fExchangeSSOCode\x12 .proto.v1.ExchangeSSOCodeRequest\x1a\x17.proto.v1.LoginResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/v1/auth/sso/exchange\x12j\n" +
-	"\x0fCompleteSSOLink\x12 .proto.v1.CompleteSSOLinkRequest\x1a\x17.proto.v1.LoginResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/auth/sso/link\x12s\n" +
+	"\x11GetActiveSessions\x12\x16.google.protobuf.Empty\x1a#.proto.v1.GetActiveSessionsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/auth/sessions\x12s\n" +
 	"\x14ListLinkedIdentities\x12\x16.google.protobuf.Empty\x1a&.proto.v1.ListLinkedIdentitiesResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/auth/identities\x12t\n" +
 	"\x0eUnlinkIdentity\x12\x1f.proto.v1.UnlinkIdentityRequest\x1a\x19.proto.v1.SuccessResponse\"&\x82\xd3\xe4\x93\x02 *\x1e/v1/auth/identities/{provider}2\xfb\a\n" +
 	"\fGroupService\x12]\n" +
@@ -170,129 +162,120 @@ var file_proto_v1_iam_services_proto_goTypes = []any{
 	(*DeleteUserRequest)(nil),                    // 7: proto.v1.DeleteUserRequest
 	(*ListUsersRequest)(nil),                     // 8: proto.v1.ListUsersRequest
 	(*RegisterUserRequest)(nil),                  // 9: proto.v1.RegisterUserRequest
-	(*LoginRequest)(nil),                         // 10: proto.v1.LoginRequest
-	(*LoginMfaVerifyRequest)(nil),                // 11: proto.v1.LoginMfaVerifyRequest
-	(*EnrollMfaTotpRequest)(nil),                 // 12: proto.v1.EnrollMfaTotpRequest
-	(*VerifyMfaEnrollmentRequest)(nil),           // 13: proto.v1.VerifyMfaEnrollmentRequest
-	(*GetMfaStatusRequest)(nil),                  // 14: proto.v1.GetMfaStatusRequest
-	(*DisableMfaRequest)(nil),                    // 15: proto.v1.DisableMfaRequest
-	(*RegenerateMfaBackupCodesRequest)(nil),      // 16: proto.v1.RegenerateMfaBackupCodesRequest
-	(*LogoutRequest)(nil),                        // 17: proto.v1.LogoutRequest
-	(*ChangeRemovedRequest)(nil),                // 18: proto.v1.ChangeRemovedRequest
-	(*SetRemovedRequest)(nil),                   // 19: proto.v1.SetRemovedRequest
-	(*ResetRemovedRequest)(nil),                 // 20: proto.v1.ResetRemovedRequest
-	(*ForgotRemovedRequest)(nil),                // 21: proto.v1.ForgotRemovedRequest
-	(*VerifyEmailRequest)(nil),                   // 22: proto.v1.VerifyEmailRequest
-	(*ResendVerificationEmailRequest)(nil),       // 23: proto.v1.ResendVerificationEmailRequest
-	(*ExchangeSSOCodeRequest)(nil),               // 24: proto.v1.ExchangeSSOCodeRequest
-	(*CompleteSSOLinkRequest)(nil),               // 25: proto.v1.CompleteSSOLinkRequest
-	(*UnlinkIdentityRequest)(nil),                // 26: proto.v1.UnlinkIdentityRequest
-	(*CreateGroupRequest)(nil),                   // 27: proto.v1.CreateGroupRequest
-	(*GetGroupRequest)(nil),                      // 28: proto.v1.GetGroupRequest
-	(*UpdateGroupRequest)(nil),                   // 29: proto.v1.UpdateGroupRequest
-	(*DeleteGroupRequest)(nil),                   // 30: proto.v1.DeleteGroupRequest
-	(*ListGroupsRequest)(nil),                    // 31: proto.v1.ListGroupsRequest
-	(*AddUserToGroupRequest)(nil),                // 32: proto.v1.AddUserToGroupRequest
-	(*RemoveUserFromGroupRequest)(nil),           // 33: proto.v1.RemoveUserFromGroupRequest
-	(*AddServiceAccountToGroupRequest)(nil),      // 34: proto.v1.AddServiceAccountToGroupRequest
-	(*RemoveServiceAccountFromGroupRequest)(nil), // 35: proto.v1.RemoveServiceAccountFromGroupRequest
-	(*CreateRoleRequest)(nil),                    // 36: proto.v1.CreateRoleRequest
-	(*UpdateRoleRequest)(nil),                    // 37: proto.v1.UpdateRoleRequest
-	(*DeleteRoleRequest)(nil),                    // 38: proto.v1.DeleteRoleRequest
-	(*ListRolesRequest)(nil),                     // 39: proto.v1.ListRolesRequest
-	(*ReplaceRoleForGroupRequest)(nil),           // 40: proto.v1.ReplaceRoleForGroupRequest
-	(*ReplaceRoleForUserRequest)(nil),            // 41: proto.v1.ReplaceRoleForUserRequest
-	(*ReplaceRoleForServiceAccountRequest)(nil),  // 42: proto.v1.ReplaceRoleForServiceAccountRequest
-	(*ListPermissionsRequest)(nil),               // 43: proto.v1.ListPermissionsRequest
-	(*ListEffectivePermissionsRequest)(nil),      // 44: proto.v1.ListEffectivePermissionsRequest
-	(*AssignPermissionToRoleRequest)(nil),        // 45: proto.v1.AssignPermissionToRoleRequest
-	(*RemovePermissionFromRoleRequest)(nil),      // 46: proto.v1.RemovePermissionFromRoleRequest
-	(*CreateInviteRequest)(nil),                  // 47: proto.v1.CreateInviteRequest
-	(*DeleteInviteRequest)(nil),                  // 48: proto.v1.DeleteInviteRequest
-	(*ListInvitesRequest)(nil),                   // 49: proto.v1.ListInvitesRequest
-	(*ListMyInvitesRequest)(nil),                 // 50: proto.v1.ListMyInvitesRequest
-	(*ResendInviteRequest)(nil),                  // 51: proto.v1.ResendInviteRequest
-	(*AcceptInviteRequest)(nil),                  // 52: proto.v1.AcceptInviteRequest
-	(*DeclineInviteRequest)(nil),                 // 53: proto.v1.DeclineInviteRequest
-	(*UpdateInviteRequest)(nil),                  // 54: proto.v1.UpdateInviteRequest
-	(*CreateSecretRequest)(nil),                  // 55: proto.v1.CreateSecretRequest
-	(*GetSecretRequest)(nil),                     // 56: proto.v1.GetSecretRequest
-	(*UpdateSecretRequest)(nil),                  // 57: proto.v1.UpdateSecretRequest
-	(*DeleteSecretRequest)(nil),                  // 58: proto.v1.DeleteSecretRequest
-	(*ListSecretsRequest)(nil),                   // 59: proto.v1.ListSecretsRequest
-	(*CreateEnvironmentVariableRequest)(nil),     // 60: proto.v1.CreateEnvironmentVariableRequest
-	(*GetEnvironmentVariableRequest)(nil),        // 61: proto.v1.GetEnvironmentVariableRequest
-	(*UpdateEnvironmentVariableRequest)(nil),     // 62: proto.v1.UpdateEnvironmentVariableRequest
-	(*DeleteEnvironmentVariableRequest)(nil),     // 63: proto.v1.DeleteEnvironmentVariableRequest
-	(*ListEnvironmentVariablesRequest)(nil),      // 64: proto.v1.ListEnvironmentVariablesRequest
-	(*CreateSSHKeyRequest)(nil),                  // 65: proto.v1.CreateSSHKeyRequest
-	(*GetSSHKeyRequest)(nil),                     // 66: proto.v1.GetSSHKeyRequest
-	(*DeleteSSHKeyRequest)(nil),                  // 67: proto.v1.DeleteSSHKeyRequest
-	(*ListSSHKeysRequest)(nil),                   // 68: proto.v1.ListSSHKeysRequest
-	(*CreateServiceAccountRequest)(nil),          // 69: proto.v1.CreateServiceAccountRequest
-	(*GetServiceAccountRequest)(nil),             // 70: proto.v1.GetServiceAccountRequest
-	(*ListServiceAccountsRequest)(nil),           // 71: proto.v1.ListServiceAccountsRequest
-	(*UpdateServiceAccountRequest)(nil),          // 72: proto.v1.UpdateServiceAccountRequest
-	(*DeleteServiceAccountRequest)(nil),          // 73: proto.v1.DeleteServiceAccountRequest
-	(*GenerateServiceAccountTokenRequest)(nil),   // 74: proto.v1.GenerateServiceAccountTokenRequest
-	(*ListServiceAccountTokensRequest)(nil),      // 75: proto.v1.ListServiceAccountTokensRequest
-	(*RevokeServiceAccountTokenRequest)(nil),     // 76: proto.v1.RevokeServiceAccountTokenRequest
-	(*AuthorizeRequest)(nil),                     // 77: proto.v1.AuthorizeRequest
-	(*TokenRequest)(nil),                         // 78: proto.v1.TokenRequest
-	(*RefreshTokenRequest)(nil),                  // 79: proto.v1.RefreshTokenRequest
-	(*RevokeTokenRequest)(nil),                   // 80: proto.v1.RevokeTokenRequest
-	(*CreateOAuth2ClientRequest)(nil),            // 81: proto.v1.CreateOAuth2ClientRequest
-	(*ListOAuth2ClientsRequest)(nil),             // 82: proto.v1.ListOAuth2ClientsRequest
-	(*DeleteOAuth2ClientRequest)(nil),            // 83: proto.v1.DeleteOAuth2ClientRequest
-	(*SuspendPlatformVirtualMachineRequest)(nil), // 84: proto.v1.SuspendPlatformVirtualMachineRequest
-	(*UnblockPlatformVirtualMachineRequest)(nil), // 85: proto.v1.UnblockPlatformVirtualMachineRequest
-	(*DeletePlatformVirtualMachineRequest)(nil),  // 86: proto.v1.DeletePlatformVirtualMachineRequest
-	(*BlockOrganizationPurchasesRequest)(nil),    // 87: proto.v1.BlockOrganizationPurchasesRequest
-	(*UnblockOrganizationPurchasesRequest)(nil),  // 88: proto.v1.UnblockOrganizationPurchasesRequest
-	(*BanUserRequest)(nil),                       // 89: proto.v1.BanUserRequest
-	(*UnbanUserRequest)(nil),                     // 90: proto.v1.UnbanUserRequest
-	(*BanOrganizationRequest)(nil),               // 91: proto.v1.BanOrganizationRequest
-	(*UnbanOrganizationRequest)(nil),             // 92: proto.v1.UnbanOrganizationRequest
-	(*SuccessResponse)(nil),                      // 93: proto.v1.SuccessResponse
-	(*GetOrganizationResponse)(nil),              // 94: proto.v1.GetOrganizationResponse
-	(*UpdateOrganizationResponse)(nil),           // 95: proto.v1.UpdateOrganizationResponse
-	(*ListOrganizationsResponse)(nil),            // 96: proto.v1.ListOrganizationsResponse
-	(*GetUserResponse)(nil),                      // 97: proto.v1.GetUserResponse
-	(*UpdateUserResponse)(nil),                   // 98: proto.v1.UpdateUserResponse
-	(*ListUsersResponse)(nil),                    // 99: proto.v1.ListUsersResponse
-	(*LoginResponse)(nil),                        // 100: proto.v1.LoginResponse
-	(*EnrollMfaTotpResponse)(nil),                // 101: proto.v1.EnrollMfaTotpResponse
-	(*VerifyMfaEnrollmentResponse)(nil),          // 102: proto.v1.VerifyMfaEnrollmentResponse
-	(*GetMfaStatusResponse)(nil),                 // 103: proto.v1.GetMfaStatusResponse
-	(*RegenerateMfaBackupCodesResponse)(nil),     // 104: proto.v1.RegenerateMfaBackupCodesResponse
-	(*GetActiveSessionsResponse)(nil),            // 105: proto.v1.GetActiveSessionsResponse
-	(*ListLinkedIdentitiesResponse)(nil),         // 106: proto.v1.ListLinkedIdentitiesResponse
-	(*GetGroupResponse)(nil),                     // 107: proto.v1.GetGroupResponse
-	(*UpdateGroupResponse)(nil),                  // 108: proto.v1.UpdateGroupResponse
-	(*ListGroupsResponse)(nil),                   // 109: proto.v1.ListGroupsResponse
-	(*UpdateRoleResponse)(nil),                   // 110: proto.v1.UpdateRoleResponse
-	(*ListRolesResponse)(nil),                    // 111: proto.v1.ListRolesResponse
-	(*ListPermissionsResponse)(nil),              // 112: proto.v1.ListPermissionsResponse
-	(*ListEffectivePermissionsResponse)(nil),     // 113: proto.v1.ListEffectivePermissionsResponse
-	(*ListInvitesResponse)(nil),                  // 114: proto.v1.ListInvitesResponse
-	(*ListMyInvitesResponse)(nil),                // 115: proto.v1.ListMyInvitesResponse
-	(*CreateSecretResponse)(nil),                 // 116: proto.v1.CreateSecretResponse
-	(*GetSecretResponse)(nil),                    // 117: proto.v1.GetSecretResponse
-	(*ListSecretsResponse)(nil),                  // 118: proto.v1.ListSecretsResponse
-	(*GetEnvironmentVariableResponse)(nil),       // 119: proto.v1.GetEnvironmentVariableResponse
-	(*ListEnvironmentVariablesResponse)(nil),     // 120: proto.v1.ListEnvironmentVariablesResponse
-	(*CreateSSHKeyResponse)(nil),                 // 121: proto.v1.CreateSSHKeyResponse
-	(*GetSSHKeyResponse)(nil),                    // 122: proto.v1.GetSSHKeyResponse
-	(*ListSSHKeysResponse)(nil),                  // 123: proto.v1.ListSSHKeysResponse
-	(*ServiceAccountResponse)(nil),               // 124: proto.v1.ServiceAccountResponse
-	(*ListServiceAccountsResponse)(nil),          // 125: proto.v1.ListServiceAccountsResponse
-	(*GenerateServiceAccountTokenResponse)(nil),  // 126: proto.v1.GenerateServiceAccountTokenResponse
-	(*ListServiceAccountTokensResponse)(nil),     // 127: proto.v1.ListServiceAccountTokensResponse
-	(*AuthorizeResponse)(nil),                    // 128: proto.v1.AuthorizeResponse
-	(*TokenResponse)(nil),                        // 129: proto.v1.TokenResponse
-	(*CreateOAuth2ClientResponse)(nil),           // 130: proto.v1.CreateOAuth2ClientResponse
-	(*ListOAuth2ClientsResponse)(nil),            // 131: proto.v1.ListOAuth2ClientsResponse
-	(*VirtualMachine)(nil),                       // 132: proto.v1.VirtualMachine
+	(*EnrollMfaTotpRequest)(nil),                 // 10: proto.v1.EnrollMfaTotpRequest
+	(*VerifyMfaEnrollmentRequest)(nil),           // 11: proto.v1.VerifyMfaEnrollmentRequest
+	(*GetMfaStatusRequest)(nil),                  // 12: proto.v1.GetMfaStatusRequest
+	(*DisableMfaRequest)(nil),                    // 13: proto.v1.DisableMfaRequest
+	(*RegenerateMfaBackupCodesRequest)(nil),      // 14: proto.v1.RegenerateMfaBackupCodesRequest
+	(*LogoutRequest)(nil),                        // 15: proto.v1.LogoutRequest
+	(*VerifyEmailRequest)(nil),                   // 16: proto.v1.VerifyEmailRequest
+	(*ResendVerificationEmailRequest)(nil),       // 17: proto.v1.ResendVerificationEmailRequest
+	(*UnlinkIdentityRequest)(nil),                // 18: proto.v1.UnlinkIdentityRequest
+	(*CreateGroupRequest)(nil),                   // 19: proto.v1.CreateGroupRequest
+	(*GetGroupRequest)(nil),                      // 20: proto.v1.GetGroupRequest
+	(*UpdateGroupRequest)(nil),                   // 21: proto.v1.UpdateGroupRequest
+	(*DeleteGroupRequest)(nil),                   // 22: proto.v1.DeleteGroupRequest
+	(*ListGroupsRequest)(nil),                    // 23: proto.v1.ListGroupsRequest
+	(*AddUserToGroupRequest)(nil),                // 24: proto.v1.AddUserToGroupRequest
+	(*RemoveUserFromGroupRequest)(nil),           // 25: proto.v1.RemoveUserFromGroupRequest
+	(*AddServiceAccountToGroupRequest)(nil),      // 26: proto.v1.AddServiceAccountToGroupRequest
+	(*RemoveServiceAccountFromGroupRequest)(nil), // 27: proto.v1.RemoveServiceAccountFromGroupRequest
+	(*CreateRoleRequest)(nil),                    // 28: proto.v1.CreateRoleRequest
+	(*UpdateRoleRequest)(nil),                    // 29: proto.v1.UpdateRoleRequest
+	(*DeleteRoleRequest)(nil),                    // 30: proto.v1.DeleteRoleRequest
+	(*ListRolesRequest)(nil),                     // 31: proto.v1.ListRolesRequest
+	(*ReplaceRoleForGroupRequest)(nil),           // 32: proto.v1.ReplaceRoleForGroupRequest
+	(*ReplaceRoleForUserRequest)(nil),            // 33: proto.v1.ReplaceRoleForUserRequest
+	(*ReplaceRoleForServiceAccountRequest)(nil),  // 34: proto.v1.ReplaceRoleForServiceAccountRequest
+	(*ListPermissionsRequest)(nil),               // 35: proto.v1.ListPermissionsRequest
+	(*ListEffectivePermissionsRequest)(nil),      // 36: proto.v1.ListEffectivePermissionsRequest
+	(*AssignPermissionToRoleRequest)(nil),        // 37: proto.v1.AssignPermissionToRoleRequest
+	(*RemovePermissionFromRoleRequest)(nil),      // 38: proto.v1.RemovePermissionFromRoleRequest
+	(*CreateInviteRequest)(nil),                  // 39: proto.v1.CreateInviteRequest
+	(*DeleteInviteRequest)(nil),                  // 40: proto.v1.DeleteInviteRequest
+	(*ListInvitesRequest)(nil),                   // 41: proto.v1.ListInvitesRequest
+	(*ListMyInvitesRequest)(nil),                 // 42: proto.v1.ListMyInvitesRequest
+	(*ResendInviteRequest)(nil),                  // 43: proto.v1.ResendInviteRequest
+	(*AcceptInviteRequest)(nil),                  // 44: proto.v1.AcceptInviteRequest
+	(*DeclineInviteRequest)(nil),                 // 45: proto.v1.DeclineInviteRequest
+	(*UpdateInviteRequest)(nil),                  // 46: proto.v1.UpdateInviteRequest
+	(*CreateSecretRequest)(nil),                  // 47: proto.v1.CreateSecretRequest
+	(*GetSecretRequest)(nil),                     // 48: proto.v1.GetSecretRequest
+	(*UpdateSecretRequest)(nil),                  // 49: proto.v1.UpdateSecretRequest
+	(*DeleteSecretRequest)(nil),                  // 50: proto.v1.DeleteSecretRequest
+	(*ListSecretsRequest)(nil),                   // 51: proto.v1.ListSecretsRequest
+	(*CreateEnvironmentVariableRequest)(nil),     // 52: proto.v1.CreateEnvironmentVariableRequest
+	(*GetEnvironmentVariableRequest)(nil),        // 53: proto.v1.GetEnvironmentVariableRequest
+	(*UpdateEnvironmentVariableRequest)(nil),     // 54: proto.v1.UpdateEnvironmentVariableRequest
+	(*DeleteEnvironmentVariableRequest)(nil),     // 55: proto.v1.DeleteEnvironmentVariableRequest
+	(*ListEnvironmentVariablesRequest)(nil),      // 56: proto.v1.ListEnvironmentVariablesRequest
+	(*CreateSSHKeyRequest)(nil),                  // 57: proto.v1.CreateSSHKeyRequest
+	(*GetSSHKeyRequest)(nil),                     // 58: proto.v1.GetSSHKeyRequest
+	(*DeleteSSHKeyRequest)(nil),                  // 59: proto.v1.DeleteSSHKeyRequest
+	(*ListSSHKeysRequest)(nil),                   // 60: proto.v1.ListSSHKeysRequest
+	(*CreateServiceAccountRequest)(nil),          // 61: proto.v1.CreateServiceAccountRequest
+	(*GetServiceAccountRequest)(nil),             // 62: proto.v1.GetServiceAccountRequest
+	(*ListServiceAccountsRequest)(nil),           // 63: proto.v1.ListServiceAccountsRequest
+	(*UpdateServiceAccountRequest)(nil),          // 64: proto.v1.UpdateServiceAccountRequest
+	(*DeleteServiceAccountRequest)(nil),          // 65: proto.v1.DeleteServiceAccountRequest
+	(*GenerateServiceAccountTokenRequest)(nil),   // 66: proto.v1.GenerateServiceAccountTokenRequest
+	(*ListServiceAccountTokensRequest)(nil),      // 67: proto.v1.ListServiceAccountTokensRequest
+	(*RevokeServiceAccountTokenRequest)(nil),     // 68: proto.v1.RevokeServiceAccountTokenRequest
+	(*AuthorizeRequest)(nil),                     // 69: proto.v1.AuthorizeRequest
+	(*TokenRequest)(nil),                         // 70: proto.v1.TokenRequest
+	(*RefreshTokenRequest)(nil),                  // 71: proto.v1.RefreshTokenRequest
+	(*RevokeTokenRequest)(nil),                   // 72: proto.v1.RevokeTokenRequest
+	(*CreateOAuth2ClientRequest)(nil),            // 73: proto.v1.CreateOAuth2ClientRequest
+	(*ListOAuth2ClientsRequest)(nil),             // 74: proto.v1.ListOAuth2ClientsRequest
+	(*DeleteOAuth2ClientRequest)(nil),            // 75: proto.v1.DeleteOAuth2ClientRequest
+	(*SuspendPlatformVirtualMachineRequest)(nil), // 76: proto.v1.SuspendPlatformVirtualMachineRequest
+	(*UnblockPlatformVirtualMachineRequest)(nil), // 77: proto.v1.UnblockPlatformVirtualMachineRequest
+	(*DeletePlatformVirtualMachineRequest)(nil),  // 78: proto.v1.DeletePlatformVirtualMachineRequest
+	(*BlockOrganizationPurchasesRequest)(nil),    // 79: proto.v1.BlockOrganizationPurchasesRequest
+	(*UnblockOrganizationPurchasesRequest)(nil),  // 80: proto.v1.UnblockOrganizationPurchasesRequest
+	(*BanUserRequest)(nil),                       // 81: proto.v1.BanUserRequest
+	(*UnbanUserRequest)(nil),                     // 82: proto.v1.UnbanUserRequest
+	(*BanOrganizationRequest)(nil),               // 83: proto.v1.BanOrganizationRequest
+	(*UnbanOrganizationRequest)(nil),             // 84: proto.v1.UnbanOrganizationRequest
+	(*SuccessResponse)(nil),                      // 85: proto.v1.SuccessResponse
+	(*GetOrganizationResponse)(nil),              // 86: proto.v1.GetOrganizationResponse
+	(*UpdateOrganizationResponse)(nil),           // 87: proto.v1.UpdateOrganizationResponse
+	(*ListOrganizationsResponse)(nil),            // 88: proto.v1.ListOrganizationsResponse
+	(*GetUserResponse)(nil),                      // 89: proto.v1.GetUserResponse
+	(*UpdateUserResponse)(nil),                   // 90: proto.v1.UpdateUserResponse
+	(*ListUsersResponse)(nil),                    // 91: proto.v1.ListUsersResponse
+	(*EnrollMfaTotpResponse)(nil),                // 92: proto.v1.EnrollMfaTotpResponse
+	(*VerifyMfaEnrollmentResponse)(nil),          // 93: proto.v1.VerifyMfaEnrollmentResponse
+	(*GetMfaStatusResponse)(nil),                 // 94: proto.v1.GetMfaStatusResponse
+	(*RegenerateMfaBackupCodesResponse)(nil),     // 95: proto.v1.RegenerateMfaBackupCodesResponse
+	(*GetActiveSessionsResponse)(nil),            // 96: proto.v1.GetActiveSessionsResponse
+	(*ListLinkedIdentitiesResponse)(nil),         // 97: proto.v1.ListLinkedIdentitiesResponse
+	(*GetGroupResponse)(nil),                     // 98: proto.v1.GetGroupResponse
+	(*UpdateGroupResponse)(nil),                  // 99: proto.v1.UpdateGroupResponse
+	(*ListGroupsResponse)(nil),                   // 100: proto.v1.ListGroupsResponse
+	(*UpdateRoleResponse)(nil),                   // 101: proto.v1.UpdateRoleResponse
+	(*ListRolesResponse)(nil),                    // 102: proto.v1.ListRolesResponse
+	(*ListPermissionsResponse)(nil),              // 103: proto.v1.ListPermissionsResponse
+	(*ListEffectivePermissionsResponse)(nil),     // 104: proto.v1.ListEffectivePermissionsResponse
+	(*ListInvitesResponse)(nil),                  // 105: proto.v1.ListInvitesResponse
+	(*ListMyInvitesResponse)(nil),                // 106: proto.v1.ListMyInvitesResponse
+	(*CreateSecretResponse)(nil),                 // 107: proto.v1.CreateSecretResponse
+	(*GetSecretResponse)(nil),                    // 108: proto.v1.GetSecretResponse
+	(*ListSecretsResponse)(nil),                  // 109: proto.v1.ListSecretsResponse
+	(*GetEnvironmentVariableResponse)(nil),       // 110: proto.v1.GetEnvironmentVariableResponse
+	(*ListEnvironmentVariablesResponse)(nil),     // 111: proto.v1.ListEnvironmentVariablesResponse
+	(*CreateSSHKeyResponse)(nil),                 // 112: proto.v1.CreateSSHKeyResponse
+	(*GetSSHKeyResponse)(nil),                    // 113: proto.v1.GetSSHKeyResponse
+	(*ListSSHKeysResponse)(nil),                  // 114: proto.v1.ListSSHKeysResponse
+	(*ServiceAccountResponse)(nil),               // 115: proto.v1.ServiceAccountResponse
+	(*ListServiceAccountsResponse)(nil),          // 116: proto.v1.ListServiceAccountsResponse
+	(*GenerateServiceAccountTokenResponse)(nil),  // 117: proto.v1.GenerateServiceAccountTokenResponse
+	(*ListServiceAccountTokensResponse)(nil),     // 118: proto.v1.ListServiceAccountTokensResponse
+	(*AuthorizeResponse)(nil),                    // 119: proto.v1.AuthorizeResponse
+	(*TokenResponse)(nil),                        // 120: proto.v1.TokenResponse
+	(*CreateOAuth2ClientResponse)(nil),           // 121: proto.v1.CreateOAuth2ClientResponse
+	(*ListOAuth2ClientsResponse)(nil),            // 122: proto.v1.ListOAuth2ClientsResponse
+	(*VirtualMachine)(nil),                       // 123: proto.v1.VirtualMachine
 }
 var file_proto_v1_iam_services_proto_depIdxs = []int32{
 	0,   // 0: proto.v1.OrganizationService.CreateOrganization:input_type -> proto.v1.CreateOrganizationRequest
@@ -305,188 +288,172 @@ var file_proto_v1_iam_services_proto_depIdxs = []int32{
 	7,   // 7: proto.v1.UserService.DeleteUser:input_type -> proto.v1.DeleteUserRequest
 	8,   // 8: proto.v1.UserService.ListUsers:input_type -> proto.v1.ListUsersRequest
 	9,   // 9: proto.v1.UserService.RegisterUser:input_type -> proto.v1.RegisterUserRequest
-	10,  // 10: proto.v1.UserService.Login:input_type -> proto.v1.LoginRequest
-	11,  // 11: proto.v1.UserService.LoginMfaVerify:input_type -> proto.v1.LoginMfaVerifyRequest
-	12,  // 12: proto.v1.UserService.EnrollMfaTotp:input_type -> proto.v1.EnrollMfaTotpRequest
-	13,  // 13: proto.v1.UserService.VerifyMfaEnrollment:input_type -> proto.v1.VerifyMfaEnrollmentRequest
-	14,  // 14: proto.v1.UserService.GetMfaStatus:input_type -> proto.v1.GetMfaStatusRequest
-	15,  // 15: proto.v1.UserService.DisableMfa:input_type -> proto.v1.DisableMfaRequest
-	16,  // 16: proto.v1.UserService.RegenerateMfaBackupCodes:input_type -> proto.v1.RegenerateMfaBackupCodesRequest
-	17,  // 17: proto.v1.UserService.Logout:input_type -> proto.v1.LogoutRequest
-	18,  // 18: proto.v1.UserService.ChangeRemoved:input_type -> proto.v1.ChangeRemovedRequest
-	19,  // 19: proto.v1.UserService.SetRemoved:input_type -> proto.v1.SetRemovedRequest
-	20,  // 20: proto.v1.UserService.ResetRemoved:input_type -> proto.v1.ResetRemovedRequest
-	21,  // 21: proto.v1.UserService.ForgotRemoved:input_type -> proto.v1.ForgotRemovedRequest
-	22,  // 22: proto.v1.UserService.VerifyEmail:input_type -> proto.v1.VerifyEmailRequest
-	23,  // 23: proto.v1.UserService.ResendVerificationEmail:input_type -> proto.v1.ResendVerificationEmailRequest
-	3,   // 24: proto.v1.UserService.GetActiveSessions:input_type -> google.protobuf.Empty
-	24,  // 25: proto.v1.UserService.ExchangeSSOCode:input_type -> proto.v1.ExchangeSSOCodeRequest
-	25,  // 26: proto.v1.UserService.CompleteSSOLink:input_type -> proto.v1.CompleteSSOLinkRequest
-	3,   // 27: proto.v1.UserService.ListLinkedIdentities:input_type -> google.protobuf.Empty
-	26,  // 28: proto.v1.UserService.UnlinkIdentity:input_type -> proto.v1.UnlinkIdentityRequest
-	27,  // 29: proto.v1.GroupService.CreateGroup:input_type -> proto.v1.CreateGroupRequest
-	28,  // 30: proto.v1.GroupService.GetGroup:input_type -> proto.v1.GetGroupRequest
-	29,  // 31: proto.v1.GroupService.UpdateGroup:input_type -> proto.v1.UpdateGroupRequest
-	30,  // 32: proto.v1.GroupService.DeleteGroup:input_type -> proto.v1.DeleteGroupRequest
-	31,  // 33: proto.v1.GroupService.ListGroups:input_type -> proto.v1.ListGroupsRequest
-	32,  // 34: proto.v1.GroupService.AddUserToGroup:input_type -> proto.v1.AddUserToGroupRequest
-	33,  // 35: proto.v1.GroupService.RemoveUserFromGroup:input_type -> proto.v1.RemoveUserFromGroupRequest
-	34,  // 36: proto.v1.GroupService.AddServiceAccountToGroup:input_type -> proto.v1.AddServiceAccountToGroupRequest
-	35,  // 37: proto.v1.GroupService.RemoveServiceAccountFromGroup:input_type -> proto.v1.RemoveServiceAccountFromGroupRequest
-	36,  // 38: proto.v1.RoleService.CreateRole:input_type -> proto.v1.CreateRoleRequest
-	37,  // 39: proto.v1.RoleService.UpdateRole:input_type -> proto.v1.UpdateRoleRequest
-	38,  // 40: proto.v1.RoleService.DeleteRole:input_type -> proto.v1.DeleteRoleRequest
-	39,  // 41: proto.v1.RoleService.ListRoles:input_type -> proto.v1.ListRolesRequest
-	40,  // 42: proto.v1.RoleService.ReplaceRoleForGroup:input_type -> proto.v1.ReplaceRoleForGroupRequest
-	41,  // 43: proto.v1.RoleService.ReplaceRoleForUser:input_type -> proto.v1.ReplaceRoleForUserRequest
-	42,  // 44: proto.v1.RoleService.ReplaceRoleForServiceAccount:input_type -> proto.v1.ReplaceRoleForServiceAccountRequest
-	43,  // 45: proto.v1.PermissionService.ListPermissions:input_type -> proto.v1.ListPermissionsRequest
-	44,  // 46: proto.v1.PermissionService.ListEffectivePermissions:input_type -> proto.v1.ListEffectivePermissionsRequest
-	45,  // 47: proto.v1.PermissionService.AssignPermissionToRole:input_type -> proto.v1.AssignPermissionToRoleRequest
-	46,  // 48: proto.v1.PermissionService.RemovePermissionFromRole:input_type -> proto.v1.RemovePermissionFromRoleRequest
-	47,  // 49: proto.v1.InviteService.CreateInvite:input_type -> proto.v1.CreateInviteRequest
-	48,  // 50: proto.v1.InviteService.DeleteInvite:input_type -> proto.v1.DeleteInviteRequest
-	49,  // 51: proto.v1.InviteService.ListInvites:input_type -> proto.v1.ListInvitesRequest
-	50,  // 52: proto.v1.InviteService.ListMyInvites:input_type -> proto.v1.ListMyInvitesRequest
-	51,  // 53: proto.v1.InviteService.ResendInvite:input_type -> proto.v1.ResendInviteRequest
-	52,  // 54: proto.v1.InviteService.AcceptInvite:input_type -> proto.v1.AcceptInviteRequest
-	53,  // 55: proto.v1.InviteService.DeclineInvite:input_type -> proto.v1.DeclineInviteRequest
-	54,  // 56: proto.v1.InviteService.UpdateInvite:input_type -> proto.v1.UpdateInviteRequest
-	55,  // 57: proto.v1.SecretService.CreateSecret:input_type -> proto.v1.CreateSecretRequest
-	56,  // 58: proto.v1.SecretService.GetSecret:input_type -> proto.v1.GetSecretRequest
-	57,  // 59: proto.v1.SecretService.UpdateSecret:input_type -> proto.v1.UpdateSecretRequest
-	58,  // 60: proto.v1.SecretService.DeleteSecret:input_type -> proto.v1.DeleteSecretRequest
-	59,  // 61: proto.v1.SecretService.ListSecrets:input_type -> proto.v1.ListSecretsRequest
-	60,  // 62: proto.v1.EnvironmentVariableService.CreateEnvironmentVariable:input_type -> proto.v1.CreateEnvironmentVariableRequest
-	61,  // 63: proto.v1.EnvironmentVariableService.GetEnvironmentVariable:input_type -> proto.v1.GetEnvironmentVariableRequest
-	62,  // 64: proto.v1.EnvironmentVariableService.UpdateEnvironmentVariable:input_type -> proto.v1.UpdateEnvironmentVariableRequest
-	63,  // 65: proto.v1.EnvironmentVariableService.DeleteEnvironmentVariable:input_type -> proto.v1.DeleteEnvironmentVariableRequest
-	64,  // 66: proto.v1.EnvironmentVariableService.ListEnvironmentVariables:input_type -> proto.v1.ListEnvironmentVariablesRequest
-	65,  // 67: proto.v1.SSHKeyService.CreateSSHKey:input_type -> proto.v1.CreateSSHKeyRequest
-	66,  // 68: proto.v1.SSHKeyService.GetSSHKey:input_type -> proto.v1.GetSSHKeyRequest
-	67,  // 69: proto.v1.SSHKeyService.DeleteSSHKey:input_type -> proto.v1.DeleteSSHKeyRequest
-	68,  // 70: proto.v1.SSHKeyService.ListSSHKeys:input_type -> proto.v1.ListSSHKeysRequest
-	69,  // 71: proto.v1.ServiceAccountService.CreateServiceAccount:input_type -> proto.v1.CreateServiceAccountRequest
-	70,  // 72: proto.v1.ServiceAccountService.GetServiceAccount:input_type -> proto.v1.GetServiceAccountRequest
-	71,  // 73: proto.v1.ServiceAccountService.ListServiceAccounts:input_type -> proto.v1.ListServiceAccountsRequest
-	72,  // 74: proto.v1.ServiceAccountService.UpdateServiceAccount:input_type -> proto.v1.UpdateServiceAccountRequest
-	73,  // 75: proto.v1.ServiceAccountService.DeleteServiceAccount:input_type -> proto.v1.DeleteServiceAccountRequest
-	74,  // 76: proto.v1.ServiceAccountService.GenerateToken:input_type -> proto.v1.GenerateServiceAccountTokenRequest
-	75,  // 77: proto.v1.ServiceAccountService.ListTokens:input_type -> proto.v1.ListServiceAccountTokensRequest
-	76,  // 78: proto.v1.ServiceAccountService.RevokeToken:input_type -> proto.v1.RevokeServiceAccountTokenRequest
-	77,  // 79: proto.v1.OAuth2Service.Authorize:input_type -> proto.v1.AuthorizeRequest
-	78,  // 80: proto.v1.OAuth2Service.Token:input_type -> proto.v1.TokenRequest
-	79,  // 81: proto.v1.OAuth2Service.RefreshToken:input_type -> proto.v1.RefreshTokenRequest
-	80,  // 82: proto.v1.OAuth2Service.RevokeToken:input_type -> proto.v1.RevokeTokenRequest
-	81,  // 83: proto.v1.OAuth2Service.CreateClient:input_type -> proto.v1.CreateOAuth2ClientRequest
-	82,  // 84: proto.v1.OAuth2Service.ListClients:input_type -> proto.v1.ListOAuth2ClientsRequest
-	83,  // 85: proto.v1.OAuth2Service.DeleteClient:input_type -> proto.v1.DeleteOAuth2ClientRequest
-	84,  // 86: proto.v1.EnforcementService.SuspendPlatformVirtualMachine:input_type -> proto.v1.SuspendPlatformVirtualMachineRequest
-	85,  // 87: proto.v1.EnforcementService.UnblockPlatformVirtualMachine:input_type -> proto.v1.UnblockPlatformVirtualMachineRequest
-	86,  // 88: proto.v1.EnforcementService.DeletePlatformVirtualMachine:input_type -> proto.v1.DeletePlatformVirtualMachineRequest
-	87,  // 89: proto.v1.EnforcementService.BlockOrganizationPurchases:input_type -> proto.v1.BlockOrganizationPurchasesRequest
-	88,  // 90: proto.v1.EnforcementService.UnblockOrganizationPurchases:input_type -> proto.v1.UnblockOrganizationPurchasesRequest
-	89,  // 91: proto.v1.EnforcementService.BanUser:input_type -> proto.v1.BanUserRequest
-	90,  // 92: proto.v1.EnforcementService.UnbanUser:input_type -> proto.v1.UnbanUserRequest
-	91,  // 93: proto.v1.EnforcementService.BanOrganization:input_type -> proto.v1.BanOrganizationRequest
-	92,  // 94: proto.v1.EnforcementService.UnbanOrganization:input_type -> proto.v1.UnbanOrganizationRequest
-	93,  // 95: proto.v1.OrganizationService.CreateOrganization:output_type -> proto.v1.SuccessResponse
-	94,  // 96: proto.v1.OrganizationService.GetOrganization:output_type -> proto.v1.GetOrganizationResponse
-	95,  // 97: proto.v1.OrganizationService.UpdateOrganization:output_type -> proto.v1.UpdateOrganizationResponse
-	93,  // 98: proto.v1.OrganizationService.DeleteOrganization:output_type -> proto.v1.SuccessResponse
-	96,  // 99: proto.v1.OrganizationService.ListOrganizations:output_type -> proto.v1.ListOrganizationsResponse
-	97,  // 100: proto.v1.UserService.GetUser:output_type -> proto.v1.GetUserResponse
-	98,  // 101: proto.v1.UserService.UpdateUser:output_type -> proto.v1.UpdateUserResponse
-	93,  // 102: proto.v1.UserService.DeleteUser:output_type -> proto.v1.SuccessResponse
-	99,  // 103: proto.v1.UserService.ListUsers:output_type -> proto.v1.ListUsersResponse
-	93,  // 104: proto.v1.UserService.RegisterUser:output_type -> proto.v1.SuccessResponse
-	100, // 105: proto.v1.UserService.Login:output_type -> proto.v1.LoginResponse
-	100, // 106: proto.v1.UserService.LoginMfaVerify:output_type -> proto.v1.LoginResponse
-	101, // 107: proto.v1.UserService.EnrollMfaTotp:output_type -> proto.v1.EnrollMfaTotpResponse
-	102, // 108: proto.v1.UserService.VerifyMfaEnrollment:output_type -> proto.v1.VerifyMfaEnrollmentResponse
-	103, // 109: proto.v1.UserService.GetMfaStatus:output_type -> proto.v1.GetMfaStatusResponse
-	93,  // 110: proto.v1.UserService.DisableMfa:output_type -> proto.v1.SuccessResponse
-	104, // 111: proto.v1.UserService.RegenerateMfaBackupCodes:output_type -> proto.v1.RegenerateMfaBackupCodesResponse
-	93,  // 112: proto.v1.UserService.Logout:output_type -> proto.v1.SuccessResponse
-	93,  // 113: proto.v1.UserService.ChangeRemoved:output_type -> proto.v1.SuccessResponse
-	93,  // 114: proto.v1.UserService.SetRemoved:output_type -> proto.v1.SuccessResponse
-	93,  // 115: proto.v1.UserService.ResetRemoved:output_type -> proto.v1.SuccessResponse
-	93,  // 116: proto.v1.UserService.ForgotRemoved:output_type -> proto.v1.SuccessResponse
-	93,  // 117: proto.v1.UserService.VerifyEmail:output_type -> proto.v1.SuccessResponse
-	93,  // 118: proto.v1.UserService.ResendVerificationEmail:output_type -> proto.v1.SuccessResponse
-	105, // 119: proto.v1.UserService.GetActiveSessions:output_type -> proto.v1.GetActiveSessionsResponse
-	100, // 120: proto.v1.UserService.ExchangeSSOCode:output_type -> proto.v1.LoginResponse
-	100, // 121: proto.v1.UserService.CompleteSSOLink:output_type -> proto.v1.LoginResponse
-	106, // 122: proto.v1.UserService.ListLinkedIdentities:output_type -> proto.v1.ListLinkedIdentitiesResponse
-	93,  // 123: proto.v1.UserService.UnlinkIdentity:output_type -> proto.v1.SuccessResponse
-	93,  // 124: proto.v1.GroupService.CreateGroup:output_type -> proto.v1.SuccessResponse
-	107, // 125: proto.v1.GroupService.GetGroup:output_type -> proto.v1.GetGroupResponse
-	108, // 126: proto.v1.GroupService.UpdateGroup:output_type -> proto.v1.UpdateGroupResponse
-	93,  // 127: proto.v1.GroupService.DeleteGroup:output_type -> proto.v1.SuccessResponse
-	109, // 128: proto.v1.GroupService.ListGroups:output_type -> proto.v1.ListGroupsResponse
-	93,  // 129: proto.v1.GroupService.AddUserToGroup:output_type -> proto.v1.SuccessResponse
-	93,  // 130: proto.v1.GroupService.RemoveUserFromGroup:output_type -> proto.v1.SuccessResponse
-	93,  // 131: proto.v1.GroupService.AddServiceAccountToGroup:output_type -> proto.v1.SuccessResponse
-	93,  // 132: proto.v1.GroupService.RemoveServiceAccountFromGroup:output_type -> proto.v1.SuccessResponse
-	93,  // 133: proto.v1.RoleService.CreateRole:output_type -> proto.v1.SuccessResponse
-	110, // 134: proto.v1.RoleService.UpdateRole:output_type -> proto.v1.UpdateRoleResponse
-	93,  // 135: proto.v1.RoleService.DeleteRole:output_type -> proto.v1.SuccessResponse
-	111, // 136: proto.v1.RoleService.ListRoles:output_type -> proto.v1.ListRolesResponse
-	93,  // 137: proto.v1.RoleService.ReplaceRoleForGroup:output_type -> proto.v1.SuccessResponse
-	93,  // 138: proto.v1.RoleService.ReplaceRoleForUser:output_type -> proto.v1.SuccessResponse
-	93,  // 139: proto.v1.RoleService.ReplaceRoleForServiceAccount:output_type -> proto.v1.SuccessResponse
-	112, // 140: proto.v1.PermissionService.ListPermissions:output_type -> proto.v1.ListPermissionsResponse
-	113, // 141: proto.v1.PermissionService.ListEffectivePermissions:output_type -> proto.v1.ListEffectivePermissionsResponse
-	93,  // 142: proto.v1.PermissionService.AssignPermissionToRole:output_type -> proto.v1.SuccessResponse
-	93,  // 143: proto.v1.PermissionService.RemovePermissionFromRole:output_type -> proto.v1.SuccessResponse
-	93,  // 144: proto.v1.InviteService.CreateInvite:output_type -> proto.v1.SuccessResponse
-	93,  // 145: proto.v1.InviteService.DeleteInvite:output_type -> proto.v1.SuccessResponse
-	114, // 146: proto.v1.InviteService.ListInvites:output_type -> proto.v1.ListInvitesResponse
-	115, // 147: proto.v1.InviteService.ListMyInvites:output_type -> proto.v1.ListMyInvitesResponse
-	93,  // 148: proto.v1.InviteService.ResendInvite:output_type -> proto.v1.SuccessResponse
-	93,  // 149: proto.v1.InviteService.AcceptInvite:output_type -> proto.v1.SuccessResponse
-	93,  // 150: proto.v1.InviteService.DeclineInvite:output_type -> proto.v1.SuccessResponse
-	93,  // 151: proto.v1.InviteService.UpdateInvite:output_type -> proto.v1.SuccessResponse
-	116, // 152: proto.v1.SecretService.CreateSecret:output_type -> proto.v1.CreateSecretResponse
-	117, // 153: proto.v1.SecretService.GetSecret:output_type -> proto.v1.GetSecretResponse
-	93,  // 154: proto.v1.SecretService.UpdateSecret:output_type -> proto.v1.SuccessResponse
-	93,  // 155: proto.v1.SecretService.DeleteSecret:output_type -> proto.v1.SuccessResponse
-	118, // 156: proto.v1.SecretService.ListSecrets:output_type -> proto.v1.ListSecretsResponse
-	93,  // 157: proto.v1.EnvironmentVariableService.CreateEnvironmentVariable:output_type -> proto.v1.SuccessResponse
-	119, // 158: proto.v1.EnvironmentVariableService.GetEnvironmentVariable:output_type -> proto.v1.GetEnvironmentVariableResponse
-	93,  // 159: proto.v1.EnvironmentVariableService.UpdateEnvironmentVariable:output_type -> proto.v1.SuccessResponse
-	93,  // 160: proto.v1.EnvironmentVariableService.DeleteEnvironmentVariable:output_type -> proto.v1.SuccessResponse
-	120, // 161: proto.v1.EnvironmentVariableService.ListEnvironmentVariables:output_type -> proto.v1.ListEnvironmentVariablesResponse
-	121, // 162: proto.v1.SSHKeyService.CreateSSHKey:output_type -> proto.v1.CreateSSHKeyResponse
-	122, // 163: proto.v1.SSHKeyService.GetSSHKey:output_type -> proto.v1.GetSSHKeyResponse
-	93,  // 164: proto.v1.SSHKeyService.DeleteSSHKey:output_type -> proto.v1.SuccessResponse
-	123, // 165: proto.v1.SSHKeyService.ListSSHKeys:output_type -> proto.v1.ListSSHKeysResponse
-	124, // 166: proto.v1.ServiceAccountService.CreateServiceAccount:output_type -> proto.v1.ServiceAccountResponse
-	124, // 167: proto.v1.ServiceAccountService.GetServiceAccount:output_type -> proto.v1.ServiceAccountResponse
-	125, // 168: proto.v1.ServiceAccountService.ListServiceAccounts:output_type -> proto.v1.ListServiceAccountsResponse
-	124, // 169: proto.v1.ServiceAccountService.UpdateServiceAccount:output_type -> proto.v1.ServiceAccountResponse
-	3,   // 170: proto.v1.ServiceAccountService.DeleteServiceAccount:output_type -> google.protobuf.Empty
-	126, // 171: proto.v1.ServiceAccountService.GenerateToken:output_type -> proto.v1.GenerateServiceAccountTokenResponse
-	127, // 172: proto.v1.ServiceAccountService.ListTokens:output_type -> proto.v1.ListServiceAccountTokensResponse
-	3,   // 173: proto.v1.ServiceAccountService.RevokeToken:output_type -> google.protobuf.Empty
-	128, // 174: proto.v1.OAuth2Service.Authorize:output_type -> proto.v1.AuthorizeResponse
-	129, // 175: proto.v1.OAuth2Service.Token:output_type -> proto.v1.TokenResponse
-	129, // 176: proto.v1.OAuth2Service.RefreshToken:output_type -> proto.v1.TokenResponse
-	3,   // 177: proto.v1.OAuth2Service.RevokeToken:output_type -> google.protobuf.Empty
-	130, // 178: proto.v1.OAuth2Service.CreateClient:output_type -> proto.v1.CreateOAuth2ClientResponse
-	131, // 179: proto.v1.OAuth2Service.ListClients:output_type -> proto.v1.ListOAuth2ClientsResponse
-	3,   // 180: proto.v1.OAuth2Service.DeleteClient:output_type -> google.protobuf.Empty
-	132, // 181: proto.v1.EnforcementService.SuspendPlatformVirtualMachine:output_type -> proto.v1.VirtualMachine
-	132, // 182: proto.v1.EnforcementService.UnblockPlatformVirtualMachine:output_type -> proto.v1.VirtualMachine
-	93,  // 183: proto.v1.EnforcementService.DeletePlatformVirtualMachine:output_type -> proto.v1.SuccessResponse
-	93,  // 184: proto.v1.EnforcementService.BlockOrganizationPurchases:output_type -> proto.v1.SuccessResponse
-	93,  // 185: proto.v1.EnforcementService.UnblockOrganizationPurchases:output_type -> proto.v1.SuccessResponse
-	93,  // 186: proto.v1.EnforcementService.BanUser:output_type -> proto.v1.SuccessResponse
-	93,  // 187: proto.v1.EnforcementService.UnbanUser:output_type -> proto.v1.SuccessResponse
-	93,  // 188: proto.v1.EnforcementService.BanOrganization:output_type -> proto.v1.SuccessResponse
-	93,  // 189: proto.v1.EnforcementService.UnbanOrganization:output_type -> proto.v1.SuccessResponse
-	95,  // [95:190] is the sub-list for method output_type
-	0,   // [0:95] is the sub-list for method input_type
+	10,  // 10: proto.v1.UserService.EnrollMfaTotp:input_type -> proto.v1.EnrollMfaTotpRequest
+	11,  // 11: proto.v1.UserService.VerifyMfaEnrollment:input_type -> proto.v1.VerifyMfaEnrollmentRequest
+	12,  // 12: proto.v1.UserService.GetMfaStatus:input_type -> proto.v1.GetMfaStatusRequest
+	13,  // 13: proto.v1.UserService.DisableMfa:input_type -> proto.v1.DisableMfaRequest
+	14,  // 14: proto.v1.UserService.RegenerateMfaBackupCodes:input_type -> proto.v1.RegenerateMfaBackupCodesRequest
+	15,  // 15: proto.v1.UserService.Logout:input_type -> proto.v1.LogoutRequest
+	16,  // 16: proto.v1.UserService.VerifyEmail:input_type -> proto.v1.VerifyEmailRequest
+	17,  // 17: proto.v1.UserService.ResendVerificationEmail:input_type -> proto.v1.ResendVerificationEmailRequest
+	3,   // 18: proto.v1.UserService.GetActiveSessions:input_type -> google.protobuf.Empty
+	3,   // 19: proto.v1.UserService.ListLinkedIdentities:input_type -> google.protobuf.Empty
+	18,  // 20: proto.v1.UserService.UnlinkIdentity:input_type -> proto.v1.UnlinkIdentityRequest
+	19,  // 21: proto.v1.GroupService.CreateGroup:input_type -> proto.v1.CreateGroupRequest
+	20,  // 22: proto.v1.GroupService.GetGroup:input_type -> proto.v1.GetGroupRequest
+	21,  // 23: proto.v1.GroupService.UpdateGroup:input_type -> proto.v1.UpdateGroupRequest
+	22,  // 24: proto.v1.GroupService.DeleteGroup:input_type -> proto.v1.DeleteGroupRequest
+	23,  // 25: proto.v1.GroupService.ListGroups:input_type -> proto.v1.ListGroupsRequest
+	24,  // 26: proto.v1.GroupService.AddUserToGroup:input_type -> proto.v1.AddUserToGroupRequest
+	25,  // 27: proto.v1.GroupService.RemoveUserFromGroup:input_type -> proto.v1.RemoveUserFromGroupRequest
+	26,  // 28: proto.v1.GroupService.AddServiceAccountToGroup:input_type -> proto.v1.AddServiceAccountToGroupRequest
+	27,  // 29: proto.v1.GroupService.RemoveServiceAccountFromGroup:input_type -> proto.v1.RemoveServiceAccountFromGroupRequest
+	28,  // 30: proto.v1.RoleService.CreateRole:input_type -> proto.v1.CreateRoleRequest
+	29,  // 31: proto.v1.RoleService.UpdateRole:input_type -> proto.v1.UpdateRoleRequest
+	30,  // 32: proto.v1.RoleService.DeleteRole:input_type -> proto.v1.DeleteRoleRequest
+	31,  // 33: proto.v1.RoleService.ListRoles:input_type -> proto.v1.ListRolesRequest
+	32,  // 34: proto.v1.RoleService.ReplaceRoleForGroup:input_type -> proto.v1.ReplaceRoleForGroupRequest
+	33,  // 35: proto.v1.RoleService.ReplaceRoleForUser:input_type -> proto.v1.ReplaceRoleForUserRequest
+	34,  // 36: proto.v1.RoleService.ReplaceRoleForServiceAccount:input_type -> proto.v1.ReplaceRoleForServiceAccountRequest
+	35,  // 37: proto.v1.PermissionService.ListPermissions:input_type -> proto.v1.ListPermissionsRequest
+	36,  // 38: proto.v1.PermissionService.ListEffectivePermissions:input_type -> proto.v1.ListEffectivePermissionsRequest
+	37,  // 39: proto.v1.PermissionService.AssignPermissionToRole:input_type -> proto.v1.AssignPermissionToRoleRequest
+	38,  // 40: proto.v1.PermissionService.RemovePermissionFromRole:input_type -> proto.v1.RemovePermissionFromRoleRequest
+	39,  // 41: proto.v1.InviteService.CreateInvite:input_type -> proto.v1.CreateInviteRequest
+	40,  // 42: proto.v1.InviteService.DeleteInvite:input_type -> proto.v1.DeleteInviteRequest
+	41,  // 43: proto.v1.InviteService.ListInvites:input_type -> proto.v1.ListInvitesRequest
+	42,  // 44: proto.v1.InviteService.ListMyInvites:input_type -> proto.v1.ListMyInvitesRequest
+	43,  // 45: proto.v1.InviteService.ResendInvite:input_type -> proto.v1.ResendInviteRequest
+	44,  // 46: proto.v1.InviteService.AcceptInvite:input_type -> proto.v1.AcceptInviteRequest
+	45,  // 47: proto.v1.InviteService.DeclineInvite:input_type -> proto.v1.DeclineInviteRequest
+	46,  // 48: proto.v1.InviteService.UpdateInvite:input_type -> proto.v1.UpdateInviteRequest
+	47,  // 49: proto.v1.SecretService.CreateSecret:input_type -> proto.v1.CreateSecretRequest
+	48,  // 50: proto.v1.SecretService.GetSecret:input_type -> proto.v1.GetSecretRequest
+	49,  // 51: proto.v1.SecretService.UpdateSecret:input_type -> proto.v1.UpdateSecretRequest
+	50,  // 52: proto.v1.SecretService.DeleteSecret:input_type -> proto.v1.DeleteSecretRequest
+	51,  // 53: proto.v1.SecretService.ListSecrets:input_type -> proto.v1.ListSecretsRequest
+	52,  // 54: proto.v1.EnvironmentVariableService.CreateEnvironmentVariable:input_type -> proto.v1.CreateEnvironmentVariableRequest
+	53,  // 55: proto.v1.EnvironmentVariableService.GetEnvironmentVariable:input_type -> proto.v1.GetEnvironmentVariableRequest
+	54,  // 56: proto.v1.EnvironmentVariableService.UpdateEnvironmentVariable:input_type -> proto.v1.UpdateEnvironmentVariableRequest
+	55,  // 57: proto.v1.EnvironmentVariableService.DeleteEnvironmentVariable:input_type -> proto.v1.DeleteEnvironmentVariableRequest
+	56,  // 58: proto.v1.EnvironmentVariableService.ListEnvironmentVariables:input_type -> proto.v1.ListEnvironmentVariablesRequest
+	57,  // 59: proto.v1.SSHKeyService.CreateSSHKey:input_type -> proto.v1.CreateSSHKeyRequest
+	58,  // 60: proto.v1.SSHKeyService.GetSSHKey:input_type -> proto.v1.GetSSHKeyRequest
+	59,  // 61: proto.v1.SSHKeyService.DeleteSSHKey:input_type -> proto.v1.DeleteSSHKeyRequest
+	60,  // 62: proto.v1.SSHKeyService.ListSSHKeys:input_type -> proto.v1.ListSSHKeysRequest
+	61,  // 63: proto.v1.ServiceAccountService.CreateServiceAccount:input_type -> proto.v1.CreateServiceAccountRequest
+	62,  // 64: proto.v1.ServiceAccountService.GetServiceAccount:input_type -> proto.v1.GetServiceAccountRequest
+	63,  // 65: proto.v1.ServiceAccountService.ListServiceAccounts:input_type -> proto.v1.ListServiceAccountsRequest
+	64,  // 66: proto.v1.ServiceAccountService.UpdateServiceAccount:input_type -> proto.v1.UpdateServiceAccountRequest
+	65,  // 67: proto.v1.ServiceAccountService.DeleteServiceAccount:input_type -> proto.v1.DeleteServiceAccountRequest
+	66,  // 68: proto.v1.ServiceAccountService.GenerateToken:input_type -> proto.v1.GenerateServiceAccountTokenRequest
+	67,  // 69: proto.v1.ServiceAccountService.ListTokens:input_type -> proto.v1.ListServiceAccountTokensRequest
+	68,  // 70: proto.v1.ServiceAccountService.RevokeToken:input_type -> proto.v1.RevokeServiceAccountTokenRequest
+	69,  // 71: proto.v1.OAuth2Service.Authorize:input_type -> proto.v1.AuthorizeRequest
+	70,  // 72: proto.v1.OAuth2Service.Token:input_type -> proto.v1.TokenRequest
+	71,  // 73: proto.v1.OAuth2Service.RefreshToken:input_type -> proto.v1.RefreshTokenRequest
+	72,  // 74: proto.v1.OAuth2Service.RevokeToken:input_type -> proto.v1.RevokeTokenRequest
+	73,  // 75: proto.v1.OAuth2Service.CreateClient:input_type -> proto.v1.CreateOAuth2ClientRequest
+	74,  // 76: proto.v1.OAuth2Service.ListClients:input_type -> proto.v1.ListOAuth2ClientsRequest
+	75,  // 77: proto.v1.OAuth2Service.DeleteClient:input_type -> proto.v1.DeleteOAuth2ClientRequest
+	76,  // 78: proto.v1.EnforcementService.SuspendPlatformVirtualMachine:input_type -> proto.v1.SuspendPlatformVirtualMachineRequest
+	77,  // 79: proto.v1.EnforcementService.UnblockPlatformVirtualMachine:input_type -> proto.v1.UnblockPlatformVirtualMachineRequest
+	78,  // 80: proto.v1.EnforcementService.DeletePlatformVirtualMachine:input_type -> proto.v1.DeletePlatformVirtualMachineRequest
+	79,  // 81: proto.v1.EnforcementService.BlockOrganizationPurchases:input_type -> proto.v1.BlockOrganizationPurchasesRequest
+	80,  // 82: proto.v1.EnforcementService.UnblockOrganizationPurchases:input_type -> proto.v1.UnblockOrganizationPurchasesRequest
+	81,  // 83: proto.v1.EnforcementService.BanUser:input_type -> proto.v1.BanUserRequest
+	82,  // 84: proto.v1.EnforcementService.UnbanUser:input_type -> proto.v1.UnbanUserRequest
+	83,  // 85: proto.v1.EnforcementService.BanOrganization:input_type -> proto.v1.BanOrganizationRequest
+	84,  // 86: proto.v1.EnforcementService.UnbanOrganization:input_type -> proto.v1.UnbanOrganizationRequest
+	85,  // 87: proto.v1.OrganizationService.CreateOrganization:output_type -> proto.v1.SuccessResponse
+	86,  // 88: proto.v1.OrganizationService.GetOrganization:output_type -> proto.v1.GetOrganizationResponse
+	87,  // 89: proto.v1.OrganizationService.UpdateOrganization:output_type -> proto.v1.UpdateOrganizationResponse
+	85,  // 90: proto.v1.OrganizationService.DeleteOrganization:output_type -> proto.v1.SuccessResponse
+	88,  // 91: proto.v1.OrganizationService.ListOrganizations:output_type -> proto.v1.ListOrganizationsResponse
+	89,  // 92: proto.v1.UserService.GetUser:output_type -> proto.v1.GetUserResponse
+	90,  // 93: proto.v1.UserService.UpdateUser:output_type -> proto.v1.UpdateUserResponse
+	85,  // 94: proto.v1.UserService.DeleteUser:output_type -> proto.v1.SuccessResponse
+	91,  // 95: proto.v1.UserService.ListUsers:output_type -> proto.v1.ListUsersResponse
+	85,  // 96: proto.v1.UserService.RegisterUser:output_type -> proto.v1.SuccessResponse
+	92,  // 97: proto.v1.UserService.EnrollMfaTotp:output_type -> proto.v1.EnrollMfaTotpResponse
+	93,  // 98: proto.v1.UserService.VerifyMfaEnrollment:output_type -> proto.v1.VerifyMfaEnrollmentResponse
+	94,  // 99: proto.v1.UserService.GetMfaStatus:output_type -> proto.v1.GetMfaStatusResponse
+	85,  // 100: proto.v1.UserService.DisableMfa:output_type -> proto.v1.SuccessResponse
+	95,  // 101: proto.v1.UserService.RegenerateMfaBackupCodes:output_type -> proto.v1.RegenerateMfaBackupCodesResponse
+	85,  // 102: proto.v1.UserService.Logout:output_type -> proto.v1.SuccessResponse
+	85,  // 103: proto.v1.UserService.VerifyEmail:output_type -> proto.v1.SuccessResponse
+	85,  // 104: proto.v1.UserService.ResendVerificationEmail:output_type -> proto.v1.SuccessResponse
+	96,  // 105: proto.v1.UserService.GetActiveSessions:output_type -> proto.v1.GetActiveSessionsResponse
+	97,  // 106: proto.v1.UserService.ListLinkedIdentities:output_type -> proto.v1.ListLinkedIdentitiesResponse
+	85,  // 107: proto.v1.UserService.UnlinkIdentity:output_type -> proto.v1.SuccessResponse
+	85,  // 108: proto.v1.GroupService.CreateGroup:output_type -> proto.v1.SuccessResponse
+	98,  // 109: proto.v1.GroupService.GetGroup:output_type -> proto.v1.GetGroupResponse
+	99,  // 110: proto.v1.GroupService.UpdateGroup:output_type -> proto.v1.UpdateGroupResponse
+	85,  // 111: proto.v1.GroupService.DeleteGroup:output_type -> proto.v1.SuccessResponse
+	100, // 112: proto.v1.GroupService.ListGroups:output_type -> proto.v1.ListGroupsResponse
+	85,  // 113: proto.v1.GroupService.AddUserToGroup:output_type -> proto.v1.SuccessResponse
+	85,  // 114: proto.v1.GroupService.RemoveUserFromGroup:output_type -> proto.v1.SuccessResponse
+	85,  // 115: proto.v1.GroupService.AddServiceAccountToGroup:output_type -> proto.v1.SuccessResponse
+	85,  // 116: proto.v1.GroupService.RemoveServiceAccountFromGroup:output_type -> proto.v1.SuccessResponse
+	85,  // 117: proto.v1.RoleService.CreateRole:output_type -> proto.v1.SuccessResponse
+	101, // 118: proto.v1.RoleService.UpdateRole:output_type -> proto.v1.UpdateRoleResponse
+	85,  // 119: proto.v1.RoleService.DeleteRole:output_type -> proto.v1.SuccessResponse
+	102, // 120: proto.v1.RoleService.ListRoles:output_type -> proto.v1.ListRolesResponse
+	85,  // 121: proto.v1.RoleService.ReplaceRoleForGroup:output_type -> proto.v1.SuccessResponse
+	85,  // 122: proto.v1.RoleService.ReplaceRoleForUser:output_type -> proto.v1.SuccessResponse
+	85,  // 123: proto.v1.RoleService.ReplaceRoleForServiceAccount:output_type -> proto.v1.SuccessResponse
+	103, // 124: proto.v1.PermissionService.ListPermissions:output_type -> proto.v1.ListPermissionsResponse
+	104, // 125: proto.v1.PermissionService.ListEffectivePermissions:output_type -> proto.v1.ListEffectivePermissionsResponse
+	85,  // 126: proto.v1.PermissionService.AssignPermissionToRole:output_type -> proto.v1.SuccessResponse
+	85,  // 127: proto.v1.PermissionService.RemovePermissionFromRole:output_type -> proto.v1.SuccessResponse
+	85,  // 128: proto.v1.InviteService.CreateInvite:output_type -> proto.v1.SuccessResponse
+	85,  // 129: proto.v1.InviteService.DeleteInvite:output_type -> proto.v1.SuccessResponse
+	105, // 130: proto.v1.InviteService.ListInvites:output_type -> proto.v1.ListInvitesResponse
+	106, // 131: proto.v1.InviteService.ListMyInvites:output_type -> proto.v1.ListMyInvitesResponse
+	85,  // 132: proto.v1.InviteService.ResendInvite:output_type -> proto.v1.SuccessResponse
+	85,  // 133: proto.v1.InviteService.AcceptInvite:output_type -> proto.v1.SuccessResponse
+	85,  // 134: proto.v1.InviteService.DeclineInvite:output_type -> proto.v1.SuccessResponse
+	85,  // 135: proto.v1.InviteService.UpdateInvite:output_type -> proto.v1.SuccessResponse
+	107, // 136: proto.v1.SecretService.CreateSecret:output_type -> proto.v1.CreateSecretResponse
+	108, // 137: proto.v1.SecretService.GetSecret:output_type -> proto.v1.GetSecretResponse
+	85,  // 138: proto.v1.SecretService.UpdateSecret:output_type -> proto.v1.SuccessResponse
+	85,  // 139: proto.v1.SecretService.DeleteSecret:output_type -> proto.v1.SuccessResponse
+	109, // 140: proto.v1.SecretService.ListSecrets:output_type -> proto.v1.ListSecretsResponse
+	85,  // 141: proto.v1.EnvironmentVariableService.CreateEnvironmentVariable:output_type -> proto.v1.SuccessResponse
+	110, // 142: proto.v1.EnvironmentVariableService.GetEnvironmentVariable:output_type -> proto.v1.GetEnvironmentVariableResponse
+	85,  // 143: proto.v1.EnvironmentVariableService.UpdateEnvironmentVariable:output_type -> proto.v1.SuccessResponse
+	85,  // 144: proto.v1.EnvironmentVariableService.DeleteEnvironmentVariable:output_type -> proto.v1.SuccessResponse
+	111, // 145: proto.v1.EnvironmentVariableService.ListEnvironmentVariables:output_type -> proto.v1.ListEnvironmentVariablesResponse
+	112, // 146: proto.v1.SSHKeyService.CreateSSHKey:output_type -> proto.v1.CreateSSHKeyResponse
+	113, // 147: proto.v1.SSHKeyService.GetSSHKey:output_type -> proto.v1.GetSSHKeyResponse
+	85,  // 148: proto.v1.SSHKeyService.DeleteSSHKey:output_type -> proto.v1.SuccessResponse
+	114, // 149: proto.v1.SSHKeyService.ListSSHKeys:output_type -> proto.v1.ListSSHKeysResponse
+	115, // 150: proto.v1.ServiceAccountService.CreateServiceAccount:output_type -> proto.v1.ServiceAccountResponse
+	115, // 151: proto.v1.ServiceAccountService.GetServiceAccount:output_type -> proto.v1.ServiceAccountResponse
+	116, // 152: proto.v1.ServiceAccountService.ListServiceAccounts:output_type -> proto.v1.ListServiceAccountsResponse
+	115, // 153: proto.v1.ServiceAccountService.UpdateServiceAccount:output_type -> proto.v1.ServiceAccountResponse
+	3,   // 154: proto.v1.ServiceAccountService.DeleteServiceAccount:output_type -> google.protobuf.Empty
+	117, // 155: proto.v1.ServiceAccountService.GenerateToken:output_type -> proto.v1.GenerateServiceAccountTokenResponse
+	118, // 156: proto.v1.ServiceAccountService.ListTokens:output_type -> proto.v1.ListServiceAccountTokensResponse
+	3,   // 157: proto.v1.ServiceAccountService.RevokeToken:output_type -> google.protobuf.Empty
+	119, // 158: proto.v1.OAuth2Service.Authorize:output_type -> proto.v1.AuthorizeResponse
+	120, // 159: proto.v1.OAuth2Service.Token:output_type -> proto.v1.TokenResponse
+	120, // 160: proto.v1.OAuth2Service.RefreshToken:output_type -> proto.v1.TokenResponse
+	3,   // 161: proto.v1.OAuth2Service.RevokeToken:output_type -> google.protobuf.Empty
+	121, // 162: proto.v1.OAuth2Service.CreateClient:output_type -> proto.v1.CreateOAuth2ClientResponse
+	122, // 163: proto.v1.OAuth2Service.ListClients:output_type -> proto.v1.ListOAuth2ClientsResponse
+	3,   // 164: proto.v1.OAuth2Service.DeleteClient:output_type -> google.protobuf.Empty
+	123, // 165: proto.v1.EnforcementService.SuspendPlatformVirtualMachine:output_type -> proto.v1.VirtualMachine
+	123, // 166: proto.v1.EnforcementService.UnblockPlatformVirtualMachine:output_type -> proto.v1.VirtualMachine
+	85,  // 167: proto.v1.EnforcementService.DeletePlatformVirtualMachine:output_type -> proto.v1.SuccessResponse
+	85,  // 168: proto.v1.EnforcementService.BlockOrganizationPurchases:output_type -> proto.v1.SuccessResponse
+	85,  // 169: proto.v1.EnforcementService.UnblockOrganizationPurchases:output_type -> proto.v1.SuccessResponse
+	85,  // 170: proto.v1.EnforcementService.BanUser:output_type -> proto.v1.SuccessResponse
+	85,  // 171: proto.v1.EnforcementService.UnbanUser:output_type -> proto.v1.SuccessResponse
+	85,  // 172: proto.v1.EnforcementService.BanOrganization:output_type -> proto.v1.SuccessResponse
+	85,  // 173: proto.v1.EnforcementService.UnbanOrganization:output_type -> proto.v1.SuccessResponse
+	87,  // [87:174] is the sub-list for method output_type
+	0,   // [0:87] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

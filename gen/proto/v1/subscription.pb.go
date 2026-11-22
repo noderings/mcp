@@ -3531,165 +3531,6 @@ func (*Rules_BoolValue) isRules_Value() {}
 
 func (*Rules_Int64Value) isRules_Value() {}
 
-// PaymentMethod represents a payment method attached to a customer/organization
-type PaymentMethod struct {
-	state                          protoimpl.MessageState `protogen:"open.v1"`
-	Id                             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	CustomerId                     string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`                                                                   // Payment provider customer ID
-	PaymentProviderPaymentMethodId string                 `protobuf:"bytes,3,opt,name=payment_provider_payment_method_id,json=paymentProviderPaymentMethodId,proto3" json:"payment_provider_payment_method_id,omitempty"` // Payment provider payment method ID (e.g., Removed payment method ID,
-	// PayPal billing agreement ID)
-	Type        string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`                                   // Payment method type: "card", "paypal", etc.
-	Last4       string                 `protobuf:"bytes,5,opt,name=last4,proto3" json:"last4,omitempty"`                                 // Last 4 digits (for cards)
-	Brand       string                 `protobuf:"bytes,6,opt,name=brand,proto3" json:"brand,omitempty"`                                 // Card brand (for cards): "visa", "mastercard", etc.
-	ExpiryMonth int32                  `protobuf:"varint,7,opt,name=expiry_month,json=expiryMonth,proto3" json:"expiry_month,omitempty"` // Expiry month (for cards, 1-12)
-	ExpiryYear  int32                  `protobuf:"varint,8,opt,name=expiry_year,json=expiryYear,proto3" json:"expiry_year,omitempty"`    // Expiry year (for cards)
-	IsDefault   bool                   `protobuf:"varint,9,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`       // Whether this is the default payment method
-	Metadata    *structpb.Struct       `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`                          // Payment method metadata
-	CreatedAt   *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`       // When payment method was attached
-	// Relations
-	OrganizationId string      `protobuf:"bytes,12,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"` // Organization that owns this payment method
-	SubscriptionId string      `protobuf:"bytes,13,opt,name=subscription_id,json=subscriptionId,proto3" json:"subscription_id,omitempty"` // Optional: Subscription this payment method is associated with
-	Status         Status      `protobuf:"varint,14,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps     *Timestamps `protobuf:"bytes,15,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *PaymentMethod) Reset() {
-	*x = PaymentMethod{}
-	mi := &file_proto_v1_subscription_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PaymentMethod) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PaymentMethod) ProtoMessage() {}
-
-func (x *PaymentMethod) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_subscription_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PaymentMethod.ProtoReflect.Descriptor instead.
-func (*PaymentMethod) Descriptor() ([]byte, []int) {
-	return file_proto_v1_subscription_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *PaymentMethod) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetCustomerId() string {
-	if x != nil {
-		return x.CustomerId
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetPaymentProviderPaymentMethodId() string {
-	if x != nil {
-		return x.PaymentProviderPaymentMethodId
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetType() string {
-	if x != nil {
-		return x.Type
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetLast4() string {
-	if x != nil {
-		return x.Last4
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetBrand() string {
-	if x != nil {
-		return x.Brand
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetExpiryMonth() int32 {
-	if x != nil {
-		return x.ExpiryMonth
-	}
-	return 0
-}
-
-func (x *PaymentMethod) GetExpiryYear() int32 {
-	if x != nil {
-		return x.ExpiryYear
-	}
-	return 0
-}
-
-func (x *PaymentMethod) GetIsDefault() bool {
-	if x != nil {
-		return x.IsDefault
-	}
-	return false
-}
-
-func (x *PaymentMethod) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *PaymentMethod) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *PaymentMethod) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetSubscriptionId() string {
-	if x != nil {
-		return x.SubscriptionId
-	}
-	return ""
-}
-
-func (x *PaymentMethod) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *PaymentMethod) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
 // Payment represents a payment transaction for an invoice
 type Payment struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
@@ -3697,16 +3538,16 @@ type Payment struct {
 	InvoiceId       string                 `protobuf:"bytes,2,opt,name=invoice_id,json=invoiceId,proto3" json:"invoice_id,omitempty"`                           // Invoice this payment is for
 	PaymentMethodId *string                `protobuf:"bytes,3,opt,name=payment_method_id,json=paymentMethodId,proto3,oneof" json:"payment_method_id,omitempty"` // Payment method used for this payment
 	PaymentStatus   PaymentStatus          `protobuf:"varint,4,opt,name=payment_status,json=paymentStatus,proto3,enum=proto.v1.PaymentStatus" json:"payment_status,omitempty"`
-	Amount          string                 `protobuf:"bytes,5,opt,name=amount,proto3" json:"amount,omitempty"`                                                // Decimal string with 6 decimal places precision
-	Currency        string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`                                            // Currency code (ISO 4217)
-	TransactionId   *string                `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"`       // Payment provider transaction ID
-	PaymentProvider *string                `protobuf:"bytes,8,opt,name=payment_provider,json=paymentProvider,proto3,oneof" json:"payment_provider,omitempty"` // Payment provider name (e.g., 'removed', 'paypal')
-	FailureReason   *string                `protobuf:"bytes,9,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"`       // Reason for payment failure (if applicable)
-	FailureCode     *string                `protobuf:"bytes,10,opt,name=failure_code,json=failureCode,proto3,oneof" json:"failure_code,omitempty"`            // Payment provider failure code (if applicable)
-	ProcessedAt     *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=processed_at,json=processedAt,proto3,oneof" json:"processed_at,omitempty"`            // When payment was processed
-	RefundAmount    *string                `protobuf:"bytes,12,opt,name=refund_amount,json=refundAmount,proto3,oneof" json:"refund_amount,omitempty"`         // Decimal string with 6 decimal places precision
-	RefundReason    *string                `protobuf:"bytes,13,opt,name=refund_reason,json=refundReason,proto3,oneof" json:"refund_reason,omitempty"`         // Reason for refund (if applicable)
-	RefundedAt      *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=refunded_at,json=refundedAt,proto3,oneof" json:"refunded_at,omitempty"`               // When payment was refunded
+	Amount          string                 `protobuf:"bytes,5,opt,name=amount,proto3" json:"amount,omitempty"`                                          // Decimal string with 6 decimal places precision
+	Currency        string                 `protobuf:"bytes,6,opt,name=currency,proto3" json:"currency,omitempty"`                                      // Currency code (ISO 4217)
+	TransactionId   *string                `protobuf:"bytes,7,opt,name=transaction_id,json=transactionId,proto3,oneof" json:"transaction_id,omitempty"` // Payment provider transaction ID
+	PaymentProvider *string                `protobuf:"bytes,8,opt,name=payment_provider,json=paymentProvider,proto3,oneof" json:"payment_provider,omitempty"`
+	FailureReason   *string                `protobuf:"bytes,9,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"` // Reason for payment failure (if applicable)
+	FailureCode     *string                `protobuf:"bytes,10,opt,name=failure_code,json=failureCode,proto3,oneof" json:"failure_code,omitempty"`      // Payment provider failure code (if applicable)
+	ProcessedAt     *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=processed_at,json=processedAt,proto3,oneof" json:"processed_at,omitempty"`      // When payment was processed
+	RefundAmount    *string                `protobuf:"bytes,12,opt,name=refund_amount,json=refundAmount,proto3,oneof" json:"refund_amount,omitempty"`   // Decimal string with 6 decimal places precision
+	RefundReason    *string                `protobuf:"bytes,13,opt,name=refund_reason,json=refundReason,proto3,oneof" json:"refund_reason,omitempty"`   // Reason for refund (if applicable)
+	RefundedAt      *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=refunded_at,json=refundedAt,proto3,oneof" json:"refunded_at,omitempty"`         // When payment was refunded
 	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	Status          Status                 `protobuf:"varint,16,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
 	Timestamps      *Timestamps            `protobuf:"bytes,17,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
@@ -3716,7 +3557,7 @@ type Payment struct {
 
 func (x *Payment) Reset() {
 	*x = Payment{}
-	mi := &file_proto_v1_subscription_proto_msgTypes[11]
+	mi := &file_proto_v1_subscription_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3728,7 +3569,7 @@ func (x *Payment) String() string {
 func (*Payment) ProtoMessage() {}
 
 func (x *Payment) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_subscription_proto_msgTypes[11]
+	mi := &file_proto_v1_subscription_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3741,7 +3582,7 @@ func (x *Payment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payment.ProtoReflect.Descriptor instead.
 func (*Payment) Descriptor() ([]byte, []int) {
-	return file_proto_v1_subscription_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_subscription_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Payment) GetId() string {
@@ -3872,20 +3713,19 @@ type Refund struct {
 	Amount           string                 `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`                                                     // Decimal string with 6 decimal places precision
 	Currency         string                 `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`                                                 // Currency code (ISO 4217)
 	ProviderRefundId *string                `protobuf:"bytes,6,opt,name=provider_refund_id,json=providerRefundId,proto3,oneof" json:"provider_refund_id,omitempty"` // Payment provider refund ID (e.g.,
-	// Removed refund.id, PayPal refund.id)
-	PaymentProvider *string                `protobuf:"bytes,7,opt,name=payment_provider,json=paymentProvider,proto3,oneof" json:"payment_provider,omitempty"` // Payment provider name (e.g., 'removed', 'paypal')
-	FailureReason   *string                `protobuf:"bytes,8,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"`       // Reason for refund failure (if applicable)
-	ProcessedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=processed_at,json=processedAt,proto3,oneof" json:"processed_at,omitempty"`             // When refund was processed
-	CreatedAt       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	Status          Status                 `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps      *Timestamps            `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	PaymentProvider  *string                `protobuf:"bytes,7,opt,name=payment_provider,json=paymentProvider,proto3,oneof" json:"payment_provider,omitempty"`
+	FailureReason    *string                `protobuf:"bytes,8,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"` // Reason for refund failure (if applicable)
+	ProcessedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=processed_at,json=processedAt,proto3,oneof" json:"processed_at,omitempty"`       // When refund was processed
+	CreatedAt        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Status           Status                 `protobuf:"varint,11,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
+	Timestamps       *Timestamps            `protobuf:"bytes,12,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Refund) Reset() {
 	*x = Refund{}
-	mi := &file_proto_v1_subscription_proto_msgTypes[12]
+	mi := &file_proto_v1_subscription_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +3737,7 @@ func (x *Refund) String() string {
 func (*Refund) ProtoMessage() {}
 
 func (x *Refund) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_subscription_proto_msgTypes[12]
+	mi := &file_proto_v1_subscription_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +3750,7 @@ func (x *Refund) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Refund.ProtoReflect.Descriptor instead.
 func (*Refund) Descriptor() ([]byte, []int) {
-	return file_proto_v1_subscription_proto_rawDescGZIP(), []int{12}
+	return file_proto_v1_subscription_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Refund) GetId() string {
@@ -4307,30 +4147,7 @@ const file_proto_v1_subscription_proto_rawDesc = "" +
 	"\vint64_value\x18\x04 \x01(\x03H\x00R\n" +
 	"int64Value\x12#\n" +
 	"\rcurrent_usage\x18\x05 \x01(\x03R\fcurrentUsageB\a\n" +
-	"\x05value\"\xd1\x04\n" +
-	"\rPaymentMethod\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vcustomer_id\x18\x02 \x01(\tR\n" +
-	"customerId\x12J\n" +
-	"\"payment_provider_payment_method_id\x18\x03 \x01(\tR\x1epaymentProviderPaymentMethodId\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\x12\x14\n" +
-	"\x05last4\x18\x05 \x01(\tR\x05last4\x12\x14\n" +
-	"\x05brand\x18\x06 \x01(\tR\x05brand\x12!\n" +
-	"\fexpiry_month\x18\a \x01(\x05R\vexpiryMonth\x12\x1f\n" +
-	"\vexpiry_year\x18\b \x01(\x05R\n" +
-	"expiryYear\x12\x1d\n" +
-	"\n" +
-	"is_default\x18\t \x01(\bR\tisDefault\x123\n" +
-	"\bmetadata\x18\n" +
-	" \x01(\v2\x17.google.protobuf.StructR\bmetadata\x129\n" +
-	"\n" +
-	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12'\n" +
-	"\x0forganization_id\x18\f \x01(\tR\x0eorganizationId\x12'\n" +
-	"\x0fsubscription_id\x18\r \x01(\tR\x0esubscriptionId\x12(\n" +
-	"\x06status\x18\x0e \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
-	"\n" +
-	"timestamps\x18\x0f \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\"\xa9\a\n" +
+	"\x05value\"\xa9\a\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -4549,7 +4366,7 @@ func file_proto_v1_subscription_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_v1_subscription_proto_enumTypes = make([]protoimpl.EnumInfo, 22)
-var file_proto_v1_subscription_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_proto_v1_subscription_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_proto_v1_subscription_proto_goTypes = []any{
 	(SubscriptionStatus)(0),       // 0: proto.v1.SubscriptionStatus
 	(EndUser)(0),                  // 1: proto.v1.EndUser
@@ -4583,120 +4400,115 @@ var file_proto_v1_subscription_proto_goTypes = []any{
 	(*AddonPrice)(nil),            // 29: proto.v1.AddonPrice
 	(*AddonSubscription)(nil),     // 30: proto.v1.AddonSubscription
 	(*Rules)(nil),                 // 31: proto.v1.Rules
-	(*PaymentMethod)(nil),         // 32: proto.v1.PaymentMethod
-	(*Payment)(nil),               // 33: proto.v1.Payment
-	(*Refund)(nil),                // 34: proto.v1.Refund
-	(*timestamppb.Timestamp)(nil), // 35: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),       // 36: google.protobuf.Struct
-	(Status)(0),                   // 37: proto.v1.Status
-	(*Timestamps)(nil),            // 38: proto.v1.Timestamps
+	(*Payment)(nil),               // 32: proto.v1.Payment
+	(*Refund)(nil),                // 33: proto.v1.Refund
+	(*timestamppb.Timestamp)(nil), // 34: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),       // 35: google.protobuf.Struct
+	(Status)(0),                   // 36: proto.v1.Status
+	(*Timestamps)(nil),            // 37: proto.v1.Timestamps
 }
 var file_proto_v1_subscription_proto_depIdxs = []int32{
-	35,  // 0: proto.v1.Subscription.start_date:type_name -> google.protobuf.Timestamp
-	35,  // 1: proto.v1.Subscription.trial_end_date:type_name -> google.protobuf.Timestamp
-	35,  // 2: proto.v1.Subscription.current_period_start:type_name -> google.protobuf.Timestamp
-	35,  // 3: proto.v1.Subscription.current_period_end:type_name -> google.protobuf.Timestamp
-	35,  // 4: proto.v1.Subscription.canceled_at:type_name -> google.protobuf.Timestamp
-	0,   // 5: proto.v1.Subscription.subscription_status:type_name -> proto.v1.SubscriptionStatus
-	2,   // 6: proto.v1.Subscription.plan_billing_period:type_name -> proto.v1.BillingPeriod
-	4,   // 7: proto.v1.Subscription.billing_type:type_name -> proto.v1.BillingType
-	8,   // 8: proto.v1.Subscription.pricing_model:type_name -> proto.v1.PricingModel
-	30,  // 9: proto.v1.Subscription.addon_subscriptions:type_name -> proto.v1.AddonSubscription
-	36,  // 10: proto.v1.Subscription.metadata:type_name -> google.protobuf.Struct
-	37,  // 11: proto.v1.Subscription.status:type_name -> proto.v1.Status
-	38,  // 12: proto.v1.Subscription.timestamps:type_name -> proto.v1.Timestamps
-	1,   // 13: proto.v1.Plan.end_user:type_name -> proto.v1.EndUser
-	2,   // 14: proto.v1.Plan.billing_period:type_name -> proto.v1.BillingPeriod
-	3,   // 15: proto.v1.Plan.plan_type:type_name -> proto.v1.PlanType
-	4,   // 16: proto.v1.Plan.billing_type:type_name -> proto.v1.BillingType
-	5,   // 17: proto.v1.Plan.asset_category:type_name -> proto.v1.AssetCategory
-	6,   // 18: proto.v1.Plan.asset_type:type_name -> proto.v1.AssetType
-	7,   // 19: proto.v1.Plan.plan_category:type_name -> proto.v1.PlanCategory
-	35,  // 20: proto.v1.Plan.effective_from:type_name -> google.protobuf.Timestamp
-	35,  // 21: proto.v1.Plan.effective_until:type_name -> google.protobuf.Timestamp
-	24,  // 22: proto.v1.Plan.plan_prices:type_name -> proto.v1.PlanPrice
-	36,  // 23: proto.v1.Plan.metadata:type_name -> google.protobuf.Struct
-	37,  // 24: proto.v1.Plan.status:type_name -> proto.v1.Status
-	38,  // 25: proto.v1.Plan.timestamps:type_name -> proto.v1.Timestamps
-	8,   // 26: proto.v1.PlanPrice.pricing_model:type_name -> proto.v1.PricingModel
-	10,  // 27: proto.v1.PlanPrice.charge_timing:type_name -> proto.v1.ChargeTiming
-	11,  // 28: proto.v1.PlanPrice.tier_mode:type_name -> proto.v1.TierMode
-	12,  // 29: proto.v1.PlanPrice.metric_aggregation:type_name -> proto.v1.MetricAggregation
-	2,   // 30: proto.v1.PlanPrice.billing_period:type_name -> proto.v1.BillingPeriod
-	35,  // 31: proto.v1.PlanPrice.effective_from:type_name -> google.protobuf.Timestamp
-	35,  // 32: proto.v1.PlanPrice.effective_until:type_name -> google.protobuf.Timestamp
-	9,   // 33: proto.v1.PlanPrice.product_type:type_name -> proto.v1.ProductType
-	36,  // 34: proto.v1.PlanPrice.pricing_formula:type_name -> google.protobuf.Struct
-	23,  // 35: proto.v1.PlanPrice.plan_prices:type_name -> proto.v1.Plan
-	36,  // 36: proto.v1.PlanPrice.metadata:type_name -> google.protobuf.Struct
-	37,  // 37: proto.v1.PlanPrice.status:type_name -> proto.v1.Status
-	38,  // 38: proto.v1.PlanPrice.timestamps:type_name -> proto.v1.Timestamps
-	35,  // 39: proto.v1.UsageRecord.timestamp:type_name -> google.protobuf.Timestamp
-	35,  // 40: proto.v1.UsageRecord.billing_period_start:type_name -> google.protobuf.Timestamp
-	35,  // 41: proto.v1.UsageRecord.billing_period_end:type_name -> google.protobuf.Timestamp
-	36,  // 42: proto.v1.UsageRecord.properties:type_name -> google.protobuf.Struct
-	13,  // 43: proto.v1.UsageRecord.usage_record_status:type_name -> proto.v1.UsageRecordStatus
-	35,  // 44: proto.v1.UsageRecord.processed_at:type_name -> google.protobuf.Timestamp
-	36,  // 45: proto.v1.UsageRecord.metadata:type_name -> google.protobuf.Struct
-	37,  // 46: proto.v1.UsageRecord.status:type_name -> proto.v1.Status
-	38,  // 47: proto.v1.UsageRecord.timestamps:type_name -> proto.v1.Timestamps
-	14,  // 48: proto.v1.Metric.metric_type:type_name -> proto.v1.MetricType
-	15,  // 49: proto.v1.Metric.aggregation_type:type_name -> proto.v1.AggregationType
-	36,  // 50: proto.v1.Metric.metadata:type_name -> google.protobuf.Struct
-	37,  // 51: proto.v1.Metric.status:type_name -> proto.v1.Status
-	38,  // 52: proto.v1.Metric.timestamps:type_name -> proto.v1.Timestamps
-	15,  // 53: proto.v1.UsageAggregate.aggregation_type:type_name -> proto.v1.AggregationType
-	35,  // 54: proto.v1.UsageAggregate.first_timestamp:type_name -> google.protobuf.Timestamp
-	35,  // 55: proto.v1.UsageAggregate.last_timestamp:type_name -> google.protobuf.Timestamp
-	35,  // 56: proto.v1.UsageAggregate.billing_period_start:type_name -> google.protobuf.Timestamp
-	35,  // 57: proto.v1.UsageAggregate.billing_period_end:type_name -> google.protobuf.Timestamp
-	16,  // 58: proto.v1.Addon.addon_type:type_name -> proto.v1.AddonType
-	5,   // 59: proto.v1.Addon.addon_category:type_name -> proto.v1.AssetCategory
-	36,  // 60: proto.v1.Addon.metadata:type_name -> google.protobuf.Struct
-	37,  // 61: proto.v1.Addon.status:type_name -> proto.v1.Status
-	38,  // 62: proto.v1.Addon.timestamps:type_name -> proto.v1.Timestamps
-	29,  // 63: proto.v1.Addon.addon_prices:type_name -> proto.v1.AddonPrice
-	18,  // 64: proto.v1.AddonPrice.kind:type_name -> proto.v1.AddonPriceKind
-	2,   // 65: proto.v1.AddonPrice.billing_period:type_name -> proto.v1.BillingPeriod
-	12,  // 66: proto.v1.AddonPrice.metric_aggregation:type_name -> proto.v1.MetricAggregation
-	36,  // 67: proto.v1.AddonPrice.pricing_formula:type_name -> google.protobuf.Struct
-	8,   // 68: proto.v1.AddonPrice.pricing_model:type_name -> proto.v1.PricingModel
-	10,  // 69: proto.v1.AddonPrice.charge_timing:type_name -> proto.v1.ChargeTiming
-	35,  // 70: proto.v1.AddonPrice.effective_from:type_name -> google.protobuf.Timestamp
-	35,  // 71: proto.v1.AddonPrice.effective_until:type_name -> google.protobuf.Timestamp
-	36,  // 72: proto.v1.AddonPrice.metadata:type_name -> google.protobuf.Struct
-	37,  // 73: proto.v1.AddonPrice.status:type_name -> proto.v1.Status
-	38,  // 74: proto.v1.AddonPrice.timestamps:type_name -> proto.v1.Timestamps
-	35,  // 75: proto.v1.AddonSubscription.start_date:type_name -> google.protobuf.Timestamp
-	35,  // 76: proto.v1.AddonSubscription.end_date:type_name -> google.protobuf.Timestamp
-	17,  // 77: proto.v1.AddonSubscription.addon_status:type_name -> proto.v1.AddonStatus
-	35,  // 78: proto.v1.AddonSubscription.canceled_at:type_name -> google.protobuf.Timestamp
-	8,   // 79: proto.v1.AddonSubscription.pricing_model:type_name -> proto.v1.PricingModel
-	16,  // 80: proto.v1.AddonSubscription.addon_type:type_name -> proto.v1.AddonType
-	36,  // 81: proto.v1.AddonSubscription.metadata:type_name -> google.protobuf.Struct
-	37,  // 82: proto.v1.AddonSubscription.status:type_name -> proto.v1.Status
-	38,  // 83: proto.v1.AddonSubscription.timestamps:type_name -> proto.v1.Timestamps
-	19,  // 84: proto.v1.Rules.effect:type_name -> proto.v1.RuleEffect
-	36,  // 85: proto.v1.PaymentMethod.metadata:type_name -> google.protobuf.Struct
-	35,  // 86: proto.v1.PaymentMethod.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 87: proto.v1.PaymentMethod.status:type_name -> proto.v1.Status
-	38,  // 88: proto.v1.PaymentMethod.timestamps:type_name -> proto.v1.Timestamps
-	20,  // 89: proto.v1.Payment.payment_status:type_name -> proto.v1.PaymentStatus
-	35,  // 90: proto.v1.Payment.processed_at:type_name -> google.protobuf.Timestamp
-	35,  // 91: proto.v1.Payment.refunded_at:type_name -> google.protobuf.Timestamp
-	35,  // 92: proto.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 93: proto.v1.Payment.status:type_name -> proto.v1.Status
-	38,  // 94: proto.v1.Payment.timestamps:type_name -> proto.v1.Timestamps
-	21,  // 95: proto.v1.Refund.refund_status:type_name -> proto.v1.RefundStatus
-	35,  // 96: proto.v1.Refund.processed_at:type_name -> google.protobuf.Timestamp
-	35,  // 97: proto.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
-	37,  // 98: proto.v1.Refund.status:type_name -> proto.v1.Status
-	38,  // 99: proto.v1.Refund.timestamps:type_name -> proto.v1.Timestamps
-	100, // [100:100] is the sub-list for method output_type
-	100, // [100:100] is the sub-list for method input_type
-	100, // [100:100] is the sub-list for extension type_name
-	100, // [100:100] is the sub-list for extension extendee
-	0,   // [0:100] is the sub-list for field type_name
+	34, // 0: proto.v1.Subscription.start_date:type_name -> google.protobuf.Timestamp
+	34, // 1: proto.v1.Subscription.trial_end_date:type_name -> google.protobuf.Timestamp
+	34, // 2: proto.v1.Subscription.current_period_start:type_name -> google.protobuf.Timestamp
+	34, // 3: proto.v1.Subscription.current_period_end:type_name -> google.protobuf.Timestamp
+	34, // 4: proto.v1.Subscription.canceled_at:type_name -> google.protobuf.Timestamp
+	0,  // 5: proto.v1.Subscription.subscription_status:type_name -> proto.v1.SubscriptionStatus
+	2,  // 6: proto.v1.Subscription.plan_billing_period:type_name -> proto.v1.BillingPeriod
+	4,  // 7: proto.v1.Subscription.billing_type:type_name -> proto.v1.BillingType
+	8,  // 8: proto.v1.Subscription.pricing_model:type_name -> proto.v1.PricingModel
+	30, // 9: proto.v1.Subscription.addon_subscriptions:type_name -> proto.v1.AddonSubscription
+	35, // 10: proto.v1.Subscription.metadata:type_name -> google.protobuf.Struct
+	36, // 11: proto.v1.Subscription.status:type_name -> proto.v1.Status
+	37, // 12: proto.v1.Subscription.timestamps:type_name -> proto.v1.Timestamps
+	1,  // 13: proto.v1.Plan.end_user:type_name -> proto.v1.EndUser
+	2,  // 14: proto.v1.Plan.billing_period:type_name -> proto.v1.BillingPeriod
+	3,  // 15: proto.v1.Plan.plan_type:type_name -> proto.v1.PlanType
+	4,  // 16: proto.v1.Plan.billing_type:type_name -> proto.v1.BillingType
+	5,  // 17: proto.v1.Plan.asset_category:type_name -> proto.v1.AssetCategory
+	6,  // 18: proto.v1.Plan.asset_type:type_name -> proto.v1.AssetType
+	7,  // 19: proto.v1.Plan.plan_category:type_name -> proto.v1.PlanCategory
+	34, // 20: proto.v1.Plan.effective_from:type_name -> google.protobuf.Timestamp
+	34, // 21: proto.v1.Plan.effective_until:type_name -> google.protobuf.Timestamp
+	24, // 22: proto.v1.Plan.plan_prices:type_name -> proto.v1.PlanPrice
+	35, // 23: proto.v1.Plan.metadata:type_name -> google.protobuf.Struct
+	36, // 24: proto.v1.Plan.status:type_name -> proto.v1.Status
+	37, // 25: proto.v1.Plan.timestamps:type_name -> proto.v1.Timestamps
+	8,  // 26: proto.v1.PlanPrice.pricing_model:type_name -> proto.v1.PricingModel
+	10, // 27: proto.v1.PlanPrice.charge_timing:type_name -> proto.v1.ChargeTiming
+	11, // 28: proto.v1.PlanPrice.tier_mode:type_name -> proto.v1.TierMode
+	12, // 29: proto.v1.PlanPrice.metric_aggregation:type_name -> proto.v1.MetricAggregation
+	2,  // 30: proto.v1.PlanPrice.billing_period:type_name -> proto.v1.BillingPeriod
+	34, // 31: proto.v1.PlanPrice.effective_from:type_name -> google.protobuf.Timestamp
+	34, // 32: proto.v1.PlanPrice.effective_until:type_name -> google.protobuf.Timestamp
+	9,  // 33: proto.v1.PlanPrice.product_type:type_name -> proto.v1.ProductType
+	35, // 34: proto.v1.PlanPrice.pricing_formula:type_name -> google.protobuf.Struct
+	23, // 35: proto.v1.PlanPrice.plan_prices:type_name -> proto.v1.Plan
+	35, // 36: proto.v1.PlanPrice.metadata:type_name -> google.protobuf.Struct
+	36, // 37: proto.v1.PlanPrice.status:type_name -> proto.v1.Status
+	37, // 38: proto.v1.PlanPrice.timestamps:type_name -> proto.v1.Timestamps
+	34, // 39: proto.v1.UsageRecord.timestamp:type_name -> google.protobuf.Timestamp
+	34, // 40: proto.v1.UsageRecord.billing_period_start:type_name -> google.protobuf.Timestamp
+	34, // 41: proto.v1.UsageRecord.billing_period_end:type_name -> google.protobuf.Timestamp
+	35, // 42: proto.v1.UsageRecord.properties:type_name -> google.protobuf.Struct
+	13, // 43: proto.v1.UsageRecord.usage_record_status:type_name -> proto.v1.UsageRecordStatus
+	34, // 44: proto.v1.UsageRecord.processed_at:type_name -> google.protobuf.Timestamp
+	35, // 45: proto.v1.UsageRecord.metadata:type_name -> google.protobuf.Struct
+	36, // 46: proto.v1.UsageRecord.status:type_name -> proto.v1.Status
+	37, // 47: proto.v1.UsageRecord.timestamps:type_name -> proto.v1.Timestamps
+	14, // 48: proto.v1.Metric.metric_type:type_name -> proto.v1.MetricType
+	15, // 49: proto.v1.Metric.aggregation_type:type_name -> proto.v1.AggregationType
+	35, // 50: proto.v1.Metric.metadata:type_name -> google.protobuf.Struct
+	36, // 51: proto.v1.Metric.status:type_name -> proto.v1.Status
+	37, // 52: proto.v1.Metric.timestamps:type_name -> proto.v1.Timestamps
+	15, // 53: proto.v1.UsageAggregate.aggregation_type:type_name -> proto.v1.AggregationType
+	34, // 54: proto.v1.UsageAggregate.first_timestamp:type_name -> google.protobuf.Timestamp
+	34, // 55: proto.v1.UsageAggregate.last_timestamp:type_name -> google.protobuf.Timestamp
+	34, // 56: proto.v1.UsageAggregate.billing_period_start:type_name -> google.protobuf.Timestamp
+	34, // 57: proto.v1.UsageAggregate.billing_period_end:type_name -> google.protobuf.Timestamp
+	16, // 58: proto.v1.Addon.addon_type:type_name -> proto.v1.AddonType
+	5,  // 59: proto.v1.Addon.addon_category:type_name -> proto.v1.AssetCategory
+	35, // 60: proto.v1.Addon.metadata:type_name -> google.protobuf.Struct
+	36, // 61: proto.v1.Addon.status:type_name -> proto.v1.Status
+	37, // 62: proto.v1.Addon.timestamps:type_name -> proto.v1.Timestamps
+	29, // 63: proto.v1.Addon.addon_prices:type_name -> proto.v1.AddonPrice
+	18, // 64: proto.v1.AddonPrice.kind:type_name -> proto.v1.AddonPriceKind
+	2,  // 65: proto.v1.AddonPrice.billing_period:type_name -> proto.v1.BillingPeriod
+	12, // 66: proto.v1.AddonPrice.metric_aggregation:type_name -> proto.v1.MetricAggregation
+	35, // 67: proto.v1.AddonPrice.pricing_formula:type_name -> google.protobuf.Struct
+	8,  // 68: proto.v1.AddonPrice.pricing_model:type_name -> proto.v1.PricingModel
+	10, // 69: proto.v1.AddonPrice.charge_timing:type_name -> proto.v1.ChargeTiming
+	34, // 70: proto.v1.AddonPrice.effective_from:type_name -> google.protobuf.Timestamp
+	34, // 71: proto.v1.AddonPrice.effective_until:type_name -> google.protobuf.Timestamp
+	35, // 72: proto.v1.AddonPrice.metadata:type_name -> google.protobuf.Struct
+	36, // 73: proto.v1.AddonPrice.status:type_name -> proto.v1.Status
+	37, // 74: proto.v1.AddonPrice.timestamps:type_name -> proto.v1.Timestamps
+	34, // 75: proto.v1.AddonSubscription.start_date:type_name -> google.protobuf.Timestamp
+	34, // 76: proto.v1.AddonSubscription.end_date:type_name -> google.protobuf.Timestamp
+	17, // 77: proto.v1.AddonSubscription.addon_status:type_name -> proto.v1.AddonStatus
+	34, // 78: proto.v1.AddonSubscription.canceled_at:type_name -> google.protobuf.Timestamp
+	8,  // 79: proto.v1.AddonSubscription.pricing_model:type_name -> proto.v1.PricingModel
+	16, // 80: proto.v1.AddonSubscription.addon_type:type_name -> proto.v1.AddonType
+	35, // 81: proto.v1.AddonSubscription.metadata:type_name -> google.protobuf.Struct
+	36, // 82: proto.v1.AddonSubscription.status:type_name -> proto.v1.Status
+	37, // 83: proto.v1.AddonSubscription.timestamps:type_name -> proto.v1.Timestamps
+	19, // 84: proto.v1.Rules.effect:type_name -> proto.v1.RuleEffect
+	20, // 85: proto.v1.Payment.payment_status:type_name -> proto.v1.PaymentStatus
+	34, // 86: proto.v1.Payment.processed_at:type_name -> google.protobuf.Timestamp
+	34, // 87: proto.v1.Payment.refunded_at:type_name -> google.protobuf.Timestamp
+	34, // 88: proto.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
+	36, // 89: proto.v1.Payment.status:type_name -> proto.v1.Status
+	37, // 90: proto.v1.Payment.timestamps:type_name -> proto.v1.Timestamps
+	21, // 91: proto.v1.Refund.refund_status:type_name -> proto.v1.RefundStatus
+	34, // 92: proto.v1.Refund.processed_at:type_name -> google.protobuf.Timestamp
+	34, // 93: proto.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
+	36, // 94: proto.v1.Refund.status:type_name -> proto.v1.Status
+	37, // 95: proto.v1.Refund.timestamps:type_name -> proto.v1.Timestamps
+	96, // [96:96] is the sub-list for method output_type
+	96, // [96:96] is the sub-list for method input_type
+	96, // [96:96] is the sub-list for extension type_name
+	96, // [96:96] is the sub-list for extension extendee
+	0,  // [0:96] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_subscription_proto_init() }
@@ -4709,15 +4521,15 @@ func file_proto_v1_subscription_proto_init() {
 		(*Rules_BoolValue)(nil),
 		(*Rules_Int64Value)(nil),
 	}
+	file_proto_v1_subscription_proto_msgTypes[10].OneofWrappers = []any{}
 	file_proto_v1_subscription_proto_msgTypes[11].OneofWrappers = []any{}
-	file_proto_v1_subscription_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_subscription_proto_rawDesc), len(file_proto_v1_subscription_proto_rawDesc)),
 			NumEnums:      22,
-			NumMessages:   13,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

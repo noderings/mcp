@@ -279,23 +279,15 @@ const (
 	UserService_DeleteUser_FullMethodName               = "/proto.v1.UserService/DeleteUser"
 	UserService_ListUsers_FullMethodName                = "/proto.v1.UserService/ListUsers"
 	UserService_RegisterUser_FullMethodName             = "/proto.v1.UserService/RegisterUser"
-	UserService_Login_FullMethodName                    = "/proto.v1.UserService/Login"
-	UserService_LoginMfaVerify_FullMethodName           = "/proto.v1.UserService/LoginMfaVerify"
 	UserService_EnrollMfaTotp_FullMethodName            = "/proto.v1.UserService/EnrollMfaTotp"
 	UserService_VerifyMfaEnrollment_FullMethodName      = "/proto.v1.UserService/VerifyMfaEnrollment"
 	UserService_GetMfaStatus_FullMethodName             = "/proto.v1.UserService/GetMfaStatus"
 	UserService_DisableMfa_FullMethodName               = "/proto.v1.UserService/DisableMfa"
 	UserService_RegenerateMfaBackupCodes_FullMethodName = "/proto.v1.UserService/RegenerateMfaBackupCodes"
 	UserService_Logout_FullMethodName                   = "/proto.v1.UserService/Logout"
-	UserService_ChangeRemoved_FullMethodName           = "/proto.v1.UserService/ChangeRemoved"
-	UserService_SetRemoved_FullMethodName              = "/proto.v1.UserService/SetRemoved"
-	UserService_ResetRemoved_FullMethodName            = "/proto.v1.UserService/ResetRemoved"
-	UserService_ForgotRemoved_FullMethodName           = "/proto.v1.UserService/ForgotRemoved"
 	UserService_VerifyEmail_FullMethodName              = "/proto.v1.UserService/VerifyEmail"
 	UserService_ResendVerificationEmail_FullMethodName  = "/proto.v1.UserService/ResendVerificationEmail"
 	UserService_GetActiveSessions_FullMethodName        = "/proto.v1.UserService/GetActiveSessions"
-	UserService_ExchangeSSOCode_FullMethodName          = "/proto.v1.UserService/ExchangeSSOCode"
-	UserService_CompleteSSOLink_FullMethodName          = "/proto.v1.UserService/CompleteSSOLink"
 	UserService_ListLinkedIdentities_FullMethodName     = "/proto.v1.UserService/ListLinkedIdentities"
 	UserService_UnlinkIdentity_FullMethodName           = "/proto.v1.UserService/UnlinkIdentity"
 )
@@ -309,23 +301,15 @@ type UserServiceClient interface {
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error)
 	RegisterUser(ctx context.Context, in *RegisterUserRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
-	LoginMfaVerify(ctx context.Context, in *LoginMfaVerifyRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	EnrollMfaTotp(ctx context.Context, in *EnrollMfaTotpRequest, opts ...grpc.CallOption) (*EnrollMfaTotpResponse, error)
 	VerifyMfaEnrollment(ctx context.Context, in *VerifyMfaEnrollmentRequest, opts ...grpc.CallOption) (*VerifyMfaEnrollmentResponse, error)
 	GetMfaStatus(ctx context.Context, in *GetMfaStatusRequest, opts ...grpc.CallOption) (*GetMfaStatusResponse, error)
 	DisableMfa(ctx context.Context, in *DisableMfaRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	RegenerateMfaBackupCodes(ctx context.Context, in *RegenerateMfaBackupCodesRequest, opts ...grpc.CallOption) (*RegenerateMfaBackupCodesResponse, error)
 	Logout(ctx context.Context, in *LogoutRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ChangeRemoved(ctx context.Context, in *ChangeRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	SetRemoved(ctx context.Context, in *SetRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ResetRemoved(ctx context.Context, in *ResetRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
-	ForgotRemoved(ctx context.Context, in *ForgotRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	VerifyEmail(ctx context.Context, in *VerifyEmailRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	ResendVerificationEmail(ctx context.Context, in *ResendVerificationEmailRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 	GetActiveSessions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetActiveSessionsResponse, error)
-	ExchangeSSOCode(ctx context.Context, in *ExchangeSSOCodeRequest, opts ...grpc.CallOption) (*LoginResponse, error)
-	CompleteSSOLink(ctx context.Context, in *CompleteSSOLinkRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	ListLinkedIdentities(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListLinkedIdentitiesResponse, error)
 	UnlinkIdentity(ctx context.Context, in *UnlinkIdentityRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
 }
@@ -382,26 +366,6 @@ func (c *userServiceClient) RegisterUser(ctx context.Context, in *RegisterUserRe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SuccessResponse)
 	err := c.cc.Invoke(ctx, UserService_RegisterUser_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LoginResponse)
-	err := c.cc.Invoke(ctx, UserService_Login_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) LoginMfaVerify(ctx context.Context, in *LoginMfaVerifyRequest, opts ...grpc.CallOption) (*LoginResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LoginResponse)
-	err := c.cc.Invoke(ctx, UserService_LoginMfaVerify_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -468,46 +432,6 @@ func (c *userServiceClient) Logout(ctx context.Context, in *LogoutRequest, opts 
 	return out, nil
 }
 
-func (c *userServiceClient) ChangeRemoved(ctx context.Context, in *ChangeRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, UserService_ChangeRemoved_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) SetRemoved(ctx context.Context, in *SetRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, UserService_SetRemoved_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) ResetRemoved(ctx context.Context, in *ResetRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, UserService_ResetRemoved_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) ForgotRemoved(ctx context.Context, in *ForgotRemovedRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SuccessResponse)
-	err := c.cc.Invoke(ctx, UserService_ForgotRemoved_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *userServiceClient) VerifyEmail(ctx context.Context, in *VerifyEmailRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SuccessResponse)
@@ -532,26 +456,6 @@ func (c *userServiceClient) GetActiveSessions(ctx context.Context, in *emptypb.E
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetActiveSessionsResponse)
 	err := c.cc.Invoke(ctx, UserService_GetActiveSessions_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) ExchangeSSOCode(ctx context.Context, in *ExchangeSSOCodeRequest, opts ...grpc.CallOption) (*LoginResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LoginResponse)
-	err := c.cc.Invoke(ctx, UserService_ExchangeSSOCode_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *userServiceClient) CompleteSSOLink(ctx context.Context, in *CompleteSSOLinkRequest, opts ...grpc.CallOption) (*LoginResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LoginResponse)
-	err := c.cc.Invoke(ctx, UserService_CompleteSSOLink_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -587,23 +491,15 @@ type UserServiceServer interface {
 	DeleteUser(context.Context, *DeleteUserRequest) (*SuccessResponse, error)
 	ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error)
 	RegisterUser(context.Context, *RegisterUserRequest) (*SuccessResponse, error)
-	Login(context.Context, *LoginRequest) (*LoginResponse, error)
-	LoginMfaVerify(context.Context, *LoginMfaVerifyRequest) (*LoginResponse, error)
 	EnrollMfaTotp(context.Context, *EnrollMfaTotpRequest) (*EnrollMfaTotpResponse, error)
 	VerifyMfaEnrollment(context.Context, *VerifyMfaEnrollmentRequest) (*VerifyMfaEnrollmentResponse, error)
 	GetMfaStatus(context.Context, *GetMfaStatusRequest) (*GetMfaStatusResponse, error)
 	DisableMfa(context.Context, *DisableMfaRequest) (*SuccessResponse, error)
 	RegenerateMfaBackupCodes(context.Context, *RegenerateMfaBackupCodesRequest) (*RegenerateMfaBackupCodesResponse, error)
 	Logout(context.Context, *LogoutRequest) (*SuccessResponse, error)
-	ChangeRemoved(context.Context, *ChangeRemovedRequest) (*SuccessResponse, error)
-	SetRemoved(context.Context, *SetRemovedRequest) (*SuccessResponse, error)
-	ResetRemoved(context.Context, *ResetRemovedRequest) (*SuccessResponse, error)
-	ForgotRemoved(context.Context, *ForgotRemovedRequest) (*SuccessResponse, error)
 	VerifyEmail(context.Context, *VerifyEmailRequest) (*SuccessResponse, error)
 	ResendVerificationEmail(context.Context, *ResendVerificationEmailRequest) (*SuccessResponse, error)
 	GetActiveSessions(context.Context, *emptypb.Empty) (*GetActiveSessionsResponse, error)
-	ExchangeSSOCode(context.Context, *ExchangeSSOCodeRequest) (*LoginResponse, error)
-	CompleteSSOLink(context.Context, *CompleteSSOLinkRequest) (*LoginResponse, error)
 	ListLinkedIdentities(context.Context, *emptypb.Empty) (*ListLinkedIdentitiesResponse, error)
 	UnlinkIdentity(context.Context, *UnlinkIdentityRequest) (*SuccessResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
@@ -631,12 +527,6 @@ func (UnimplementedUserServiceServer) ListUsers(context.Context, *ListUsersReque
 func (UnimplementedUserServiceServer) RegisterUser(context.Context, *RegisterUserRequest) (*SuccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RegisterUser not implemented")
 }
-func (UnimplementedUserServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
-}
-func (UnimplementedUserServiceServer) LoginMfaVerify(context.Context, *LoginMfaVerifyRequest) (*LoginResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method LoginMfaVerify not implemented")
-}
 func (UnimplementedUserServiceServer) EnrollMfaTotp(context.Context, *EnrollMfaTotpRequest) (*EnrollMfaTotpResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnrollMfaTotp not implemented")
 }
@@ -655,18 +545,6 @@ func (UnimplementedUserServiceServer) RegenerateMfaBackupCodes(context.Context, 
 func (UnimplementedUserServiceServer) Logout(context.Context, *LogoutRequest) (*SuccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Logout not implemented")
 }
-func (UnimplementedUserServiceServer) ChangeRemoved(context.Context, *ChangeRemovedRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ChangeRemoved not implemented")
-}
-func (UnimplementedUserServiceServer) SetRemoved(context.Context, *SetRemovedRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetRemoved not implemented")
-}
-func (UnimplementedUserServiceServer) ResetRemoved(context.Context, *ResetRemovedRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ResetRemoved not implemented")
-}
-func (UnimplementedUserServiceServer) ForgotRemoved(context.Context, *ForgotRemovedRequest) (*SuccessResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ForgotRemoved not implemented")
-}
 func (UnimplementedUserServiceServer) VerifyEmail(context.Context, *VerifyEmailRequest) (*SuccessResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method VerifyEmail not implemented")
 }
@@ -675,12 +553,6 @@ func (UnimplementedUserServiceServer) ResendVerificationEmail(context.Context, *
 }
 func (UnimplementedUserServiceServer) GetActiveSessions(context.Context, *emptypb.Empty) (*GetActiveSessionsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetActiveSessions not implemented")
-}
-func (UnimplementedUserServiceServer) ExchangeSSOCode(context.Context, *ExchangeSSOCodeRequest) (*LoginResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ExchangeSSOCode not implemented")
-}
-func (UnimplementedUserServiceServer) CompleteSSOLink(context.Context, *CompleteSSOLinkRequest) (*LoginResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CompleteSSOLink not implemented")
 }
 func (UnimplementedUserServiceServer) ListLinkedIdentities(context.Context, *emptypb.Empty) (*ListLinkedIdentitiesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLinkedIdentities not implemented")
@@ -799,42 +671,6 @@ func _UserService_RegisterUser_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserService_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LoginRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).Login(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_Login_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).Login(ctx, req.(*LoginRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_LoginMfaVerify_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LoginMfaVerifyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).LoginMfaVerify(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_LoginMfaVerify_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).LoginMfaVerify(ctx, req.(*LoginMfaVerifyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _UserService_EnrollMfaTotp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EnrollMfaTotpRequest)
 	if err := dec(in); err != nil {
@@ -943,78 +779,6 @@ func _UserService_Logout_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UserService_ChangeRemoved_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ChangeRemovedRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).ChangeRemoved(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_ChangeRemoved_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).ChangeRemoved(ctx, req.(*ChangeRemovedRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_SetRemoved_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetRemovedRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).SetRemoved(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_SetRemoved_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).SetRemoved(ctx, req.(*SetRemovedRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_ResetRemoved_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResetRemovedRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).ResetRemoved(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_ResetRemoved_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).ResetRemoved(ctx, req.(*ResetRemovedRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_ForgotRemoved_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ForgotRemovedRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).ForgotRemoved(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_ForgotRemoved_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).ForgotRemoved(ctx, req.(*ForgotRemovedRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _UserService_VerifyEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(VerifyEmailRequest)
 	if err := dec(in); err != nil {
@@ -1065,42 +829,6 @@ func _UserService_GetActiveSessions_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserServiceServer).GetActiveSessions(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_ExchangeSSOCode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ExchangeSSOCodeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).ExchangeSSOCode(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_ExchangeSSOCode_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).ExchangeSSOCode(ctx, req.(*ExchangeSSOCodeRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _UserService_CompleteSSOLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CompleteSSOLinkRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(UserServiceServer).CompleteSSOLink(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: UserService_CompleteSSOLink_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UserServiceServer).CompleteSSOLink(ctx, req.(*CompleteSSOLinkRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1169,14 +897,6 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _UserService_RegisterUser_Handler,
 		},
 		{
-			MethodName: "Login",
-			Handler:    _UserService_Login_Handler,
-		},
-		{
-			MethodName: "LoginMfaVerify",
-			Handler:    _UserService_LoginMfaVerify_Handler,
-		},
-		{
 			MethodName: "EnrollMfaTotp",
 			Handler:    _UserService_EnrollMfaTotp_Handler,
 		},
@@ -1201,22 +921,6 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _UserService_Logout_Handler,
 		},
 		{
-			MethodName: "ChangeRemoved",
-			Handler:    _UserService_ChangeRemoved_Handler,
-		},
-		{
-			MethodName: "SetRemoved",
-			Handler:    _UserService_SetRemoved_Handler,
-		},
-		{
-			MethodName: "ResetRemoved",
-			Handler:    _UserService_ResetRemoved_Handler,
-		},
-		{
-			MethodName: "ForgotRemoved",
-			Handler:    _UserService_ForgotRemoved_Handler,
-		},
-		{
 			MethodName: "VerifyEmail",
 			Handler:    _UserService_VerifyEmail_Handler,
 		},
@@ -1227,14 +931,6 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetActiveSessions",
 			Handler:    _UserService_GetActiveSessions_Handler,
-		},
-		{
-			MethodName: "ExchangeSSOCode",
-			Handler:    _UserService_ExchangeSSOCode_Handler,
-		},
-		{
-			MethodName: "CompleteSSOLink",
-			Handler:    _UserService_CompleteSSOLink_Handler,
 		},
 		{
 			MethodName: "ListLinkedIdentities",

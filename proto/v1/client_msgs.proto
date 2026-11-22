@@ -14,7 +14,8 @@ import "proto/v1/subscription.proto";
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 message CreateVirtualMachineRequest {
-  reserved 17, 18;
+  reserved 18;
+  reserved 17;
   string hostname = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.min_len = 1
@@ -88,7 +89,8 @@ message DeleteVirtualMachineRequest {
 }
 
 message ReinstallVirtualMachineRequest {
-  reserved 3, 5;
+  reserved 3;
+  reserved 5;
   string id = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
