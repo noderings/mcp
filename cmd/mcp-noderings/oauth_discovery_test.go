@@ -158,9 +158,12 @@ func oauthCatalogHandler(t *testing.T, fake *backend.Fake, sa string, tokens map
 		RejectTokens:   auth.NewTokenSource(sa, ""),
 		OAuthIssuer:    "https://issuer.example",
 		OAuthResource:  "https://mcp.noderings.com/mcp",
-		RequireAuth:    true,
-		Sessions:       httpx.NewSessionBinder(0),
-		Logger:         zerolog.Nop(),
+		// This test covers the opt-in catalog mode. The default is covered in
+		// internal/httpx (TestOAuthRequiresTokenByDefault).
+		AllowAnonymousDiscovery: true,
+		RequireAuth:             true,
+		Sessions:                httpx.NewSessionBinder(0),
+		Logger:                  zerolog.Nop(),
 	})
 }
 

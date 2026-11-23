@@ -25,7 +25,7 @@ func RegisterProviderFleet(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) (*backend.DashboardSummary, error) {
 			return svc.GetDashboardSummary(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_dashboard_summary")).Register(s)
 
 	noderingsmcp.MustTool("list_provider_virtual_machines", "List guest virtual machines running on this provider. This is the provider view; it does not include MAC addresses.",
 		func(ctx context.Context, args listProviderVMsArgs) ([]backend.ProviderVMSummary, error) {
@@ -34,17 +34,17 @@ func RegisterProviderFleet(s *server.MCPServer, svc *service.Service) {
 				CustomerEmailContains: args.CustomerEmail,
 			})
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_provider_virtual_machines")).Register(s)
 
 	noderingsmcp.MustTool("list_provider_customers", "List customer organizations that have purchased from this provider. Does not include payment details.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.ProviderCustomerSummary, error) {
 			return svc.ListProviderCustomers(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_provider_customers")).Register(s)
 
 	noderingsmcp.MustTool("get_provider_customer", "Get one customer organization by UUID. Does not include payment details or billing amounts.",
 		func(ctx context.Context, args providerCustomerArgs) (*backend.ProviderCustomerSummary, error) {
 			return svc.GetProviderCustomer(ctx, args.ClientOrganizationID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_provider_customer")).Register(s)
 }

@@ -16,21 +16,21 @@ type idArgs struct {
 }
 
 func RegisterIdentity(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("get_identity", "Get the authenticated Noderings identity (service account).",
+	noderingsmcp.MustTool("get_identity", "Get the signed-in Noderings identity: user or service account, and its organization.",
 		func(ctx context.Context, _ emptyArgs) (*backend.Identity, error) {
 			return svc.GetIdentity(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_identity")).Register(s)
 
-	noderingsmcp.MustTool("list_organizations", "List organizations visible to the service account.",
+	noderingsmcp.MustTool("list_organizations", "List organizations the signed-in caller can see.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.OrganizationSummary, error) {
 			return svc.ListOrganizations(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_organizations")).Register(s)
 
 	noderingsmcp.MustTool("get_organization", "Get an organization by UUID.",
 		func(ctx context.Context, args idArgs) (*backend.OrganizationSummary, error) {
 			return svc.GetOrganization(ctx, args.ID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_organization")).Register(s)
 }

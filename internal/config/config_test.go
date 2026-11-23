@@ -440,3 +440,22 @@ func TestOrgTypeConstantsMatchBackend(t *testing.T) {
 		require.Equal(t, v, string(got))
 	}
 }
+
+func TestLoadOAuthAnonymousDiscoveryDefaultsOff(t *testing.T) {
+	require.False(t, Default().HTTP.OAuth.AllowAnonymousDiscovery)
+
+	dir := t.TempDir()
+	path := filepath.Join(dir, "config.yaml")
+	require.NoError(t, os.WriteFile(path, []byte(`
+transport: stdio
+backend:
+  grpcAddress: "127.0.0.1:9000"
+  token: "sa-token"
+http:
+  oauth:
+    allowAnonymousDiscovery: true
+`), 0o600))
+	cfg, err := Load(path)
+	require.NoError(t, err)
+	require.True(t, cfg.HTTP.OAuth.AllowAnonymousDiscovery)
+}

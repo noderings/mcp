@@ -59,6 +59,9 @@ type SecurityOptions struct {
 	OAuthValidator oauth.Validator
 	OAuthIssuer    string
 	OAuthResource  string
+	// AllowAnonymousDiscovery opens the catalog methods (see anonymousDiscovery)
+	// to callers without a bearer token in OAuth mode. Off by default.
+	AllowAnonymousDiscovery bool
 	// DiscoveryEndpoint is the absolute MCP URL written into /.well-known/mcp.json.
 	// Empty uses OAuthResource, then the request host plus EndpointPath.
 	DiscoveryEndpoint string
@@ -136,13 +139,13 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 		if opts.RequireAuth {
 			tok, hasBearer := auth.ParseBearer(r.Header.Get("Authorization"))
 			switch {
-			case opts.OAuthValidator != nil && !hasBearer && r.Method == http.MethodGet:
+			case opts.OAuthValidator != nil && opts.AllowAnonymousDiscovery && !hasBearer && r.Method == http.MethodGet:
 				// Unauthenticated GET would open an idle SSE stream and stall
 				// directory health checks. A bearer token still gets the stream.
 				w.Header().Set("Allow", "POST")
 				http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 				return
-			case opts.OAuthValidator != nil && !hasBearer && anonymousDiscovery(r, body):
+			case opts.OAuthValidator != nil && opts.AllowAnonymousDiscovery && !hasBearer && anonymousDiscovery(r, body):
 				// Catalog discovery. No identity is attached, so tool handlers
 				// cannot run even if a method is misclassified.
 				fp = anonymousSessionFingerprint

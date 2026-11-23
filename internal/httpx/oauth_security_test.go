@@ -141,6 +141,66 @@ func TestWrapOAuthSetsIdentity(t *testing.T) {
 	require.NotEmpty(t, got.Subject)
 }
 
+// TestOAuthRequiresTokenByDefault: without allowAnonymousDiscovery every MCP
+// request, including initialize and tools/list, needs a bearer token. The 401
+// carries the RFC 9728 challenge so clients start the OAuth flow.
+func TestOAuthRequiresTokenByDefault(t *testing.T) {
+	reached := false
+	next := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		reached = true
+		w.WriteHeader(http.StatusOK)
+	})
+	h := oauthDiscoveryHandler(t, next, tokenValidator{tokens: map[string]oauth.Principal{"good-token": {Subject: "u", OrgID: "o", OrgType: "client"}}}, "", false)
+
+	for _, body := range []string{
+		`{"jsonrpc":"2.0","id":1,"method":"initialize"}`,
+		`{"jsonrpc":"2.0","method":"notifications/initialized"}`,
+		`{"jsonrpc":"2.0","id":2,"method":"ping"}`,
+		`{"jsonrpc":"2.0","id":3,"method":"tools/list"}`,
+		`{"jsonrpc":"2.0","id":4,"method":"prompts/list"}`,
+		`{"jsonrpc":"2.0","id":5,"method":"resources/list"}`,
+		`{"jsonrpc":"2.0","id":6,"method":"resources/templates/list"}`,
+		`{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"get_identity"}}`,
+	} {
+		t.Run(body, func(t *testing.T) {
+			reached = false
+			rr := postOAuth(t, h, body, "", "application/json")
+			require.Equal(t, http.StatusUnauthorized, rr.Code)
+			require.False(t, reached)
+			require.Contains(t, rr.Header().Get("WWW-Authenticate"), "resource_metadata=")
+			require.Contains(t, rr.Header().Get("WWW-Authenticate"), `scope="mcp:tools"`)
+		})
+	}
+
+	t.Run("get without token is 401", func(t *testing.T) {
+		reached = false
+		rr := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8000/mcp", nil)
+		req.Host = "127.0.0.1:8000"
+		h.ServeHTTP(rr, req)
+		require.Equal(t, http.StatusUnauthorized, rr.Code)
+		require.Contains(t, rr.Header().Get("WWW-Authenticate"), "resource_metadata=")
+		require.False(t, reached)
+	})
+
+	t.Run("metadata stays public", func(t *testing.T) {
+		for _, path := range []string{OAuthProtectedResourcePath + "/mcp", MCPDiscoveryPath} {
+			rr := httptest.NewRecorder()
+			req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8000"+path, nil)
+			req.Host = "127.0.0.1:8000"
+			h.ServeHTTP(rr, req)
+			require.Equal(t, http.StatusOK, rr.Code, path)
+		}
+	})
+
+	t.Run("valid token initializes", func(t *testing.T) {
+		reached = false
+		rr := postOAuth(t, h, `{"jsonrpc":"2.0","id":1,"method":"initialize"}`, "Bearer good-token", "application/json")
+		require.Equal(t, http.StatusOK, rr.Code)
+		require.True(t, reached)
+	})
+}
+
 func TestOAuthDiscoveryWithoutToken(t *testing.T) {
 	const sa = "service-account-jwt-token-value-32b!!"
 	reached := false
@@ -151,7 +211,7 @@ func TestOAuthDiscoveryWithoutToken(t *testing.T) {
 		require.Empty(t, r.Header.Get("Authorization"))
 		w.WriteHeader(http.StatusOK)
 	})
-	h := oauthDiscoveryHandler(t, next, stubValidator{err: errors.New("unused")}, sa)
+	h := oauthDiscoveryHandler(t, next, stubValidator{err: errors.New("unused")}, sa, true)
 
 	public := []string{
 		`{"jsonrpc":"2.0","id":1,"method":"initialize"}`,
@@ -270,7 +330,7 @@ func TestOAuthDiscoverySessionAdoptedByToken(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusOK)
 	})
-	h := oauthDiscoveryHandler(t, next, validator, "")
+	h := oauthDiscoveryHandler(t, next, validator, "", true)
 
 	rr := postOAuth(t, h, `{"jsonrpc":"2.0","id":1,"method":"initialize"}`, "", "application/json")
 	require.Equal(t, http.StatusOK, rr.Code)
@@ -342,16 +402,17 @@ func (v tokenValidator) Validate(_ context.Context, raw string) (oauth.Principal
 	return p, nil
 }
 
-func oauthDiscoveryHandler(t *testing.T, next http.Handler, v oauth.Validator, sa string) http.Handler {
+func oauthDiscoveryHandler(t *testing.T, next http.Handler, v oauth.Validator, sa string, anonymous bool) http.Handler {
 	t.Helper()
 	opts := SecurityOptions{
-		AllowedHosts:   []string{"127.0.0.1:8000"},
-		OAuthValidator: v,
-		OAuthIssuer:    "http://127.0.0.1:20000",
-		OAuthResource:  "http://127.0.0.1:8000/mcp",
-		RequireAuth:    true,
-		Sessions:       NewSessionBinder(0),
-		Logger:         zerolog.Nop(),
+		AllowedHosts:            []string{"127.0.0.1:8000"},
+		OAuthValidator:          v,
+		OAuthIssuer:             "http://127.0.0.1:20000",
+		OAuthResource:           "http://127.0.0.1:8000/mcp",
+		AllowAnonymousDiscovery: anonymous,
+		RequireAuth:             true,
+		Sessions:                NewSessionBinder(0),
+		Logger:                  zerolog.Nop(),
 	}
 	if sa != "" {
 		opts.RejectTokens = auth.NewTokenSource(sa, "")

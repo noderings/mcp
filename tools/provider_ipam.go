@@ -22,17 +22,17 @@ func RegisterProviderIPAM(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.NetworkSummary, error) {
 			return svc.ListNetworks(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_networks")).Register(s)
 
 	noderingsmcp.MustTool("list_prefixes", "List IPAM prefixes for one network. Pass network_id from list_networks. An empty network_id returns a note to call list_networks first.",
 		func(ctx context.Context, args listPrefixesArgs) ([]backend.PrefixSummary, error) {
 			return svc.ListPrefixes(ctx, args.NetworkID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_prefixes")).Register(s)
 
 	noderingsmcp.MustTool("get_prefix_utilization", "Get address utilization for one prefix.",
 		func(ctx context.Context, args prefixIDArgs) (*backend.PrefixUtilization, error) {
 			return svc.GetPrefixUtilization(ctx, args.PrefixID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_prefix_utilization")).Register(s)
 }

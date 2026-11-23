@@ -18,19 +18,19 @@ func RegisterDNS(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.DNSZoneSummary, error) {
 			return svc.ListDNSZones(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_dns_zones")).Register(s)
 
 	noderingsmcp.MustTool("get_dns_zone", "Get a DNS zone by UUID.",
 		func(ctx context.Context, args idArgs) (*backend.DNSZoneSummary, error) {
 			return svc.GetDNSZone(ctx, args.ID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_dns_zone")).Register(s)
 
 	noderingsmcp.MustTool("list_dns_records", "List DNS records in a zone.",
 		func(ctx context.Context, args zoneIDArgs) ([]backend.DNSRecordSummary, error) {
 			return svc.ListDNSRecords(ctx, args.ZoneID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_dns_records")).Register(s)
 }
 
 type createDNSRecordArgs struct {
@@ -51,7 +51,7 @@ func RegisterDNSWrites(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, args createDNSZoneArgs) (*backend.DNSZoneSummary, error) {
 			return svc.CreateDNSZone(ctx, args.Name)
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_dns_zone", false, false)).Register(s)
 
 	noderingsmcp.MustTool("upsert_dns_record", "Create a DNS record. Overwrites an existing name+type only when allow_overwrite is true. Types: A, AAAA, CNAME, MX, TXT.",
 		func(ctx context.Context, args createDNSRecordArgs) (*backend.DNSRecordSummary, error) {
@@ -64,5 +64,5 @@ func RegisterDNSWrites(s *server.MCPServer, svc *service.Service) {
 				AllowOverwrite: args.AllowOverwrite,
 			})
 		},
-		writeOpts(true, true)).Register(s)
+		writeOpts("upsert_dns_record", true, true)).Register(s)
 }

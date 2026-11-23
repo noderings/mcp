@@ -68,6 +68,11 @@ type OAuthConfig struct {
 	// JWKSInsecureSkipVerify skips TLS verification when fetching JWKS.
 	// Allowed only for a loopback https jwksURL. Helm always refuses it.
 	JWKSInsecureSkipVerify bool `config:"jwksInsecureSkipVerify"`
+	// AllowAnonymousDiscovery lets initialize, ping, and the */list methods
+	// run without a bearer token so catalogs can read the tool list. Off by
+	// default: every MCP request then needs a token and gets a 401 with
+	// WWW-Authenticate otherwise, which is what OAuth clients expect.
+	AllowAnonymousDiscovery bool `config:"allowAnonymousDiscovery"`
 }
 
 // EffectiveAuthMode returns shared-bearer when unset.

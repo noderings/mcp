@@ -23,7 +23,7 @@ func RegisterPlans(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.PlanSummary, error) {
 			return svc.ListPlans(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_plans")).Register(s)
 }
 
 // RegisterCatalog registers the organization-agnostic catalog reads: the
@@ -39,7 +39,7 @@ func RegisterDistros(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.DistroSummary, error) {
 			return svc.ListDistros(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_distros")).Register(s)
 }
 
 // RegisterMarketplace registers marketplace search (client organizations only:
@@ -49,11 +49,11 @@ func RegisterMarketplace(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, args marketplaceArgs) ([]backend.MarketplaceOfferingSummary, error) {
 			return svc.ListMarketplaceOfferings(ctx, args.Query)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_marketplace_offerings")).Register(s)
 
 	noderingsmcp.MustTool("get_marketplace_plan", "Get a marketplace plan by UUID with the regions it can be deployed in (region_id values for create_virtual_machine).",
 		func(ctx context.Context, args planIDArgs) (*backend.MarketplacePlanSummary, error) {
 			return svc.GetMarketplacePlan(ctx, args.PlanID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_marketplace_plan")).Register(s)
 }
