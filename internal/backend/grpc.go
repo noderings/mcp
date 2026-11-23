@@ -359,7 +359,7 @@ func (c *grpcClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualM
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return &WriteResult{Success: resp.GetSuccess(), ID: resp.GetVirtualMachine().GetId()}, nil
 }
 
 func (c *grpcClient) UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error) {
@@ -420,7 +420,7 @@ func (c *grpcClient) CreateSnapshot(ctx context.Context, vmID, description strin
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return &WriteResult{Success: resp.GetSuccess(), ID: resp.GetSnapshot().GetId()}, nil
 }
 
 func (c *grpcClient) ListSnapshots(ctx context.Context, vmID string) ([]SnapshotSummary, error) {

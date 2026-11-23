@@ -32,6 +32,14 @@ enum ReinstallStatus {
   REINSTALL_STATUS_FAILED = 6;
 }
 
+enum CRStatus {
+  CR_STATUS_UNSPECIFIED = 0;
+  CR_STATUS_PENDING = 1;
+  CR_STATUS_PROCESSING = 2;
+  CR_STATUS_APPLIED = 3;
+  CR_STATUS_FAILED = 4;
+}
+
 message VirtualMachine {
 
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -105,6 +113,12 @@ message VirtualMachine {
   string compliance_message = 43 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp compliance_held_at = 44 [(google.api.field_behavior) = OUTPUT_ONLY];
   ComplianceActor compliance_actor = 45 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  string plan_id = 46 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  string region_id = 47 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  CRStatus cr_status = 48 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 enum ComplianceReason {

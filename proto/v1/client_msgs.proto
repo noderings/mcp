@@ -68,6 +68,12 @@ message CreateVirtualMachineRequest {
   map<string, string> instant_app_variables = 23;
 }
 
+message CreateVirtualMachineResponse {
+  bool success = 1;
+
+  VirtualMachine virtual_machine = 2;
+}
+
 message GetVirtualMachineRequest {
   string id = 1 [
     (buf.validate.field).required = true,
@@ -440,6 +446,11 @@ message CreateSnapshotRequest {
     (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
   ];
   string description = 2;
+}
+
+message CreateSnapshotResponse {
+  bool success = 1;
+  Snapshot snapshot = 2;
 }
 
 message CreateDnsZoneRequest {

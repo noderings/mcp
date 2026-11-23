@@ -147,6 +147,61 @@ func (ReinstallStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{1}
 }
 
+type CRStatus int32
+
+const (
+	CRStatus_CR_STATUS_UNSPECIFIED CRStatus = 0
+	CRStatus_CR_STATUS_PENDING     CRStatus = 1
+	CRStatus_CR_STATUS_PROCESSING  CRStatus = 2
+	CRStatus_CR_STATUS_APPLIED     CRStatus = 3
+	CRStatus_CR_STATUS_FAILED      CRStatus = 4
+)
+
+// Enum value maps for CRStatus.
+var (
+	CRStatus_name = map[int32]string{
+		0: "CR_STATUS_UNSPECIFIED",
+		1: "CR_STATUS_PENDING",
+		2: "CR_STATUS_PROCESSING",
+		3: "CR_STATUS_APPLIED",
+		4: "CR_STATUS_FAILED",
+	}
+	CRStatus_value = map[string]int32{
+		"CR_STATUS_UNSPECIFIED": 0,
+		"CR_STATUS_PENDING":     1,
+		"CR_STATUS_PROCESSING":  2,
+		"CR_STATUS_APPLIED":     3,
+		"CR_STATUS_FAILED":      4,
+	}
+)
+
+func (x CRStatus) Enum() *CRStatus {
+	p := new(CRStatus)
+	*p = x
+	return p
+}
+
+func (x CRStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CRStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_v1_client_proto_enumTypes[2].Descriptor()
+}
+
+func (CRStatus) Type() protoreflect.EnumType {
+	return &file_proto_v1_client_proto_enumTypes[2]
+}
+
+func (x CRStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CRStatus.Descriptor instead.
+func (CRStatus) EnumDescriptor() ([]byte, []int) {
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{2}
+}
+
 type ComplianceReason int32
 
 const (
@@ -186,11 +241,11 @@ func (x ComplianceReason) String() string {
 }
 
 func (ComplianceReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[2].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[3].Descriptor()
 }
 
 func (ComplianceReason) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[2]
+	return &file_proto_v1_client_proto_enumTypes[3]
 }
 
 func (x ComplianceReason) Number() protoreflect.EnumNumber {
@@ -199,7 +254,7 @@ func (x ComplianceReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ComplianceReason.Descriptor instead.
 func (ComplianceReason) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{2}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{3}
 }
 
 type ComplianceActor int32
@@ -235,11 +290,11 @@ func (x ComplianceActor) String() string {
 }
 
 func (ComplianceActor) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[3].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[4].Descriptor()
 }
 
 func (ComplianceActor) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[3]
+	return &file_proto_v1_client_proto_enumTypes[4]
 }
 
 func (x ComplianceActor) Number() protoreflect.EnumNumber {
@@ -248,7 +303,7 @@ func (x ComplianceActor) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ComplianceActor.Descriptor instead.
 func (ComplianceActor) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{3}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{4}
 }
 
 type TicketStatus int32
@@ -302,11 +357,11 @@ func (x TicketStatus) String() string {
 }
 
 func (TicketStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[4].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[5].Descriptor()
 }
 
 func (TicketStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[4]
+	return &file_proto_v1_client_proto_enumTypes[5]
 }
 
 func (x TicketStatus) Number() protoreflect.EnumNumber {
@@ -315,7 +370,7 @@ func (x TicketStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TicketStatus.Descriptor instead.
 func (TicketStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{5}
 }
 
 type TicketPriority int32
@@ -360,11 +415,11 @@ func (x TicketPriority) String() string {
 }
 
 func (TicketPriority) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[5].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[6].Descriptor()
 }
 
 func (TicketPriority) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[5]
+	return &file_proto_v1_client_proto_enumTypes[6]
 }
 
 func (x TicketPriority) Number() protoreflect.EnumNumber {
@@ -373,7 +428,7 @@ func (x TicketPriority) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TicketPriority.Descriptor instead.
 func (TicketPriority) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{6}
 }
 
 type CaseType int32
@@ -421,11 +476,11 @@ func (x CaseType) String() string {
 }
 
 func (CaseType) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[6].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[7].Descriptor()
 }
 
 func (CaseType) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[6]
+	return &file_proto_v1_client_proto_enumTypes[7]
 }
 
 func (x CaseType) Number() protoreflect.EnumNumber {
@@ -434,7 +489,7 @@ func (x CaseType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CaseType.Descriptor instead.
 func (CaseType) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{6}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{7}
 }
 
 type BackupStatus int32
@@ -476,11 +531,11 @@ func (x BackupStatus) String() string {
 }
 
 func (BackupStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[7].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[8].Descriptor()
 }
 
 func (BackupStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[7]
+	return &file_proto_v1_client_proto_enumTypes[8]
 }
 
 func (x BackupStatus) Number() protoreflect.EnumNumber {
@@ -489,7 +544,7 @@ func (x BackupStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BackupStatus.Descriptor instead.
 func (BackupStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{7}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{8}
 }
 
 type RestoreStatus int32
@@ -534,11 +589,11 @@ func (x RestoreStatus) String() string {
 }
 
 func (RestoreStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[8].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[9].Descriptor()
 }
 
 func (RestoreStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[8]
+	return &file_proto_v1_client_proto_enumTypes[9]
 }
 
 func (x RestoreStatus) Number() protoreflect.EnumNumber {
@@ -547,7 +602,7 @@ func (x RestoreStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RestoreStatus.Descriptor instead.
 func (RestoreStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{9}
 }
 
 type SnapshotStatus int32
@@ -589,11 +644,11 @@ func (x SnapshotStatus) String() string {
 }
 
 func (SnapshotStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[9].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[10].Descriptor()
 }
 
 func (SnapshotStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[9]
+	return &file_proto_v1_client_proto_enumTypes[10]
 }
 
 func (x SnapshotStatus) Number() protoreflect.EnumNumber {
@@ -602,7 +657,7 @@ func (x SnapshotStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SnapshotStatus.Descriptor instead.
 func (SnapshotStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{9}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{10}
 }
 
 type SnapshotOperationStatus int32
@@ -644,11 +699,11 @@ func (x SnapshotOperationStatus) String() string {
 }
 
 func (SnapshotOperationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[10].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[11].Descriptor()
 }
 
 func (SnapshotOperationStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[10]
+	return &file_proto_v1_client_proto_enumTypes[11]
 }
 
 func (x SnapshotOperationStatus) Number() protoreflect.EnumNumber {
@@ -657,7 +712,7 @@ func (x SnapshotOperationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SnapshotOperationStatus.Descriptor instead.
 func (SnapshotOperationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{11}
 }
 
 type BackupOperationStatus int32
@@ -699,11 +754,11 @@ func (x BackupOperationStatus) String() string {
 }
 
 func (BackupOperationStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[11].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[12].Descriptor()
 }
 
 func (BackupOperationStatus) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[11]
+	return &file_proto_v1_client_proto_enumTypes[12]
 }
 
 func (x BackupOperationStatus) Number() protoreflect.EnumNumber {
@@ -712,7 +767,7 @@ func (x BackupOperationStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BackupOperationStatus.Descriptor instead.
 func (BackupOperationStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{12}
 }
 
 type DnsZoneState int32
@@ -754,11 +809,11 @@ func (x DnsZoneState) String() string {
 }
 
 func (DnsZoneState) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[12].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[13].Descriptor()
 }
 
 func (DnsZoneState) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[12]
+	return &file_proto_v1_client_proto_enumTypes[13]
 }
 
 func (x DnsZoneState) Number() protoreflect.EnumNumber {
@@ -767,7 +822,7 @@ func (x DnsZoneState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DnsZoneState.Descriptor instead.
 func (DnsZoneState) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{12}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{13}
 }
 
 type DnssecMode int32
@@ -806,11 +861,11 @@ func (x DnssecMode) String() string {
 }
 
 func (DnssecMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[13].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[14].Descriptor()
 }
 
 func (DnssecMode) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[13]
+	return &file_proto_v1_client_proto_enumTypes[14]
 }
 
 func (x DnssecMode) Number() protoreflect.EnumNumber {
@@ -819,7 +874,7 @@ func (x DnssecMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DnssecMode.Descriptor instead.
 func (DnssecMode) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{13}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{14}
 }
 
 type VirtualMachine struct {
@@ -864,6 +919,9 @@ type VirtualMachine struct {
 	ComplianceMessage            string                        `protobuf:"bytes,43,opt,name=compliance_message,json=complianceMessage,proto3" json:"compliance_message,omitempty"`
 	ComplianceHeldAt             *timestamppb.Timestamp        `protobuf:"bytes,44,opt,name=compliance_held_at,json=complianceHeldAt,proto3" json:"compliance_held_at,omitempty"`
 	ComplianceActor              ComplianceActor               `protobuf:"varint,45,opt,name=compliance_actor,json=complianceActor,proto3,enum=proto.v1.ComplianceActor" json:"compliance_actor,omitempty"`
+	PlanId                       string                        `protobuf:"bytes,46,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	RegionId                     string                        `protobuf:"bytes,47,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	CrStatus                     CRStatus                      `protobuf:"varint,48,opt,name=cr_status,json=crStatus,proto3,enum=proto.v1.CRStatus" json:"cr_status,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -1176,6 +1234,27 @@ func (x *VirtualMachine) GetComplianceActor() ComplianceActor {
 		return x.ComplianceActor
 	}
 	return ComplianceActor_COMPLIANCE_ACTOR_UNSPECIFIED
+}
+
+func (x *VirtualMachine) GetPlanId() string {
+	if x != nil {
+		return x.PlanId
+	}
+	return ""
+}
+
+func (x *VirtualMachine) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *VirtualMachine) GetCrStatus() CRStatus {
+	if x != nil {
+		return x.CrStatus
+	}
+	return CRStatus_CR_STATUS_UNSPECIFIED
 }
 
 type VirtualMachineBandwidthQuota struct {
@@ -2166,7 +2245,7 @@ var File_proto_v1_client_proto protoreflect.FileDescriptor
 
 const file_proto_v1_client_proto_rawDesc = "" +
 	"\n" +
-	"\x15proto/v1/client.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/common.proto\x1a\x17proto/v1/provider.proto\x1a\x1bproto/v1/subscription.proto\"\x97\x11\n" +
+	"\x15proto/v1/client.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/common.proto\x1a\x17proto/v1/provider.proto\x1a\x1bproto/v1/subscription.proto\"\x90\x12\n" +
 	"\x0eVirtualMachine\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x1a\n" +
 	"\bhostname\x18\x03 \x01(\tR\bhostname\x12D\n" +
@@ -2211,7 +2290,10 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x11compliance_reason\x18* \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\x04\xe2A\x01\x03R\x10complianceReason\x123\n" +
 	"\x12compliance_message\x18+ \x01(\tB\x04\xe2A\x01\x03R\x11complianceMessage\x12N\n" +
 	"\x12compliance_held_at\x18, \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x10complianceHeldAt\x12J\n" +
-	"\x10compliance_actor\x18- \x01(\x0e2\x19.proto.v1.ComplianceActorB\x04\xe2A\x01\x03R\x0fcomplianceActor\"\xf1\x04\n" +
+	"\x10compliance_actor\x18- \x01(\x0e2\x19.proto.v1.ComplianceActorB\x04\xe2A\x01\x03R\x0fcomplianceActor\x12\x1d\n" +
+	"\aplan_id\x18. \x01(\tB\x04\xe2A\x01\x03R\x06planId\x12!\n" +
+	"\tregion_id\x18/ \x01(\tB\x04\xe2A\x01\x03R\bregionId\x125\n" +
+	"\tcr_status\x180 \x01(\x0e2\x12.proto.v1.CRStatusB\x04\xe2A\x01\x03R\bcrStatus\"\xf1\x04\n" +
 	"\x1cVirtualMachineBandwidthQuota\x12\x1d\n" +
 	"\aused_gb\x18\x01 \x01(\x01B\x04\xe2A\x01\x03R\x06usedGb\x12(\n" +
 	"\rfree_units_gb\x18\x02 \x01(\x05B\x04\xe2A\x01\x03R\vfreeUnitsGb\x12(\n" +
@@ -2353,7 +2435,13 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x19REINSTALL_STATUS_DELETING\x10\x03\x12!\n" +
 	"\x1dREINSTALL_STATUS_PROVISIONING\x10\x04\x12\x1e\n" +
 	"\x1aREINSTALL_STATUS_COMPLETED\x10\x05\x12\x1b\n" +
-	"\x17REINSTALL_STATUS_FAILED\x10\x06*\xad\x01\n" +
+	"\x17REINSTALL_STATUS_FAILED\x10\x06*\x83\x01\n" +
+	"\bCRStatus\x12\x19\n" +
+	"\x15CR_STATUS_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11CR_STATUS_PENDING\x10\x01\x12\x18\n" +
+	"\x14CR_STATUS_PROCESSING\x10\x02\x12\x15\n" +
+	"\x11CR_STATUS_APPLIED\x10\x03\x12\x14\n" +
+	"\x10CR_STATUS_FAILED\x10\x04*\xad\x01\n" +
 	"\x10ComplianceReason\x12!\n" +
 	"\x1dCOMPLIANCE_REASON_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17COMPLIANCE_REASON_FRAUD\x10\x01\x12\x1b\n" +
@@ -2446,95 +2534,97 @@ func file_proto_v1_client_proto_rawDescGZIP() []byte {
 	return file_proto_v1_client_proto_rawDescData
 }
 
-var file_proto_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
+var file_proto_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
 var file_proto_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_proto_v1_client_proto_goTypes = []any{
 	(OperationStatus)(0),                 // 0: proto.v1.OperationStatus
 	(ReinstallStatus)(0),                 // 1: proto.v1.ReinstallStatus
-	(ComplianceReason)(0),                // 2: proto.v1.ComplianceReason
-	(ComplianceActor)(0),                 // 3: proto.v1.ComplianceActor
-	(TicketStatus)(0),                    // 4: proto.v1.TicketStatus
-	(TicketPriority)(0),                  // 5: proto.v1.TicketPriority
-	(CaseType)(0),                        // 6: proto.v1.CaseType
-	(BackupStatus)(0),                    // 7: proto.v1.BackupStatus
-	(RestoreStatus)(0),                   // 8: proto.v1.RestoreStatus
-	(SnapshotStatus)(0),                  // 9: proto.v1.SnapshotStatus
-	(SnapshotOperationStatus)(0),         // 10: proto.v1.SnapshotOperationStatus
-	(BackupOperationStatus)(0),           // 11: proto.v1.BackupOperationStatus
-	(DnsZoneState)(0),                    // 12: proto.v1.DnsZoneState
-	(DnssecMode)(0),                      // 13: proto.v1.DnssecMode
-	(*VirtualMachine)(nil),               // 14: proto.v1.VirtualMachine
-	(*VirtualMachineBandwidthQuota)(nil), // 15: proto.v1.VirtualMachineBandwidthQuota
-	(*AdditionalIPAddress)(nil),          // 16: proto.v1.AdditionalIPAddress
-	(*Ticket)(nil),                       // 17: proto.v1.Ticket
-	(*Backup)(nil),                       // 18: proto.v1.Backup
-	(*LastRestore)(nil),                  // 19: proto.v1.LastRestore
-	(*Snapshot)(nil),                     // 20: proto.v1.Snapshot
-	(*DnsZone)(nil),                      // 21: proto.v1.DnsZone
-	(*DnsRecord)(nil),                    // 22: proto.v1.DnsRecord
-	(Distro)(0),                          // 23: proto.v1.Distro
-	(*timestamppb.Timestamp)(nil),        // 24: google.protobuf.Timestamp
-	(*AddonSubscription)(nil),            // 25: proto.v1.AddonSubscription
-	(BillingType)(0),                     // 26: proto.v1.BillingType
-	(PlatformDriver)(0),                  // 27: proto.v1.PlatformDriver
-	(*structpb.Struct)(nil),              // 28: google.protobuf.Struct
-	(Status)(0),                          // 29: proto.v1.Status
-	(*Timestamps)(nil),                   // 30: proto.v1.Timestamps
+	(CRStatus)(0),                        // 2: proto.v1.CRStatus
+	(ComplianceReason)(0),                // 3: proto.v1.ComplianceReason
+	(ComplianceActor)(0),                 // 4: proto.v1.ComplianceActor
+	(TicketStatus)(0),                    // 5: proto.v1.TicketStatus
+	(TicketPriority)(0),                  // 6: proto.v1.TicketPriority
+	(CaseType)(0),                        // 7: proto.v1.CaseType
+	(BackupStatus)(0),                    // 8: proto.v1.BackupStatus
+	(RestoreStatus)(0),                   // 9: proto.v1.RestoreStatus
+	(SnapshotStatus)(0),                  // 10: proto.v1.SnapshotStatus
+	(SnapshotOperationStatus)(0),         // 11: proto.v1.SnapshotOperationStatus
+	(BackupOperationStatus)(0),           // 12: proto.v1.BackupOperationStatus
+	(DnsZoneState)(0),                    // 13: proto.v1.DnsZoneState
+	(DnssecMode)(0),                      // 14: proto.v1.DnssecMode
+	(*VirtualMachine)(nil),               // 15: proto.v1.VirtualMachine
+	(*VirtualMachineBandwidthQuota)(nil), // 16: proto.v1.VirtualMachineBandwidthQuota
+	(*AdditionalIPAddress)(nil),          // 17: proto.v1.AdditionalIPAddress
+	(*Ticket)(nil),                       // 18: proto.v1.Ticket
+	(*Backup)(nil),                       // 19: proto.v1.Backup
+	(*LastRestore)(nil),                  // 20: proto.v1.LastRestore
+	(*Snapshot)(nil),                     // 21: proto.v1.Snapshot
+	(*DnsZone)(nil),                      // 22: proto.v1.DnsZone
+	(*DnsRecord)(nil),                    // 23: proto.v1.DnsRecord
+	(Distro)(0),                          // 24: proto.v1.Distro
+	(*timestamppb.Timestamp)(nil),        // 25: google.protobuf.Timestamp
+	(*AddonSubscription)(nil),            // 26: proto.v1.AddonSubscription
+	(BillingType)(0),                     // 27: proto.v1.BillingType
+	(PlatformDriver)(0),                  // 28: proto.v1.PlatformDriver
+	(*structpb.Struct)(nil),              // 29: google.protobuf.Struct
+	(Status)(0),                          // 30: proto.v1.Status
+	(*Timestamps)(nil),                   // 31: proto.v1.Timestamps
 }
 var file_proto_v1_client_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.VirtualMachine.operation_status:type_name -> proto.v1.OperationStatus
-	23, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
-	24, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
-	24, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
-	25, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
-	26, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
-	16, // 6: proto.v1.VirtualMachine.additional_ipv4:type_name -> proto.v1.AdditionalIPAddress
-	15, // 7: proto.v1.VirtualMachine.bandwidth_egress:type_name -> proto.v1.VirtualMachineBandwidthQuota
-	15, // 8: proto.v1.VirtualMachine.bandwidth_ingress:type_name -> proto.v1.VirtualMachineBandwidthQuota
+	24, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
+	25, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
+	25, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
+	26, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
+	27, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
+	17, // 6: proto.v1.VirtualMachine.additional_ipv4:type_name -> proto.v1.AdditionalIPAddress
+	16, // 7: proto.v1.VirtualMachine.bandwidth_egress:type_name -> proto.v1.VirtualMachineBandwidthQuota
+	16, // 8: proto.v1.VirtualMachine.bandwidth_ingress:type_name -> proto.v1.VirtualMachineBandwidthQuota
 	1,  // 9: proto.v1.VirtualMachine.reinstall_status:type_name -> proto.v1.ReinstallStatus
-	24, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
-	27, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
-	2,  // 12: proto.v1.VirtualMachine.compliance_reason:type_name -> proto.v1.ComplianceReason
-	24, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
-	3,  // 14: proto.v1.VirtualMachine.compliance_actor:type_name -> proto.v1.ComplianceActor
-	24, // 15: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
-	24, // 16: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
-	4,  // 17: proto.v1.Ticket.ticket_status:type_name -> proto.v1.TicketStatus
-	6,  // 18: proto.v1.Ticket.case_type:type_name -> proto.v1.CaseType
-	28, // 19: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
-	29, // 20: proto.v1.Ticket.status:type_name -> proto.v1.Status
-	30, // 21: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
-	5,  // 22: proto.v1.Ticket.priority:type_name -> proto.v1.TicketPriority
-	24, // 23: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
-	24, // 24: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
-	24, // 25: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
-	24, // 26: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
-	24, // 27: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
-	7,  // 28: proto.v1.Backup.backup_status:type_name -> proto.v1.BackupStatus
-	8,  // 29: proto.v1.Backup.restore_status:type_name -> proto.v1.RestoreStatus
-	24, // 30: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
-	11, // 31: proto.v1.Backup.operation_status:type_name -> proto.v1.BackupOperationStatus
-	28, // 32: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
-	29, // 33: proto.v1.Backup.status:type_name -> proto.v1.Status
-	30, // 34: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
-	24, // 35: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
-	24, // 36: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 37: proto.v1.Snapshot.snapshot_status:type_name -> proto.v1.SnapshotStatus
-	8,  // 38: proto.v1.Snapshot.restore_status:type_name -> proto.v1.RestoreStatus
-	10, // 39: proto.v1.Snapshot.operation_status:type_name -> proto.v1.SnapshotOperationStatus
-	24, // 40: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
-	19, // 41: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
-	28, // 42: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
-	29, // 43: proto.v1.Snapshot.status:type_name -> proto.v1.Status
-	30, // 44: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
-	12, // 45: proto.v1.DnsZone.state:type_name -> proto.v1.DnsZoneState
-	13, // 46: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
-	30, // 47: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
-	48, // [48:48] is the sub-list for method output_type
-	48, // [48:48] is the sub-list for method input_type
-	48, // [48:48] is the sub-list for extension type_name
-	48, // [48:48] is the sub-list for extension extendee
-	0,  // [0:48] is the sub-list for field type_name
+	25, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
+	28, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
+	3,  // 12: proto.v1.VirtualMachine.compliance_reason:type_name -> proto.v1.ComplianceReason
+	25, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
+	4,  // 14: proto.v1.VirtualMachine.compliance_actor:type_name -> proto.v1.ComplianceActor
+	2,  // 15: proto.v1.VirtualMachine.cr_status:type_name -> proto.v1.CRStatus
+	25, // 16: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
+	25, // 17: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
+	5,  // 18: proto.v1.Ticket.ticket_status:type_name -> proto.v1.TicketStatus
+	7,  // 19: proto.v1.Ticket.case_type:type_name -> proto.v1.CaseType
+	29, // 20: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
+	30, // 21: proto.v1.Ticket.status:type_name -> proto.v1.Status
+	31, // 22: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
+	6,  // 23: proto.v1.Ticket.priority:type_name -> proto.v1.TicketPriority
+	25, // 24: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
+	25, // 25: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
+	25, // 26: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
+	25, // 27: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
+	25, // 28: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
+	8,  // 29: proto.v1.Backup.backup_status:type_name -> proto.v1.BackupStatus
+	9,  // 30: proto.v1.Backup.restore_status:type_name -> proto.v1.RestoreStatus
+	25, // 31: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
+	12, // 32: proto.v1.Backup.operation_status:type_name -> proto.v1.BackupOperationStatus
+	29, // 33: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
+	30, // 34: proto.v1.Backup.status:type_name -> proto.v1.Status
+	31, // 35: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
+	25, // 36: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
+	25, // 37: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
+	10, // 38: proto.v1.Snapshot.snapshot_status:type_name -> proto.v1.SnapshotStatus
+	9,  // 39: proto.v1.Snapshot.restore_status:type_name -> proto.v1.RestoreStatus
+	11, // 40: proto.v1.Snapshot.operation_status:type_name -> proto.v1.SnapshotOperationStatus
+	25, // 41: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
+	20, // 42: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
+	29, // 43: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
+	30, // 44: proto.v1.Snapshot.status:type_name -> proto.v1.Status
+	31, // 45: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
+	13, // 46: proto.v1.DnsZone.state:type_name -> proto.v1.DnsZoneState
+	14, // 47: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
+	31, // 48: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
+	49, // [49:49] is the sub-list for method output_type
+	49, // [49:49] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_client_proto_init() }
@@ -2550,7 +2640,7 @@ func file_proto_v1_client_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_client_proto_rawDesc), len(file_proto_v1_client_proto_rawDesc)),
-			NumEnums:      14,
+			NumEnums:      15,
 			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,

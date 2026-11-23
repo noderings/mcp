@@ -25,9 +25,9 @@ var File_proto_v1_client_services_proto protoreflect.FileDescriptor
 
 const file_proto_v1_client_services_proto_rawDesc = "" +
 	"\n" +
-	"\x1eproto/v1/client_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x15proto/v1/client.proto\x1a\x1aproto/v1/client_msgs.proto\x1a\x15proto/v1/common.proto2\xa2\a\n" +
-	"\x15VirtualMachineService\x12y\n" +
-	"\x14CreateVirtualMachine\x12%.proto.v1.CreateVirtualMachineRequest\x1a\x19.proto.v1.SuccessResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/virtual-machines\x12t\n" +
+	"\x1eproto/v1/client_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x15proto/v1/client.proto\x1a\x1aproto/v1/client_msgs.proto\x1a\x15proto/v1/common.proto2\xb0\a\n" +
+	"\x15VirtualMachineService\x12\x86\x01\n" +
+	"\x14CreateVirtualMachine\x12%.proto.v1.CreateVirtualMachineRequest\x1a&.proto.v1.CreateVirtualMachineResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/v1/virtual-machines\x12t\n" +
 	"\x11GetVirtualMachine\x12\".proto.v1.GetVirtualMachineRequest\x1a\x18.proto.v1.VirtualMachine\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/v1/virtual-machines/{id}\x12{\n" +
 	"\x14DeleteVirtualMachine\x12%.proto.v1.DeleteVirtualMachineRequest\x1a\x19.proto.v1.SuccessResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/v1/virtual-machines/{id}\x12\x80\x01\n" +
 	"\x13ListVirtualMachines\x12$.proto.v1.ListVirtualMachinesRequest\x1a%.proto.v1.ListVirtualMachinesResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/virtual-machines\x12\x85\x01\n" +
@@ -45,10 +45,10 @@ const file_proto_v1_client_services_proto_rawDesc = "" +
 	"\x12GetFirewallRuleSet\x12#.proto.v1.GetFirewallRuleSetRequest\x1a\x19.proto.v1.FirewallRuleSet\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1/firewall/rulesets/{id}\x12\x84\x01\n" +
 	"\x14ListFirewallRuleSets\x12%.proto.v1.ListFirewallRuleSetsRequest\x1a&.proto.v1.ListFirewallRuleSetsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/firewall/rulesets2\x89\x01\n" +
 	"\rBackupService\x12x\n" +
-	"\vListBackups\x12\x1c.proto.v1.ListBackupsRequest\x1a\x1d.proto.v1.ListBackupsResponse\",\x82\xd3\xe4\x93\x02&\x12$/v1/virtual-machines/{vm_id}/backups2\x95\x02\n" +
+	"\vListBackups\x12\x1c.proto.v1.ListBackupsRequest\x1a\x1d.proto.v1.ListBackupsResponse\",\x82\xd3\xe4\x93\x02&\x12$/v1/virtual-machines/{vm_id}/backups2\x9d\x02\n" +
 	"\x0fSnapshotService\x12\x80\x01\n" +
-	"\rListSnapshots\x12\x1e.proto.v1.ListSnapshotsRequest\x1a\x1f.proto.v1.ListSnapshotsResponse\".\x82\xd3\xe4\x93\x02(\x12&/v1/virtual-machines/{vm_id}/snapshots\x12\x7f\n" +
-	"\x0eCreateSnapshot\x12\x1f.proto.v1.CreateSnapshotRequest\x1a\x19.proto.v1.SuccessResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/v1/virtual-machines/{vm_id}/snapshots2\xc7\x02\n" +
+	"\rListSnapshots\x12\x1e.proto.v1.ListSnapshotsRequest\x1a\x1f.proto.v1.ListSnapshotsResponse\".\x82\xd3\xe4\x93\x02(\x12&/v1/virtual-machines/{vm_id}/snapshots\x12\x86\x01\n" +
+	"\x0eCreateSnapshot\x12\x1f.proto.v1.CreateSnapshotRequest\x1a .proto.v1.CreateSnapshotResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/v1/virtual-machines/{vm_id}/snapshots2\xc7\x02\n" +
 	"\x0eDnsZoneService\x12j\n" +
 	"\rCreateDnsZone\x12\x1e.proto.v1.CreateDnsZoneRequest\x1a\x1f.proto.v1.CreateDnsZoneResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/v1/dns/zones\x12c\n" +
 	"\n" +
@@ -80,23 +80,25 @@ var file_proto_v1_client_services_proto_goTypes = []any{
 	(*ListDnsZonesRequest)(nil),            // 17: proto.v1.ListDnsZonesRequest
 	(*ListDnsRecordsRequest)(nil),          // 18: proto.v1.ListDnsRecordsRequest
 	(*UpsertDnsRecordRequest)(nil),         // 19: proto.v1.UpsertDnsRecordRequest
-	(*SuccessResponse)(nil),                // 20: proto.v1.SuccessResponse
+	(*CreateVirtualMachineResponse)(nil),   // 20: proto.v1.CreateVirtualMachineResponse
 	(*VirtualMachine)(nil),                 // 21: proto.v1.VirtualMachine
-	(*ListVirtualMachinesResponse)(nil),    // 22: proto.v1.ListVirtualMachinesResponse
-	(*CreateTicketResponse)(nil),           // 23: proto.v1.CreateTicketResponse
-	(*GetTicketResponse)(nil),              // 24: proto.v1.GetTicketResponse
-	(*ListTicketsResponse)(nil),            // 25: proto.v1.ListTicketsResponse
-	(*GetMarketplacePlanResponse)(nil),     // 26: proto.v1.GetMarketplacePlanResponse
-	(*SearchMarketplaceResponse)(nil),      // 27: proto.v1.SearchMarketplaceResponse
-	(*FirewallRuleSet)(nil),                // 28: proto.v1.FirewallRuleSet
-	(*ListFirewallRuleSetsResponse)(nil),   // 29: proto.v1.ListFirewallRuleSetsResponse
-	(*ListBackupsResponse)(nil),            // 30: proto.v1.ListBackupsResponse
-	(*ListSnapshotsResponse)(nil),          // 31: proto.v1.ListSnapshotsResponse
-	(*CreateDnsZoneResponse)(nil),          // 32: proto.v1.CreateDnsZoneResponse
-	(*GetDnsZoneResponse)(nil),             // 33: proto.v1.GetDnsZoneResponse
-	(*ListDnsZonesResponse)(nil),           // 34: proto.v1.ListDnsZonesResponse
-	(*ListDnsRecordsResponse)(nil),         // 35: proto.v1.ListDnsRecordsResponse
-	(*DnsRecord)(nil),                      // 36: proto.v1.DnsRecord
+	(*SuccessResponse)(nil),                // 22: proto.v1.SuccessResponse
+	(*ListVirtualMachinesResponse)(nil),    // 23: proto.v1.ListVirtualMachinesResponse
+	(*CreateTicketResponse)(nil),           // 24: proto.v1.CreateTicketResponse
+	(*GetTicketResponse)(nil),              // 25: proto.v1.GetTicketResponse
+	(*ListTicketsResponse)(nil),            // 26: proto.v1.ListTicketsResponse
+	(*GetMarketplacePlanResponse)(nil),     // 27: proto.v1.GetMarketplacePlanResponse
+	(*SearchMarketplaceResponse)(nil),      // 28: proto.v1.SearchMarketplaceResponse
+	(*FirewallRuleSet)(nil),                // 29: proto.v1.FirewallRuleSet
+	(*ListFirewallRuleSetsResponse)(nil),   // 30: proto.v1.ListFirewallRuleSetsResponse
+	(*ListBackupsResponse)(nil),            // 31: proto.v1.ListBackupsResponse
+	(*ListSnapshotsResponse)(nil),          // 32: proto.v1.ListSnapshotsResponse
+	(*CreateSnapshotResponse)(nil),         // 33: proto.v1.CreateSnapshotResponse
+	(*CreateDnsZoneResponse)(nil),          // 34: proto.v1.CreateDnsZoneResponse
+	(*GetDnsZoneResponse)(nil),             // 35: proto.v1.GetDnsZoneResponse
+	(*ListDnsZonesResponse)(nil),           // 36: proto.v1.ListDnsZonesResponse
+	(*ListDnsRecordsResponse)(nil),         // 37: proto.v1.ListDnsRecordsResponse
+	(*DnsRecord)(nil),                      // 38: proto.v1.DnsRecord
 }
 var file_proto_v1_client_services_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.VirtualMachineService.CreateVirtualMachine:input_type -> proto.v1.CreateVirtualMachineRequest
@@ -121,28 +123,28 @@ var file_proto_v1_client_services_proto_depIdxs = []int32{
 	17, // 19: proto.v1.DnsZoneService.ListDnsZones:input_type -> proto.v1.ListDnsZonesRequest
 	18, // 20: proto.v1.DnsRecordService.ListDnsRecords:input_type -> proto.v1.ListDnsRecordsRequest
 	19, // 21: proto.v1.DnsRecordService.UpsertDnsRecord:input_type -> proto.v1.UpsertDnsRecordRequest
-	20, // 22: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.SuccessResponse
+	20, // 22: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.CreateVirtualMachineResponse
 	21, // 23: proto.v1.VirtualMachineService.GetVirtualMachine:output_type -> proto.v1.VirtualMachine
-	20, // 24: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
-	22, // 25: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
+	22, // 24: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
+	23, // 25: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
 	21, // 26: proto.v1.VirtualMachineService.StartVirtualMachine:output_type -> proto.v1.VirtualMachine
 	21, // 27: proto.v1.VirtualMachineService.RestartVirtualMachine:output_type -> proto.v1.VirtualMachine
 	21, // 28: proto.v1.VirtualMachineService.StopVirtualMachine:output_type -> proto.v1.VirtualMachine
-	23, // 29: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
-	24, // 30: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
-	25, // 31: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
-	26, // 32: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
-	27, // 33: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
-	28, // 34: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
-	29, // 35: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
-	30, // 36: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
-	31, // 37: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
-	20, // 38: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.SuccessResponse
-	32, // 39: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
-	33, // 40: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
-	34, // 41: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
-	35, // 42: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
-	36, // 43: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
+	24, // 29: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
+	25, // 30: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
+	26, // 31: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
+	27, // 32: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
+	28, // 33: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
+	29, // 34: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
+	30, // 35: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
+	31, // 36: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
+	32, // 37: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
+	33, // 38: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.CreateSnapshotResponse
+	34, // 39: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
+	35, // 40: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
+	36, // 41: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
+	37, // 42: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
+	38, // 43: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
 	22, // [22:44] is the sub-list for method output_type
 	0,  // [0:22] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name

@@ -10,7 +10,7 @@ import "proto/v1/common.proto";
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 service VirtualMachineService {
-  rpc CreateVirtualMachine(CreateVirtualMachineRequest) returns (SuccessResponse) {
+  rpc CreateVirtualMachine(CreateVirtualMachineRequest) returns (CreateVirtualMachineResponse) {
     option (google.api.http) = {
       post: "/v1/virtual-machines"
       body: "*"
@@ -101,7 +101,7 @@ service SnapshotService {
     option (google.api.http) = {get: "/v1/virtual-machines/{vm_id}/snapshots"};
   }
 
-  rpc CreateSnapshot(CreateSnapshotRequest) returns (SuccessResponse) {
+  rpc CreateSnapshot(CreateSnapshotRequest) returns (CreateSnapshotResponse) {
     option (google.api.http) = {
       post: "/v1/virtual-machines/{vm_id}/snapshots"
       body: "*"

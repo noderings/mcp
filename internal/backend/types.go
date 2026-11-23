@@ -387,6 +387,8 @@ type NodePlacementPolicy struct {
 // WriteResult is the compact outcome of a mutating RPC that returns SuccessResponse.
 type WriteResult struct {
 	Success bool `json:"success"`
+	// ID of the created object, when the call creates one and the backend returns it.
+	ID string `json:"id,omitempty"`
 }
 
 // CreateVirtualMachineParams is the constrained create-VM input (no passwords).

@@ -316,6 +316,58 @@ func (x *CreateVirtualMachineRequest) GetInstantAppVariables() map[string]string
 	return nil
 }
 
+type CreateVirtualMachineResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Success        bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	VirtualMachine *VirtualMachine        `protobuf:"bytes,2,opt,name=virtual_machine,json=virtualMachine,proto3" json:"virtual_machine,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateVirtualMachineResponse) Reset() {
+	*x = CreateVirtualMachineResponse{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateVirtualMachineResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateVirtualMachineResponse) ProtoMessage() {}
+
+func (x *CreateVirtualMachineResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateVirtualMachineResponse.ProtoReflect.Descriptor instead.
+func (*CreateVirtualMachineResponse) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *CreateVirtualMachineResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *CreateVirtualMachineResponse) GetVirtualMachine() *VirtualMachine {
+	if x != nil {
+		return x.VirtualMachine
+	}
+	return nil
+}
+
 type GetVirtualMachineRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -325,7 +377,7 @@ type GetVirtualMachineRequest struct {
 
 func (x *GetVirtualMachineRequest) Reset() {
 	*x = GetVirtualMachineRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[1]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -337,7 +389,7 @@ func (x *GetVirtualMachineRequest) String() string {
 func (*GetVirtualMachineRequest) ProtoMessage() {}
 
 func (x *GetVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[1]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -350,7 +402,7 @@ func (x *GetVirtualMachineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*GetVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{1}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetVirtualMachineRequest) GetId() string {
@@ -369,7 +421,7 @@ type DeleteVirtualMachineRequest struct {
 
 func (x *DeleteVirtualMachineRequest) Reset() {
 	*x = DeleteVirtualMachineRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[2]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -381,7 +433,7 @@ func (x *DeleteVirtualMachineRequest) String() string {
 func (*DeleteVirtualMachineRequest) ProtoMessage() {}
 
 func (x *DeleteVirtualMachineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[2]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -394,7 +446,7 @@ func (x *DeleteVirtualMachineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVirtualMachineRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVirtualMachineRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{2}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *DeleteVirtualMachineRequest) GetId() string {
@@ -415,7 +467,7 @@ type ListVirtualMachinesRequest struct {
 
 func (x *ListVirtualMachinesRequest) Reset() {
 	*x = ListVirtualMachinesRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[3]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -427,7 +479,7 @@ func (x *ListVirtualMachinesRequest) String() string {
 func (*ListVirtualMachinesRequest) ProtoMessage() {}
 
 func (x *ListVirtualMachinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[3]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -440,7 +492,7 @@ func (x *ListVirtualMachinesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVirtualMachinesRequest.ProtoReflect.Descriptor instead.
 func (*ListVirtualMachinesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{3}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListVirtualMachinesRequest) GetPage() int32 {
@@ -474,7 +526,7 @@ type ListVirtualMachinesResponse struct {
 
 func (x *ListVirtualMachinesResponse) Reset() {
 	*x = ListVirtualMachinesResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[4]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -486,7 +538,7 @@ func (x *ListVirtualMachinesResponse) String() string {
 func (*ListVirtualMachinesResponse) ProtoMessage() {}
 
 func (x *ListVirtualMachinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[4]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -499,7 +551,7 @@ func (x *ListVirtualMachinesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVirtualMachinesResponse.ProtoReflect.Descriptor instead.
 func (*ListVirtualMachinesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{4}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListVirtualMachinesResponse) GetVirtualMachines() []*VirtualMachine {
@@ -525,7 +577,7 @@ type UpdateVMOperationStatusRequest struct {
 
 func (x *UpdateVMOperationStatusRequest) Reset() {
 	*x = UpdateVMOperationStatusRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[5]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -537,7 +589,7 @@ func (x *UpdateVMOperationStatusRequest) String() string {
 func (*UpdateVMOperationStatusRequest) ProtoMessage() {}
 
 func (x *UpdateVMOperationStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[5]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -550,7 +602,7 @@ func (x *UpdateVMOperationStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateVMOperationStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdateVMOperationStatusRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{5}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *UpdateVMOperationStatusRequest) GetId() string {
@@ -571,7 +623,7 @@ type CreateTicketRequest struct {
 
 func (x *CreateTicketRequest) Reset() {
 	*x = CreateTicketRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[6]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -583,7 +635,7 @@ func (x *CreateTicketRequest) String() string {
 func (*CreateTicketRequest) ProtoMessage() {}
 
 func (x *CreateTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[6]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -596,7 +648,7 @@ func (x *CreateTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTicketRequest.ProtoReflect.Descriptor instead.
 func (*CreateTicketRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{6}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CreateTicketRequest) GetTicket() *Ticket {
@@ -629,7 +681,7 @@ type CreateTicketResponse struct {
 
 func (x *CreateTicketResponse) Reset() {
 	*x = CreateTicketResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[7]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -641,7 +693,7 @@ func (x *CreateTicketResponse) String() string {
 func (*CreateTicketResponse) ProtoMessage() {}
 
 func (x *CreateTicketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[7]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -654,7 +706,7 @@ func (x *CreateTicketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTicketResponse.ProtoReflect.Descriptor instead.
 func (*CreateTicketResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{7}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CreateTicketResponse) GetTicket() *Ticket {
@@ -673,7 +725,7 @@ type GetTicketRequest struct {
 
 func (x *GetTicketRequest) Reset() {
 	*x = GetTicketRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[8]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -685,7 +737,7 @@ func (x *GetTicketRequest) String() string {
 func (*GetTicketRequest) ProtoMessage() {}
 
 func (x *GetTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[8]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -698,7 +750,7 @@ func (x *GetTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketRequest.ProtoReflect.Descriptor instead.
 func (*GetTicketRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{8}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetTicketRequest) GetId() string {
@@ -725,7 +777,7 @@ type TicketMessage struct {
 
 func (x *TicketMessage) Reset() {
 	*x = TicketMessage{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[9]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -737,7 +789,7 @@ func (x *TicketMessage) String() string {
 func (*TicketMessage) ProtoMessage() {}
 
 func (x *TicketMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[9]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -750,7 +802,7 @@ func (x *TicketMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TicketMessage.ProtoReflect.Descriptor instead.
 func (*TicketMessage) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{9}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *TicketMessage) GetId() string {
@@ -826,7 +878,7 @@ type UserDetails struct {
 
 func (x *UserDetails) Reset() {
 	*x = UserDetails{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[10]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -838,7 +890,7 @@ func (x *UserDetails) String() string {
 func (*UserDetails) ProtoMessage() {}
 
 func (x *UserDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[10]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -851,7 +903,7 @@ func (x *UserDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDetails.ProtoReflect.Descriptor instead.
 func (*UserDetails) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UserDetails) GetFirstName() string {
@@ -878,7 +930,7 @@ type OrganizationDetails struct {
 
 func (x *OrganizationDetails) Reset() {
 	*x = OrganizationDetails{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[11]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -890,7 +942,7 @@ func (x *OrganizationDetails) String() string {
 func (*OrganizationDetails) ProtoMessage() {}
 
 func (x *OrganizationDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[11]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -903,7 +955,7 @@ func (x *OrganizationDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationDetails.ProtoReflect.Descriptor instead.
 func (*OrganizationDetails) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *OrganizationDetails) GetName() string {
@@ -932,7 +984,7 @@ type GetTicketResponse struct {
 
 func (x *GetTicketResponse) Reset() {
 	*x = GetTicketResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[12]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -944,7 +996,7 @@ func (x *GetTicketResponse) String() string {
 func (*GetTicketResponse) ProtoMessage() {}
 
 func (x *GetTicketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[12]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -957,7 +1009,7 @@ func (x *GetTicketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketResponse.ProtoReflect.Descriptor instead.
 func (*GetTicketResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{12}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetTicketResponse) GetTicket() *Ticket {
@@ -1001,7 +1053,7 @@ type ListTicketsRequest struct {
 
 func (x *ListTicketsRequest) Reset() {
 	*x = ListTicketsRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[13]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1013,7 +1065,7 @@ func (x *ListTicketsRequest) String() string {
 func (*ListTicketsRequest) ProtoMessage() {}
 
 func (x *ListTicketsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[13]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1026,7 +1078,7 @@ func (x *ListTicketsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketsRequest.ProtoReflect.Descriptor instead.
 func (*ListTicketsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{13}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListTicketsRequest) GetPage() int32 {
@@ -1076,7 +1128,7 @@ type ListTicketsResponse struct {
 
 func (x *ListTicketsResponse) Reset() {
 	*x = ListTicketsResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[14]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1088,7 +1140,7 @@ func (x *ListTicketsResponse) String() string {
 func (*ListTicketsResponse) ProtoMessage() {}
 
 func (x *ListTicketsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[14]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1101,7 +1153,7 @@ func (x *ListTicketsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketsResponse.ProtoReflect.Descriptor instead.
 func (*ListTicketsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{14}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListTicketsResponse) GetTickets() []*Ticket {
@@ -1145,7 +1197,7 @@ type PlanRegion struct {
 
 func (x *PlanRegion) Reset() {
 	*x = PlanRegion{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[15]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1157,7 +1209,7 @@ func (x *PlanRegion) String() string {
 func (*PlanRegion) ProtoMessage() {}
 
 func (x *PlanRegion) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[15]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1170,7 +1222,7 @@ func (x *PlanRegion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanRegion.ProtoReflect.Descriptor instead.
 func (*PlanRegion) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{15}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PlanRegion) GetRegionId() string {
@@ -1221,7 +1273,7 @@ type SearchMarketplaceRequest struct {
 
 func (x *SearchMarketplaceRequest) Reset() {
 	*x = SearchMarketplaceRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[16]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1233,7 +1285,7 @@ func (x *SearchMarketplaceRequest) String() string {
 func (*SearchMarketplaceRequest) ProtoMessage() {}
 
 func (x *SearchMarketplaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[16]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1246,7 +1298,7 @@ func (x *SearchMarketplaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchMarketplaceRequest.ProtoReflect.Descriptor instead.
 func (*SearchMarketplaceRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{16}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SearchMarketplaceRequest) GetQuery() string {
@@ -1303,7 +1355,7 @@ type MarketplaceSearchParsedQuery struct {
 
 func (x *MarketplaceSearchParsedQuery) Reset() {
 	*x = MarketplaceSearchParsedQuery{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[17]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1315,7 +1367,7 @@ func (x *MarketplaceSearchParsedQuery) String() string {
 func (*MarketplaceSearchParsedQuery) ProtoMessage() {}
 
 func (x *MarketplaceSearchParsedQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[17]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1328,7 +1380,7 @@ func (x *MarketplaceSearchParsedQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketplaceSearchParsedQuery.ProtoReflect.Descriptor instead.
 func (*MarketplaceSearchParsedQuery) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{17}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MarketplaceSearchParsedQuery) GetFilterCity() string {
@@ -1428,7 +1480,7 @@ type MarketplaceSearchPlanPriceSummary struct {
 
 func (x *MarketplaceSearchPlanPriceSummary) Reset() {
 	*x = MarketplaceSearchPlanPriceSummary{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[18]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1440,7 +1492,7 @@ func (x *MarketplaceSearchPlanPriceSummary) String() string {
 func (*MarketplaceSearchPlanPriceSummary) ProtoMessage() {}
 
 func (x *MarketplaceSearchPlanPriceSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[18]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1453,7 +1505,7 @@ func (x *MarketplaceSearchPlanPriceSummary) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MarketplaceSearchPlanPriceSummary.ProtoReflect.Descriptor instead.
 func (*MarketplaceSearchPlanPriceSummary) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{18}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MarketplaceSearchPlanPriceSummary) GetId() string {
@@ -1566,7 +1618,7 @@ type MarketplaceSearchResult struct {
 
 func (x *MarketplaceSearchResult) Reset() {
 	*x = MarketplaceSearchResult{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[19]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1578,7 +1630,7 @@ func (x *MarketplaceSearchResult) String() string {
 func (*MarketplaceSearchResult) ProtoMessage() {}
 
 func (x *MarketplaceSearchResult) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[19]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1591,7 +1643,7 @@ func (x *MarketplaceSearchResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketplaceSearchResult.ProtoReflect.Descriptor instead.
 func (*MarketplaceSearchResult) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{19}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *MarketplaceSearchResult) GetOrganizationId() string {
@@ -1729,7 +1781,7 @@ type GetMarketplacePlanRequest struct {
 
 func (x *GetMarketplacePlanRequest) Reset() {
 	*x = GetMarketplacePlanRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1741,7 +1793,7 @@ func (x *GetMarketplacePlanRequest) String() string {
 func (*GetMarketplacePlanRequest) ProtoMessage() {}
 
 func (x *GetMarketplacePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[20]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1754,7 +1806,7 @@ func (x *GetMarketplacePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketplacePlanRequest.ProtoReflect.Descriptor instead.
 func (*GetMarketplacePlanRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{20}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetMarketplacePlanRequest) GetPlanId() string {
@@ -1788,7 +1840,7 @@ type GetMarketplacePlanResponse struct {
 
 func (x *GetMarketplacePlanResponse) Reset() {
 	*x = GetMarketplacePlanResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1800,7 +1852,7 @@ func (x *GetMarketplacePlanResponse) String() string {
 func (*GetMarketplacePlanResponse) ProtoMessage() {}
 
 func (x *GetMarketplacePlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[21]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1813,7 +1865,7 @@ func (x *GetMarketplacePlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketplacePlanResponse.ProtoReflect.Descriptor instead.
 func (*GetMarketplacePlanResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{21}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetMarketplacePlanResponse) GetPlanId() string {
@@ -1942,7 +1994,7 @@ type SearchMarketplaceResponse struct {
 
 func (x *SearchMarketplaceResponse) Reset() {
 	*x = SearchMarketplaceResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1954,7 +2006,7 @@ func (x *SearchMarketplaceResponse) String() string {
 func (*SearchMarketplaceResponse) ProtoMessage() {}
 
 func (x *SearchMarketplaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[22]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1967,7 +2019,7 @@ func (x *SearchMarketplaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchMarketplaceResponse.ProtoReflect.Descriptor instead.
 func (*SearchMarketplaceResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{22}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *SearchMarketplaceResponse) GetResults() []*MarketplaceSearchResult {
@@ -2026,7 +2078,7 @@ type FirewallRuleSet struct {
 
 func (x *FirewallRuleSet) Reset() {
 	*x = FirewallRuleSet{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2038,7 +2090,7 @@ func (x *FirewallRuleSet) String() string {
 func (*FirewallRuleSet) ProtoMessage() {}
 
 func (x *FirewallRuleSet) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[23]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2051,7 +2103,7 @@ func (x *FirewallRuleSet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FirewallRuleSet.ProtoReflect.Descriptor instead.
 func (*FirewallRuleSet) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{23}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *FirewallRuleSet) GetId() string {
@@ -2105,7 +2157,7 @@ type GetFirewallRuleSetRequest struct {
 
 func (x *GetFirewallRuleSetRequest) Reset() {
 	*x = GetFirewallRuleSetRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2117,7 +2169,7 @@ func (x *GetFirewallRuleSetRequest) String() string {
 func (*GetFirewallRuleSetRequest) ProtoMessage() {}
 
 func (x *GetFirewallRuleSetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[24]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2130,7 +2182,7 @@ func (x *GetFirewallRuleSetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFirewallRuleSetRequest.ProtoReflect.Descriptor instead.
 func (*GetFirewallRuleSetRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{24}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetFirewallRuleSetRequest) GetId() string {
@@ -2152,7 +2204,7 @@ type ListFirewallRuleSetsRequest struct {
 
 func (x *ListFirewallRuleSetsRequest) Reset() {
 	*x = ListFirewallRuleSetsRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2164,7 +2216,7 @@ func (x *ListFirewallRuleSetsRequest) String() string {
 func (*ListFirewallRuleSetsRequest) ProtoMessage() {}
 
 func (x *ListFirewallRuleSetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[25]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2177,7 +2229,7 @@ func (x *ListFirewallRuleSetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFirewallRuleSetsRequest.ProtoReflect.Descriptor instead.
 func (*ListFirewallRuleSetsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{25}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListFirewallRuleSetsRequest) GetPage() int32 {
@@ -2218,7 +2270,7 @@ type ListFirewallRuleSetsResponse struct {
 
 func (x *ListFirewallRuleSetsResponse) Reset() {
 	*x = ListFirewallRuleSetsResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2230,7 +2282,7 @@ func (x *ListFirewallRuleSetsResponse) String() string {
 func (*ListFirewallRuleSetsResponse) ProtoMessage() {}
 
 func (x *ListFirewallRuleSetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[26]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2243,7 +2295,7 @@ func (x *ListFirewallRuleSetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFirewallRuleSetsResponse.ProtoReflect.Descriptor instead.
 func (*ListFirewallRuleSetsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{26}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListFirewallRuleSetsResponse) GetRulesets() []*FirewallRuleSet {
@@ -2272,7 +2324,7 @@ type ListBackupsRequest struct {
 
 func (x *ListBackupsRequest) Reset() {
 	*x = ListBackupsRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2284,7 +2336,7 @@ func (x *ListBackupsRequest) String() string {
 func (*ListBackupsRequest) ProtoMessage() {}
 
 func (x *ListBackupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[27]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2297,7 +2349,7 @@ func (x *ListBackupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBackupsRequest.ProtoReflect.Descriptor instead.
 func (*ListBackupsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{27}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListBackupsRequest) GetVmId() string {
@@ -2338,7 +2390,7 @@ type ListBackupsResponse struct {
 
 func (x *ListBackupsResponse) Reset() {
 	*x = ListBackupsResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2350,7 +2402,7 @@ func (x *ListBackupsResponse) String() string {
 func (*ListBackupsResponse) ProtoMessage() {}
 
 func (x *ListBackupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[28]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2363,7 +2415,7 @@ func (x *ListBackupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBackupsResponse.ProtoReflect.Descriptor instead.
 func (*ListBackupsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{28}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListBackupsResponse) GetBackups() []*Backup {
@@ -2392,7 +2444,7 @@ type ListSnapshotsRequest struct {
 
 func (x *ListSnapshotsRequest) Reset() {
 	*x = ListSnapshotsRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2404,7 +2456,7 @@ func (x *ListSnapshotsRequest) String() string {
 func (*ListSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[29]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2417,7 +2469,7 @@ func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{29}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListSnapshotsRequest) GetVmId() string {
@@ -2458,7 +2510,7 @@ type ListSnapshotsResponse struct {
 
 func (x *ListSnapshotsResponse) Reset() {
 	*x = ListSnapshotsResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2470,7 +2522,7 @@ func (x *ListSnapshotsResponse) String() string {
 func (*ListSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[30]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2483,7 +2535,7 @@ func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{30}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListSnapshotsResponse) GetSnapshots() []*Snapshot {
@@ -2510,7 +2562,7 @@ type CreateSnapshotRequest struct {
 
 func (x *CreateSnapshotRequest) Reset() {
 	*x = CreateSnapshotRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2522,7 +2574,7 @@ func (x *CreateSnapshotRequest) String() string {
 func (*CreateSnapshotRequest) ProtoMessage() {}
 
 func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[31]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2535,7 +2587,7 @@ func (x *CreateSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*CreateSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{31}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CreateSnapshotRequest) GetVmId() string {
@@ -2552,6 +2604,58 @@ func (x *CreateSnapshotRequest) GetDescription() string {
 	return ""
 }
 
+type CreateSnapshotResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Snapshot      *Snapshot              `protobuf:"bytes,2,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSnapshotResponse) Reset() {
+	*x = CreateSnapshotResponse{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSnapshotResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSnapshotResponse) ProtoMessage() {}
+
+func (x *CreateSnapshotResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSnapshotResponse.ProtoReflect.Descriptor instead.
+func (*CreateSnapshotResponse) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *CreateSnapshotResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *CreateSnapshotResponse) GetSnapshot() *Snapshot {
+	if x != nil {
+		return x.Snapshot
+	}
+	return nil
+}
+
 type CreateDnsZoneRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -2562,7 +2666,7 @@ type CreateDnsZoneRequest struct {
 
 func (x *CreateDnsZoneRequest) Reset() {
 	*x = CreateDnsZoneRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2574,7 +2678,7 @@ func (x *CreateDnsZoneRequest) String() string {
 func (*CreateDnsZoneRequest) ProtoMessage() {}
 
 func (x *CreateDnsZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[32]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2587,7 +2691,7 @@ func (x *CreateDnsZoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDnsZoneRequest.ProtoReflect.Descriptor instead.
 func (*CreateDnsZoneRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{32}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateDnsZoneRequest) GetName() string {
@@ -2613,7 +2717,7 @@ type CreateDnsZoneResponse struct {
 
 func (x *CreateDnsZoneResponse) Reset() {
 	*x = CreateDnsZoneResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2625,7 +2729,7 @@ func (x *CreateDnsZoneResponse) String() string {
 func (*CreateDnsZoneResponse) ProtoMessage() {}
 
 func (x *CreateDnsZoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[33]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2638,7 +2742,7 @@ func (x *CreateDnsZoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDnsZoneResponse.ProtoReflect.Descriptor instead.
 func (*CreateDnsZoneResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{33}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CreateDnsZoneResponse) GetZone() *DnsZone {
@@ -2657,7 +2761,7 @@ type GetDnsZoneRequest struct {
 
 func (x *GetDnsZoneRequest) Reset() {
 	*x = GetDnsZoneRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2669,7 +2773,7 @@ func (x *GetDnsZoneRequest) String() string {
 func (*GetDnsZoneRequest) ProtoMessage() {}
 
 func (x *GetDnsZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[34]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2682,7 +2786,7 @@ func (x *GetDnsZoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDnsZoneRequest.ProtoReflect.Descriptor instead.
 func (*GetDnsZoneRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{34}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetDnsZoneRequest) GetId() string {
@@ -2701,7 +2805,7 @@ type GetDnsZoneResponse struct {
 
 func (x *GetDnsZoneResponse) Reset() {
 	*x = GetDnsZoneResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[35]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2713,7 +2817,7 @@ func (x *GetDnsZoneResponse) String() string {
 func (*GetDnsZoneResponse) ProtoMessage() {}
 
 func (x *GetDnsZoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[35]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2726,7 +2830,7 @@ func (x *GetDnsZoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDnsZoneResponse.ProtoReflect.Descriptor instead.
 func (*GetDnsZoneResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{35}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetDnsZoneResponse) GetZone() *DnsZone {
@@ -2746,7 +2850,7 @@ type ListDnsZonesRequest struct {
 
 func (x *ListDnsZonesRequest) Reset() {
 	*x = ListDnsZonesRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[36]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2758,7 +2862,7 @@ func (x *ListDnsZonesRequest) String() string {
 func (*ListDnsZonesRequest) ProtoMessage() {}
 
 func (x *ListDnsZonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[36]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2771,7 +2875,7 @@ func (x *ListDnsZonesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDnsZonesRequest.ProtoReflect.Descriptor instead.
 func (*ListDnsZonesRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{36}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListDnsZonesRequest) GetPage() int32 {
@@ -2800,7 +2904,7 @@ type ListDnsZonesResponse struct {
 
 func (x *ListDnsZonesResponse) Reset() {
 	*x = ListDnsZonesResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[37]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2812,7 +2916,7 @@ func (x *ListDnsZonesResponse) String() string {
 func (*ListDnsZonesResponse) ProtoMessage() {}
 
 func (x *ListDnsZonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[37]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2825,7 +2929,7 @@ func (x *ListDnsZonesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDnsZonesResponse.ProtoReflect.Descriptor instead.
 func (*ListDnsZonesResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{37}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListDnsZonesResponse) GetZones() []*DnsZone {
@@ -2869,7 +2973,7 @@ type ListDnsRecordsRequest struct {
 
 func (x *ListDnsRecordsRequest) Reset() {
 	*x = ListDnsRecordsRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[38]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2881,7 +2985,7 @@ func (x *ListDnsRecordsRequest) String() string {
 func (*ListDnsRecordsRequest) ProtoMessage() {}
 
 func (x *ListDnsRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[38]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2894,7 +2998,7 @@ func (x *ListDnsRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDnsRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ListDnsRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{38}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListDnsRecordsRequest) GetZoneId() string {
@@ -2945,7 +3049,7 @@ type ListDnsRecordsResponse struct {
 
 func (x *ListDnsRecordsResponse) Reset() {
 	*x = ListDnsRecordsResponse{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2957,7 +3061,7 @@ func (x *ListDnsRecordsResponse) String() string {
 func (*ListDnsRecordsResponse) ProtoMessage() {}
 
 func (x *ListDnsRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[39]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2970,7 +3074,7 @@ func (x *ListDnsRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDnsRecordsResponse.ProtoReflect.Descriptor instead.
 func (*ListDnsRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{39}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListDnsRecordsResponse) GetRecords() []*DnsRecord {
@@ -3018,7 +3122,7 @@ type UpsertDnsRecordRequest struct {
 
 func (x *UpsertDnsRecordRequest) Reset() {
 	*x = UpsertDnsRecordRequest{}
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3030,7 +3134,7 @@ func (x *UpsertDnsRecordRequest) String() string {
 func (*UpsertDnsRecordRequest) ProtoMessage() {}
 
 func (x *UpsertDnsRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_msgs_proto_msgTypes[40]
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3043,7 +3147,7 @@ func (x *UpsertDnsRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertDnsRecordRequest.ProtoReflect.Descriptor instead.
 func (*UpsertDnsRecordRequest) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{40}
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *UpsertDnsRecordRequest) GetZoneId() string {
@@ -3080,7 +3184,10 @@ const file_proto_v1_client_msgs_proto_rawDesc = "" +
 	"\x15instant_app_variables\x18\x17 \x03(\v2>.proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntryR\x13instantAppVariables\x1aF\n" +
 	"\x18InstantAppVariablesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\x11\x10\x12J\x04\b\x12\x10\x13\"\x83\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\x11\x10\x12J\x04\b\x12\x10\x13\"{\n" +
+	"\x1cCreateVirtualMachineResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12A\n" +
+	"\x0fvirtual_machine\x18\x02 \x01(\v2\x18.proto.v1.VirtualMachineR\x0evirtualMachine\"\x83\x01\n" +
 	"\x18GetVirtualMachineRequest\x12g\n" +
 	"\x02id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x02id\"\x86\x01\n" +
 	"\x1bDeleteVirtualMachineRequest\x12g\n" +
@@ -3297,7 +3404,10 @@ const file_proto_v1_client_msgs_proto_rawDesc = "" +
 	"totalCount\"\xa7\x01\n" +
 	"\x15CreateSnapshotRequest\x12l\n" +
 	"\x05vm_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x04vmId\x12 \n" +
-	"\vdescription\x18\x02 \x01(\tR\vdescription\"h\n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\"b\n" +
+	"\x16CreateSnapshotResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12.\n" +
+	"\bsnapshot\x18\x02 \x01(\v2\x12.proto.v1.SnapshotR\bsnapshot\"h\n" +
 	"\x14CreateDnsZoneRequest\x12!\n" +
 	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xfd\x01R\x04name\x12-\n" +
@@ -3367,141 +3477,145 @@ func file_proto_v1_client_msgs_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_v1_client_msgs_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_proto_v1_client_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
+var file_proto_v1_client_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
 var file_proto_v1_client_msgs_proto_goTypes = []any{
 	(ComputeType)(0),                          // 0: proto.v1.ComputeType
 	(ComputeCategory)(0),                      // 1: proto.v1.ComputeCategory
 	(FirewallRuleSetAttachmentFilter)(0),      // 2: proto.v1.FirewallRuleSetAttachmentFilter
 	(*CreateVirtualMachineRequest)(nil),       // 3: proto.v1.CreateVirtualMachineRequest
-	(*GetVirtualMachineRequest)(nil),          // 4: proto.v1.GetVirtualMachineRequest
-	(*DeleteVirtualMachineRequest)(nil),       // 5: proto.v1.DeleteVirtualMachineRequest
-	(*ListVirtualMachinesRequest)(nil),        // 6: proto.v1.ListVirtualMachinesRequest
-	(*ListVirtualMachinesResponse)(nil),       // 7: proto.v1.ListVirtualMachinesResponse
-	(*UpdateVMOperationStatusRequest)(nil),    // 8: proto.v1.UpdateVMOperationStatusRequest
-	(*CreateTicketRequest)(nil),               // 9: proto.v1.CreateTicketRequest
-	(*CreateTicketResponse)(nil),              // 10: proto.v1.CreateTicketResponse
-	(*GetTicketRequest)(nil),                  // 11: proto.v1.GetTicketRequest
-	(*TicketMessage)(nil),                     // 12: proto.v1.TicketMessage
-	(*UserDetails)(nil),                       // 13: proto.v1.UserDetails
-	(*OrganizationDetails)(nil),               // 14: proto.v1.OrganizationDetails
-	(*GetTicketResponse)(nil),                 // 15: proto.v1.GetTicketResponse
-	(*ListTicketsRequest)(nil),                // 16: proto.v1.ListTicketsRequest
-	(*ListTicketsResponse)(nil),               // 17: proto.v1.ListTicketsResponse
-	(*PlanRegion)(nil),                        // 18: proto.v1.PlanRegion
-	(*SearchMarketplaceRequest)(nil),          // 19: proto.v1.SearchMarketplaceRequest
-	(*MarketplaceSearchParsedQuery)(nil),      // 20: proto.v1.MarketplaceSearchParsedQuery
-	(*MarketplaceSearchPlanPriceSummary)(nil), // 21: proto.v1.MarketplaceSearchPlanPriceSummary
-	(*MarketplaceSearchResult)(nil),           // 22: proto.v1.MarketplaceSearchResult
-	(*GetMarketplacePlanRequest)(nil),         // 23: proto.v1.GetMarketplacePlanRequest
-	(*GetMarketplacePlanResponse)(nil),        // 24: proto.v1.GetMarketplacePlanResponse
-	(*SearchMarketplaceResponse)(nil),         // 25: proto.v1.SearchMarketplaceResponse
-	(*FirewallRuleSet)(nil),                   // 26: proto.v1.FirewallRuleSet
-	(*GetFirewallRuleSetRequest)(nil),         // 27: proto.v1.GetFirewallRuleSetRequest
-	(*ListFirewallRuleSetsRequest)(nil),       // 28: proto.v1.ListFirewallRuleSetsRequest
-	(*ListFirewallRuleSetsResponse)(nil),      // 29: proto.v1.ListFirewallRuleSetsResponse
-	(*ListBackupsRequest)(nil),                // 30: proto.v1.ListBackupsRequest
-	(*ListBackupsResponse)(nil),               // 31: proto.v1.ListBackupsResponse
-	(*ListSnapshotsRequest)(nil),              // 32: proto.v1.ListSnapshotsRequest
-	(*ListSnapshotsResponse)(nil),             // 33: proto.v1.ListSnapshotsResponse
-	(*CreateSnapshotRequest)(nil),             // 34: proto.v1.CreateSnapshotRequest
-	(*CreateDnsZoneRequest)(nil),              // 35: proto.v1.CreateDnsZoneRequest
-	(*CreateDnsZoneResponse)(nil),             // 36: proto.v1.CreateDnsZoneResponse
-	(*GetDnsZoneRequest)(nil),                 // 37: proto.v1.GetDnsZoneRequest
-	(*GetDnsZoneResponse)(nil),                // 38: proto.v1.GetDnsZoneResponse
-	(*ListDnsZonesRequest)(nil),               // 39: proto.v1.ListDnsZonesRequest
-	(*ListDnsZonesResponse)(nil),              // 40: proto.v1.ListDnsZonesResponse
-	(*ListDnsRecordsRequest)(nil),             // 41: proto.v1.ListDnsRecordsRequest
-	(*ListDnsRecordsResponse)(nil),            // 42: proto.v1.ListDnsRecordsResponse
-	(*UpsertDnsRecordRequest)(nil),            // 43: proto.v1.UpsertDnsRecordRequest
-	nil,                                       // 44: proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
-	nil,                                       // 45: proto.v1.CreateTicketRequest.TemplateVariablesEntry
-	nil,                                       // 46: proto.v1.GetTicketResponse.UserDetailsEntry
-	nil,                                       // 47: proto.v1.GetTicketResponse.OrganizationDetailsEntry
-	nil,                                       // 48: proto.v1.ListTicketsResponse.UserDetailsEntry
-	nil,                                       // 49: proto.v1.ListTicketsResponse.OrganizationDetailsEntry
-	(Distro)(0),                               // 50: proto.v1.Distro
-	(*CouponInput)(nil),                       // 51: proto.v1.CouponInput
-	(OperationStatus)(0),                      // 52: proto.v1.OperationStatus
-	(*VirtualMachine)(nil),                    // 53: proto.v1.VirtualMachine
-	(*Ticket)(nil),                            // 54: proto.v1.Ticket
-	(*Timestamps)(nil),                        // 55: proto.v1.Timestamps
-	(TicketStatus)(0),                         // 56: proto.v1.TicketStatus
-	(CaseType)(0),                             // 57: proto.v1.CaseType
-	(TicketPriority)(0),                       // 58: proto.v1.TicketPriority
-	(BillingType)(0),                          // 59: proto.v1.BillingType
-	(BillingPeriod)(0),                        // 60: proto.v1.BillingPeriod
-	(PricingModel)(0),                         // 61: proto.v1.PricingModel
-	(ProductType)(0),                          // 62: proto.v1.ProductType
-	(*structpb.Struct)(nil),                   // 63: google.protobuf.Struct
-	(*PlanPrice)(nil),                         // 64: proto.v1.PlanPrice
-	(BackupStatus)(0),                         // 65: proto.v1.BackupStatus
-	(*Backup)(nil),                            // 66: proto.v1.Backup
-	(SnapshotStatus)(0),                       // 67: proto.v1.SnapshotStatus
-	(*Snapshot)(nil),                          // 68: proto.v1.Snapshot
-	(*DnsRecord)(nil),                         // 69: proto.v1.DnsRecord
-	(*DnsZone)(nil),                           // 70: proto.v1.DnsZone
+	(*CreateVirtualMachineResponse)(nil),      // 4: proto.v1.CreateVirtualMachineResponse
+	(*GetVirtualMachineRequest)(nil),          // 5: proto.v1.GetVirtualMachineRequest
+	(*DeleteVirtualMachineRequest)(nil),       // 6: proto.v1.DeleteVirtualMachineRequest
+	(*ListVirtualMachinesRequest)(nil),        // 7: proto.v1.ListVirtualMachinesRequest
+	(*ListVirtualMachinesResponse)(nil),       // 8: proto.v1.ListVirtualMachinesResponse
+	(*UpdateVMOperationStatusRequest)(nil),    // 9: proto.v1.UpdateVMOperationStatusRequest
+	(*CreateTicketRequest)(nil),               // 10: proto.v1.CreateTicketRequest
+	(*CreateTicketResponse)(nil),              // 11: proto.v1.CreateTicketResponse
+	(*GetTicketRequest)(nil),                  // 12: proto.v1.GetTicketRequest
+	(*TicketMessage)(nil),                     // 13: proto.v1.TicketMessage
+	(*UserDetails)(nil),                       // 14: proto.v1.UserDetails
+	(*OrganizationDetails)(nil),               // 15: proto.v1.OrganizationDetails
+	(*GetTicketResponse)(nil),                 // 16: proto.v1.GetTicketResponse
+	(*ListTicketsRequest)(nil),                // 17: proto.v1.ListTicketsRequest
+	(*ListTicketsResponse)(nil),               // 18: proto.v1.ListTicketsResponse
+	(*PlanRegion)(nil),                        // 19: proto.v1.PlanRegion
+	(*SearchMarketplaceRequest)(nil),          // 20: proto.v1.SearchMarketplaceRequest
+	(*MarketplaceSearchParsedQuery)(nil),      // 21: proto.v1.MarketplaceSearchParsedQuery
+	(*MarketplaceSearchPlanPriceSummary)(nil), // 22: proto.v1.MarketplaceSearchPlanPriceSummary
+	(*MarketplaceSearchResult)(nil),           // 23: proto.v1.MarketplaceSearchResult
+	(*GetMarketplacePlanRequest)(nil),         // 24: proto.v1.GetMarketplacePlanRequest
+	(*GetMarketplacePlanResponse)(nil),        // 25: proto.v1.GetMarketplacePlanResponse
+	(*SearchMarketplaceResponse)(nil),         // 26: proto.v1.SearchMarketplaceResponse
+	(*FirewallRuleSet)(nil),                   // 27: proto.v1.FirewallRuleSet
+	(*GetFirewallRuleSetRequest)(nil),         // 28: proto.v1.GetFirewallRuleSetRequest
+	(*ListFirewallRuleSetsRequest)(nil),       // 29: proto.v1.ListFirewallRuleSetsRequest
+	(*ListFirewallRuleSetsResponse)(nil),      // 30: proto.v1.ListFirewallRuleSetsResponse
+	(*ListBackupsRequest)(nil),                // 31: proto.v1.ListBackupsRequest
+	(*ListBackupsResponse)(nil),               // 32: proto.v1.ListBackupsResponse
+	(*ListSnapshotsRequest)(nil),              // 33: proto.v1.ListSnapshotsRequest
+	(*ListSnapshotsResponse)(nil),             // 34: proto.v1.ListSnapshotsResponse
+	(*CreateSnapshotRequest)(nil),             // 35: proto.v1.CreateSnapshotRequest
+	(*CreateSnapshotResponse)(nil),            // 36: proto.v1.CreateSnapshotResponse
+	(*CreateDnsZoneRequest)(nil),              // 37: proto.v1.CreateDnsZoneRequest
+	(*CreateDnsZoneResponse)(nil),             // 38: proto.v1.CreateDnsZoneResponse
+	(*GetDnsZoneRequest)(nil),                 // 39: proto.v1.GetDnsZoneRequest
+	(*GetDnsZoneResponse)(nil),                // 40: proto.v1.GetDnsZoneResponse
+	(*ListDnsZonesRequest)(nil),               // 41: proto.v1.ListDnsZonesRequest
+	(*ListDnsZonesResponse)(nil),              // 42: proto.v1.ListDnsZonesResponse
+	(*ListDnsRecordsRequest)(nil),             // 43: proto.v1.ListDnsRecordsRequest
+	(*ListDnsRecordsResponse)(nil),            // 44: proto.v1.ListDnsRecordsResponse
+	(*UpsertDnsRecordRequest)(nil),            // 45: proto.v1.UpsertDnsRecordRequest
+	nil,                                       // 46: proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
+	nil,                                       // 47: proto.v1.CreateTicketRequest.TemplateVariablesEntry
+	nil,                                       // 48: proto.v1.GetTicketResponse.UserDetailsEntry
+	nil,                                       // 49: proto.v1.GetTicketResponse.OrganizationDetailsEntry
+	nil,                                       // 50: proto.v1.ListTicketsResponse.UserDetailsEntry
+	nil,                                       // 51: proto.v1.ListTicketsResponse.OrganizationDetailsEntry
+	(Distro)(0),                               // 52: proto.v1.Distro
+	(*CouponInput)(nil),                       // 53: proto.v1.CouponInput
+	(*VirtualMachine)(nil),                    // 54: proto.v1.VirtualMachine
+	(OperationStatus)(0),                      // 55: proto.v1.OperationStatus
+	(*Ticket)(nil),                            // 56: proto.v1.Ticket
+	(*Timestamps)(nil),                        // 57: proto.v1.Timestamps
+	(TicketStatus)(0),                         // 58: proto.v1.TicketStatus
+	(CaseType)(0),                             // 59: proto.v1.CaseType
+	(TicketPriority)(0),                       // 60: proto.v1.TicketPriority
+	(BillingType)(0),                          // 61: proto.v1.BillingType
+	(BillingPeriod)(0),                        // 62: proto.v1.BillingPeriod
+	(PricingModel)(0),                         // 63: proto.v1.PricingModel
+	(ProductType)(0),                          // 64: proto.v1.ProductType
+	(*structpb.Struct)(nil),                   // 65: google.protobuf.Struct
+	(*PlanPrice)(nil),                         // 66: proto.v1.PlanPrice
+	(BackupStatus)(0),                         // 67: proto.v1.BackupStatus
+	(*Backup)(nil),                            // 68: proto.v1.Backup
+	(SnapshotStatus)(0),                       // 69: proto.v1.SnapshotStatus
+	(*Snapshot)(nil),                          // 70: proto.v1.Snapshot
+	(*DnsRecord)(nil),                         // 71: proto.v1.DnsRecord
+	(*DnsZone)(nil),                           // 72: proto.v1.DnsZone
 }
 var file_proto_v1_client_msgs_proto_depIdxs = []int32{
-	50, // 0: proto.v1.CreateVirtualMachineRequest.distro:type_name -> proto.v1.Distro
-	51, // 1: proto.v1.CreateVirtualMachineRequest.coupon:type_name -> proto.v1.CouponInput
-	44, // 2: proto.v1.CreateVirtualMachineRequest.instant_app_variables:type_name -> proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
-	52, // 3: proto.v1.ListVirtualMachinesRequest.filter_operation_status:type_name -> proto.v1.OperationStatus
-	53, // 4: proto.v1.ListVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.VirtualMachine
-	54, // 5: proto.v1.CreateTicketRequest.ticket:type_name -> proto.v1.Ticket
-	45, // 6: proto.v1.CreateTicketRequest.template_variables:type_name -> proto.v1.CreateTicketRequest.TemplateVariablesEntry
-	54, // 7: proto.v1.CreateTicketResponse.ticket:type_name -> proto.v1.Ticket
-	55, // 8: proto.v1.TicketMessage.timestamps:type_name -> proto.v1.Timestamps
-	54, // 9: proto.v1.GetTicketResponse.ticket:type_name -> proto.v1.Ticket
-	12, // 10: proto.v1.GetTicketResponse.thread:type_name -> proto.v1.TicketMessage
-	46, // 11: proto.v1.GetTicketResponse.user_details:type_name -> proto.v1.GetTicketResponse.UserDetailsEntry
-	47, // 12: proto.v1.GetTicketResponse.organization_details:type_name -> proto.v1.GetTicketResponse.OrganizationDetailsEntry
-	56, // 13: proto.v1.ListTicketsRequest.filter_ticket_status:type_name -> proto.v1.TicketStatus
-	57, // 14: proto.v1.ListTicketsRequest.filter_case_type:type_name -> proto.v1.CaseType
-	58, // 15: proto.v1.ListTicketsRequest.filter_priority:type_name -> proto.v1.TicketPriority
-	54, // 16: proto.v1.ListTicketsResponse.tickets:type_name -> proto.v1.Ticket
-	48, // 17: proto.v1.ListTicketsResponse.user_details:type_name -> proto.v1.ListTicketsResponse.UserDetailsEntry
-	49, // 18: proto.v1.ListTicketsResponse.organization_details:type_name -> proto.v1.ListTicketsResponse.OrganizationDetailsEntry
-	59, // 19: proto.v1.SearchMarketplaceRequest.filter_billing_type:type_name -> proto.v1.BillingType
-	59, // 20: proto.v1.MarketplaceSearchParsedQuery.filter_billing_type:type_name -> proto.v1.BillingType
-	0,  // 21: proto.v1.MarketplaceSearchParsedQuery.filter_compute_type:type_name -> proto.v1.ComputeType
-	1,  // 22: proto.v1.MarketplaceSearchParsedQuery.filter_compute_category:type_name -> proto.v1.ComputeCategory
-	60, // 23: proto.v1.MarketplaceSearchPlanPriceSummary.billing_period:type_name -> proto.v1.BillingPeriod
-	61, // 24: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_model:type_name -> proto.v1.PricingModel
-	62, // 25: proto.v1.MarketplaceSearchPlanPriceSummary.product_type:type_name -> proto.v1.ProductType
-	63, // 26: proto.v1.MarketplaceSearchPlanPriceSummary.metadata:type_name -> google.protobuf.Struct
-	63, // 27: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_formula:type_name -> google.protobuf.Struct
-	59, // 28: proto.v1.MarketplaceSearchResult.billing_type:type_name -> proto.v1.BillingType
-	21, // 29: proto.v1.MarketplaceSearchResult.plan_price:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
-	21, // 30: proto.v1.MarketplaceSearchResult.addon_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
-	21, // 31: proto.v1.MarketplaceSearchResult.bandwidth_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
-	59, // 32: proto.v1.GetMarketplacePlanResponse.billing_type:type_name -> proto.v1.BillingType
-	64, // 33: proto.v1.GetMarketplacePlanResponse.plan_prices:type_name -> proto.v1.PlanPrice
-	18, // 34: proto.v1.GetMarketplacePlanResponse.plan_regions:type_name -> proto.v1.PlanRegion
-	22, // 35: proto.v1.SearchMarketplaceResponse.results:type_name -> proto.v1.MarketplaceSearchResult
-	20, // 36: proto.v1.SearchMarketplaceResponse.parsed_query:type_name -> proto.v1.MarketplaceSearchParsedQuery
-	59, // 37: proto.v1.SearchMarketplaceResponse.applied_billing_type:type_name -> proto.v1.BillingType
-	55, // 38: proto.v1.FirewallRuleSet.timestamps:type_name -> proto.v1.Timestamps
-	2,  // 39: proto.v1.ListFirewallRuleSetsRequest.filter_attachment:type_name -> proto.v1.FirewallRuleSetAttachmentFilter
-	26, // 40: proto.v1.ListFirewallRuleSetsResponse.rulesets:type_name -> proto.v1.FirewallRuleSet
-	65, // 41: proto.v1.ListBackupsRequest.status:type_name -> proto.v1.BackupStatus
-	66, // 42: proto.v1.ListBackupsResponse.backups:type_name -> proto.v1.Backup
-	67, // 43: proto.v1.ListSnapshotsRequest.status:type_name -> proto.v1.SnapshotStatus
-	68, // 44: proto.v1.ListSnapshotsResponse.snapshots:type_name -> proto.v1.Snapshot
-	69, // 45: proto.v1.CreateDnsZoneRequest.records:type_name -> proto.v1.DnsRecord
-	70, // 46: proto.v1.CreateDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
-	70, // 47: proto.v1.GetDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
-	70, // 48: proto.v1.ListDnsZonesResponse.zones:type_name -> proto.v1.DnsZone
-	69, // 49: proto.v1.ListDnsRecordsResponse.records:type_name -> proto.v1.DnsRecord
-	69, // 50: proto.v1.UpsertDnsRecordRequest.record:type_name -> proto.v1.DnsRecord
-	13, // 51: proto.v1.GetTicketResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
-	14, // 52: proto.v1.GetTicketResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
-	13, // 53: proto.v1.ListTicketsResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
-	14, // 54: proto.v1.ListTicketsResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
-	55, // [55:55] is the sub-list for method output_type
-	55, // [55:55] is the sub-list for method input_type
-	55, // [55:55] is the sub-list for extension type_name
-	55, // [55:55] is the sub-list for extension extendee
-	0,  // [0:55] is the sub-list for field type_name
+	52, // 0: proto.v1.CreateVirtualMachineRequest.distro:type_name -> proto.v1.Distro
+	53, // 1: proto.v1.CreateVirtualMachineRequest.coupon:type_name -> proto.v1.CouponInput
+	46, // 2: proto.v1.CreateVirtualMachineRequest.instant_app_variables:type_name -> proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
+	54, // 3: proto.v1.CreateVirtualMachineResponse.virtual_machine:type_name -> proto.v1.VirtualMachine
+	55, // 4: proto.v1.ListVirtualMachinesRequest.filter_operation_status:type_name -> proto.v1.OperationStatus
+	54, // 5: proto.v1.ListVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.VirtualMachine
+	56, // 6: proto.v1.CreateTicketRequest.ticket:type_name -> proto.v1.Ticket
+	47, // 7: proto.v1.CreateTicketRequest.template_variables:type_name -> proto.v1.CreateTicketRequest.TemplateVariablesEntry
+	56, // 8: proto.v1.CreateTicketResponse.ticket:type_name -> proto.v1.Ticket
+	57, // 9: proto.v1.TicketMessage.timestamps:type_name -> proto.v1.Timestamps
+	56, // 10: proto.v1.GetTicketResponse.ticket:type_name -> proto.v1.Ticket
+	13, // 11: proto.v1.GetTicketResponse.thread:type_name -> proto.v1.TicketMessage
+	48, // 12: proto.v1.GetTicketResponse.user_details:type_name -> proto.v1.GetTicketResponse.UserDetailsEntry
+	49, // 13: proto.v1.GetTicketResponse.organization_details:type_name -> proto.v1.GetTicketResponse.OrganizationDetailsEntry
+	58, // 14: proto.v1.ListTicketsRequest.filter_ticket_status:type_name -> proto.v1.TicketStatus
+	59, // 15: proto.v1.ListTicketsRequest.filter_case_type:type_name -> proto.v1.CaseType
+	60, // 16: proto.v1.ListTicketsRequest.filter_priority:type_name -> proto.v1.TicketPriority
+	56, // 17: proto.v1.ListTicketsResponse.tickets:type_name -> proto.v1.Ticket
+	50, // 18: proto.v1.ListTicketsResponse.user_details:type_name -> proto.v1.ListTicketsResponse.UserDetailsEntry
+	51, // 19: proto.v1.ListTicketsResponse.organization_details:type_name -> proto.v1.ListTicketsResponse.OrganizationDetailsEntry
+	61, // 20: proto.v1.SearchMarketplaceRequest.filter_billing_type:type_name -> proto.v1.BillingType
+	61, // 21: proto.v1.MarketplaceSearchParsedQuery.filter_billing_type:type_name -> proto.v1.BillingType
+	0,  // 22: proto.v1.MarketplaceSearchParsedQuery.filter_compute_type:type_name -> proto.v1.ComputeType
+	1,  // 23: proto.v1.MarketplaceSearchParsedQuery.filter_compute_category:type_name -> proto.v1.ComputeCategory
+	62, // 24: proto.v1.MarketplaceSearchPlanPriceSummary.billing_period:type_name -> proto.v1.BillingPeriod
+	63, // 25: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_model:type_name -> proto.v1.PricingModel
+	64, // 26: proto.v1.MarketplaceSearchPlanPriceSummary.product_type:type_name -> proto.v1.ProductType
+	65, // 27: proto.v1.MarketplaceSearchPlanPriceSummary.metadata:type_name -> google.protobuf.Struct
+	65, // 28: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_formula:type_name -> google.protobuf.Struct
+	61, // 29: proto.v1.MarketplaceSearchResult.billing_type:type_name -> proto.v1.BillingType
+	22, // 30: proto.v1.MarketplaceSearchResult.plan_price:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
+	22, // 31: proto.v1.MarketplaceSearchResult.addon_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
+	22, // 32: proto.v1.MarketplaceSearchResult.bandwidth_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
+	61, // 33: proto.v1.GetMarketplacePlanResponse.billing_type:type_name -> proto.v1.BillingType
+	66, // 34: proto.v1.GetMarketplacePlanResponse.plan_prices:type_name -> proto.v1.PlanPrice
+	19, // 35: proto.v1.GetMarketplacePlanResponse.plan_regions:type_name -> proto.v1.PlanRegion
+	23, // 36: proto.v1.SearchMarketplaceResponse.results:type_name -> proto.v1.MarketplaceSearchResult
+	21, // 37: proto.v1.SearchMarketplaceResponse.parsed_query:type_name -> proto.v1.MarketplaceSearchParsedQuery
+	61, // 38: proto.v1.SearchMarketplaceResponse.applied_billing_type:type_name -> proto.v1.BillingType
+	57, // 39: proto.v1.FirewallRuleSet.timestamps:type_name -> proto.v1.Timestamps
+	2,  // 40: proto.v1.ListFirewallRuleSetsRequest.filter_attachment:type_name -> proto.v1.FirewallRuleSetAttachmentFilter
+	27, // 41: proto.v1.ListFirewallRuleSetsResponse.rulesets:type_name -> proto.v1.FirewallRuleSet
+	67, // 42: proto.v1.ListBackupsRequest.status:type_name -> proto.v1.BackupStatus
+	68, // 43: proto.v1.ListBackupsResponse.backups:type_name -> proto.v1.Backup
+	69, // 44: proto.v1.ListSnapshotsRequest.status:type_name -> proto.v1.SnapshotStatus
+	70, // 45: proto.v1.ListSnapshotsResponse.snapshots:type_name -> proto.v1.Snapshot
+	70, // 46: proto.v1.CreateSnapshotResponse.snapshot:type_name -> proto.v1.Snapshot
+	71, // 47: proto.v1.CreateDnsZoneRequest.records:type_name -> proto.v1.DnsRecord
+	72, // 48: proto.v1.CreateDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
+	72, // 49: proto.v1.GetDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
+	72, // 50: proto.v1.ListDnsZonesResponse.zones:type_name -> proto.v1.DnsZone
+	71, // 51: proto.v1.ListDnsRecordsResponse.records:type_name -> proto.v1.DnsRecord
+	71, // 52: proto.v1.UpsertDnsRecordRequest.record:type_name -> proto.v1.DnsRecord
+	14, // 53: proto.v1.GetTicketResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
+	15, // 54: proto.v1.GetTicketResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
+	14, // 55: proto.v1.ListTicketsResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
+	15, // 56: proto.v1.ListTicketsResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
+	57, // [57:57] is the sub-list for method output_type
+	57, // [57:57] is the sub-list for method input_type
+	57, // [57:57] is the sub-list for extension type_name
+	57, // [57:57] is the sub-list for extension extendee
+	0,  // [0:57] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_client_msgs_proto_init() }
@@ -3518,7 +3632,7 @@ func file_proto_v1_client_msgs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_client_msgs_proto_rawDesc), len(file_proto_v1_client_msgs_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   47,
+			NumMessages:   49,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
