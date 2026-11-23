@@ -9,17 +9,11 @@ import "proto/v1/metadata_msgs.proto";
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 service MetadataService {
-  rpc GetVersion(google.protobuf.Empty) returns (Metadata) {
-    option (google.api.http) = {get: "/v1/version"};
-  }
+
   rpc HealthCheck(google.protobuf.Empty) returns (HealthCheckResponse) {
     option (google.api.http) = {get: "/v1/healthz"};
   }
-  // GetPlatformVersions returns pinned versions for k3s, k3d, calico, liqo, liqoctl, and helm.
-  rpc GetPlatformVersions(google.protobuf.Empty) returns (PlatformVersions) {
-    option (google.api.http) = {get: "/v1/platform-versions"};
-  }
-  // ListDistros returns the guest OS catalog used by the virtual machine image picker.
+
   rpc ListDistros(google.protobuf.Empty) returns (ListDistrosResponse) {
     option (google.api.http) = {get: "/v1/distros"};
   }

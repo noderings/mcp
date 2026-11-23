@@ -8,47 +8,6 @@ import "proto/v1/common.proto";
 
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
-enum VerificationType {
-  VERIFICATION_TYPE_UNSPECIFIED = 0;
-  VERIFICATION_TYPE_DNS = 1;
-  VERIFICATION_TYPE_HTTPS = 2;
-}
-
-message Domain {
-  // Fields
-  string id = 1;
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 253,
-    (buf.validate.field).string.pattern = "^(?:www\\.)?[^.]+\\.[a-zA-Z]{2,3}$"
-  ];
-  bool is_verified = 3 [(buf.validate.field).required = true];
-  VerificationType verification_type = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-
-  // Relations
-  string organization_id = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-
-  // Metadata
-  google.protobuf.Struct metadata = 6;
-  Status status = 7;
-  Timestamps timestamps = 8;
-}
-
-enum AgentType {
-  AGENT_TYPE_UNSPECIFIED = 0;
-  AGENT_TYPE_INTERNAL = 1;
-  AGENT_TYPE_EXTERNAL = 2;
-}
-
 enum AgentGatewayRegion {
   AGENT_GATEWAY_REGION_UNSPECIFIED = 0;
   AGENT_GATEWAY_REGION_AMS01 = 1;
@@ -63,7 +22,7 @@ enum InboundPeeringState {
 }
 
 message Agent {
-  // Fields
+
   string id = 1;
   string name = 2 [
     (buf.validate.field).required = true,
@@ -81,7 +40,7 @@ message Agent {
     (buf.validate.field).string.ip = true
   ];
   int32 gw_server_service_port = 8;
-  // Relations
+
   string organization_id = 10 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
@@ -95,14 +54,14 @@ message Agent {
   InboundPeeringState inbound_peering_state = 16;
   string inbound_peering_error = 17;
   ServiceStatus service_status = 18;
-  // Set when this agent is registered via CLI. Empty/UNSPECIFIED until then.
+
   PlatformDriver hypervisor_driver = 19 [(buf.validate.field).required = false];
 }
 
 message Platform {
-  // Fields
+
   string id = 1;
-  // Echo of the organization hypervisor driver (derived from registered agents).
+
   PlatformDriver driver = 2;
   string name = 3 [
     (buf.validate.field).required = true,
@@ -124,17 +83,9 @@ message Platform {
   google.protobuf.Struct metadata = 10;
   Status status = 11;
   Timestamps timestamps = 12;
-  // VirtFusion/SolusVM: guests on this platform are offered panel-assigned IPv6.
-  // Ignored for Proxmox (IPv6 is prefix-derived). Default false.
+
   bool assign_customer_ipv6 = 13;
   PlatformKind kind = 14;
-}
-
-enum NodeStatus {
-  NODE_STATUS_UNSPECIFIED = 0;
-  NODE_STATUS_ACTIVE = 1;
-  NODE_STATUS_INACTIVE = 2;
-  NODE_STATUS_MAINTENANCE = 3;
 }
 
 enum CPUType {
@@ -144,13 +95,11 @@ enum CPUType {
   CPU_TYPE_ARM = 3;
 }
 
-// Compute product hosted by a node. Exclusive: a node is shared XOR dedicated
-// (docs/README-DEDICATED-CPU-CORES.md, design decision D1).
 enum NodeComputeType {
   NODE_COMPUTE_TYPE_UNSPECIFIED = 0;
-  // Shared vCPU hosting (CPU oversubscription allowed). Default.
+
   NODE_COMPUTE_TYPE_SHARED = 1;
-  // Dedicated pinned CPU cores (no CPU overallocation).
+
   NODE_COMPUTE_TYPE_DEDICATED = 2;
 }
 
@@ -159,7 +108,7 @@ enum PlatformDriver {
   PLATFORM_DRIVER_PROXMOX = 1;
   PLATFORM_DRIVER_VIRTFUSION = 2;
   PLATFORM_DRIVER_SOLUSVM = 3;
-  // Game-server platform. Not a value of the organization hypervisor driver.
+
   PLATFORM_DRIVER_PTERODACTYL = 4;
 }
 
@@ -169,7 +118,6 @@ enum PlatformKind {
   PLATFORM_KIND_PTERODACTYL = 2;
 }
 
-// Proxmox vzdump --compress (must not be UNSPECIFIED on create/update node).
 enum BackupStorageCompression {
   BACKUP_STORAGE_COMPRESSION_UNSPECIFIED = 0;
   BACKUP_STORAGE_COMPRESSION_NONE = 1;
@@ -187,12 +135,12 @@ message StoragePool {
   int32 storage = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 104857600 // 100TB in MB
+    (buf.validate.field).int32.lte = 104857600
   ];
   int32 storage_allocated = 3 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 104857600 // 100TB in MB
+    (buf.validate.field).int32.lte = 104857600
   ];
 }
 
@@ -212,17 +160,17 @@ message NodeInventory {
   int32 memory = 5 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 1,
-    (buf.validate.field).int32.lte = 104857600 // 100TB in MB
+    (buf.validate.field).int32.lte = 104857600
   ];
   int32 memory_allocated = 6 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 104857600 // 100TB in MB
+    (buf.validate.field).int32.lte = 104857600
   ];
 }
 
 message Node {
-  // Identification
+
   string id = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
@@ -236,7 +184,6 @@ message Node {
   ];
   ServiceStatus service_status = 3;
 
-  // Relations
   string platform = 4;
   string region = 5;
   string organization_id = 6 [
@@ -245,10 +192,9 @@ message Node {
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-  // Hardware
+
   NodeInventory inventory = 7 [(buf.validate.field).required = false];
 
-  // Overallocation
   int32 cpu_overallocate_percent = 8 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 0,
@@ -265,30 +211,25 @@ message Node {
     (buf.validate.field).int32.lte = 10000
   ];
 
-  // Network assignment (IPAM)
   string network_id = 11 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
-  ]; // Network ID this node is assigned to (optional)
+  ];
 
-  // Metadata
   google.protobuf.Struct metadata = 12;
   Status status = 13;
   Timestamps timestamps = 14;
 
-  // Maintenance mode - when enabled, reconciliation loop skips Proxmox state checks
   bool maintenance_mode = 15;
 
-  // VM ID seed - starting point for VM ID generation on this node
   int32 vmid_seed = 16 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 100,
     (buf.validate.field).int32.lte = 999999999
   ];
 
-  // Proxmox storage ID for new VM root disks (e.g. local-lvm).
   string vm_storage_destination = 17 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 255
@@ -299,43 +240,37 @@ message Node {
   ];
   BackupStorageCompression backup_storage_compression = 19 [(buf.validate.field).required = false];
 
-  // Node provisioning settings (copied into ProxmoxVM CR at generation time)
-  // Proxmox Linux bridge for VM primary NIC (e.g. vmbr0). Default: vmbr0.
   string network_bridge = 20 [
     (buf.validate.field).required = false,
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).string.max_len = 64,
     (buf.validate.field).string.pattern = "^[A-Za-z0-9_]+$"
   ];
-  // Proxmox net device key for primary NIC (e.g. net0). Default: net0.
+
   string network_name = 21 [
     (buf.validate.field).required = false,
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).string.max_len = 8,
     (buf.validate.field).string.pattern = "^net[0-9]+$"
   ];
-  // 802.1Q VLAN tag on primary NIC (Proxmox tag=); 0 = untagged.
+
   int32 network_vlan_id = 22 [
     (buf.validate.field).required = false,
     (buf.validate.field).int32.gte = 0,
     (buf.validate.field).int32.lte = 4094
   ];
-  // Proxmox NIC model for primary NIC (virtio, e1000, ...). Default: virtio.
+
   string network_model = 23 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 32
   ];
 
-  // Compute product hosted by this node (shared vCPU or dedicated pinned
-  // cores). Immutable while the node hosts VMs.
   NodeComputeType compute_type = 24 [(buf.validate.field).required = false];
-  // True when a dedicated node has a parsed CPU topology document stored
-  // (required before dedicated preflight can pass).
+
   bool has_cpu_topology = 25 [(buf.validate.field).required = false];
-  // True when the host CPU model matches a cpu_catalog row with is_supported.
-  // False when the model is missing, unmatched, or matched but not supported.
+
   bool cpu_catalog_supported = 26 [(buf.validate.field).required = false];
-  // Wings node name on a Pterodactyl platform. Empty on a hypervisor node.
+
   string wings_node_name = 27 [(buf.validate.field).required = false];
   int32 pterodactyl_location_id = 28 [(buf.validate.field).required = false];
   int32 panel_node_id = 29 [(buf.validate.field).required = false];
@@ -353,7 +288,7 @@ message Datacenter {
 }
 
 message Region {
-  // Fields
+
   string id = 1;
   string organization_id = 2;
   optional Timestamps timestamps = 3;
@@ -361,47 +296,9 @@ message Region {
   optional Datacenter datacenter = 5;
 }
 
-message CloudInitTemplate {
-  reserved 3;
-  // Fields
-  string id = 1;
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 255
-  ];
-
-  string vendor_data = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3
-  ];
-  string network_data = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3
-  ];
-  string storage = 10 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ]; // Default: "local"
-
-  // Relations
-  string organization_id = 6 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-
-  // Metadata
-  google.protobuf.Struct metadata = 7;
-  Status status = 8;
-  Timestamps timestamps = 9;
-  bool is_template = 11; // If true, this is a template cloudinit that users can copy from but cannot use directly
-}
-
 message VMTemplate {
   reserved 13;
-  // Fields
+
   string id = 1;
   string name = 2 [
     (buf.validate.field).required = true,
@@ -443,17 +340,10 @@ message VMTemplate {
     (buf.validate.field).string.max_len = 255
   ];
 
-  // Metadata
   google.protobuf.Struct metadata = 10;
   Status status = 11;
   Timestamps timestamps = 12;
 
-}
-
-enum IPVersion {
-  IP_VERSION_UNSPECIFIED = 0;
-  IP_VERSION_IPV4 = 1;
-  IP_VERSION_IPV6 = 2;
 }
 
 enum AllocationStrategy {
@@ -464,16 +354,10 @@ enum AllocationStrategy {
   ALLOCATION_STRATEGY_LAST_AVAILABLE = 4;
 }
 
-enum IPAllocationStatus {
-  IP_ALLOCATION_STATUS_UNSPECIFIED = 0;
-  IP_ALLOCATION_STATUS_ACTIVE = 1;
-  IP_ALLOCATION_STATUS_RELEASED = 2;
-}
-
 message Network {
-  // Fields
+
   string id = 1;
-  repeated string dns_servers = 2; // DNS server IP addresses (e.g., ["8.8.8.8", "1.1.1.1"])
+  repeated string dns_servers = 2;
   string name = 3 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 255
@@ -483,7 +367,6 @@ message Network {
     (buf.validate.field).string.max_len = 500
   ];
 
-  // Relations
   string organization_id = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
@@ -491,15 +374,12 @@ message Network {
       "F]{12}$"
   ];
 
-  // Metadata
   google.protobuf.Struct metadata = 6;
   Status status = 7;
   Timestamps timestamps = 8;
 
-  // Nodes connected to this network (only populated in ListNetworks response)
   repeated NetworkNode nodes = 9;
 
-  // First 3 octets for MAC allocation within this network (e.g. BC:24:11). Default: BC:24:11.
   string mac_address_prefix = 10 [
     (buf.validate.field).required = false,
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
@@ -508,40 +388,38 @@ message Network {
   ];
 }
 
-// NetworkNode represents a node connected to a network (simplified info)
 message NetworkNode {
   string id = 1;
   string name = 2;
 }
 
 message Prefix {
-  // Fields
+
   string id = 1;
   string cidr = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.max_len = 50
-  ]; // Network prefix in CIDR notation (e.g., 10.0.0.0/24, 2001:db8::/64)
+  ];
   string gateway = 3 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 50
-  ]; // Default gateway IP (e.g., 10.0.0.1). Must be within the prefix CIDR.
-  repeated string reserved_ips = 4; // List of reserved IP addresses (e.g., ["10.0.0.1", "10.0.0.100"])
+  ];
+  repeated string reserved_ips = 4;
   AllocationStrategy allocation_strategy = 5 [
     (buf.validate.field).required = false,
     (buf.validate.field).enum.defined_only = true
-  ]; // Strategy for allocating IPs from this prefix
+  ];
   string description = 6 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 500
   ];
 
-  // Relations
   string network_id = 7 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
-  ]; // Network this prefix belongs to (for DNS servers). Optional.
+  ];
   string organization_id = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
@@ -549,50 +427,10 @@ message Prefix {
       "F]{12}$"
   ];
 
-  // Metadata
   google.protobuf.Struct metadata = 9;
   Timestamps timestamps = 10;
 
-  int32 vm_assignment_prefix_length = 11; // IPv6 only: VM assignment length (64, 128, …)
-  repeated string reserved_prefixes = 12; // Reserved sub-prefix CIDRs at assignment length
-}
-
-message IPAllocation {
-  // Fields
-  string id = 1;
-  string ip_address = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.max_len = 50
-  ]; // IP address allocated (e.g., 10.0.0.5, 2001:db8::1)
-  IPAllocationStatus status = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ]; // Allocation status: active (in use), released (no longer in use)
-
-  // Relations
-  string prefix_id = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ]; // Prefix this IP allocation is from
-  string virtual_machine_id = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ]; // Virtual machine this IP is allocated to
-  string organization_id = 6 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ]; // Organization that owns this allocation
-
-  // Metadata
-  Timestamps timestamps = 7;
-
-  string allocated_cidr = 8; // Allocated CIDR (host or delegated block)
-  string allocation_kind = 9; // ipv4_host, ipv6_host, ipv6_prefix
+  int32 vm_assignment_prefix_length = 11;
+  repeated string reserved_prefixes = 12;
 }
 

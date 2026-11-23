@@ -26,33 +26,24 @@ var File_proto_v1_metadata_services_proto protoreflect.FileDescriptor
 
 const file_proto_v1_metadata_services_proto_rawDesc = "" +
 	"\n" +
-	" proto/v1/metadata_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cproto/v1/metadata_msgs.proto2\x80\x03\n" +
-	"\x0fMetadataService\x12M\n" +
-	"\n" +
-	"GetVersion\x12\x16.google.protobuf.Empty\x1a\x12.proto.v1.Metadata\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/version\x12Y\n" +
-	"\vHealthCheck\x12\x16.google.protobuf.Empty\x1a\x1d.proto.v1.HealthCheckResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/healthz\x12h\n" +
-	"\x13GetPlatformVersions\x12\x16.google.protobuf.Empty\x1a\x1a.proto.v1.PlatformVersions\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/platform-versions\x12Y\n" +
+	" proto/v1/metadata_services.proto\x12\bproto.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cproto/v1/metadata_msgs.proto2\xc7\x01\n" +
+	"\x0fMetadataService\x12Y\n" +
+	"\vHealthCheck\x12\x16.google.protobuf.Empty\x1a\x1d.proto.v1.HealthCheckResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/healthz\x12Y\n" +
 	"\vListDistros\x12\x16.google.protobuf.Empty\x1a\x1d.proto.v1.ListDistrosResponse\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/distrosB\x95\x01\n" +
 	"\fcom.proto.v1B\x15MetadataServicesProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var file_proto_v1_metadata_services_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),       // 0: google.protobuf.Empty
-	(*Metadata)(nil),            // 1: proto.v1.Metadata
-	(*HealthCheckResponse)(nil), // 2: proto.v1.HealthCheckResponse
-	(*PlatformVersions)(nil),    // 3: proto.v1.PlatformVersions
-	(*ListDistrosResponse)(nil), // 4: proto.v1.ListDistrosResponse
+	(*HealthCheckResponse)(nil), // 1: proto.v1.HealthCheckResponse
+	(*ListDistrosResponse)(nil), // 2: proto.v1.ListDistrosResponse
 }
 var file_proto_v1_metadata_services_proto_depIdxs = []int32{
-	0, // 0: proto.v1.MetadataService.GetVersion:input_type -> google.protobuf.Empty
-	0, // 1: proto.v1.MetadataService.HealthCheck:input_type -> google.protobuf.Empty
-	0, // 2: proto.v1.MetadataService.GetPlatformVersions:input_type -> google.protobuf.Empty
-	0, // 3: proto.v1.MetadataService.ListDistros:input_type -> google.protobuf.Empty
-	1, // 4: proto.v1.MetadataService.GetVersion:output_type -> proto.v1.Metadata
-	2, // 5: proto.v1.MetadataService.HealthCheck:output_type -> proto.v1.HealthCheckResponse
-	3, // 6: proto.v1.MetadataService.GetPlatformVersions:output_type -> proto.v1.PlatformVersions
-	4, // 7: proto.v1.MetadataService.ListDistros:output_type -> proto.v1.ListDistrosResponse
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	0, // 0: proto.v1.MetadataService.HealthCheck:input_type -> google.protobuf.Empty
+	0, // 1: proto.v1.MetadataService.ListDistros:input_type -> google.protobuf.Empty
+	1, // 2: proto.v1.MetadataService.HealthCheck:output_type -> proto.v1.HealthCheckResponse
+	2, // 3: proto.v1.MetadataService.ListDistros:output_type -> proto.v1.ListDistrosResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

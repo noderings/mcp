@@ -21,3 +21,5 @@ buf dep update
 buf generate
 
 echo "generated stubs in gen/proto/v1"
+
+"${ROOT}/scripts/proto-leak-check.sh"

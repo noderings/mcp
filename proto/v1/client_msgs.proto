@@ -5,17 +5,14 @@ package proto.v1;
 import "buf/validate/validate.proto";
 import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
-import "google/protobuf/timestamp.proto";
 import "proto/v1/client.proto";
 import "proto/v1/common.proto";
-import "proto/v1/provider.proto";
 import "proto/v1/subscription.proto";
 
 option go_package = "github.com/noderings/mcp/gen/proto/v1";
 
 message CreateVirtualMachineRequest {
-  reserved 18;
-  reserved 17;
+  reserved 17, 18;
   string hostname = 1 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.min_len = 1
@@ -26,48 +23,55 @@ message CreateVirtualMachineRequest {
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-  // Required region ID where the VM should be created
+
   string region_id = 12 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-  // Distribution enum to find matching VM template. Required for OS-only create.
-  // When instant_app_id is set, may be omitted (derived from the Instant App) or must match.
+
   Distro distro = 14 [
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).enum.defined_only = true
   ];
-  // Tags for categorizing the virtual machine (e.g., "database", "webserver")
+
   repeated string tags = 15;
-  // SSH key IDs to use for VM access (one or more). Either user_data or ssh_key_ids must be provided, but only one.
+
   repeated string ssh_key_ids = 16 [(buf.validate.field).repeated.items.string.pattern =
     "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
     "F]{12}$"];
 
-  // Saved client cloud-init user_data profile ID. Replaces provider user_data at VM create.
   string cloud_init_user_data_id = 19 [
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-  // Platform Instant App ID. Replaces provider user_data. Mutually exclusive with
-  // user_data and cloud_init_user_data_id. Requires ssh_key_ids.
+
   string instant_app_id = 20 [
     (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-  // Client-generated UUID for idempotent create retries. Required for all creates.
+
   string idempotency_key = 21 [
     (buf.validate.field).required = true,
     (buf.validate.field).string.pattern =
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
+
+  CouponInput coupon = 22;
+
+  map<string, string> instant_app_variables = 23;
+}
+
+message CreateVirtualMachineResponse {
+  bool success = 1;
+
+  VirtualMachine virtual_machine = 2;
 }
 
 message GetVirtualMachineRequest {
@@ -86,35 +90,6 @@ message DeleteVirtualMachineRequest {
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-}
-
-message ReinstallVirtualMachineRequest {
-  reserved 3;
-  reserved 5;
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  // Required for OS-only reinstall. When instant_app_id is set, may be omitted or must match.
-  Distro distro = 2 [
-    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
-    (buf.validate.field).enum.defined_only = true
-  ];
-
-  repeated string ssh_key_ids = 4 [(buf.validate.field).repeated.items.string.pattern =
-    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-    "F]{12}$"];
-
-  optional string cloud_init_user_data_id = 6 [(buf.validate.field).string.pattern =
-    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-    "F]{12}$"];
-  optional string hostname = 7;
-  // Platform Instant App. Same exclusivity rules as CreateVirtualMachineRequest.
-  optional string instant_app_id = 8 [(buf.validate.field).string.pattern =
-    "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-    "F]{12}$"];
 }
 
 message ListVirtualMachinesRequest {
@@ -136,84 +111,6 @@ message ListVirtualMachinesResponse {
   int32 total_count = 2;
 }
 
-message ListVMTagsResponse {
-  repeated string tags = 1; // List of unique tags from all VMs belonging to the organization
-  int32 total_count = 2; // Total number of unique tags
-}
-
-// EnableBackupRequest enables backup addon for a virtual machine
-message EnableBackupRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string addon_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-// DisableBackupRequest disables backup addon for a virtual machine
-message DisableBackupRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string addon_id = 2 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  bool cancel_immediately = 3 [(buf.validate.field).required = true];
-}
-
-// EnableAdditionalIPRequest adds one additional IPv4 (same prefix as VM primary) and bills via ADDITIONAL-IP addon.
-message EnableAdditionalIPRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-// EnableAdditionalIPResponse returns the newly allocated address.
-message EnableAdditionalIPResponse {
-  AdditionalIPAddress allocation = 1;
-  int32 total_additional_ips = 2;
-  // Monthly list price per additional IP (fixed billing). Empty for usage-based VMs.
-  string monthly_unit_price = 3;
-  // Prorated amount charged now for the remaining VM billing period (fixed billing).
-  string prorated_charge_amount = 4;
-  string currency = 5;
-  // Human-readable billing summary for the UI.
-  string billing_message = 6;
-}
-
-// DisableAdditionalIPRequest removes one additional IPv4 and updates billing quantity.
-message DisableAdditionalIPRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  bool cancel_immediately = 2 [(buf.validate.field).required = true];
-  // Specific additional IPv4 to release. When empty, the most recently added address is removed.
-  string ip_address = 3 [(buf.validate.field).string.pattern =
-    "^(?:$|(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4]"
-    "[0-9]|[01]?[0-9][0-9]?)$)"];
-}
-
-// UpdateVMOperationStatusRequest is a unified request message for
-// all VM operation status updates. The endpoint name (start, stop, restart) determines the operation.
 message UpdateVMOperationStatusRequest {
   string id = 1 [
     (buf.validate.field).required = true,
@@ -221,21 +118,6 @@ message UpdateVMOperationStatusRequest {
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
       "F]{12}$"
   ];
-}
-
-// UpdateVirtualMachineRequest is used to update virtual machine tags.
-// Only tags can be modified through this endpoint.
-message UpdateVirtualMachineRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  // Tags to add to the virtual machine
-  repeated string add_tags = 2;
-  // Tags to remove from the virtual machine
-  repeated string remove_tags = 3;
 }
 
 message CreateTicketRequest {
@@ -257,46 +139,33 @@ message GetTicketRequest {
   ];
 }
 
-// TicketMessage represents a single message in a ticket thread
-// This includes both the original ticket message and all replies
 message TicketMessage {
-  string id = 1; // Ticket ID (same for original, different for each reply)
-  int64 sequence = 2; // Order in the thread (0 for original, 1+ for replies, based on creation time)
-  string message = 3; // The message content
-  string from_user = 4; // User who sent this message
-  string from_organization = 5; // Organization of the user who sent this message
-  string to_user = 6; // User who should receive this message
-  string to_organization = 7; // Organization of the recipient
-  Timestamps timestamps = 8; // When this message was created
-  bool is_reply = 9; // True if this is a reply, false if it's the original message
+  string id = 1;
+  int64 sequence = 2;
+  string message = 3;
+  string from_user = 4;
+  string from_organization = 5;
+  string to_user = 6;
+  string to_organization = 7;
+  Timestamps timestamps = 8;
+  bool is_reply = 9;
 }
 
-// UserDetails contains user information
 message UserDetails {
   string first_name = 1;
   string last_name = 2;
 }
 
-// OrganizationDetails contains organization information
 message OrganizationDetails {
   string name = 1;
   string org_type = 2;
 }
 
 message GetTicketResponse {
-  Ticket ticket = 1; // Main ticket metadata (title, status, case_type, tags, etc.)
-  repeated TicketMessage thread = 2; // All messages in chronological order (original + replies)
-  map<string, UserDetails> user_details = 3; // Map of user ID to user details (first_name, last_name)
-  map<string, OrganizationDetails> organization_details = 4; // Map of organization ID to organization name
-}
-
-message DeleteTicketRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
+  Ticket ticket = 1;
+  repeated TicketMessage thread = 2;
+  map<string, UserDetails> user_details = 3;
+  map<string, OrganizationDetails> organization_details = 4;
 }
 
 message ListTicketsRequest {
@@ -318,522 +187,18 @@ message ListTicketsRequest {
 message ListTicketsResponse {
   repeated Ticket tickets = 1;
   int32 total_count = 2;
-  map<string, UserDetails> user_details = 3; // Map of user ID to user details (first_name, last_name)
-  map<string, OrganizationDetails> organization_details = 4; // Map of organization ID to organization name
+  map<string, UserDetails> user_details = 3;
+  map<string, OrganizationDetails> organization_details = 4;
 }
 
-message SearchTicketsRequest {
-  string query = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-  int32 page = 2 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 3 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  TicketStatus filter_ticket_status = 4;
-  CaseType filter_case_type = 5;
-  TicketPriority filter_priority = 6;
-  bool include_highlights = 7;
-}
-
-message TicketSearchHighlight {
-  string ticket_id = 1;
-  string title = 2;
-  string message = 3;
-}
-
-message SearchTicketsResponse {
-  repeated Ticket tickets = 1;
-  map<string, UserDetails> user_details = 2; // Map of user ID to user details (first_name, last_name)
-  map<string, OrganizationDetails> organization_details = 3; // Map of organization ID to organization name
-  int32 total_count = 4;
-  map<string, TicketSearchHighlight> highlights = 5; // Map of ticket ID to highlighted snippets
-}
-
-message AddReplyToTicketRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string reply_message = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 500
-  ];
-}
-
-message SetTicketPriorityRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  TicketPriority priority = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-}
-
-message SetTicketStatusRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  TicketStatus ticket_status = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-}
-
-message TicketInternalComment {
-  string id = 1;
-  string ticket_id = 2;
-  string comment = 3;
-  string created_by_user_id = 4;
-  Timestamps timestamps = 5;
-}
-
-message AddInternalCommentRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string comment = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 8000
-  ];
-}
-
-message AddInternalCommentResponse {
-  TicketInternalComment comment = 1;
-}
-
-message ListInternalCommentsRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ListInternalCommentsResponse {
-  repeated TicketInternalComment comments = 1;
-}
-
-enum TicketHistoryEventType {
-  TICKET_HISTORY_EVENT_TYPE_UNSPECIFIED = 0;
-  TICKET_HISTORY_EVENT_TYPE_CREATED = 1;
-  TICKET_HISTORY_EVENT_TYPE_REPLIED = 2;
-  TICKET_HISTORY_EVENT_TYPE_STATUS_CHANGED = 3;
-  TICKET_HISTORY_EVENT_TYPE_ASSIGNED = 4;
-  TICKET_HISTORY_EVENT_TYPE_PRIORITY_CHANGED = 5;
-  TICKET_HISTORY_EVENT_TYPE_INTERNAL_COMMENT_ADDED = 6;
-  TICKET_HISTORY_EVENT_TYPE_ATTACHMENT_ADDED = 7;
-}
-
-message TicketHistoryEvent {
-  string id = 1;
-  string ticket_id = 2;
-  TicketHistoryEventType event_type = 3;
-  string actor_user_id = 4;
-  string actor_organization_id = 5;
-  string old_value = 6;
-  string new_value = 7;
-  Timestamps timestamps = 8;
-}
-
-message GetTicketHistoryRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message GetTicketHistoryResponse {
-  repeated TicketHistoryEvent events = 1;
-}
-
-message TicketAttachment {
-  string id = 1;
-  string ticket_id = 2;
-  string file_name = 3;
-  int64 file_size = 4;
-  string mime_type = 5;
-  string uploaded_by_user_id = 6;
-  Timestamps timestamps = 7;
-}
-
-message CreateTicketAttachmentUploadRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string file_name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 255
-  ];
-  int64 file_size = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int64.gt = 0,
-    (buf.validate.field).int64.lte = 2097152
-  ];
-  string mime_type = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 255
-  ];
-}
-
-message CreateTicketAttachmentUploadResponse {
-  string upload_token = 1;
-  TicketAttachment attachment = 2;
-}
-
-message ConfirmTicketAttachmentUploadRequest {
-  string upload_token = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-}
-
-message UploadTicketAttachmentContentRequest {
-  string upload_token = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-  bytes file_content = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).bytes.min_len = 1,
-    (buf.validate.field).bytes.max_len = 2097152
-  ];
-}
-
-message DownloadTicketAttachmentRequest {
-  string attachment_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message DownloadTicketAttachmentResponse {
-  string attachment_id = 1;
-  string file_name = 2;
-  string mime_type = 3;
-  int64 file_size = 4;
-  bytes file_content = 5;
-}
-
-message ListTicketAttachmentsRequest {
-  string ticket_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ListTicketAttachmentsResponse {
-  repeated TicketAttachment attachments = 1;
-}
-
-message DeleteTicketAttachmentRequest {
-  string attachment_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message TicketTemplate {
-  string id = 1;
-  string name = 2;
-  CaseType case_type = 3;
-  string title_template = 4;
-  string message_template = 5;
-  repeated string tags = 6;
-  bool is_active = 7;
-  string created_by_user_id = 8;
-  Timestamps timestamps = 9;
-  repeated string variables = 10;
-}
-
-message TicketTemplateVariableDefinition {
-  string name = 1;
-  string description = 2;
-  bool required = 3;
-  string source = 4;
-  string example = 5;
-}
-
-message TicketTemplateInput {
-  string name = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 120
-  ];
-  CaseType case_type = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  string title_template = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 5,
-    (buf.validate.field).string.max_len = 255
-  ];
-  string message_template = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 10,
-    (buf.validate.field).string.max_len = 16384
-  ];
-  repeated string tags = 5;
-  bool is_active = 6;
-}
-
-message CreateTicketTemplateRequest {
-  TicketTemplateInput ticket_template = 1 [(buf.validate.field).required = true];
-}
-
-message UpdateTicketTemplateRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  TicketTemplateInput ticket_template = 2 [(buf.validate.field).required = true];
-}
-
-message GetTicketTemplateRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ListTicketTemplatesRequest {
-  int32 page = 1 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-}
-
-message ListTicketTemplatesResponse {
-  repeated TicketTemplate ticket_templates = 1;
-  int32 total_count = 2;
-  repeated TicketTemplateVariableDefinition available_variables = 3;
-}
-
-message DeleteTicketTemplateRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message TicketStatisticsByStatus {
-  TicketStatus ticket_status = 1;
-  int32 count = 2;
-}
-
-message TicketStatisticsByCaseType {
-  CaseType case_type = 1;
-  int32 count = 2;
-}
-
-message TicketStatisticsByPriority {
-  TicketPriority priority = 1;
-  int32 count = 2;
-}
-
-message GetTicketStatisticsRequest {
-  google.protobuf.Timestamp from_time = 1;
-  google.protobuf.Timestamp to_time = 2;
-}
-
-message GetTicketStatisticsResponse {
-  int32 total_tickets = 1;
-  int32 open_tickets = 2;
-  int32 closed_tickets = 3;
-  repeated TicketStatisticsByStatus by_status = 4;
-  repeated TicketStatisticsByCaseType by_case_type = 5;
-  repeated TicketStatisticsByPriority by_priority = 6;
-  int64 average_first_response_time_seconds = 7;
-  int64 average_resolution_time_seconds = 8;
-  int32 sla_first_response_breached_tickets = 9;
-  // Deprecated: ticket SLA is first-response only. Always 0; kept for wire compatibility.
-  int32 sla_resolution_breached_tickets = 10;
-  int32 sla_compliant_tickets = 11;
-}
-
-// Plan region information (simplified for marketplace).
-// Used by ListProviders (ProviderInfo.plan_regions), GetProvider (ProviderCatalogPlan.regions),
-// and encoded by the same backend helpers as plan-linked region edges.
 message PlanRegion {
-  string region_id = 1; // Region ID
-  string country = 2; // Country name from CityCountry
-  string city = 3; // City name from CityCountry
-  double latitude = 4; // Latitude from CityCountry
-  double longitude = 5; // Longitude from CityCountry
+  string region_id = 1;
+  string country = 2;
+  string city = 3;
+  double latitude = 4;
+  double longitude = 5;
 }
 
-// Marketplace plan price rows: identical encoding for ListProviders (ProviderInfo.plan_prices),
-// GetProvider (ProviderCatalogPlan.plan_prices), and price-calculator style PlanPrice messages.
-// Backend: marketplace_service.planPriceEntityToProto / planPriceEntitiesToProto.
-
-// Provider information for marketplace/discovery
-message ProviderInfo {
-  string organization_id = 1;
-  string organization_name = 2;
-  string description = 3;
-  float rating = 4; // Average rating (0-5 stars)
-  int32 total_reviews = 5; // Total number of reviews
-  repeated PlanPrice plan_prices = 6; // All prices for the requested plan code (includes plan prices and addon prices, same format as price calculator)
-  google.protobuf.Struct metadata = 7; // Additional provider metadata
-  repeated PlanRegion plan_regions = 8; // All regions where the plan is available (region_id, country, city)
-  string plan_id = 9; // The plan ID for the requested plan code
-  bool has_capacity_in_filtered_region = 10; // True if provider has at least one node with capacity in the filtered region (plan + country + city)
-  string provider_logo_url = 11 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 524288
-  ];
-  // True when customers in the filtered region (country + city) are offered IPv6:
-  // Proxmox = active IPv6 prefix on a network attached to a node there;
-  // VirtFusion/SolusVM = a node there whose platform has assign_customer_ipv6.
-  bool ipv6_available_in_filtered_region = 12;
-  // DDoS mitigation partner slug; "none" or empty means no DDoS vendor icon in marketplace.
-  string ddos_provider = 13 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 64
-  ];
-  // Hypervisor driver of the provider org's single platform (D1).
-  PlatformDriver platform_driver = 14;
-  // Capability strings from platformdriver (guest_firewall, instant_apps, …).
-  repeated string capabilities = 15;
-}
-
-// Order for marketplace provider list by the plan price shown in the row (aligns with UI).
-enum ProviderPlanPriceSort {
-  PROVIDER_PLAN_PRICE_SORT_UNSPECIFIED = 0;
-  // Ascending: lowest list price first (usage: hourly, subscription: fixed monthly, free: 0)
-  PROVIDER_PLAN_PRICE_SORT_LEAST_EXPENSIVE_FIRST = 1;
-  // Descending: highest list price first
-  PROVIDER_PLAN_PRICE_SORT_MOST_EXPENSIVE_FIRST = 2;
-}
-
-message ListProvidersRequest {
-  int32 page = 1 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  string filter_plan_code = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 50
-  ]; // Filter providers that offer this plan code (required)
-  string filter_country = 4 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 255
-  ]; // Filter by country name (required, case-insensitive)
-  string filter_city = 5 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 255
-  ]; // Filter by city name (required, case-insensitive)
-  BillingType filter_billing_type = 6 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ]; // Filter by billing type (subscription/fixed or usage-based)
-  string search = 7 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ]; // Search by organization name or description
-  bool filter_ipv6_available_only = 8;
-  // How to order providers: default is newest first; plan_price_sort can order by the
-  // displayed list price (same basis as the UI) for the selected plan and billing type.
-  ProviderPlanPriceSort plan_price_sort = 9 [(buf.validate.field).enum.defined_only = true];
-  // Only include providers where bandwidth egress is effectively unlimited for the selected plan
-  // (same basis as UI badge: overage_price if > 0 else unit_amount; unlimited when effective $/GB == 0).
-  bool filter_unlimited_bandwidth_only = 10;
-  // When set, only organizations whose ddos_provider is one of these slugs are included.
-  // When empty, do not filter by DDoS. Mirrored by marketplace UI: all slugs "selected" = omit this.
-  repeated string filter_ddos_providers = 11;
-}
-
-message ListProvidersResponse {
-  repeated ProviderInfo providers = 1;
-  int32 total_count = 2;
-  int32 page = 3;
-  int32 page_size = 4;
-}
-
-// Paginated provider directory for "browse by provider" (no plan/region filters).
-message ListMarketplaceProviderDirectoryRequest {
-  int32 page = 1 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  string search = 3 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ];
-  AssetType filter_asset_type = 4 [(buf.validate.field).required = false];
-}
-
-message ListMarketplaceProviderDirectoryResponse {
-  repeated ProviderInfo providers = 1;
-  int32 total_count = 2;
-  int32 page = 3;
-  int32 page_size = 4;
-}
-
-// Natural-language marketplace search (anonymous landing page).
 message SearchMarketplaceRequest {
   string query = 1 [
     (buf.validate.field).required = true,
@@ -852,13 +217,12 @@ message SearchMarketplaceRequest {
   ];
   reserved 4;
   reserved "price_sort";
-  // Billing filter override. When unset, parsed query billing hint applies; otherwise defaults to usage-based.
+
   BillingType filter_billing_type = 5 [(buf.validate.field).enum.defined_only = true];
-  // Cloudflare Turnstile token (required for anonymous callers when auth.turnstile.requireOnAnonymousMarketplaceSearch).
+
   string turnstile_token = 6 [(buf.validate.field).string.max_len = 2048];
 }
 
-// Structured filters extracted from the user query (word matcher today; LLM later).
 message MarketplaceSearchParsedQuery {
   string filter_city = 1;
   string filter_country = 2;
@@ -872,7 +236,7 @@ message MarketplaceSearchParsedQuery {
   ComputeType filter_compute_type = 9;
   ComputeCategory filter_compute_category = 10;
   repeated string matched_terms = 11;
-  // Parser implementation id, e.g. "word_matcher" or future "llm".
+
   string parser = 12;
 }
 
@@ -886,11 +250,11 @@ message MarketplaceSearchPlanPriceSummary {
   string metric_name = 7;
   ProductType product_type = 8;
   google.protobuf.Struct metadata = 9;
-  // Included free units (e.g. bandwidth GB). Used for bandwidth summaries in search.
+
   int32 free_units = 10;
-  // Overage unit price as decimal string (same precision as PlanPrice.overage_price).
+
   string overage_price = 11;
-  // Percentage / formula pricing for add-ons (e.g. backup = % of VM price).
+
   google.protobuf.Struct pricing_formula = 12;
 }
 
@@ -913,12 +277,12 @@ message MarketplaceSearchResult {
   repeated MarketplaceSearchPlanPriceSummary addon_prices = 13;
   float rating = 14;
   int32 total_reviews = 15;
-  string region_id = 16; // Region UUID for this offer (one plan = one region after plan-model change)
+  string region_id = 16;
   string ddos_provider = 17 [
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 64
   ];
-  // Bandwidth plan prices (egress/ingress) with free units + overage for search UI.
+
   repeated MarketplaceSearchPlanPriceSummary bandwidth_prices = 18;
 }
 
@@ -929,7 +293,6 @@ message GetMarketplacePlanRequest {
   ];
 }
 
-// Resolved marketplace offer for VM create prefill (authenticated clients).
 message GetMarketplacePlanResponse {
   string plan_id = 1;
   string plan_code = 2;
@@ -963,736 +326,42 @@ message SearchMarketplaceResponse {
   BillingType applied_billing_type = 7;
 }
 
-message GetProviderRequest {
-  string provider_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.uuid = true
-  ];
-}
-
-message ProviderReviewBreakdown {
-  int32 one_star = 1;
-  int32 two_star = 2;
-  int32 three_star = 3;
-  int32 four_star = 4;
-  int32 five_star = 5;
-}
-
-// One public plan offering for a provider (GetProvider catalog). Reuses PlanRegion + PlanPrice
-// from the same marketplace encoding as ListProviders rows.
-message ProviderCatalogPlan {
-  string plan_id = 1;
-  string plan_code = 2;
-  string plan_name = 3;
-  string plan_description = 4;
-  BillingType billing_type = 5;
-  ComputeType compute_type = 6;
-  ComputeCategory compute_category = 7;
-  repeated PlanRegion regions = 8;
-  repeated PlanPrice plan_prices = 9;
-  AssetType asset_type = 10;
-}
-
-// GetProvider payload: nested ProviderInfo shares the same core fields as list rows; extended
-// fields are provider-wide (website, review breakdown, catalog plans, etc.).
-message ProviderDetails {
-  ProviderInfo provider = 1;
-  string website = 2;
-  repeated string available_regions = 3;
-  string ddos_solution = 4;
-  int64 avg_ticket_response_seconds = 5;
-  ProviderReviewBreakdown review_breakdown = 6;
-  repeated ProviderCatalogPlan available_plans = 7;
-  // True when any listed region would report ipv6_available_in_filtered_region.
-  bool has_ipv6 = 8;
-}
-
-message GetProviderResponse {
-  ProviderDetails provider = 1;
-}
-
-// Public provider storefront (anonymous). Copy is always the latest approved revision.
-enum StorefrontRevisionStatus {
-  STOREFRONT_REVISION_STATUS_UNSPECIFIED = 0;
-  STOREFRONT_REVISION_STATUS_DRAFT = 1;
-  STOREFRONT_REVISION_STATUS_PENDING_REVIEW = 2;
-  STOREFRONT_REVISION_STATUS_APPROVED = 3;
-  STOREFRONT_REVISION_STATUS_REJECTED = 4;
-  STOREFRONT_REVISION_STATUS_SUPERSEDED = 5;
-}
-
-enum StorefrontParticipationStatus {
-  STOREFRONT_PARTICIPATION_STATUS_UNSPECIFIED = 0;
-  STOREFRONT_PARTICIPATION_STATUS_NOT_PARTICIPATING = 1;
-  STOREFRONT_PARTICIPATION_STATUS_DRAFT = 2;
-  STOREFRONT_PARTICIPATION_STATUS_PENDING_APPROVAL = 3;
-  STOREFRONT_PARTICIPATION_STATUS_LIVE = 4;
-  STOREFRONT_PARTICIPATION_STATUS_LIVE_CHANGES_PENDING = 5;
-  STOREFRONT_PARTICIPATION_STATUS_OPTED_OUT = 6;
-}
-
-message StorefrontFAQ {
-  string question = 1 [(buf.validate.field).string.max_len = 160];
-  string answer = 2 [(buf.validate.field).string.max_len = 500];
-}
-
-message StorefrontPublicReview {
-  string id = 1;
-  int32 star_rating = 2;
-  string comment = 3;
-  string provider_reply = 4;
-  google.protobuf.Timestamp created_at = 5;
-  google.protobuf.Timestamp provider_replied_at = 6;
-}
-
-message PublicStorefront {
-  string slug = 1;
-  string provider_id = 2;
-  string organization_name = 3;
-  string tagline = 4;
-  string about_html = 5;
-  string cover_image_url = 6;
-  // Approved storefront wordmark. Not the organization marketplace logo.
-  string logo_image_url = 15 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 524288
-  ];
-  repeated string highlight_keys = 7;
-  string highlight_custom = 8;
-  repeated string highlight_custom_lines = 16 [(buf.validate.field).repeated.max_items = 6];
-  repeated string featured_plan_ids = 9;
-  repeated StorefrontFAQ faqs = 10;
-  ProviderDetails catalog = 11;
-  repeated StorefrontPublicReview reviews = 12;
-  repeated string social_urls = 13;
-  google.protobuf.Timestamp approved_at = 14;
-}
-
-message PublicStorefrontCard {
-  string slug = 1;
-  string provider_id = 2;
-  string organization_name = 3;
-  // Approved storefront wordmark. Not the organization marketplace logo.
-  string provider_logo_url = 4 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 524288
-  ];
-  string tagline = 5;
-  float rating = 6;
-  int32 total_reviews = 7;
-  repeated string cities = 8;
-  string website = 9;
-}
-
-message GetPublicStorefrontRequest {
-  string slug = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 48
-  ];
-}
-
-message GetPublicStorefrontByIDRequest {
-  string provider_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.uuid = true
-  ];
-}
-
-message GetPublicStorefrontResponse {
-  PublicStorefront storefront = 1;
-}
-
-message ListPublicStorefrontsRequest {
-  int32 page = 1 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 2 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  string search = 3 [(buf.validate.field).string.max_len = 255];
-  string filter_country = 4 [(buf.validate.field).string.max_len = 255];
-}
-
-message ListPublicStorefrontsResponse {
-  repeated PublicStorefrontCard storefronts = 1;
-  int32 total_count = 2;
-  int32 page = 3;
-  int32 page_size = 4;
-}
-
-message StorefrontRevision {
-  string id = 1;
-  StorefrontRevisionStatus status = 2;
-  string proposed_slug = 3;
-  string tagline = 4;
-  string about_markdown = 5;
-  string about_html = 6;
-  string cover_image_url = 7;
-  string logo_image_url = 15 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 524288
-  ];
-  repeated string highlight_keys = 8;
-  string highlight_custom = 9;
-  repeated string highlight_custom_lines = 16 [(buf.validate.field).repeated.max_items = 6];
-  repeated string featured_plan_ids = 10;
-  repeated StorefrontFAQ faqs = 11;
-  google.protobuf.Timestamp submitted_at = 12;
-  google.protobuf.Timestamp approved_at = 13;
-  string reject_reason = 14;
-}
-
-message MyStorefront {
-  bool opted_in = 1;
-  bool unpublished_by_ops = 2;
-  string live_slug = 3;
-  StorefrontParticipationStatus participation_status = 4;
-  StorefrontRevision live_revision = 5;
-  StorefrontRevision working_revision = 6;
-  string suggested_slug = 7;
-  bool slug_locked = 8;
-  repeated string highlight_allowlist = 9;
-}
-
-message GetMyStorefrontResponse {
-  MyStorefront storefront = 1;
-}
-
-message UpdateMyStorefrontRequest {
-  string proposed_slug = 1 [(buf.validate.field).string.max_len = 48];
-  string tagline = 2 [(buf.validate.field).string.max_len = 120];
-  string about_markdown = 3 [(buf.validate.field).string.max_len = 4000];
-  string cover_image_url = 4 [(buf.validate.field).string.max_len = 524288];
-  string logo_image_url = 9 [(buf.validate.field).string.max_len = 524288];
-  repeated string highlight_keys = 5 [(buf.validate.field).repeated.max_items = 6];
-  string highlight_custom = 6 [(buf.validate.field).string.max_len = 48];
-  repeated string highlight_custom_lines = 10 [(buf.validate.field).repeated.max_items = 6];
-  repeated string featured_plan_ids = 7 [(buf.validate.field).repeated.max_items = 256];
-  repeated StorefrontFAQ faqs = 8 [(buf.validate.field).repeated.max_items = 8];
-}
-
-message PreviewMyStorefrontResponse {
-  PublicStorefront storefront = 1;
-  StorefrontRevisionStatus source_status = 2;
-}
-
-// Region location information (deduplicated city+country combinations)
-message RegionLocation {
-  string country = 1; // Country name
-  string city = 2; // City name
-}
-
-message ListAvailableRegionsResponse {
-  repeated RegionLocation regions = 1; // List of unique city+country combinations
-  int32 total_count = 2; // Total number of unique regions
-}
-
-// Compute type enum for plan classification
-// Based on plan code category values: GC, HF, VHF, HP, GP, CPU, MEM, STO, GS
 enum ComputeType {
   COMPUTE_TYPE_UNSPECIFIED = 0;
-  COMPUTE_TYPE_GENERAL_COMPUTE = 1; // GC - General Compute (balanced performance)
-  COMPUTE_TYPE_HIGH_FREQUENCY = 2; // HF - High Frequency (CPU-optimized, high clock speeds)
-  COMPUTE_TYPE_HIGH_PERFORMANCE = 3; // HP - High Performance (next-gen CPUs, NVMe storage)
-  COMPUTE_TYPE_GENERAL_PURPOSE = 4; // GP - General Purpose (balanced dedicated resources)
-  COMPUTE_TYPE_CPU_OPTIMIZED = 5; // CPU - CPU Optimized (high CPU-to-memory ratio)
-  COMPUTE_TYPE_MEMORY_OPTIMIZED = 6; // MEM - Memory Optimized (high memory-to-CPU ratio)
-  COMPUTE_TYPE_STORAGE_OPTIMIZED = 7; // STO - Storage Optimized (high storage capacity)
-  COMPUTE_TYPE_VERY_HIGH_FREQUENCY = 8; // VHF - Very High Frequency (highest clock dedicated CPUs)
-  COMPUTE_TYPE_GAME_SERVER = 9; // GS - Game Server (per-CPU SKU dedicated plans, e.g. DC-GS-9950X-*)
+  COMPUTE_TYPE_GENERAL_COMPUTE = 1;
+  COMPUTE_TYPE_HIGH_FREQUENCY = 2;
+  COMPUTE_TYPE_HIGH_PERFORMANCE = 3;
+  COMPUTE_TYPE_GENERAL_PURPOSE = 4;
+  COMPUTE_TYPE_CPU_OPTIMIZED = 5;
+  COMPUTE_TYPE_MEMORY_OPTIMIZED = 6;
+  COMPUTE_TYPE_STORAGE_OPTIMIZED = 7;
+  COMPUTE_TYPE_VERY_HIGH_FREQUENCY = 8;
+  COMPUTE_TYPE_GAME_SERVER = 9;
 }
 
-// Compute category enum for plan classification
 enum ComputeCategory {
   COMPUTE_CATEGORY_UNSPECIFIED = 0;
-  COMPUTE_CATEGORY_SHARED_COMPUTE = 1; // Shared compute (shared resources, cost-effective)
-  COMPUTE_CATEGORY_DEDICATED_COMPUTE = 2; // Dedicated compute (dedicated resources, higher performance)
+  COMPUTE_CATEGORY_SHARED_COMPUTE = 1;
+  COMPUTE_CATEGORY_DEDICATED_COMPUTE = 2;
 }
 
-// Available plan code information (deduplicated)
-message AvailablePlanCode {
-  string plan_code = 1; // Plan code (e.g., "SC-GC-1C-1G-20")
-  BillingType billing_type = 2; // Billing type (subscription, usage, free)
-  ComputeType compute_type = 3; // Compute type (general compute, high frequency)
-  ComputeCategory compute_category = 4; // Compute category (shared compute, dedicated compute)
-}
-
-message ListAvailablePlansRequest {
-  // Optional filters
-  string filter_country = 1 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ]; // Filter by country name (case-insensitive)
-  string filter_city = 2 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ]; // Filter by city name (case-insensitive)
-  BillingType filter_billing_type = 3 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ]; // Filter by billing type
-  ComputeType filter_compute_type = 4 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ]; // Filter by compute type
-  ComputeCategory filter_compute_category = 5 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ]; // Filter by compute category
-  AssetType filter_asset_type = 6 [(buf.validate.field).required = false];
-}
-
-message ListAvailablePlansResponse {
-  repeated AvailablePlanCode plans = 1; // List of unique plan codes with their details
-  int32 total_count = 2; // Total number of unique plan codes
-}
-
-// ListAvailableAddonsRequest filters available addons from providers
-message ListAvailableAddonsRequest {
-  string filter_provider_id = 1 [(buf.validate.field).required = false];
-  string vm_id = 2 [(buf.validate.field).required = false];
-  AddonType filter_addon_type = 3 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  BillingType filter_billing_type = 4 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  string search = 5 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).string.max_len = 255
-  ];
-  int32 page = 6 [
-    (buf.validate.field).required = false,
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 7 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-}
-
-message ListAvailableAddonsResponse {
-  repeated Addon addons = 1;
-  int32 total_count = 2;
-}
-
-message ChatMessage {
-  // Role: "user", "assistant", "system", "function"
-  string role = 1;
-  // Message content
-  string content = 2;
-  // Function calls made in this message (for assistant messages)
-  repeated FunctionCall function_calls = 3;
-  // Function call ID (for function messages)
-  string function_call_id = 4;
-}
-
-message FunctionCall {
-  // Unique ID for this function call
-  string id = 1;
-  // Function name (e.g., "list_providers", "list_available_regions")
-  string name = 2;
-  // Function arguments as JSON string
-  string arguments = 3;
-}
-
-message FunctionResult {
-  // ID of the function call this result corresponds to
-  string function_call_id = 1;
-  // Result content as JSON string
-  string content = 2;
-  // Whether this is an error result
-  bool is_error = 3;
-}
-
-message ConversationInfo {
-  // Conversation ID
-  string conversation_id = 1;
-  // Conversation title
-  string title = 2;
-}
-
-message ListConversationsResponse {
-  // List of conversations with IDs and titles
-  repeated ConversationInfo conversations = 1;
-  // Total number of conversations
-  int32 total_count = 2;
-}
-
-message GetConversationHistoryRequest {
-  // Conversation ID
-  string conversation_id = 1;
-}
-
-message GetConversationHistoryResponse {
-  // Conversation ID
-  string conversation_id = 1;
-  // Conversation title
-  string title = 2;
-  // List of messages in the conversation
-  repeated ChatMessage messages = 3;
-}
-
-message DeleteConversationRequest {
-  // Conversation ID
-  string conversation_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-}
-
-message Error {
-  // Error message
-  string message = 1;
-  // Error code
-  string code = 2;
-}
-
-enum FirewallAction {
-  FIREWALL_ACTION_UNSPECIFIED = 0;
-  FIREWALL_ACTION_ACCEPT = 1;
-  FIREWALL_ACTION_DROP = 2;
-}
-
-enum FirewallProtocol {
-  FIREWALL_PROTOCOL_UNSPECIFIED = 0;
-  FIREWALL_PROTOCOL_TCP = 1;
-  FIREWALL_PROTOCOL_UDP = 2;
-  FIREWALL_PROTOCOL_SCTP = 3;
-  FIREWALL_PROTOCOL_IPV6 = 4;
-  FIREWALL_PROTOCOL_ICMP = 5;
-  FIREWALL_PROTOCOL_ICMPV6 = 6; // legacy alias; prefer IPV6_ICMP for new rules
-  FIREWALL_PROTOCOL_ESP = 7;
-  FIREWALL_PROTOCOL_AH = 8;
-  FIREWALL_PROTOCOL_IPSEC = 9; // legacy logical grouping; not a Proxmox /etc/protocols name
-  FIREWALL_PROTOCOL_GRE = 10;
-  FIREWALL_PROTOCOL_IPIP = 11;
-  FIREWALL_PROTOCOL_VXLAN = 12; // legacy; not in Proxmox protocol selector
-  FIREWALL_PROTOCOL_L2TP = 13;
-  FIREWALL_PROTOCOL_GENEVE = 14; // legacy; not in Proxmox protocol selector
-  FIREWALL_PROTOCOL_ANY = 15; // Match all protocols (Proxmox proto left unset)
-  // Remaining values mirror Proxmox VE IPProtocolSelector (www/manager6/form/IPProtocolSelector.js)
-  FIREWALL_PROTOCOL_IGMP = 16;
-  FIREWALL_PROTOCOL_GGP = 17;
-  FIREWALL_PROTOCOL_IPENCAP = 18;
-  FIREWALL_PROTOCOL_ST = 19;
-  FIREWALL_PROTOCOL_EGP = 20;
-  FIREWALL_PROTOCOL_IGP = 21;
-  FIREWALL_PROTOCOL_PUP = 22;
-  FIREWALL_PROTOCOL_HMP = 23;
-  FIREWALL_PROTOCOL_XNS_IDP = 24; // xns-idp
-  FIREWALL_PROTOCOL_RDP = 25;
-  FIREWALL_PROTOCOL_ISO_TP4 = 26; // iso-tp4
-  FIREWALL_PROTOCOL_DCCP = 27;
-  FIREWALL_PROTOCOL_XTP = 28;
-  FIREWALL_PROTOCOL_DDP = 29;
-  FIREWALL_PROTOCOL_IDPR_CMTP = 30; // idpr-cmtp
-  FIREWALL_PROTOCOL_IPV6_ROUTE = 31; // ipv6-route
-  FIREWALL_PROTOCOL_IPV6_FRAG = 32; // ipv6-frag
-  FIREWALL_PROTOCOL_IDRP = 33;
-  FIREWALL_PROTOCOL_RSVP = 34;
-  FIREWALL_PROTOCOL_SKIP = 35;
-  FIREWALL_PROTOCOL_IPV6_ICMP = 36; // ipv6-icmp (Proxmox name for ICMPv6)
-  FIREWALL_PROTOCOL_IPV6_NONXT = 37; // ipv6-nonxt
-  FIREWALL_PROTOCOL_IPV6_OPTS = 38; // ipv6-opts
-  FIREWALL_PROTOCOL_VMTP = 39;
-  FIREWALL_PROTOCOL_EIGRP = 40;
-  FIREWALL_PROTOCOL_OSPF = 41;
-  FIREWALL_PROTOCOL_AX_25 = 42; // ax.25
-  FIREWALL_PROTOCOL_ETHERIP = 43;
-  FIREWALL_PROTOCOL_ENCAP = 44;
-  FIREWALL_PROTOCOL_PIM = 45;
-  FIREWALL_PROTOCOL_IPCOMP = 46;
-  FIREWALL_PROTOCOL_VRRP = 47;
-  FIREWALL_PROTOCOL_ISIS = 48;
-  FIREWALL_PROTOCOL_FC = 49;
-  FIREWALL_PROTOCOL_MOBILITY_HEADER = 50; // mobility-header
-  FIREWALL_PROTOCOL_UDPLITE = 51;
-  FIREWALL_PROTOCOL_MPLS_IN_IP = 52; // mpls-in-ip
-  FIREWALL_PROTOCOL_HIP = 53;
-  FIREWALL_PROTOCOL_SHIM6 = 54;
-  FIREWALL_PROTOCOL_WESP = 55;
-  FIREWALL_PROTOCOL_ROHC = 56;
-}
-
-enum FirewallDirection {
-  FIREWALL_DIRECTION_UNSPECIFIED = 0;
-  FIREWALL_DIRECTION_INGRESS = 1;
-  FIREWALL_DIRECTION_EGRESS = 2;
-}
-
-enum FirewallIPFamily {
-  FIREWALL_IP_FAMILY_UNSPECIFIED = 0;
-  FIREWALL_IP_FAMILY_IPV4 = 1;
-  FIREWALL_IP_FAMILY_IPV6 = 2;
-}
-
-enum FirewallRulePosition {
-  FIREWALL_RULE_POSITION_UNSPECIFIED = 0;
-  FIREWALL_RULE_POSITION_BEFORE = 1; // Move before the target rule (higher priority)
-  FIREWALL_RULE_POSITION_AFTER = 2; // Move after the target rule (lower priority)
-}
-
-// FirewallRuleSetAttachmentFilter filters rulesets by whether any VM is attached.
 enum FirewallRuleSetAttachmentFilter {
-  FIREWALL_RULESET_ATTACHMENT_FILTER_UNSPECIFIED = 0; // All rulesets
-  FIREWALL_RULESET_ATTACHMENT_FILTER_ATTACHED = 1; // Rulesets with at least one VM attached
-  FIREWALL_RULESET_ATTACHMENT_FILTER_UNATTACHED = 2; // Rulesets with no VMs attached
-}
-
-// FirewallIPPrefix represents a single CIDR prefix as separate fields.
-// The backend will normalize/store it as a CIDR string (e.g., "10.0.0.0/24", "0.0.0.0/0", "::/0").
-message FirewallIPPrefix {
-  // IPv4 or IPv6 address. May be "0.0.0.0" (v4 default route) or "::" (v6 default route).
-  string ip = 1 [(buf.validate.field).string.ip = true];
-  // Prefix length. IPv4: 0-32. IPv6: 0-128. Enforced by backend based on derived family.
-  uint32 prefix = 2 [(buf.validate.field).uint32.lte = 128];
-}
-
-// FirewallAddressGroupInput is the client-provided payload for create/update.
-// Clients must not provide id/timestamps (those are server-controlled).
-message FirewallAddressGroupInput {
-  string name = 1;
-  // CIDR prefixes. Can contain mixed IPv4 and IPv6 addresses.
-  // Supports "all IPs" via 0.0.0.0/0 or ::/0.
-  repeated FirewallIPPrefix prefixes = 2 [(buf.validate.field).repeated.min_items = 1];
-}
-
-message FirewallAddressGroup {
-  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string name = 2;
-  // CIDR prefixes. Can contain mixed IPv4 and IPv6 addresses.
-  // Supports "all IPs" via 0.0.0.0/0 or ::/0.
-  repeated FirewallIPPrefix prefixes = 3 [(buf.validate.field).repeated.min_items = 1];
-  // Timestamps for this resource (output only).
-  Timestamps timestamps = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-message CreateFirewallAddressGroupRequest {
-  FirewallAddressGroupInput group = 1 [(buf.validate.field).required = true];
-}
-
-message GetFirewallAddressGroupRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-message ListFirewallAddressGroupsRequest {
-  int32 page = 1 [
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  string name = 3;
-  // Note: family filter removed as address groups can now contain mixed IPv4/IPv6
-}
-
-message ListFirewallAddressGroupsResponse {
-  repeated FirewallAddressGroup groups = 1;
-  int32 total_count = 2;
-}
-
-message UpdateFirewallAddressGroupRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  FirewallAddressGroupInput group = 2 [(buf.validate.field).required = true];
-}
-
-message DeleteFirewallAddressGroupRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-// FirewallRuleSource defines the source specification for a firewall rule.
-// All fields are optional, but at least one must be set. Multiple fields can be combined.
-message FirewallRuleSource {
-  FirewallRuleIPs ips = 1; // IP addresses in CIDR format (e.g., "192.168.1.1" or "192.168.1.0/24"). Can be one or more.
-  FirewallRuleAddressGroups address_group_ids = 2; // Address group UUIDs. Can be one or more.
-  FirewallRuleVMTags vm_tags = 3; // VM tags. Can be one or more.
-}
-
-// FirewallRuleDestination defines the destination specification for a firewall rule.
-// All fields are optional, but at least one must be set. Multiple fields can be combined.
-message FirewallRuleDestination {
-  FirewallRuleIPs ips = 1; // IP addresses in CIDR format. Can be one or more.
-  FirewallRuleAddressGroups address_group_ids = 2; // Address group UUIDs. Can be one or more.
-  FirewallRuleVMTags vm_tags = 3; // VM tags. Can be one or more.
-}
-
-// FirewallRuleIPs contains IP addresses in CIDR format. Can be one or more.
-message FirewallRuleIPs {
-  repeated string ips = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.items.string.pattern = "^([0-9]{1,3}\\.){3}[0-9]{1,3}(/[0-9]{1,2})?$|^([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}(/[0-9]{1,3})?$"
-  ];
-}
-
-// FirewallRuleAddressGroups contains address group UUIDs. Can be one or more.
-message FirewallRuleAddressGroups {
-  repeated string address_group_ids = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.items.string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-// FirewallRuleVMTags contains VM tags. Can be one or more.
-message FirewallRuleVMTags {
-  repeated string tags = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).repeated.min_items = 1,
-    (buf.validate.field).repeated.items.string.min_len = 1,
-    (buf.validate.field).repeated.items.string.max_len = 100
-  ];
-}
-
-// FirewallRuleInput is the client-provided rule payload for create/update.
-// Clients must not provide id/ruleset_id/timestamps (those are server-controlled).
-message FirewallRuleInput {
-  FirewallAction action = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  FirewallProtocol protocol = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  FirewallDirection direction = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
-  FirewallRuleSource source = 4; // Optional: Source specification (IPs, address groups, or VM tags). At least one of source or destination must be set.
-  FirewallRuleDestination destination = 5; // Optional: Destination specification (IPs, address groups, or VM tags). At least one of source or destination must be set.
-  string source_ports = 6; // Optional: single port or range (e.g., "80" or "8000-9000")
-  string destination_ports = 7; // Optional: single port or range (e.g., "443" or "5000-5010")
-}
-
-// FirewallRuleResource is a first-class rule resource that belongs to a FirewallRuleSet.
-message FirewallRuleResource {
-  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string ruleset_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
-  FirewallRuleInput rule = 3 [(buf.validate.field).required = true];
-  // Position of the rule (0, 1, 2, 3...). Sequential position indicating order. Auto-assigned by the system.
-  uint32 position = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Timestamps for this resource (output only).
-  Timestamps timestamps = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-message FirewallRuleSetInput {
-  string name = 1;
+  FIREWALL_RULESET_ATTACHMENT_FILTER_UNSPECIFIED = 0;
+  FIREWALL_RULESET_ATTACHMENT_FILTER_ATTACHED = 1;
+  FIREWALL_RULESET_ATTACHMENT_FILTER_UNATTACHED = 2;
 }
 
 message FirewallRuleSet {
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string name = 2;
-  // Timestamps for this resource (output only).
+
   Timestamps timestamps = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Number of rules in this ruleset (ingress and egress combined).
+
   int32 rule_count = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Number of virtual machines currently attached to this ruleset.
+
   int32 attached_vm_count = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  // Hostnames of virtual machines attached to this ruleset (sorted).
+
   repeated string attached_vm_hostnames = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-message CreateFirewallRuleSetRequest {
-  FirewallRuleSetInput ruleset = 1 [(buf.validate.field).required = true];
-}
-
-message CreateFirewallRuleRequest {
-  string ruleset_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  FirewallRuleInput rule = 2 [(buf.validate.field).required = true];
-}
-
-message GetFirewallRuleRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  // Optional: Filter by direction. If not specified, returns the rule regardless of direction.
-  FirewallDirection direction = 2 [(buf.validate.field).enum.defined_only = true];
-}
-
-message ListFirewallRulesRequest {
-  string ruleset_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  int32 page = 2 [
-    (buf.validate.field).int32.gte = 0,
-    (buf.validate.field).int32.lte = 100
-  ];
-  int32 page_size = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  // Optional: Filter by direction. If not specified, returns all rules regardless of direction.
-  FirewallDirection direction = 4 [(buf.validate.field).enum.defined_only = true];
-}
-
-message ListFirewallRulesResponse {
-  repeated FirewallRuleResource rules = 1;
-  int32 total_count = 2;
-}
-
-message UpdateFirewallRuleRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  FirewallRuleInput rule = 2 [(buf.validate.field).required = true];
-}
-
-message DeleteFirewallRuleRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-// MoveFirewallRuleRequest is used to reorder firewall rules via drag-and-drop.
-// The rule specified by `id` will be moved to a position relative to `target_rule_id`.
-// Rules can only be moved within the same direction (ingress/egress).
-message MoveFirewallRuleRequest {
-  // ID of the rule to move
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  // ID of the target rule to move relative to
-  string target_rule_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  // Position relative to the target rule
-  FirewallRulePosition position = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).enum.defined_only = true
-  ];
 }
 
 message GetFirewallRuleSetRequest {
@@ -1716,7 +385,7 @@ message ListFirewallRuleSetsRequest {
     (buf.validate.field).required = false,
     (buf.validate.field).string.max_len = 255
   ];
-  // Optional: Filter by whether any virtual machine is attached to the ruleset.
+
   FirewallRuleSetAttachmentFilter filter_attachment = 4 [(buf.validate.field).enum.defined_only = true];
 }
 
@@ -1725,45 +394,6 @@ message ListFirewallRuleSetsResponse {
   int32 total_count = 2;
 }
 
-message UpdateFirewallRuleSetRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  FirewallRuleSetInput ruleset = 2 [(buf.validate.field).required = true];
-}
-
-message DeleteFirewallRuleSetRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  bool force = 2;
-}
-
-message AttachVMFirewallRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string ruleset_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-message DetachVMFirewallRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string ruleset_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-// Backup service messages
 message ListBackupsRequest {
   string vm_id = 1 [
     (buf.validate.field).required = true,
@@ -1787,45 +417,6 @@ message ListBackupsResponse {
   int32 total_count = 2;
 }
 
-message GetBackupRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string backup_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-message GetBackupResponse {
-  Backup backup = 1;
-}
-
-message DeleteBackupRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string backup_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-message RestoreBackupRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string backup_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-  bool start_after_restore = 3;
-}
-
-// Snapshot service messages
 message ListSnapshotsRequest {
   string vm_id = 1 [
     (buf.validate.field).required = true,
@@ -1849,32 +440,6 @@ message ListSnapshotsResponse {
   int32 total_count = 2;
 }
 
-message GetSnapshotRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string snapshot_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
-message GetSnapshotResponse {
-  Snapshot snapshot = 1;
-}
-
-message DeleteSnapshotRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string snapshot_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-}
-
 message CreateSnapshotRequest {
   string vm_id = 1 [
     (buf.validate.field).required = true,
@@ -1883,262 +448,9 @@ message CreateSnapshotRequest {
   string description = 2;
 }
 
-message RestoreSnapshotRequest {
-  string vm_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
-  ];
-  string snapshot_id = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-  string snapshot_name = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1
-  ];
-  bool stop_vm = 4;
-}
-
-// Rolling spend for the authenticated client org (paid invoices where this org is tenant). UTC calendar windows.
-message ClientDashboardSpendingWindow {
-  int32 window_days = 1;
-  string currency = 2;
-  string total_plan_spend = 3;
-  string total_addon_spend = 4;
-  string total_spend = 5;
-}
-
-// Client dashboard (buyer org): single read for Summary tab widgets.
-message GetClientDashboardSummaryResponse {
-  ClientDashboardVirtualMachinesSummary virtual_machines = 1;
-  repeated ClientDashboardSpendingWindow spending_windows = 2;
-}
-
-message ClientDashboardVirtualMachinesSummary {
-  // Active + inactive VMs for this client org (not soft-deleted / not expired).
-  int32 total_count = 1;
-}
-
-// One product-level line inside a spend bucket (used for chart tooltips / detail).
-message ClientDashboardSpendItem {
-  // Display label: plan code, add-on name, or bandwidth metric label.
-  string label = 1;
-  // Secondary detail: "hostname · provider", metered quantity ("12.50 GB"), etc.
-  string detail = 2;
-  string amount = 3;
-  // "fixed" | "usage": how this product is billed.
-  string billing_type = 4;
-  // "fixed" | "usage" | "bandwidth" | "addon": chart stacking category.
-  string category = 5;
-  // True for accrued metered usage priced from plan/addon prices but not yet invoiced.
-  bool estimated = 6;
-}
-
-// Categorized spend for one UTC calendar day or one UTC hour.
-// Paid invoice lines land in the bucket of their paid_at time; un-invoiced metered
-// usage lands in the bucket of its usage timestamp as an estimate.
-message ClientDashboardSpendBucket {
-  // "YYYY-MM-DD" for daily buckets; RFC3339 hour start (UTC) for hourly buckets.
-  string bucket_start = 1;
-  // Fixed-price plan charges (billed in advance).
-  string fixed_amount = 2;
-  // Metered plan usage (compute hours etc.), paid or estimated.
-  string usage_amount = 3;
-  // Bandwidth overage beyond the plan's included allowance (egress/ingress).
-  string bandwidth_amount = 4;
-  // Add-on charges (additional IP, backups, snapshots, ...), fixed or metered.
-  string addon_amount = 5;
-  // True when any amount in this bucket is an accrual estimate (not yet invoiced).
-  bool has_estimated = 6;
-  repeated ClientDashboardSpendItem items = 7;
-}
-
-// Aggregated metered usage for the billing period overlapping "now" (compute, bandwidth overage, add-ons).
-message ClientDashboardUsageRollup {
-  string subscription_id = 1;
-  string plan_name = 2;
-  string metric_name = 3;
-  string metric_unit = 4;
-  string quantity_total = 5;
-  string period_end = 6;
-  // Estimated charge for quantity_total priced with the subscription's plan/addon price
-  // (free units and block overage applied). Empty when no price could be resolved.
-  string estimated_amount = 7;
-}
-
-message GetClientDashboardBillingResponse {
-  string currency = 1;
-  // Daily categorized spend, oldest first (fixed window ending today, UTC).
-  repeated ClientDashboardSpendBucket spend_days = 2;
-  // Hourly categorized spend for the last 24 hours, oldest first.
-  repeated ClientDashboardSpendBucket spend_hours = 3;
-  repeated ClientDashboardUsageRollup usage_rollups = 4;
-}
-
-// Client-side provider reviews (client org rates provider after a VM purchase; one per VM)
-message ClientProviderReview {
-  string id = 1;
-  string virtual_machine_id = 2;
-  int32 star_rating = 3;
-  string comment = 4;
-  string provider_reply = 5;
-  google.protobuf.Timestamp create_time = 6;
-  google.protobuf.Timestamp update_time = 7;
-  google.protobuf.Timestamp provider_replied_at = 8;
-  string provider_organization_id = 9;
-}
-
-message GetClientReviewForVirtualMachineRequest {
-  string virtual_machine_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-}
-
-message GetClientReviewForVirtualMachineResponse {
-  bool has_submitted = 1;
-  ClientProviderReview review = 2;
-  bool can_submit_review = 3;
-  // Set when can_submit_review is false and has_submitted is false (e.g. usage-based 24h window).
-  string review_blocked_reason = 4;
-  google.protobuf.Timestamp review_available_at = 5;
-}
-
-message CreateClientReviewRequest {
-  string virtual_machine_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-  int32 star_rating = 2 [
-    (buf.validate.field).int32.gte = 1,
-    (buf.validate.field).int32.lte = 5
-  ];
-  string comment = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 4000
-  ];
-}
-
-message CreateClientReviewResponse {
-  ClientProviderReview review = 1;
-}
-
-message UpdateClientReviewRequest {
-  string review_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-  int32 star_rating = 2 [
-    (buf.validate.field).int32.gte = 1,
-    (buf.validate.field).int32.lte = 5
-  ];
-  string comment = 3 [
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 4000
-  ];
-}
-
-message UpdateClientReviewResponse {
-  ClientProviderReview review = 1;
-}
-
-message DeleteClientReviewRequest {
-  string review_id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-}
-
-message ListClientProviderReviewAssetsRequest {
-  int32 page = 1;
-  int32 page_size = 2;
-  // Optional filter (hostname / provider name), case-insensitive substring.
-  string search = 3;
-}
-
-message ClientProviderReviewAssetItem {
-  string virtual_machine_id = 1;
-  string hostname = 2;
-  bool virtual_machine_deleted = 3;
-  string provider_organization_id = 4;
-  string provider_organization_name = 5;
-  bool has_submitted = 6;
-  ClientProviderReview review = 7;
-  bool can_submit_review = 8;
-  // Set when can_submit_review is false and has_submitted is false (e.g. usage-based 24h window).
-  string review_blocked_reason = 9;
-  google.protobuf.Timestamp review_available_at = 10;
-}
-
-message ListClientProviderReviewAssetsResponse {
-  repeated ClientProviderReviewAssetItem assets = 1;
-  int32 total_count = 2;
-  // Submitted reviews across all assets (not just this page).
-  int32 reviewed_asset_count = 3;
-}
-
-message CreateCloudInitUserDataRequest {
-  reserved 2;
-  string name = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 255
-  ];
-
-  string description = 3 [(buf.validate.field).string.max_len = 512];
-}
-
-message GetCloudInitUserDataRequest {
-  string id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-}
-
-message UpdateCloudInitUserDataRequest {
-  reserved 3;
-  string id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-  string name = 2 [
-    (buf.validate.field).string.min_len = 3,
-    (buf.validate.field).string.max_len = 255
-  ];
-
-  string description = 4 [(buf.validate.field).string.max_len = 512];
-}
-
-message DeleteCloudInitUserDataRequest {
-  string id = 1 [(buf.validate.field).string.pattern = "^[0-9a-fA-F-]{36}$"];
-}
-
-message ListCloudInitUserDataRequest {
-  int32 page = 1;
-  int32 page_size = 2;
-}
-
-message ListCloudInitUserDataResponse {
-  repeated CloudInitUserData profiles = 1;
-  int32 total_count = 2;
-}
-
-message ListInstantAppsRequest {
-  int32 page = 1 [(buf.validate.field).int32.gte = 0];
-  // -1 returns all apps (create/reinstall picker); otherwise 1..100.
-  int32 page_size = 2 [
-    (buf.validate.field).int32.gte = -1,
-    (buf.validate.field).int32.lte = 100
-  ];
-  // Case-insensitive match on name or slug.
-  string query = 3;
-  // Filter: app must include all listed categories when non-empty.
-  repeated string categories = 4;
-  Distro distro = 5 [
-    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
-    (buf.validate.field).enum.defined_only = true
-  ];
-}
-
-message ListInstantAppsResponse {
-  repeated InstantApp instant_apps = 1;
-  int32 total_count = 2;
-}
-
-message GetInstantAppRequest {
-  // Exactly one of id or slug must be set.
-  string id = 1 [
-    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string slug = 2 [
-    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
-    (buf.validate.field).string.max_len = 64
-  ];
+message CreateSnapshotResponse {
+  bool success = 1;
+  Snapshot snapshot = 2;
 }
 
 message CreateDnsZoneRequest {
@@ -2147,7 +459,7 @@ message CreateDnsZoneRequest {
     (buf.validate.field).string.min_len = 1,
     (buf.validate.field).string.max_len = 253
   ];
-  // Records the customer kept from the live-scan review. Empty means create a blank zone.
+
   repeated DnsRecord records = 2;
 }
 
@@ -2181,76 +493,6 @@ message ListDnsZonesResponse {
   int32 total_count = 2;
   int32 page = 3;
   int32 page_size = 4;
-}
-
-message DeleteDnsZoneRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  bool force = 2;
-}
-
-message CheckDnsZoneDelegationRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ExportDnsZoneRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ExportDnsZoneResponse {
-  string zone_text = 1;
-}
-
-message ImportDnsZoneRequest {
-  string id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string zone_text = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.min_len = 1,
-    (buf.validate.field).string.max_len = 1048576
-  ];
-}
-
-message ScanDnsZoneRecordsRequest {
-  string name = 1;
-  string zone_id = 2 [
-    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ScanDnsZoneRecordsResponse {
-  repeated DnsRecord records = 1;
-}
-
-message ImportDnsRecordsRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  repeated DnsRecord records = 2;
 }
 
 message ListDnsRecordsRequest {
@@ -2287,135 +529,3 @@ message UpsertDnsRecordRequest {
   DnsRecord record = 2 [(buf.validate.field).required = true];
 }
 
-message DeleteDnsRecordRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string name = 2 [(buf.validate.field).required = true];
-  string type = 3 [(buf.validate.field).required = true];
-}
-
-message UpsertDnsGeoRecordRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  DnsGeoRecord record = 2 [(buf.validate.field).required = true];
-}
-
-message GetDnsGeoRecordRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string name = 2 [(buf.validate.field).required = true];
-  string type = 3 [(buf.validate.field).required = true];
-}
-
-message ListDnsGeoRecordsRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message ListDnsGeoRecordsResponse {
-  repeated DnsGeoRecord records = 1;
-}
-
-message DeleteDnsGeoRecordRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string name = 2 [(buf.validate.field).required = true];
-  string type = 3 [(buf.validate.field).required = true];
-}
-
-message ListDnsGeoLocationsRequest {
-  // Optional filter: continent, country, region, or group.
-  string kind = 1;
-}
-
-message DnsGeoLocation {
-  string code = 1;
-  string name = 2;
-  string kind = 3;
-  string parent = 4;
-  string continent = 5;
-  double latitude = 6;
-  double longitude = 7;
-  repeated string members = 8;
-}
-
-message ListDnsGeoLocationsResponse {
-  repeated DnsGeoLocation locations = 1;
-}
-
-message CheckDnsGeoRecordRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  string name = 2 [(buf.validate.field).required = true];
-  string type = 3 [(buf.validate.field).required = true];
-  string continent = 4;
-  string country = 5;
-  string region = 6;
-}
-
-message CheckDnsGeoRecordResponse {
-  string rdata = 1;
-  string matched_by = 2;
-  string matched_code = 3;
-}
-
-message GetDnssecRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message EnableDnssecRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}
-
-message DisableDnssecRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-  bool force = 2;
-}
-
-message CheckDnssecDsRequest {
-  string zone_id = 1 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string.pattern =
-      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
-      "F]{12}$"
-  ];
-}

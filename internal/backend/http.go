@@ -374,7 +374,7 @@ func (c *httpClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualM
 	if !ok {
 		return nil, errInvalid("distro is invalid", "use a Distro enum name such as DISTRO_UBUNTU_24_04")
 	}
-	var resp protov1.SuccessResponse
+	var resp protov1.CreateVirtualMachineResponse
 	err := c.do(ctx, http.MethodPost, pathVMs, &protov1.CreateVirtualMachineRequest{
 		Hostname:       in.Hostname,
 		PlanId:         in.PlanID,
@@ -386,7 +386,7 @@ func (c *httpClient) CreateVirtualMachine(ctx context.Context, in CreateVirtualM
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return &WriteResult{Success: resp.GetSuccess(), ID: resp.GetVirtualMachine().GetId()}, nil
 }
 
 func (c *httpClient) UpdateVirtualMachinePower(ctx context.Context, id, action string) (*VMSummary, error) {
@@ -430,7 +430,7 @@ func (c *httpClient) DeleteVirtualMachine(ctx context.Context, id string) (*Writ
 func (c *httpClient) CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error) {
 	ctx, cancel := c.withTimeout(ctx)
 	defer cancel()
-	var resp protov1.SuccessResponse
+	var resp protov1.CreateSnapshotResponse
 	err := c.do(ctx, http.MethodPost, fmt.Sprintf(pathSnapshots, url.PathEscape(vmID)), &protov1.CreateSnapshotRequest{
 		VmId:        vmID,
 		Description: description,
@@ -438,7 +438,7 @@ func (c *httpClient) CreateSnapshot(ctx context.Context, vmID, description strin
 	if err != nil {
 		return nil, err
 	}
-	return &WriteResult{Success: resp.GetSuccess()}, nil
+	return &WriteResult{Success: resp.GetSuccess(), ID: resp.GetSnapshot().GetId()}, nil
 }
 
 func (c *httpClient) ListSnapshots(ctx context.Context, vmID string) ([]SnapshotSummary, error) {

@@ -495,3 +495,33 @@ func TestCollectPaged(t *testing.T) {
 		require.Contains(t, err.Error(), strconv.Itoa(int(maxListPages)))
 	})
 }
+
+func TestHTTPCreateReturnsCreatedIDs(t *testing.T) {
+	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		require.Equal(t, http.MethodPost, r.Method)
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/v1/virtual-machines":
+			_, _ = io.WriteString(w, `{"success":true,"virtualMachine":{"id":"vm-1"}}`)
+		case "/v1/virtual-machines/vm-1/snapshots":
+			_, _ = io.WriteString(w, `{"success":true,"snapshot":{"id":"snap-1"}}`)
+		default:
+			t.Fatalf("unexpected path %s", r.URL.Path)
+		}
+	}))
+	defer ts.Close()
+
+	c, err := Dial(context.Background(), DialOptions{HTTPURL: ts.URL, TokenSource: staticToken("sa-jwt"), Timeout: time.Second})
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = c.Close() })
+
+	vm, err := c.CreateVirtualMachine(context.Background(), CreateVirtualMachineParams{
+		Hostname: "web-1", PlanID: "p", RegionID: "r", Distro: "DISTRO_UBUNTU_24_04", IdempotencyKey: "k",
+	})
+	require.NoError(t, err)
+	require.Equal(t, &WriteResult{Success: true, ID: "vm-1"}, vm)
+
+	snap, err := c.CreateSnapshot(context.Background(), "vm-1", "nightly")
+	require.NoError(t, err)
+	require.Equal(t, &WriteResult{Success: true, ID: "snap-1"}, snap)
+}

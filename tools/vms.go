@@ -80,7 +80,7 @@ type createSnapshotArgs struct {
 }
 
 func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
-	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords).",
+	noderingsmcp.MustTool("create_virtual_machine", "Create a virtual machine using SSH keys (no passwords). Returns the new VM id.",
 		func(ctx context.Context, args createVMArgs) (*backend.WriteResult, error) {
 			return svc.CreateVirtualMachine(ctx, backend.CreateVirtualMachineParams{
 				Hostname:  args.Hostname,
@@ -104,7 +104,7 @@ func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
 		},
 		writeOpts(true, true)).Register(s)
 
-	noderingsmcp.MustTool("create_snapshot", "Create a snapshot of a virtual machine.",
+	noderingsmcp.MustTool("create_snapshot", "Create a snapshot of a virtual machine. Returns the new snapshot id.",
 		func(ctx context.Context, args createSnapshotArgs) (*backend.WriteResult, error) {
 			return svc.CreateSnapshot(ctx, args.VMID, args.Description)
 		},

@@ -202,7 +202,6 @@ func (CRStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{2}
 }
 
-// Why a VM or purchase was seized/blocked.
 type ComplianceReason int32
 
 const (
@@ -258,7 +257,6 @@ func (ComplianceReason) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{3}
 }
 
-// Who placed a compliance hold or purchase block.
 type ComplianceActor int32
 
 const (
@@ -494,7 +492,6 @@ func (CaseType) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{7}
 }
 
-// BackupStatus represents the status of a backup
 type BackupStatus int32
 
 const (
@@ -550,7 +547,6 @@ func (BackupStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{8}
 }
 
-// RestoreStatus represents the restore status of a backup or snapshot
 type RestoreStatus int32
 
 const (
@@ -609,7 +605,6 @@ func (RestoreStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{9}
 }
 
-// SnapshotStatus represents the status of a snapshot
 type SnapshotStatus int32
 
 const (
@@ -665,7 +660,6 @@ func (SnapshotStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{10}
 }
 
-// SnapshotOperationStatus represents the status of snapshot creation operation
 type SnapshotOperationStatus int32
 
 const (
@@ -721,7 +715,6 @@ func (SnapshotOperationStatus) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{11}
 }
 
-// BackupOperationStatus represents the status of backup run (same structure as SnapshotOperationStatus)
 type BackupOperationStatus int32
 
 const (
@@ -884,84 +877,53 @@ func (DnssecMode) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{14}
 }
 
-// VirtualMachine represents a managed virtual machine resource.
 type VirtualMachine struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The unique identifier for the virtual machine. This is a read-only field.
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// The name of the virtual machine.
-	Hostname string `protobuf:"bytes,3,opt,name=hostname,proto3" json:"hostname,omitempty"`
-	// The current operational status of the virtual machine.
-	OperationStatus OperationStatus `protobuf:"varint,2,opt,name=operation_status,json=operationStatus,proto3,enum=proto.v1.OperationStatus" json:"operation_status,omitempty"`
-	// The number of CPU cores allocated to the virtual machine.
-	Cpu int32 `protobuf:"varint,4,opt,name=cpu,proto3" json:"cpu,omitempty"`
-	// The amount of memory in MB allocated to the virtual machine.
-	Memory int32 `protobuf:"varint,5,opt,name=memory,proto3" json:"memory,omitempty"`
-	// Target storage for full clone.
-	Storage int32 `protobuf:"varint,6,opt,name=storage,proto3" json:"storage,omitempty"`
-	// The ID of the service provider organization for the virtual machine.
-	ProviderOrganizationId string `protobuf:"bytes,7,opt,name=provider_organization_id,json=providerOrganizationId,proto3" json:"provider_organization_id,omitempty"`
-	// Primary IPv4 from active IPAM allocations (when available).
-	Ipv4 string `protobuf:"bytes,8,opt,name=ipv4,proto3" json:"ipv4,omitempty"`
-	// Primary IPv6 from active IPAM allocations (when available).
-	Ipv6 string `protobuf:"bytes,9,opt,name=ipv6,proto3" json:"ipv6,omitempty"`
-	// The operating system distribution of the virtual machine.
-	Distro Distro `protobuf:"varint,10,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
-	// The creation timestamp of the virtual machine.
-	CreateTime *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	// The last update timestamp of the virtual machine.
-	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
-	// The country of the region where the virtual machine is located.
-	RegionCountry string `protobuf:"bytes,19,opt,name=region_country,json=regionCountry,proto3" json:"region_country,omitempty"`
-	// The city of the region where the virtual machine is located.
-	RegionCity string `protobuf:"bytes,20,opt,name=region_city,json=regionCity,proto3" json:"region_city,omitempty"`
-	// The name of the provider organization that owns the node where the virtual machine is located.
-	ProviderName string `protobuf:"bytes,21,opt,name=provider_name,json=providerName,proto3" json:"provider_name,omitempty"`
-	// Tags for categorizing the virtual machine (e.g., "database", "webserver")
-	Tags []string `protobuf:"bytes,22,rep,name=tags,proto3" json:"tags,omitempty"`
-	// Firewall ruleset attached to this VM (contains both ingress and egress rules).
-	// Managed via attach/detach firewall endpoints.
-	FirewallRulesetId string `protobuf:"bytes,11,opt,name=firewall_ruleset_id,json=firewallRulesetId,proto3" json:"firewall_ruleset_id,omitempty"`
-	// Active addon subscriptions for this VM (backup, etc.)
-	AddonSubscriptions []*AddonSubscription `protobuf:"bytes,23,rep,name=addon_subscriptions,json=addonSubscriptions,proto3" json:"addon_subscriptions,omitempty"`
-	// True when this VM has an active backup-class addon subscription (derived from subscription add-ons).
-	HasActiveBackupSubscription bool `protobuf:"varint,24,opt,name=has_active_backup_subscription,json=hasActiveBackupSubscription,proto3" json:"has_active_backup_subscription,omitempty"`
-	// Display name of the active backup addon (empty when has_active_backup_subscription is false).
-	ActiveBackupSubscriptionName string `protobuf:"bytes,25,opt,name=active_backup_subscription_name,json=activeBackupSubscriptionName,proto3" json:"active_backup_subscription_name,omitempty"`
-	// Billing model of the plan tied to this VM's subscription (fixed/subscription vs usage-based).
-	PlanBillingType BillingType `protobuf:"varint,26,opt,name=plan_billing_type,json=planBillingType,proto3,enum=proto.v1.BillingType" json:"plan_billing_type,omitempty"`
-	// Extra IPv4 addresses purchased via the ADDITIONAL-IP addon (same prefix as primary).
-	AdditionalIpv4 []*AdditionalIPAddress `protobuf:"bytes,27,rep,name=additional_ipv4,json=additionalIpv4,proto3" json:"additional_ipv4,omitempty"`
-	// Outbound (egress) bandwidth allowance, live usage, and block overage markers for the current billing period.
-	BandwidthEgress *VirtualMachineBandwidthQuota `protobuf:"bytes,28,opt,name=bandwidth_egress,json=bandwidthEgress,proto3" json:"bandwidth_egress,omitempty"`
-	// Inbound (ingress) bandwidth allowance and usage. Populated when ingress is metered or monitored.
-	BandwidthIngress *VirtualMachineBandwidthQuota `protobuf:"bytes,29,opt,name=bandwidth_ingress,json=bandwidthIngress,proto3" json:"bandwidth_ingress,omitempty"`
-	// Reinstall progress (none when idle).
-	ReinstallStatus ReinstallStatus        `protobuf:"varint,30,opt,name=reinstall_status,json=reinstallStatus,proto3,enum=proto.v1.ReinstallStatus" json:"reinstall_status,omitempty"`
-	ReinstalledAt   *timestamppb.Timestamp `protobuf:"bytes,31,opt,name=reinstalled_at,json=reinstalledAt,proto3" json:"reinstalled_at,omitempty"`
-	// Platform Instant App used when this VM was created/reinstalled (empty when OS-only).
-	InstantAppId      string `protobuf:"bytes,32,opt,name=instant_app_id,json=instantAppId,proto3" json:"instant_app_id,omitempty"`
-	InstantAppSlug    string `protobuf:"bytes,33,opt,name=instant_app_slug,json=instantAppSlug,proto3" json:"instant_app_slug,omitempty"`
-	InstantAppName    string `protobuf:"bytes,34,opt,name=instant_app_name,json=instantAppName,proto3" json:"instant_app_name,omitempty"`
-	InstantAppVersion string `protobuf:"bytes,35,opt,name=instant_app_version,json=instantAppVersion,proto3" json:"instant_app_version,omitempty"`
-	// Family key used for icons under /icons/instant-apps/{family}.svg (e.g. portainer).
-	InstantAppFamily string `protobuf:"bytes,36,opt,name=instant_app_family,json=instantAppFamily,proto3" json:"instant_app_family,omitempty"`
-	// Optional override; when empty, clients fall back to the family icon path.
-	InstantAppIconUrl string `protobuf:"bytes,37,opt,name=instant_app_icon_url,json=instantAppIconUrl,proto3" json:"instant_app_icon_url,omitempty"`
-	// Marketplace plan code for this VM's subscription (e.g. "DC-CPU-4C-4G-160").
-	PlanCode string `protobuf:"bytes,38,opt,name=plan_code,json=planCode,proto3" json:"plan_code,omitempty"`
-	// Hypervisor of the provider organization that hosts this VM.
-	PlatformDriver PlatformDriver `protobuf:"varint,39,opt,name=platform_driver,json=platformDriver,proto3,enum=proto.v1.PlatformDriver" json:"platform_driver,omitempty"`
-	// Features that hypervisor supports (same strings as marketplace ProviderInfo).
-	Capabilities []string `protobuf:"bytes,40,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
-	// True when the VM is seized for fraud, abuse, copyright, or related reasons.
-	ComplianceHeld    bool                   `protobuf:"varint,41,opt,name=compliance_held,json=complianceHeld,proto3" json:"compliance_held,omitempty"`
-	ComplianceReason  ComplianceReason       `protobuf:"varint,42,opt,name=compliance_reason,json=complianceReason,proto3,enum=proto.v1.ComplianceReason" json:"compliance_reason,omitempty"`
-	ComplianceMessage string                 `protobuf:"bytes,43,opt,name=compliance_message,json=complianceMessage,proto3" json:"compliance_message,omitempty"`
-	ComplianceHeldAt  *timestamppb.Timestamp `protobuf:"bytes,44,opt,name=compliance_held_at,json=complianceHeldAt,proto3" json:"compliance_held_at,omitempty"`
-	ComplianceActor   ComplianceActor        `protobuf:"varint,45,opt,name=compliance_actor,json=complianceActor,proto3,enum=proto.v1.ComplianceActor" json:"compliance_actor,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                        protoimpl.MessageState        `protogen:"open.v1"`
+	Id                           string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hostname                     string                        `protobuf:"bytes,3,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	OperationStatus              OperationStatus               `protobuf:"varint,2,opt,name=operation_status,json=operationStatus,proto3,enum=proto.v1.OperationStatus" json:"operation_status,omitempty"`
+	Cpu                          int32                         `protobuf:"varint,4,opt,name=cpu,proto3" json:"cpu,omitempty"`
+	Memory                       int32                         `protobuf:"varint,5,opt,name=memory,proto3" json:"memory,omitempty"`
+	Storage                      int32                         `protobuf:"varint,6,opt,name=storage,proto3" json:"storage,omitempty"`
+	ProviderOrganizationId       string                        `protobuf:"bytes,7,opt,name=provider_organization_id,json=providerOrganizationId,proto3" json:"provider_organization_id,omitempty"`
+	Ipv4                         string                        `protobuf:"bytes,8,opt,name=ipv4,proto3" json:"ipv4,omitempty"`
+	Ipv6                         string                        `protobuf:"bytes,9,opt,name=ipv6,proto3" json:"ipv6,omitempty"`
+	Distro                       Distro                        `protobuf:"varint,10,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
+	CreateTime                   *timestamppb.Timestamp        `protobuf:"bytes,13,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	UpdateTime                   *timestamppb.Timestamp        `protobuf:"bytes,14,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	RegionCountry                string                        `protobuf:"bytes,19,opt,name=region_country,json=regionCountry,proto3" json:"region_country,omitempty"`
+	RegionCity                   string                        `protobuf:"bytes,20,opt,name=region_city,json=regionCity,proto3" json:"region_city,omitempty"`
+	ProviderName                 string                        `protobuf:"bytes,21,opt,name=provider_name,json=providerName,proto3" json:"provider_name,omitempty"`
+	Tags                         []string                      `protobuf:"bytes,22,rep,name=tags,proto3" json:"tags,omitempty"`
+	FirewallRulesetId            string                        `protobuf:"bytes,11,opt,name=firewall_ruleset_id,json=firewallRulesetId,proto3" json:"firewall_ruleset_id,omitempty"`
+	AddonSubscriptions           []*AddonSubscription          `protobuf:"bytes,23,rep,name=addon_subscriptions,json=addonSubscriptions,proto3" json:"addon_subscriptions,omitempty"`
+	HasActiveBackupSubscription  bool                          `protobuf:"varint,24,opt,name=has_active_backup_subscription,json=hasActiveBackupSubscription,proto3" json:"has_active_backup_subscription,omitempty"`
+	ActiveBackupSubscriptionName string                        `protobuf:"bytes,25,opt,name=active_backup_subscription_name,json=activeBackupSubscriptionName,proto3" json:"active_backup_subscription_name,omitempty"`
+	PlanBillingType              BillingType                   `protobuf:"varint,26,opt,name=plan_billing_type,json=planBillingType,proto3,enum=proto.v1.BillingType" json:"plan_billing_type,omitempty"`
+	AdditionalIpv4               []*AdditionalIPAddress        `protobuf:"bytes,27,rep,name=additional_ipv4,json=additionalIpv4,proto3" json:"additional_ipv4,omitempty"`
+	BandwidthEgress              *VirtualMachineBandwidthQuota `protobuf:"bytes,28,opt,name=bandwidth_egress,json=bandwidthEgress,proto3" json:"bandwidth_egress,omitempty"`
+	BandwidthIngress             *VirtualMachineBandwidthQuota `protobuf:"bytes,29,opt,name=bandwidth_ingress,json=bandwidthIngress,proto3" json:"bandwidth_ingress,omitempty"`
+	ReinstallStatus              ReinstallStatus               `protobuf:"varint,30,opt,name=reinstall_status,json=reinstallStatus,proto3,enum=proto.v1.ReinstallStatus" json:"reinstall_status,omitempty"`
+	ReinstalledAt                *timestamppb.Timestamp        `protobuf:"bytes,31,opt,name=reinstalled_at,json=reinstalledAt,proto3" json:"reinstalled_at,omitempty"`
+	InstantAppId                 string                        `protobuf:"bytes,32,opt,name=instant_app_id,json=instantAppId,proto3" json:"instant_app_id,omitempty"`
+	InstantAppSlug               string                        `protobuf:"bytes,33,opt,name=instant_app_slug,json=instantAppSlug,proto3" json:"instant_app_slug,omitempty"`
+	InstantAppName               string                        `protobuf:"bytes,34,opt,name=instant_app_name,json=instantAppName,proto3" json:"instant_app_name,omitempty"`
+	InstantAppVersion            string                        `protobuf:"bytes,35,opt,name=instant_app_version,json=instantAppVersion,proto3" json:"instant_app_version,omitempty"`
+	InstantAppFamily             string                        `protobuf:"bytes,36,opt,name=instant_app_family,json=instantAppFamily,proto3" json:"instant_app_family,omitempty"`
+	InstantAppIconUrl            string                        `protobuf:"bytes,37,opt,name=instant_app_icon_url,json=instantAppIconUrl,proto3" json:"instant_app_icon_url,omitempty"`
+	PlanCode                     string                        `protobuf:"bytes,38,opt,name=plan_code,json=planCode,proto3" json:"plan_code,omitempty"`
+	PlatformDriver               PlatformDriver                `protobuf:"varint,39,opt,name=platform_driver,json=platformDriver,proto3,enum=proto.v1.PlatformDriver" json:"platform_driver,omitempty"`
+	Capabilities                 []string                      `protobuf:"bytes,40,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	ComplianceHeld               bool                          `protobuf:"varint,41,opt,name=compliance_held,json=complianceHeld,proto3" json:"compliance_held,omitempty"`
+	ComplianceReason             ComplianceReason              `protobuf:"varint,42,opt,name=compliance_reason,json=complianceReason,proto3,enum=proto.v1.ComplianceReason" json:"compliance_reason,omitempty"`
+	ComplianceMessage            string                        `protobuf:"bytes,43,opt,name=compliance_message,json=complianceMessage,proto3" json:"compliance_message,omitempty"`
+	ComplianceHeldAt             *timestamppb.Timestamp        `protobuf:"bytes,44,opt,name=compliance_held_at,json=complianceHeldAt,proto3" json:"compliance_held_at,omitempty"`
+	ComplianceActor              ComplianceActor               `protobuf:"varint,45,opt,name=compliance_actor,json=complianceActor,proto3,enum=proto.v1.ComplianceActor" json:"compliance_actor,omitempty"`
+	PlanId                       string                        `protobuf:"bytes,46,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`
+	RegionId                     string                        `protobuf:"bytes,47,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
+	CrStatus                     CRStatus                      `protobuf:"varint,48,opt,name=cr_status,json=crStatus,proto3,enum=proto.v1.CRStatus" json:"cr_status,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *VirtualMachine) Reset() {
@@ -1274,35 +1236,44 @@ func (x *VirtualMachine) GetComplianceActor() ComplianceActor {
 	return ComplianceActor_COMPLIANCE_ACTOR_UNSPECIFIED
 }
 
-// VirtualMachineBandwidthQuota summarizes plan bandwidth allowance and metered usage for graphs/billing UX.
-// Shared by both bandwidth_egress and bandwidth_ingress on VirtualMachine.
+func (x *VirtualMachine) GetPlanId() string {
+	if x != nil {
+		return x.PlanId
+	}
+	return ""
+}
+
+func (x *VirtualMachine) GetRegionId() string {
+	if x != nil {
+		return x.RegionId
+	}
+	return ""
+}
+
+func (x *VirtualMachine) GetCrStatus() CRStatus {
+	if x != nil {
+		return x.CrStatus
+	}
+	return CRStatus_CR_STATUS_UNSPECIFIED
+}
+
 type VirtualMachineBandwidthQuota struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Total bandwidth used this billing period (decimal GB, 1000^3 bytes).
-	UsedGb float64 `protobuf:"fixed64,1,opt,name=used_gb,json=usedGb,proto3" json:"used_gb,omitempty"`
-	// Included free bandwidth per period (GB). Zero when unlimited or not configured.
-	FreeUnitsGb int32 `protobuf:"varint,2,opt,name=free_units_gb,json=freeUnitsGb,proto3" json:"free_units_gb,omitempty"`
-	// Overage block size (GB). Zero when unlimited or linear pricing.
-	BlockSizeGb int32 `protobuf:"varint,3,opt,name=block_size_gb,json=blockSizeGb,proto3" json:"block_size_gb,omitempty"`
-	// Price per overage block (decimal string, e.g. "2.00").
-	BlockPrice string `protobuf:"bytes,4,opt,name=block_price,json=blockPrice,proto3" json:"block_price,omitempty"`
-	Currency   string `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
-	// True when bandwidth is effectively unlimited ($0 overage) for this direction.
-	Unlimited   bool                   `protobuf:"varint,6,opt,name=unlimited,proto3" json:"unlimited,omitempty"`
-	PeriodStart *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=period_start,json=periodStart,proto3" json:"period_start,omitempty"`
-	PeriodEnd   *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=period_end,json=periodEnd,proto3" json:"period_end,omitempty"`
-	// GB above the free allowance (0 when within free tier).
-	OverageGb float64 `protobuf:"fixed64,9,opt,name=overage_gb,json=overageGb,proto3" json:"overage_gb,omitempty"`
-	// Whole overage blocks currently billable (ceil(overage_gb / block_size_gb)).
-	BillableBlocks int32 `protobuf:"varint,10,opt,name=billable_blocks,json=billableBlocks,proto3" json:"billable_blocks,omitempty"`
-	// Total usage GB at which the next overage block would begin (0 when unlimited).
-	NextBlockGb float64 `protobuf:"fixed64,11,opt,name=next_block_gb,json=nextBlockGb,proto3" json:"next_block_gb,omitempty"`
-	// Estimated overage charge for the current period (decimal string).
-	EstimatedOverageAmount string `protobuf:"bytes,12,opt,name=estimated_overage_amount,json=estimatedOverageAmount,proto3" json:"estimated_overage_amount,omitempty"`
-	// False when usage is shown for visibility only (e.g. ingress not billed on this plan).
-	BillingEnabled bool `protobuf:"varint,13,opt,name=billing_enabled,json=billingEnabled,proto3" json:"billing_enabled,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	UsedGb                 float64                `protobuf:"fixed64,1,opt,name=used_gb,json=usedGb,proto3" json:"used_gb,omitempty"`
+	FreeUnitsGb            int32                  `protobuf:"varint,2,opt,name=free_units_gb,json=freeUnitsGb,proto3" json:"free_units_gb,omitempty"`
+	BlockSizeGb            int32                  `protobuf:"varint,3,opt,name=block_size_gb,json=blockSizeGb,proto3" json:"block_size_gb,omitempty"`
+	BlockPrice             string                 `protobuf:"bytes,4,opt,name=block_price,json=blockPrice,proto3" json:"block_price,omitempty"`
+	Currency               string                 `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
+	Unlimited              bool                   `protobuf:"varint,6,opt,name=unlimited,proto3" json:"unlimited,omitempty"`
+	PeriodStart            *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=period_start,json=periodStart,proto3" json:"period_start,omitempty"`
+	PeriodEnd              *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=period_end,json=periodEnd,proto3" json:"period_end,omitempty"`
+	OverageGb              float64                `protobuf:"fixed64,9,opt,name=overage_gb,json=overageGb,proto3" json:"overage_gb,omitempty"`
+	BillableBlocks         int32                  `protobuf:"varint,10,opt,name=billable_blocks,json=billableBlocks,proto3" json:"billable_blocks,omitempty"`
+	NextBlockGb            float64                `protobuf:"fixed64,11,opt,name=next_block_gb,json=nextBlockGb,proto3" json:"next_block_gb,omitempty"`
+	EstimatedOverageAmount string                 `protobuf:"bytes,12,opt,name=estimated_overage_amount,json=estimatedOverageAmount,proto3" json:"estimated_overage_amount,omitempty"`
+	BillingEnabled         bool                   `protobuf:"varint,13,opt,name=billing_enabled,json=billingEnabled,proto3" json:"billing_enabled,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *VirtualMachineBandwidthQuota) Reset() {
@@ -1426,7 +1397,6 @@ func (x *VirtualMachineBandwidthQuota) GetBillingEnabled() bool {
 	return false
 }
 
-// AdditionalIPAddress is an extra IPv4 allocated from the VM's primary prefix.
 type AdditionalIPAddress struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	IpAddress     string                 `protobuf:"bytes,1,opt,name=ip_address,json=ipAddress,proto3" json:"ip_address,omitempty"`
@@ -1488,23 +1458,20 @@ func (x *AdditionalIPAddress) GetPrefixLength() string {
 }
 
 type Ticket struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Fields
-	Id           string       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TicketId     int64        `protobuf:"varint,2,opt,name=ticket_id,json=ticketId,proto3" json:"ticket_id,omitempty"`
-	Title        string       `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Message      string       `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
-	TicketStatus TicketStatus `protobuf:"varint,5,opt,name=ticket_status,json=ticketStatus,proto3,enum=proto.v1.TicketStatus" json:"ticket_status,omitempty"`
-	CaseType     CaseType     `protobuf:"varint,6,opt,name=case_type,json=caseType,proto3,enum=proto.v1.CaseType" json:"case_type,omitempty"`
-	Tags         []string     `protobuf:"bytes,7,rep,name=tags,proto3" json:"tags,omitempty"`
-	// Relations
-	Replies          string `protobuf:"bytes,8,opt,name=replies,proto3" json:"replies,omitempty"`
-	FromOrganization string `protobuf:"bytes,9,opt,name=from_organization,json=fromOrganization,proto3" json:"from_organization,omitempty"`
-	FromUser         string `protobuf:"bytes,10,opt,name=from_user,json=fromUser,proto3" json:"from_user,omitempty"`
-	ToOrganization   string `protobuf:"bytes,11,opt,name=to_organization,json=toOrganization,proto3" json:"to_organization,omitempty"`
-	ToUser           string `protobuf:"bytes,12,opt,name=to_user,json=toUser,proto3" json:"to_user,omitempty"`
-	VirtualMachines  string `protobuf:"bytes,13,opt,name=virtual_machines,json=virtualMachines,proto3" json:"virtual_machines,omitempty"`
-	// Metadata
+	state                    protoimpl.MessageState `protogen:"open.v1"`
+	Id                       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TicketId                 int64                  `protobuf:"varint,2,opt,name=ticket_id,json=ticketId,proto3" json:"ticket_id,omitempty"`
+	Title                    string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Message                  string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	TicketStatus             TicketStatus           `protobuf:"varint,5,opt,name=ticket_status,json=ticketStatus,proto3,enum=proto.v1.TicketStatus" json:"ticket_status,omitempty"`
+	CaseType                 CaseType               `protobuf:"varint,6,opt,name=case_type,json=caseType,proto3,enum=proto.v1.CaseType" json:"case_type,omitempty"`
+	Tags                     []string               `protobuf:"bytes,7,rep,name=tags,proto3" json:"tags,omitempty"`
+	Replies                  string                 `protobuf:"bytes,8,opt,name=replies,proto3" json:"replies,omitempty"`
+	FromOrganization         string                 `protobuf:"bytes,9,opt,name=from_organization,json=fromOrganization,proto3" json:"from_organization,omitempty"`
+	FromUser                 string                 `protobuf:"bytes,10,opt,name=from_user,json=fromUser,proto3" json:"from_user,omitempty"`
+	ToOrganization           string                 `protobuf:"bytes,11,opt,name=to_organization,json=toOrganization,proto3" json:"to_organization,omitempty"`
+	ToUser                   string                 `protobuf:"bytes,12,opt,name=to_user,json=toUser,proto3" json:"to_user,omitempty"`
+	VirtualMachines          string                 `protobuf:"bytes,13,opt,name=virtual_machines,json=virtualMachines,proto3" json:"virtual_machines,omitempty"`
 	Metadata                 *structpb.Struct       `protobuf:"bytes,14,opt,name=metadata,proto3" json:"metadata,omitempty"`
 	Status                   Status                 `protobuf:"varint,15,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
 	Timestamps               *Timestamps            `protobuf:"bytes,16,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
@@ -1726,7 +1693,6 @@ func (x *Ticket) GetLockedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-// Backup represents a backup of a virtual machine
 type Backup struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1875,7 +1841,6 @@ func (x *Backup) GetTimestamps() *Timestamps {
 	return nil
 }
 
-// LastRestore represents the last restore operation for a snapshot
 type LastRestore struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SnapshotName  string                 `protobuf:"bytes,1,opt,name=snapshot_name,json=snapshotName,proto3" json:"snapshot_name,omitempty"`
@@ -1936,7 +1901,6 @@ func (x *LastRestore) GetRestoredBy() string {
 	return ""
 }
 
-// Snapshot represents a snapshot of a virtual machine
 type Snapshot struct {
 	state            protoimpl.MessageState  `protogen:"open.v1"`
 	Id               string                  `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2085,346 +2049,6 @@ func (x *Snapshot) GetTimestamps() *Timestamps {
 	return nil
 }
 
-// CloudInitValidationWarning is a non-blocking issue found when saving a user_data profile.
-type CloudInitValidationWarning struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	Line          int32                  `protobuf:"varint,3,opt,name=line,proto3" json:"line,omitempty"`
-	Key           string                 `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CloudInitValidationWarning) Reset() {
-	*x = CloudInitValidationWarning{}
-	mi := &file_proto_v1_client_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CloudInitValidationWarning) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CloudInitValidationWarning) ProtoMessage() {}
-
-func (x *CloudInitValidationWarning) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CloudInitValidationWarning.ProtoReflect.Descriptor instead.
-func (*CloudInitValidationWarning) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *CloudInitValidationWarning) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-func (x *CloudInitValidationWarning) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-func (x *CloudInitValidationWarning) GetLine() int32 {
-	if x != nil {
-		return x.Line
-	}
-	return 0
-}
-
-func (x *CloudInitValidationWarning) GetKey() string {
-	if x != nil {
-		return x.Key
-	}
-	return ""
-}
-
-// CloudInitUserData is a client-scoped saved cloud-init user_data Jinja profile.
-type CloudInitUserData struct {
-	state              protoimpl.MessageState        `protogen:"open.v1"`
-	Id                 string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name               string                        `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description        string                        `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	ValidationWarnings []*CloudInitValidationWarning `protobuf:"bytes,5,rep,name=validation_warnings,json=validationWarnings,proto3" json:"validation_warnings,omitempty"`
-	OrganizationId     string                        `protobuf:"bytes,6,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	Status             Status                        `protobuf:"varint,7,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps         *Timestamps                   `protobuf:"bytes,8,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *CloudInitUserData) Reset() {
-	*x = CloudInitUserData{}
-	mi := &file_proto_v1_client_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CloudInitUserData) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CloudInitUserData) ProtoMessage() {}
-
-func (x *CloudInitUserData) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CloudInitUserData.ProtoReflect.Descriptor instead.
-func (*CloudInitUserData) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *CloudInitUserData) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *CloudInitUserData) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CloudInitUserData) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *CloudInitUserData) GetValidationWarnings() []*CloudInitValidationWarning {
-	if x != nil {
-		return x.ValidationWarnings
-	}
-	return nil
-}
-
-func (x *CloudInitUserData) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *CloudInitUserData) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *CloudInitUserData) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-// InstantApp is a platform-owned curated app install (Jinja user_data bound to a Distro).
-// user_data is returned on Get for catalog preview; List omits it to keep responses small.
-// Create/reinstall always load user_data server-side from storage.
-type InstantApp struct {
-	state       protoimpl.MessageState `protogen:"open.v1"`
-	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug        string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
-	Name        string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Version     string                 `protobuf:"bytes,5,opt,name=version,proto3" json:"version,omitempty"`
-	Family      string                 `protobuf:"bytes,6,opt,name=family,proto3" json:"family,omitempty"`
-	Distro      Distro                 `protobuf:"varint,7,opt,name=distro,proto3,enum=proto.v1.Distro" json:"distro,omitempty"`
-	IconUrl     string                 `protobuf:"bytes,8,opt,name=icon_url,json=iconUrl,proto3" json:"icon_url,omitempty"`
-	Categories  []string               `protobuf:"bytes,9,rep,name=categories,proto3" json:"categories,omitempty"`
-	// Recommended minimums (plan specifications units); not enforced at create.
-	MinVcpus         int32  `protobuf:"varint,10,opt,name=min_vcpus,json=minVcpus,proto3" json:"min_vcpus,omitempty"`
-	MinRamGb         int32  `protobuf:"varint,11,opt,name=min_ram_gb,json=minRamGb,proto3" json:"min_ram_gb,omitempty"`
-	MinDiskGb        int32  `protobuf:"varint,12,opt,name=min_disk_gb,json=minDiskGb,proto3" json:"min_disk_gb,omitempty"`
-	SortOrder        int32  `protobuf:"varint,13,opt,name=sort_order,json=sortOrder,proto3" json:"sort_order,omitempty"`
-	DocumentationUrl string `protobuf:"bytes,14,opt,name=documentation_url,json=documentationUrl,proto3" json:"documentation_url,omitempty"`
-	// Includes ports (e.g. [22,80,443]), credentials_path, estimated_ready_minutes.
-	Metadata      *structpb.Struct `protobuf:"bytes,15,opt,name=metadata,proto3" json:"metadata,omitempty"`
-	Status        Status           `protobuf:"varint,16,opt,name=status,proto3,enum=proto.v1.Status" json:"status,omitempty"`
-	Timestamps    *Timestamps      `protobuf:"bytes,17,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *InstantApp) Reset() {
-	*x = InstantApp{}
-	mi := &file_proto_v1_client_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *InstantApp) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*InstantApp) ProtoMessage() {}
-
-func (x *InstantApp) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use InstantApp.ProtoReflect.Descriptor instead.
-func (*InstantApp) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *InstantApp) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *InstantApp) GetSlug() string {
-	if x != nil {
-		return x.Slug
-	}
-	return ""
-}
-
-func (x *InstantApp) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *InstantApp) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *InstantApp) GetVersion() string {
-	if x != nil {
-		return x.Version
-	}
-	return ""
-}
-
-func (x *InstantApp) GetFamily() string {
-	if x != nil {
-		return x.Family
-	}
-	return ""
-}
-
-func (x *InstantApp) GetDistro() Distro {
-	if x != nil {
-		return x.Distro
-	}
-	return Distro_DISTRO_UNSPECIFIED
-}
-
-func (x *InstantApp) GetIconUrl() string {
-	if x != nil {
-		return x.IconUrl
-	}
-	return ""
-}
-
-func (x *InstantApp) GetCategories() []string {
-	if x != nil {
-		return x.Categories
-	}
-	return nil
-}
-
-func (x *InstantApp) GetMinVcpus() int32 {
-	if x != nil {
-		return x.MinVcpus
-	}
-	return 0
-}
-
-func (x *InstantApp) GetMinRamGb() int32 {
-	if x != nil {
-		return x.MinRamGb
-	}
-	return 0
-}
-
-func (x *InstantApp) GetMinDiskGb() int32 {
-	if x != nil {
-		return x.MinDiskGb
-	}
-	return 0
-}
-
-func (x *InstantApp) GetSortOrder() int32 {
-	if x != nil {
-		return x.SortOrder
-	}
-	return 0
-}
-
-func (x *InstantApp) GetDocumentationUrl() string {
-	if x != nil {
-		return x.DocumentationUrl
-	}
-	return ""
-}
-
-func (x *InstantApp) GetMetadata() *structpb.Struct {
-	if x != nil {
-		return x.Metadata
-	}
-	return nil
-}
-
-func (x *InstantApp) GetStatus() Status {
-	if x != nil {
-		return x.Status
-	}
-	return Status_STATUS_UNSPECIFIED
-}
-
-func (x *InstantApp) GetTimestamps() *Timestamps {
-	if x != nil {
-		return x.Timestamps
-	}
-	return nil
-}
-
-// DnsZone is a hosted authoritative zone. Vanilla records live in PowerDNS, not Ent.
 type DnsZone struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2443,7 +2067,7 @@ type DnsZone struct {
 
 func (x *DnsZone) Reset() {
 	*x = DnsZone{}
-	mi := &file_proto_v1_client_proto_msgTypes[10]
+	mi := &file_proto_v1_client_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2455,7 +2079,7 @@ func (x *DnsZone) String() string {
 func (*DnsZone) ProtoMessage() {}
 
 func (x *DnsZone) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[10]
+	mi := &file_proto_v1_client_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2468,7 +2092,7 @@ func (x *DnsZone) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DnsZone.ProtoReflect.Descriptor instead.
 func (*DnsZone) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{10}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DnsZone) GetId() string {
@@ -2542,21 +2166,19 @@ func (x *DnsZone) GetTimestamps() *Timestamps {
 }
 
 type DnsRecord struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// A, AAAA, CNAME, ALIAS, MX, TXT, SRV, CAA, NS, HTTPS, SVCB, SSHFP, DNAME,
-	// PTR, RP, NAPTR, TLSA, SMIMEA, OPENPGPKEY, CERT, DS (non-apex), HINFO, LOC
-	Type          string   `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	Ttl           uint32   `protobuf:"varint,3,opt,name=ttl,proto3" json:"ttl,omitempty"`
-	Rdata         []string `protobuf:"bytes,4,rep,name=rdata,proto3" json:"rdata,omitempty"`
-	System        bool     `protobuf:"varint,5,opt,name=system,proto3" json:"system,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Ttl           uint32                 `protobuf:"varint,3,opt,name=ttl,proto3" json:"ttl,omitempty"`
+	Rdata         []string               `protobuf:"bytes,4,rep,name=rdata,proto3" json:"rdata,omitempty"`
+	System        bool                   `protobuf:"varint,5,opt,name=system,proto3" json:"system,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DnsRecord) Reset() {
 	*x = DnsRecord{}
-	mi := &file_proto_v1_client_proto_msgTypes[11]
+	mi := &file_proto_v1_client_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2568,7 +2190,7 @@ func (x *DnsRecord) String() string {
 func (*DnsRecord) ProtoMessage() {}
 
 func (x *DnsRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[11]
+	mi := &file_proto_v1_client_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2581,7 +2203,7 @@ func (x *DnsRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DnsRecord.ProtoReflect.Descriptor instead.
 func (*DnsRecord) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{11}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DnsRecord) GetName() string {
@@ -2619,203 +2241,11 @@ func (x *DnsRecord) GetSystem() bool {
 	return false
 }
 
-type DnsGeoRecord struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	Ttl           uint32                 `protobuf:"varint,3,opt,name=ttl,proto3" json:"ttl,omitempty"`
-	DefaultRdata  string                 `protobuf:"bytes,4,opt,name=default_rdata,json=defaultRdata,proto3" json:"default_rdata,omitempty"`
-	Continents    map[string]string      `protobuf:"bytes,5,rep,name=continents,proto3" json:"continents,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Countries     map[string]string      `protobuf:"bytes,6,rep,name=countries,proto3" json:"countries,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Regions       map[string]string      `protobuf:"bytes,7,rep,name=regions,proto3" json:"regions,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DnsGeoRecord) Reset() {
-	*x = DnsGeoRecord{}
-	mi := &file_proto_v1_client_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DnsGeoRecord) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DnsGeoRecord) ProtoMessage() {}
-
-func (x *DnsGeoRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DnsGeoRecord.ProtoReflect.Descriptor instead.
-func (*DnsGeoRecord) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *DnsGeoRecord) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *DnsGeoRecord) GetType() string {
-	if x != nil {
-		return x.Type
-	}
-	return ""
-}
-
-func (x *DnsGeoRecord) GetTtl() uint32 {
-	if x != nil {
-		return x.Ttl
-	}
-	return 0
-}
-
-func (x *DnsGeoRecord) GetDefaultRdata() string {
-	if x != nil {
-		return x.DefaultRdata
-	}
-	return ""
-}
-
-func (x *DnsGeoRecord) GetContinents() map[string]string {
-	if x != nil {
-		return x.Continents
-	}
-	return nil
-}
-
-func (x *DnsGeoRecord) GetCountries() map[string]string {
-	if x != nil {
-		return x.Countries
-	}
-	return nil
-}
-
-func (x *DnsGeoRecord) GetRegions() map[string]string {
-	if x != nil {
-		return x.Regions
-	}
-	return nil
-}
-
-type DnssecInfo struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Mode          DnssecMode             `protobuf:"varint,1,opt,name=mode,proto3,enum=proto.v1.DnssecMode" json:"mode,omitempty"`
-	Algorithm     string                 `protobuf:"bytes,2,opt,name=algorithm,proto3" json:"algorithm,omitempty"`
-	KeyTag        uint32                 `protobuf:"varint,3,opt,name=key_tag,json=keyTag,proto3" json:"key_tag,omitempty"`
-	DigestType    uint32                 `protobuf:"varint,4,opt,name=digest_type,json=digestType,proto3" json:"digest_type,omitempty"`
-	Ds            string                 `protobuf:"bytes,5,opt,name=ds,proto3" json:"ds,omitempty"`
-	Dnskey        string                 `protobuf:"bytes,6,opt,name=dnskey,proto3" json:"dnskey,omitempty"`
-	DsAtParent    bool                   `protobuf:"varint,7,opt,name=ds_at_parent,json=dsAtParent,proto3" json:"ds_at_parent,omitempty"`
-	NsecMode      string                 `protobuf:"bytes,8,opt,name=nsec_mode,json=nsecMode,proto3" json:"nsec_mode,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DnssecInfo) Reset() {
-	*x = DnssecInfo{}
-	mi := &file_proto_v1_client_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DnssecInfo) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DnssecInfo) ProtoMessage() {}
-
-func (x *DnssecInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_v1_client_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DnssecInfo.ProtoReflect.Descriptor instead.
-func (*DnssecInfo) Descriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *DnssecInfo) GetMode() DnssecMode {
-	if x != nil {
-		return x.Mode
-	}
-	return DnssecMode_DNSSEC_MODE_UNSPECIFIED
-}
-
-func (x *DnssecInfo) GetAlgorithm() string {
-	if x != nil {
-		return x.Algorithm
-	}
-	return ""
-}
-
-func (x *DnssecInfo) GetKeyTag() uint32 {
-	if x != nil {
-		return x.KeyTag
-	}
-	return 0
-}
-
-func (x *DnssecInfo) GetDigestType() uint32 {
-	if x != nil {
-		return x.DigestType
-	}
-	return 0
-}
-
-func (x *DnssecInfo) GetDs() string {
-	if x != nil {
-		return x.Ds
-	}
-	return ""
-}
-
-func (x *DnssecInfo) GetDnskey() string {
-	if x != nil {
-		return x.Dnskey
-	}
-	return ""
-}
-
-func (x *DnssecInfo) GetDsAtParent() bool {
-	if x != nil {
-		return x.DsAtParent
-	}
-	return false
-}
-
-func (x *DnssecInfo) GetNsecMode() string {
-	if x != nil {
-		return x.NsecMode
-	}
-	return ""
-}
-
 var File_proto_v1_client_proto protoreflect.FileDescriptor
 
 const file_proto_v1_client_proto_rawDesc = "" +
 	"\n" +
-	"\x15proto/v1/client.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/common.proto\x1a\x17proto/v1/provider.proto\x1a\x1bproto/v1/subscription.proto\"\x97\x11\n" +
+	"\x15proto/v1/client.proto\x12\bproto.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15proto/v1/common.proto\x1a\x17proto/v1/provider.proto\x1a\x1bproto/v1/subscription.proto\"\x90\x12\n" +
 	"\x0eVirtualMachine\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x1a\n" +
 	"\bhostname\x18\x03 \x01(\tR\bhostname\x12D\n" +
@@ -2860,7 +2290,10 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x11compliance_reason\x18* \x01(\x0e2\x1a.proto.v1.ComplianceReasonB\x04\xe2A\x01\x03R\x10complianceReason\x123\n" +
 	"\x12compliance_message\x18+ \x01(\tB\x04\xe2A\x01\x03R\x11complianceMessage\x12N\n" +
 	"\x12compliance_held_at\x18, \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x10complianceHeldAt\x12J\n" +
-	"\x10compliance_actor\x18- \x01(\x0e2\x19.proto.v1.ComplianceActorB\x04\xe2A\x01\x03R\x0fcomplianceActor\"\xf1\x04\n" +
+	"\x10compliance_actor\x18- \x01(\x0e2\x19.proto.v1.ComplianceActorB\x04\xe2A\x01\x03R\x0fcomplianceActor\x12\x1d\n" +
+	"\aplan_id\x18. \x01(\tB\x04\xe2A\x01\x03R\x06planId\x12!\n" +
+	"\tregion_id\x18/ \x01(\tB\x04\xe2A\x01\x03R\bregionId\x125\n" +
+	"\tcr_status\x180 \x01(\x0e2\x12.proto.v1.CRStatusB\x04\xe2A\x01\x03R\bcrStatus\"\xf1\x04\n" +
 	"\x1cVirtualMachineBandwidthQuota\x12\x1d\n" +
 	"\aused_gb\x18\x01 \x01(\x01B\x04\xe2A\x01\x03R\x06usedGb\x12(\n" +
 	"\rfree_units_gb\x18\x02 \x01(\x05B\x04\xe2A\x01\x03R\vfreeUnitsGb\x12(\n" +
@@ -2964,48 +2397,7 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x06status\x18\x0e \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
 	"\n" +
 	"timestamps\x18\x0f \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\"p\n" +
-	"\x1aCloudInitValidationWarning\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\x12\x12\n" +
-	"\x04line\x18\x03 \x01(\x05R\x04line\x12\x10\n" +
-	"\x03key\x18\x04 \x01(\tR\x03key\"\xdd\x02\n" +
-	"\x11CloudInitUserData\x12\x14\n" +
-	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x04 \x01(\tR\vdescription\x12[\n" +
-	"\x13validation_warnings\x18\x05 \x03(\v2$.proto.v1.CloudInitValidationWarningB\x04\xe2A\x01\x03R\x12validationWarnings\x12-\n" +
-	"\x0forganization_id\x18\x06 \x01(\tB\x04\xe2A\x01\x03R\x0eorganizationId\x12.\n" +
-	"\x06status\x18\a \x01(\x0e2\x10.proto.v1.StatusB\x04\xe2A\x01\x03R\x06status\x12:\n" +
-	"\n" +
-	"timestamps\x18\b \x01(\v2\x14.proto.v1.TimestampsB\x04\xe2A\x01\x03R\n" +
-	"timestampsJ\x04\b\x03\x10\x04\"\xa5\x05\n" +
-	"\n" +
-	"InstantApp\x12\x14\n" +
-	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x18\n" +
-	"\x04slug\x18\x02 \x01(\tB\x04\xe2A\x01\x03R\x04slug\x12\x18\n" +
-	"\x04name\x18\x03 \x01(\tB\x04\xe2A\x01\x03R\x04name\x12&\n" +
-	"\vdescription\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\vdescription\x12\x1e\n" +
-	"\aversion\x18\x05 \x01(\tB\x04\xe2A\x01\x03R\aversion\x12\x1c\n" +
-	"\x06family\x18\x06 \x01(\tB\x04\xe2A\x01\x03R\x06family\x12.\n" +
-	"\x06distro\x18\a \x01(\x0e2\x10.proto.v1.DistroB\x04\xe2A\x01\x03R\x06distro\x12\x1f\n" +
-	"\bicon_url\x18\b \x01(\tB\x04\xe2A\x01\x03R\aiconUrl\x12$\n" +
-	"\n" +
-	"categories\x18\t \x03(\tB\x04\xe2A\x01\x03R\n" +
-	"categories\x12!\n" +
-	"\tmin_vcpus\x18\n" +
-	" \x01(\x05B\x04\xe2A\x01\x03R\bminVcpus\x12\"\n" +
-	"\n" +
-	"min_ram_gb\x18\v \x01(\x05B\x04\xe2A\x01\x03R\bminRamGb\x12$\n" +
-	"\vmin_disk_gb\x18\f \x01(\x05B\x04\xe2A\x01\x03R\tminDiskGb\x12#\n" +
-	"\n" +
-	"sort_order\x18\r \x01(\x05B\x04\xe2A\x01\x03R\tsortOrder\x121\n" +
-	"\x11documentation_url\x18\x0e \x01(\tB\x04\xe2A\x01\x03R\x10documentationUrl\x129\n" +
-	"\bmetadata\x18\x0f \x01(\v2\x17.google.protobuf.StructB\x04\xe2A\x01\x03R\bmetadata\x12.\n" +
-	"\x06status\x18\x10 \x01(\x0e2\x10.proto.v1.StatusB\x04\xe2A\x01\x03R\x06status\x12:\n" +
-	"\n" +
-	"timestamps\x18\x11 \x01(\v2\x14.proto.v1.TimestampsB\x04\xe2A\x01\x03R\n" +
-	"timestampsJ\x04\b\x12\x10\x13\"\xd1\x03\n" +
+	"timestamps\"\xd1\x03\n" +
 	"\aDnsZone\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
@@ -3027,38 +2419,7 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x10\n" +
 	"\x03ttl\x18\x03 \x01(\rR\x03ttl\x12\x14\n" +
 	"\x05rdata\x18\x04 \x03(\tR\x05rdata\x12\x1c\n" +
-	"\x06system\x18\x05 \x01(\bB\x04\xe2A\x01\x03R\x06system\"\xf2\x03\n" +
-	"\fDnsGeoRecord\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x10\n" +
-	"\x03ttl\x18\x03 \x01(\rR\x03ttl\x12#\n" +
-	"\rdefault_rdata\x18\x04 \x01(\tR\fdefaultRdata\x12F\n" +
-	"\n" +
-	"continents\x18\x05 \x03(\v2&.proto.v1.DnsGeoRecord.ContinentsEntryR\n" +
-	"continents\x12C\n" +
-	"\tcountries\x18\x06 \x03(\v2%.proto.v1.DnsGeoRecord.CountriesEntryR\tcountries\x12=\n" +
-	"\aregions\x18\a \x03(\v2#.proto.v1.DnsGeoRecord.RegionsEntryR\aregions\x1a=\n" +
-	"\x0fContinentsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
-	"\x0eCountriesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a:\n" +
-	"\fRegionsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xa5\x02\n" +
-	"\n" +
-	"DnssecInfo\x12.\n" +
-	"\x04mode\x18\x01 \x01(\x0e2\x14.proto.v1.DnssecModeB\x04\xe2A\x01\x03R\x04mode\x12\"\n" +
-	"\talgorithm\x18\x02 \x01(\tB\x04\xe2A\x01\x03R\talgorithm\x12\x1d\n" +
-	"\akey_tag\x18\x03 \x01(\rB\x04\xe2A\x01\x03R\x06keyTag\x12%\n" +
-	"\vdigest_type\x18\x04 \x01(\rB\x04\xe2A\x01\x03R\n" +
-	"digestType\x12\x14\n" +
-	"\x02ds\x18\x05 \x01(\tB\x04\xe2A\x01\x03R\x02ds\x12\x1c\n" +
-	"\x06dnskey\x18\x06 \x01(\tB\x04\xe2A\x01\x03R\x06dnskey\x12&\n" +
-	"\fds_at_parent\x18\a \x01(\bB\x04\xe2A\x01\x03R\n" +
-	"dsAtParent\x12!\n" +
-	"\tnsec_mode\x18\b \x01(\tB\x04\xe2A\x01\x03R\bnsecMode*\xee\x01\n" +
+	"\x06system\x18\x05 \x01(\bB\x04\xe2A\x01\x03R\x06system*\xee\x01\n" +
 	"\x0fOperationStatus\x12 \n" +
 	"\x1cOPERATION_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18OPERATION_STATUS_CREATED\x10\x01\x12\x1c\n" +
@@ -3174,7 +2535,7 @@ func file_proto_v1_client_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
-var file_proto_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_proto_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_proto_v1_client_proto_goTypes = []any{
 	(OperationStatus)(0),                 // 0: proto.v1.OperationStatus
 	(ReinstallStatus)(0),                 // 1: proto.v1.ReinstallStatus
@@ -3198,90 +2559,72 @@ var file_proto_v1_client_proto_goTypes = []any{
 	(*Backup)(nil),                       // 19: proto.v1.Backup
 	(*LastRestore)(nil),                  // 20: proto.v1.LastRestore
 	(*Snapshot)(nil),                     // 21: proto.v1.Snapshot
-	(*CloudInitValidationWarning)(nil),   // 22: proto.v1.CloudInitValidationWarning
-	(*CloudInitUserData)(nil),            // 23: proto.v1.CloudInitUserData
-	(*InstantApp)(nil),                   // 24: proto.v1.InstantApp
-	(*DnsZone)(nil),                      // 25: proto.v1.DnsZone
-	(*DnsRecord)(nil),                    // 26: proto.v1.DnsRecord
-	(*DnsGeoRecord)(nil),                 // 27: proto.v1.DnsGeoRecord
-	(*DnssecInfo)(nil),                   // 28: proto.v1.DnssecInfo
-	nil,                                  // 29: proto.v1.DnsGeoRecord.ContinentsEntry
-	nil,                                  // 30: proto.v1.DnsGeoRecord.CountriesEntry
-	nil,                                  // 31: proto.v1.DnsGeoRecord.RegionsEntry
-	(Distro)(0),                          // 32: proto.v1.Distro
-	(*timestamppb.Timestamp)(nil),        // 33: google.protobuf.Timestamp
-	(*AddonSubscription)(nil),            // 34: proto.v1.AddonSubscription
-	(BillingType)(0),                     // 35: proto.v1.BillingType
-	(PlatformDriver)(0),                  // 36: proto.v1.PlatformDriver
-	(*structpb.Struct)(nil),              // 37: google.protobuf.Struct
-	(Status)(0),                          // 38: proto.v1.Status
-	(*Timestamps)(nil),                   // 39: proto.v1.Timestamps
+	(*DnsZone)(nil),                      // 22: proto.v1.DnsZone
+	(*DnsRecord)(nil),                    // 23: proto.v1.DnsRecord
+	(Distro)(0),                          // 24: proto.v1.Distro
+	(*timestamppb.Timestamp)(nil),        // 25: google.protobuf.Timestamp
+	(*AddonSubscription)(nil),            // 26: proto.v1.AddonSubscription
+	(BillingType)(0),                     // 27: proto.v1.BillingType
+	(PlatformDriver)(0),                  // 28: proto.v1.PlatformDriver
+	(*structpb.Struct)(nil),              // 29: google.protobuf.Struct
+	(Status)(0),                          // 30: proto.v1.Status
+	(*Timestamps)(nil),                   // 31: proto.v1.Timestamps
 }
 var file_proto_v1_client_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.VirtualMachine.operation_status:type_name -> proto.v1.OperationStatus
-	32, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
-	33, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
-	33, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
-	34, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
-	35, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
+	24, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
+	25, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
+	25, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
+	26, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
+	27, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
 	17, // 6: proto.v1.VirtualMachine.additional_ipv4:type_name -> proto.v1.AdditionalIPAddress
 	16, // 7: proto.v1.VirtualMachine.bandwidth_egress:type_name -> proto.v1.VirtualMachineBandwidthQuota
 	16, // 8: proto.v1.VirtualMachine.bandwidth_ingress:type_name -> proto.v1.VirtualMachineBandwidthQuota
 	1,  // 9: proto.v1.VirtualMachine.reinstall_status:type_name -> proto.v1.ReinstallStatus
-	33, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
-	36, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
+	25, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
+	28, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
 	3,  // 12: proto.v1.VirtualMachine.compliance_reason:type_name -> proto.v1.ComplianceReason
-	33, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
+	25, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
 	4,  // 14: proto.v1.VirtualMachine.compliance_actor:type_name -> proto.v1.ComplianceActor
-	33, // 15: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
-	33, // 16: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
-	5,  // 17: proto.v1.Ticket.ticket_status:type_name -> proto.v1.TicketStatus
-	7,  // 18: proto.v1.Ticket.case_type:type_name -> proto.v1.CaseType
-	37, // 19: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
-	38, // 20: proto.v1.Ticket.status:type_name -> proto.v1.Status
-	39, // 21: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
-	6,  // 22: proto.v1.Ticket.priority:type_name -> proto.v1.TicketPriority
-	33, // 23: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
-	33, // 24: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
-	33, // 25: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
-	33, // 26: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
-	33, // 27: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
-	8,  // 28: proto.v1.Backup.backup_status:type_name -> proto.v1.BackupStatus
-	9,  // 29: proto.v1.Backup.restore_status:type_name -> proto.v1.RestoreStatus
-	33, // 30: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
-	12, // 31: proto.v1.Backup.operation_status:type_name -> proto.v1.BackupOperationStatus
-	37, // 32: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
-	38, // 33: proto.v1.Backup.status:type_name -> proto.v1.Status
-	39, // 34: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
-	33, // 35: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
-	33, // 36: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
-	10, // 37: proto.v1.Snapshot.snapshot_status:type_name -> proto.v1.SnapshotStatus
-	9,  // 38: proto.v1.Snapshot.restore_status:type_name -> proto.v1.RestoreStatus
-	11, // 39: proto.v1.Snapshot.operation_status:type_name -> proto.v1.SnapshotOperationStatus
-	33, // 40: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
-	20, // 41: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
-	37, // 42: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
-	38, // 43: proto.v1.Snapshot.status:type_name -> proto.v1.Status
-	39, // 44: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
-	22, // 45: proto.v1.CloudInitUserData.validation_warnings:type_name -> proto.v1.CloudInitValidationWarning
-	38, // 46: proto.v1.CloudInitUserData.status:type_name -> proto.v1.Status
-	39, // 47: proto.v1.CloudInitUserData.timestamps:type_name -> proto.v1.Timestamps
-	32, // 48: proto.v1.InstantApp.distro:type_name -> proto.v1.Distro
-	37, // 49: proto.v1.InstantApp.metadata:type_name -> google.protobuf.Struct
-	38, // 50: proto.v1.InstantApp.status:type_name -> proto.v1.Status
-	39, // 51: proto.v1.InstantApp.timestamps:type_name -> proto.v1.Timestamps
-	13, // 52: proto.v1.DnsZone.state:type_name -> proto.v1.DnsZoneState
-	14, // 53: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
-	39, // 54: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
-	29, // 55: proto.v1.DnsGeoRecord.continents:type_name -> proto.v1.DnsGeoRecord.ContinentsEntry
-	30, // 56: proto.v1.DnsGeoRecord.countries:type_name -> proto.v1.DnsGeoRecord.CountriesEntry
-	31, // 57: proto.v1.DnsGeoRecord.regions:type_name -> proto.v1.DnsGeoRecord.RegionsEntry
-	14, // 58: proto.v1.DnssecInfo.mode:type_name -> proto.v1.DnssecMode
-	59, // [59:59] is the sub-list for method output_type
-	59, // [59:59] is the sub-list for method input_type
-	59, // [59:59] is the sub-list for extension type_name
-	59, // [59:59] is the sub-list for extension extendee
-	0,  // [0:59] is the sub-list for field type_name
+	2,  // 15: proto.v1.VirtualMachine.cr_status:type_name -> proto.v1.CRStatus
+	25, // 16: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
+	25, // 17: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
+	5,  // 18: proto.v1.Ticket.ticket_status:type_name -> proto.v1.TicketStatus
+	7,  // 19: proto.v1.Ticket.case_type:type_name -> proto.v1.CaseType
+	29, // 20: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
+	30, // 21: proto.v1.Ticket.status:type_name -> proto.v1.Status
+	31, // 22: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
+	6,  // 23: proto.v1.Ticket.priority:type_name -> proto.v1.TicketPriority
+	25, // 24: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
+	25, // 25: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
+	25, // 26: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
+	25, // 27: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
+	25, // 28: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
+	8,  // 29: proto.v1.Backup.backup_status:type_name -> proto.v1.BackupStatus
+	9,  // 30: proto.v1.Backup.restore_status:type_name -> proto.v1.RestoreStatus
+	25, // 31: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
+	12, // 32: proto.v1.Backup.operation_status:type_name -> proto.v1.BackupOperationStatus
+	29, // 33: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
+	30, // 34: proto.v1.Backup.status:type_name -> proto.v1.Status
+	31, // 35: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
+	25, // 36: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
+	25, // 37: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
+	10, // 38: proto.v1.Snapshot.snapshot_status:type_name -> proto.v1.SnapshotStatus
+	9,  // 39: proto.v1.Snapshot.restore_status:type_name -> proto.v1.RestoreStatus
+	11, // 40: proto.v1.Snapshot.operation_status:type_name -> proto.v1.SnapshotOperationStatus
+	25, // 41: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
+	20, // 42: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
+	29, // 43: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
+	30, // 44: proto.v1.Snapshot.status:type_name -> proto.v1.Status
+	31, // 45: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
+	13, // 46: proto.v1.DnsZone.state:type_name -> proto.v1.DnsZoneState
+	14, // 47: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
+	31, // 48: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
+	49, // [49:49] is the sub-list for method output_type
+	49, // [49:49] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_client_proto_init() }
@@ -3298,7 +2641,7 @@ func file_proto_v1_client_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_client_proto_rawDesc), len(file_proto_v1_client_proto_rawDesc)),
 			NumEnums:      15,
-			NumMessages:   17,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

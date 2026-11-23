@@ -24,13 +24,34 @@ make proto-sync BACKEND_DIR=/path/to/backend
 make generate
 ```
 
-The sync rewrites `go_package` into this module, then drops gameserver,
-notification, and roadmap. Those domains are not imported by the protos this
-server compiles. Re-run when a backend RPC used by a tool changes.
+The sync rewrites `go_package` into this module, drops gameserver,
+notification, and roadmap, and then reduces what is left to the published
+surface below. Re-run when a backend RPC used by a tool changes.
 
 ## Published surface
 
-The gRPC client calls organization, virtual machine, snapshot, backup, firewall, DNS, ticket, plan, marketplace, SSH key, metadata, and the provider fleet and IPAM services. `client.proto` and `provider_msgs.proto` import `subscription.proto`, and IAM messages import provider types, so those four domains stay. `scripts/proto-public-surface.py` runs at the end of `make proto-sync` and removes what this server never sends or returns: VNC console RPCs, guest and account password fields, cloud-init user_data bodies, Stripe Connect and payout messages, payment-method tokens, webhook intake, login sessions, install-command tokens, kubeconfigs, metrics tokens, hook scripts, anonymous chat session tokens, and `proxmox_cpu_type`. Removed field numbers are reserved. Plan and subscription messages used by the plan and VM tools stay.
+Only the RPCs listed in `scripts/proto-allowlist.txt` are vendored. The sync
+runs three steps after copying the backend protos:
+
+1. `scripts/proto-allowlist.py` removes every comment, keeps only the
+   allow-listed RPCs and their services, keeps only the messages and enums
+   those RPCs reach, deletes proto files that end up empty, and drops unused
+   imports. A missing allow-listed RPC fails the sync.
+2. `scripts/proto-public-surface.py` removes fields this server never sends or
+   returns from what is left: guest and account password fields, cloud-init
+   user_data bodies, payment-method tokens and customer card details, login
+   sessions, kubeconfigs and `proxmox_cpu_type`. Removed field numbers are
+   reserved.
+3. `scripts/proto-leak-check.sh` fails if the protos or the generated stubs
+   contain internal hostnames, private IP addresses, email addresses, admin or
+   enforcement endpoints, internal infrastructure names, payment or webhook
+   surface, or any RPC that is not on the allow-list. Run it again after
+   `make generate`.
+
+To call a new RPC from a tool, add `Service.Rpc` to
+`scripts/proto-allowlist.txt`, then run `make proto-sync generate`. A message
+the Go code needs that no allow-listed RPC reaches can be kept with a
+`type MessageName` line.
 
 ## Auth metadata
 
