@@ -232,3 +232,31 @@ func TestHealthCheckNilClient(t *testing.T) {
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "unavailable")
 }
+
+type stubOrgs struct {
+	protov1.OrganizationServiceClient
+	org *protov1.Organization
+}
+
+func (s stubOrgs) GetOrganization(context.Context, *protov1.GetOrganizationRequest, ...grpc.CallOption) (*protov1.GetOrganizationResponse, error) {
+	return &protov1.GetOrganizationResponse{Organization: s.org}, nil
+}
+
+func TestGetIdentityOAuthReturnsUserID(t *testing.T) {
+	c := &grpcClient{
+		orgs:    stubOrgs{org: &protov1.Organization{Id: "org-acting", Name: "Acme"}},
+		timeout: time.Second,
+	}
+	ctx := auth.WithIdentity(context.Background(), auth.Identity{
+		Subject: "caller-fp",
+		Source:  "oauth",
+		UserID:  "user-1",
+		OrgID:   "org-acting",
+	})
+	id, err := c.GetIdentity(ctx)
+	require.NoError(t, err)
+	require.Equal(t, "user-1", id.UserID)
+	require.Equal(t, "org-acting", id.OrgID)
+	require.Equal(t, "Acme", id.Name)
+	require.False(t, id.IsService)
+}
