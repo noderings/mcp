@@ -14,6 +14,7 @@ Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `
 | `http.allowedOrigins` | yaml/env | empty (reject Origin) | no | no |
 | `http.authMode` | yaml/env | `shared-bearer` (`shared-bearer` \| `oauth`) | no | no |
 | `http.serverAuthToken` / `File` | yaml/env/flag `--server-auth-token` | — | HTTP when `authMode=shared-bearer` (≥32 chars); **forbidden** when `oauth` | **yes** |
+| `http.oauth.allowAnonymousDiscovery` | yaml/env | `false` | no (oauth only: answer catalog methods without a token) | no |
 | `http.oauth.issuer` / `resource` / `jwksURL` | yaml/env | — | when `authMode=oauth` (absolute http(s) URLs; `https://` in production) | no |
 | `backend.grpcAddress` | yaml/env | — | unless `httpURL` | no |
 | `backend.httpURL` | yaml/env | — | unless `grpcAddress` | no |
@@ -103,17 +104,22 @@ requires `https://` issuer and resource. The binary accepts `http://` for
 issuer, resource, and `jwksURL` only when that host is loopback.
 `jwksInsecureSkipVerify` is allowed only for a loopback `https` JWKS URL.
 
-In oauth mode the catalog is public: `initialize`, `notifications/initialized`,
+In oauth mode every MCP request needs a bearer token by default, including
+`initialize` and `tools/list`. A request without one gets 401 with
+`WWW-Authenticate: Bearer resource_metadata=…`, which is how MCP clients
+(Claude, Cursor, and others) learn to start the OAuth flow. Only
+`GET /.well-known/oauth-protected-resource` and `GET /.well-known/mcp.json`
+are public.
+
+`http.oauth.allowAnonymousDiscovery: true` opens a read-only catalog for
+directories that cannot sign in: `initialize`, `notifications/initialized`,
 `ping`, `tools/list`, `prompts/list`, `resources/list`, and
-`resources/templates/list` succeed with no `Authorization` header. `tools/call`
-and every other method still return 401 with
-`WWW-Authenticate: Bearer resource_metadata=…`. A signed-in `tools/list` is
-still filtered by the token's `org_type`; the anonymous list is the full
-enabled catalog. Unauthenticated `GET` of the MCP endpoint returns 405 with
-`Allow: POST` so a health check does not sit on the SSE stream.
-`GET /.well-known/mcp.json` is the exception and returns the discovery
-document. Shared-bearer does not open this
-catalog; every request still needs the caller secret.
+`resources/templates/list` then succeed with no `Authorization` header, and
+the anonymous list is the full enabled catalog. `tools/call` and every other
+method still return 401. Unauthenticated `GET` of the MCP endpoint returns 405
+with `Allow: POST` so a health check does not sit on the SSE stream. A
+signed-in `tools/list` is always filtered by the token's `org_type`.
+Shared-bearer has no anonymous catalog; every request needs the caller secret.
 
 `backend.httpURL` is the HTTP-gateway fallback. `Dial` uses gRPC whenever
 `grpcAddress` is set. The URL must be `http` or `https` and must not contain

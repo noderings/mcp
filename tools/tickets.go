@@ -14,13 +14,13 @@ func RegisterTickets(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.TicketSummary, error) {
 			return svc.ListTickets(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_tickets")).Register(s)
 
 	noderingsmcp.MustTool("get_ticket", "Get a support ticket by UUID.",
 		func(ctx context.Context, args idArgs) (*backend.TicketSummary, error) {
 			return svc.GetTicket(ctx, args.ID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_ticket")).Register(s)
 }
 
 type createTicketArgs struct {
@@ -33,5 +33,5 @@ func RegisterTicketWrites(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, args createTicketArgs) (*backend.TicketSummary, error) {
 			return svc.CreateTicket(ctx, args.Title, args.Message)
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_ticket", false, false)).Register(s)
 }

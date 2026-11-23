@@ -63,7 +63,7 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 				Name: args.Name, Description: args.Description, DNSServers: args.DNSServers, MacAddressPrefix: args.MacAddressPrefix,
 			})
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_network", false, false)).Register(s)
 
 	noderingsmcp.MustTool("create_prefix", "Create an IPAM prefix on an existing network. Gateway and reserved addresses must sit inside the CIDR.",
 		func(ctx context.Context, args createPrefixArgs) (*backend.WriteResult, error) {
@@ -73,19 +73,19 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 				VMAssignmentPrefixLength: args.VMAssignmentPrefixLength,
 			})
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_prefix", false, false)).Register(s)
 
 	noderingsmcp.MustTool("add_reserved_ip", "Reserve one address inside an existing prefix.",
 		func(ctx context.Context, args reservedIPArgs) (*backend.WriteResult, error) {
 			return svc.AddReservedIP(ctx, args.PrefixID, args.IPAddress)
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("add_reserved_ip", false, false)).Register(s)
 
 	noderingsmcp.MustTool("remove_reserved_ip", "Remove one reserved address from a prefix.",
 		func(ctx context.Context, args reservedIPArgs) (*backend.WriteResult, error) {
 			return svc.RemoveReservedIP(ctx, args.PrefixID, args.IPAddress)
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("remove_reserved_ip", true, true)).Register(s)
 
 	noderingsmcp.MustTool("update_node_placement_policy", "Replace the node placement policy. Omitted region overrides are cleared. Read get_node_placement_policy first.",
 		func(ctx context.Context, args updatePlacementArgs) (*backend.NodePlacementPolicy, error) {
@@ -97,7 +97,7 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 				DefaultStrategy: args.DefaultStrategy, RegionOverrides: overrides,
 			})
 		},
-		writeOpts(false, true)).Register(s)
+		writeOpts("update_node_placement_policy", true, true)).Register(s)
 
 	noderingsmcp.MustTool("create_vm_template", "Record a VM template that already exists on a node. template_id is the hypervisor template id, not a value to invent. cloud_init_template_id must already exist.",
 		func(ctx context.Context, args createVMTemplateArgs) (*backend.WriteResult, error) {
@@ -106,7 +106,7 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 				CloudInitTemplateID: args.CloudInitTemplateID,
 			})
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_vm_template", false, false)).Register(s)
 
 	noderingsmcp.MustTool("create_plan", "Clone a template plan into one region on the given nodes. Prices, CPU limits, and credit policy stay on the template. Returns success only; call list_preflight_checks to find the new plan.",
 		func(ctx context.Context, args createPlanArgs) (*backend.WriteResult, error) {
@@ -114,5 +114,5 @@ func RegisterProviderWrites(s *server.MCPServer, svc *service.Service) {
 				TemplatePlanID: args.PlanID, RegionID: args.RegionID, NodeIDs: args.NodeIDs, Currency: args.Currency,
 			})
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_plan", false, false)).Register(s)
 }

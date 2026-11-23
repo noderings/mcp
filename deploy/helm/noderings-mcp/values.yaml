@@ -132,6 +132,11 @@ config:
       jwksURL: ""
       # Loopback https only. Helm always fails if true.
       jwksInsecureSkipVerify: false
+      # false (default): every MCP request needs a bearer token; unauthenticated
+      #   requests get 401 + WWW-Authenticate so clients start OAuth.
+      # true: initialize, ping, and the */list methods answer without a token
+      #   (tools/call still needs one). Only for catalogs that cannot sign in.
+      allowAnonymousDiscovery: false
   backend:
     grpcAddress: "api.example:10000"
     # Required UUID when authMode=shared-bearer (pin the SA to one tenant).

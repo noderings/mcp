@@ -18,43 +18,43 @@ func RegisterVMs(s *server.MCPServer, svc *service.Service) {
 		func(ctx context.Context, _ emptyArgs) ([]backend.VMSummary, error) {
 			return svc.ListVirtualMachines(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_virtual_machines")).Register(s)
 
 	noderingsmcp.MustTool("get_virtual_machine", "Get a virtual machine by UUID, including ipv4 and ipv6 when allocated. Does not return a guest login user or SSH key material.",
 		func(ctx context.Context, args idArgs) (*backend.VMSummary, error) {
 			return svc.GetVirtualMachine(ctx, args.ID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_virtual_machine")).Register(s)
 
 	noderingsmcp.MustTool("list_snapshots", "List snapshots for a virtual machine.",
 		func(ctx context.Context, args vmIDArgs) ([]backend.SnapshotSummary, error) {
 			return svc.ListSnapshots(ctx, args.VMID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_snapshots")).Register(s)
 
 	noderingsmcp.MustTool("list_backups", "List backups for a virtual machine.",
 		func(ctx context.Context, args vmIDArgs) ([]backend.BackupSummary, error) {
 			return svc.ListBackups(ctx, args.VMID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_backups")).Register(s)
 
 	noderingsmcp.MustTool("list_ssh_keys", "List SSH keys of the organization (UUID, name, fingerprint). Use the id values as create_virtual_machine.ssh_key_ids.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.SSHKeySummary, error) {
 			return svc.ListSSHKeys(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_ssh_keys")).Register(s)
 
 	noderingsmcp.MustTool("list_firewall_rulesets", "List firewall rule sets.",
 		func(ctx context.Context, _ emptyArgs) ([]backend.FirewallRuleSetSummary, error) {
 			return svc.ListFirewallRuleSets(ctx)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("list_firewall_rulesets")).Register(s)
 
 	noderingsmcp.MustTool("get_firewall_ruleset", "Get a firewall rule set by UUID.",
 		func(ctx context.Context, args idArgs) (*backend.FirewallRuleSetSummary, error) {
 			return svc.GetFirewallRuleSet(ctx, args.ID)
 		},
-		readOnlyOpts()).Register(s)
+		readOnlyOpts("get_firewall_ruleset")).Register(s)
 }
 
 type createVMArgs struct {
@@ -90,23 +90,23 @@ func RegisterVMWrites(s *server.MCPServer, svc *service.Service) {
 				SSHKeyIDs: args.SSHKeyIDs,
 			})
 		},
-		writeOpts(false, true)).Register(s)
+		writeOpts("create_virtual_machine", false, true)).Register(s)
 
 	noderingsmcp.MustTool("update_virtual_machine_power", "Start, stop, or reboot a virtual machine.",
 		func(ctx context.Context, args updateVMPowerArgs) (*backend.VMSummary, error) {
 			return svc.UpdateVirtualMachinePower(ctx, args.ID, args.Action)
 		},
-		writeOpts(true, false)).Register(s)
+		writeOpts("update_virtual_machine_power", true, false)).Register(s)
 
 	noderingsmcp.MustTool("delete_virtual_machine", "Permanently delete a virtual machine. Removes the VM, its snapshots, and its backups, and releases its addresses. If this was the last VM on its subscription, that subscription is cancelled immediately and a final hourly usage charge is recorded. Call only when the user explicitly asked to delete this VM.",
 		func(ctx context.Context, args deleteVMArgs) (*backend.WriteResult, error) {
 			return svc.DeleteVirtualMachine(ctx, args.ID)
 		},
-		writeOpts(true, true)).Register(s)
+		writeOpts("delete_virtual_machine", true, true)).Register(s)
 
 	noderingsmcp.MustTool("create_snapshot", "Create a snapshot of a virtual machine. Returns the new snapshot id.",
 		func(ctx context.Context, args createSnapshotArgs) (*backend.WriteResult, error) {
 			return svc.CreateSnapshot(ctx, args.VMID, args.Description)
 		},
-		writeOpts(false, false)).Register(s)
+		writeOpts("create_snapshot", false, false)).Register(s)
 }

@@ -534,14 +534,17 @@ func TestToolAnnotations(t *testing.T) {
 		"create_network":               {false, false},
 		"create_prefix":                {false, false},
 		"add_reserved_ip":              {false, false},
-		"remove_reserved_ip":           {false, false},
-		"update_node_placement_policy": {false, true},
+		"remove_reserved_ip":           {true, true},
+		"update_node_placement_policy": {true, true},
 		"create_vm_template":           {false, false},
 		"create_plan":                  {false, false},
 	}
 
 	require.NotEmpty(t, listed)
 	for _, tool := range listed {
+		// Directory reviewers flag tools without a human-readable title.
+		require.NotEmpty(t, tool.Title, tool.Name)
+		require.Equal(t, tool.Title, tool.Annotations.Title, tool.Name)
 		require.NotNil(t, tool.Annotations.ReadOnlyHint, tool.Name)
 		require.NotNil(t, tool.Annotations.DestructiveHint, tool.Name)
 		require.NotNil(t, tool.Annotations.IdempotentHint, tool.Name)
@@ -556,6 +559,24 @@ func TestToolAnnotations(t *testing.T) {
 		require.True(t, *tool.Annotations.ReadOnlyHint, tool.Name)
 		require.False(t, *tool.Annotations.DestructiveHint, tool.Name)
 		require.True(t, *tool.Annotations.IdempotentHint, tool.Name)
+	}
+}
+
+// TestEveryAudienceToolHasTitle keeps toolTitles aligned with toolAudiences,
+// so a new tool cannot ship without a display title.
+func TestEveryAudienceToolHasTitle(t *testing.T) {
+	cfg := config.Default()
+	cfg.Tools.Enabled = []string{"all"}
+	cfg.Tools.DisableWrite = false
+	s := server.NewMCPServer("t", "0.0.1", server.WithToolCapabilities(true))
+	tools.RegisterAll(s, service.New(&backend.Fake{}), &cfg)
+	registered := s.ListTools()
+	require.NotEmpty(t, registered)
+	for name, st := range registered {
+		_, ok := tools.ToolAudience(name)
+		require.True(t, ok, "%s has no audience", name)
+		require.NotEmpty(t, st.Tool.Title, name)
+		require.LessOrEqual(t, len(st.Tool.Title), 64, name)
 	}
 }
 

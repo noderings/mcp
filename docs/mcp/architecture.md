@@ -58,13 +58,14 @@ Two distinct credentials (never passthrough):
    - `oauth` (**opt-in**): Noderings-issued JWT access token verified against
      `http.oauth.jwksURL` (`iss`, RFC 8707 `aud` = `http.oauth.resource`,
      `exp`). `user_id`, `org_id`, `org_type` come from claims.
-     `initialize`, `notifications/initialized`, `ping`, `tools/list`,
-     `prompts/list`, `resources/list`, and `resources/templates/list` answer
-     without a token so a directory can index the catalog. `tools/call` and
-     every other method still require the JWT and answer 401 with
-     `WWW-Authenticate`. Unauthenticated `GET` of the MCP endpoint is 405 (no idle SSE stream).
-     `GET /.well-known/mcp.json` is public and returns the discovery document.
-     The first valid token adopts the discovery session; a second token does not.
+     Every MCP request, `initialize` and `tools/list` included, requires the
+     JWT and answers 401 with `WWW-Authenticate` without one.
+     `GET /.well-known/oauth-protected-resource` and `GET /.well-known/mcp.json`
+     are the only public paths. `http.oauth.allowAnonymousDiscovery: true`
+     (off by default) lets `initialize`, `notifications/initialized`, `ping`,
+     and the `*/list` methods answer without a token so a directory can index
+     the catalog; `tools/call` still needs the JWT, an unauthenticated `GET` is
+     405, and the first valid token adopts the discovery session.
 2. **Noderings SA token**: opaque JWT from `TOKEN` / `TOKEN_FILE`, sent only as
    gRPC metadata or HTTP `Authorization: Bearer …`. Shared-bearer adds optional
    `x-organization-id` (pinned org). OAuth adds `x-acting-user-id` and

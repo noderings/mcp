@@ -310,6 +310,7 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 		opts.OAuthValidator = v
 		opts.OAuthIssuer = cfg.HTTP.OAuth.Issuer
 		opts.OAuthResource = cfg.HTTP.OAuth.Resource
+		opts.AllowAnonymousDiscovery = cfg.HTTP.OAuth.AllowAnonymousDiscovery
 		opts.MinTokenLen = 0
 	} else {
 		opts.CallerToken = auth.NewTokenSource(cfg.HTTP.ServerAuthToken, cfg.HTTP.ServerAuthTokenFile)
