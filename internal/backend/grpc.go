@@ -241,6 +241,7 @@ func (c *grpcClient) GetIdentity(ctx context.Context) (*Identity, error) {
 			return nil, err
 		}
 		return &Identity{
+			UserID:    id.UserID,
 			IsService: false,
 			OrgID:     org.ID,
 			Name:      org.Name,
