@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"regexp"
 	"strings"
 	"unicode/utf8"
 
@@ -113,5 +114,10 @@ func clientFacingMessage(msg, fallback string) string {
 			return fallback
 		}
 	}
-	return msg
+	return platformName.ReplaceAllString(msg, "this provider")
 }
+
+// platformName matches hypervisor product names. Which hypervisor runs a VM is
+// the provider's business, so backend sentences such as "Snapshots are not
+// available on <hypervisor>." reach clients as "... on this provider.".
+var platformName = regexp.MustCompile(`(?i)\b(?:proxmox(?: ve)?|virtfusion|solusvm(?: 2)?|pterodactyl)\b`)

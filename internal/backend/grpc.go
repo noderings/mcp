@@ -823,6 +823,9 @@ func mapVM(vm *protov1.VirtualMachine) VMSummary {
 		Region: vmRegion(vm),
 		IPv4:   hostAddress(vm.GetIpv4()),
 		IPv6:   hostAddress(vm.GetIpv6()),
+		// Copy so the summary never aliases the proto slice; non-nil so the
+		// JSON field is [] rather than null.
+		Capabilities: append([]string{}, vm.GetCapabilities()...),
 	}
 }
 

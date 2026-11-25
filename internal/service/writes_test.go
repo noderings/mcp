@@ -324,7 +324,7 @@ func TestCreateSnapshotAndTicketAndDNS(t *testing.T) {
 	vmID := uuid.NewString()
 	zone := uuid.NewString()
 	fake.Err = nil
-	fake.VMs = []backend.VMSummary{{ID: vmID, Name: "web"}}
+	fake.VMs = []backend.VMSummary{{ID: vmID, Name: "web", Capabilities: []string{backend.CapabilitySnapshots}}}
 	fake.Zones = []backend.DNSZoneSummary{{ID: zone, Name: "example.com"}}
 	svc := New(fake)
 	snap, err := svc.CreateSnapshot(ctx, vmID, " nightly ")
@@ -393,4 +393,16 @@ func TestWriteBackendErrorMapping(t *testing.T) {
 	svc := New(withCatalog(&backend.Fake{Err: status.Error(codes.PermissionDenied, "raw secret")}, in))
 	te := requireToolErr(t, errOnly(svc.CreateVirtualMachine(ctx, in)), toolerr.CodeForbidden)
 	require.NotContains(t, te.Message, "raw secret")
+}
+
+func TestCreateSnapshotRequiresCapability(t *testing.T) {
+	ctx := testCtx()
+	vmID := uuid.NewString()
+	fake := &backend.Fake{VMs: []backend.VMSummary{{ID: vmID, Name: "web", Capabilities: []string{backend.CapabilityGuestFirewall}}}}
+	svc := New(fake)
+
+	te := requireToolErr(t, errOnly(svc.CreateSnapshot(ctx, vmID, "x")), toolerr.CodeFailedPrecondition)
+	require.Equal(t, "Snapshots are not supported for this virtual machine", te.Message)
+	require.Contains(t, te.Hint, "capabilities")
+	require.Zero(t, fake.CreateSnapshotCalls, "backend must not be called")
 }

@@ -61,6 +61,8 @@ the backend still authorizes every call.
 
 `list_virtual_machines` and `get_virtual_machine` include `ipv4` and `ipv6` when the platform has allocated them. They do not return a guest login user. The selected SSH keys are installed for `root` on standard OS images; that user is not part of the API response, so the tool does not invent one.
 
+Both also include `capabilities`, the optional features the VM's provider supports (for example `guest_firewall`, `snapshots`, `on_demand_backup`). They never say which hypervisor runs the VM. `create_snapshot` checks for `snapshots` before calling the backend and fails with `failed_precondition` when it is missing. Firewall rule sets only take effect on VMs with `guest_firewall`. Backend error messages that name a hypervisor are reworded to "this provider" before they reach the client.
+
 ## vms (writes)
 
 | Tool | gRPC | HTTP |
