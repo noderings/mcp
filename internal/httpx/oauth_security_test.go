@@ -355,7 +355,8 @@ func TestOAuthDiscoverySessionAdoptedByToken(t *testing.T) {
 	require.Equal(t, http.StatusUnauthorized, rr.Code)
 
 	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":5,"method":"tools/call"}`, "Bearer "+tokenB, "sess-disc")
-	require.Equal(t, http.StatusUnauthorized, rr.Code)
+	require.Equal(t, http.StatusNotFound, rr.Code, "another user's session looks unknown")
+	require.Empty(t, rr.Header().Get("WWW-Authenticate"))
 
 	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":6,"method":"tools/list"}`, "Bearer "+tokenA, "sess-disc")
 	require.Equal(t, http.StatusOK, rr.Code)
@@ -449,4 +450,54 @@ func postOAuthSession(t *testing.T, h http.Handler, body, authHeader, sessionID 
 	}
 	h.ServeHTTP(rr, req)
 	return rr
+}
+
+// An OAuth client whose session expired or was lost in a restart must get 404,
+// so it starts a new session instead of treating its token as invalid.
+func TestOAuthExpiredSessionIsNotFound(t *testing.T) {
+	const token = "token-a"
+	validator := tokenValidator{tokens: map[string]oauth.Principal{
+		token: {Issuer: "iss", Subject: "user-a", OrgID: "org-a", OrgType: "client", ClientID: "noderings-mcp"},
+	}}
+	now := time.Unix(1_700_000_000, 0)
+	binder := NewSessionBinder(0)
+	binder.idleTimeout = 30 * time.Minute
+	binder.now = func() time.Time { return now }
+	next := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get(sessionHeader) == "" {
+			w.Header().Set(sessionHeader, "sess-a")
+		}
+		w.WriteHeader(http.StatusOK)
+	})
+	h := Wrap(next, SecurityOptions{
+		AllowedHosts:   []string{"127.0.0.1:8000"},
+		OAuthValidator: validator,
+		OAuthIssuer:    "http://127.0.0.1:20000",
+		OAuthResource:  "http://127.0.0.1:8000/mcp",
+		RequireAuth:    true,
+		Sessions:       binder,
+		Logger:         zerolog.Nop(),
+	})
+
+	rr := postOAuth(t, h, `{"jsonrpc":"2.0","id":1,"method":"initialize"}`, "Bearer "+token, "application/json")
+	require.Equal(t, http.StatusOK, rr.Code)
+	require.Equal(t, "sess-a", rr.Header().Get(sessionHeader))
+
+	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":2,"method":"tools/list"}`, "Bearer "+token, "sess-a")
+	require.Equal(t, http.StatusOK, rr.Code)
+
+	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":3,"method":"tools/list"}`, "Bearer bad-token", "sess-a")
+	require.Equal(t, http.StatusUnauthorized, rr.Code, "a bad token is still 401")
+	require.Contains(t, rr.Header().Get("WWW-Authenticate"), `error="invalid_token"`)
+
+	now = now.Add(31 * time.Minute)
+	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":4,"method":"tools/list"}`, "Bearer "+token, "sess-a")
+	require.Equal(t, http.StatusNotFound, rr.Code, "an idle-expired session is 404, not 401")
+	require.Empty(t, rr.Header().Get("WWW-Authenticate"))
+
+	rr = postOAuthSession(t, h, `{"jsonrpc":"2.0","id":5,"method":"tools/list"}`, "Bearer "+token, "sess-from-old-pod")
+	require.Equal(t, http.StatusNotFound, rr.Code, "a session from before a restart is 404")
+
+	rr = postOAuth(t, h, `{"jsonrpc":"2.0","id":6,"method":"initialize"}`, "Bearer "+token, "application/json")
+	require.Equal(t, http.StatusOK, rr.Code, "the client can start a new session with the same token")
 }
