@@ -322,7 +322,7 @@ func TestWrapSSEMessageQuerySessionIsBound(t *testing.T) {
 	req.Host = "localhost:8000"
 	req.Header.Set("Authorization", "Bearer "+token)
 	h.ServeHTTP(rr, req)
-	require.Equal(t, http.StatusUnauthorized, rr.Code)
+	require.Equal(t, http.StatusNotFound, rr.Code)
 }
 
 func TestWrapIgnoresQuerySessionIDOnStreamablePath(t *testing.T) {
@@ -375,7 +375,7 @@ func TestWrapRejectsUnknownSessionID(t *testing.T) {
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set(sessionHeader, "forged-session")
 	h.ServeHTTP(rr, req)
-	require.Equal(t, http.StatusUnauthorized, rr.Code)
+	require.Equal(t, http.StatusNotFound, rr.Code)
 
 	rr = httptest.NewRecorder()
 	req = httptest.NewRequest(http.MethodPost, "http://localhost:8000/mcp", nil)
@@ -419,7 +419,7 @@ func TestWrapSessionDoesNotSurviveTokenRotation(t *testing.T) {
 	req.Header.Set("Authorization", "Bearer token-bbbbbbbbbbbbbbbbbbbbbbbbbbbb")
 	req.Header.Set(sessionHeader, "sess-rotate")
 	h.ServeHTTP(rr, req)
-	require.Equal(t, http.StatusUnauthorized, rr.Code)
+	require.Equal(t, http.StatusNotFound, rr.Code)
 }
 
 func TestWrapDistinctCallerTokensDoNotShareSessions(t *testing.T) {
@@ -458,7 +458,7 @@ func TestWrapDistinctCallerTokensDoNotShareSessions(t *testing.T) {
 	req.Header.Set("Authorization", "Bearer "+tokenB)
 	req.Header.Set(sessionHeader, "sess-a")
 	h.ServeHTTP(rr, req)
-	require.Equal(t, http.StatusUnauthorized, rr.Code)
+	require.Equal(t, http.StatusNotFound, rr.Code)
 
 	rr = httptest.NewRecorder()
 	req = httptest.NewRequest(http.MethodPost, "http://localhost:8000/mcp", nil)

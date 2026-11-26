@@ -194,7 +194,7 @@ func TestStreamableHTTPUnknownSessionRejected(t *testing.T) {
 	forged, err := http.DefaultClient.Do(req)
 	require.NoError(t, err)
 	defer closeHTTPBody(forged)
-	require.Equal(t, http.StatusUnauthorized, forged.StatusCode)
+	require.Equal(t, http.StatusNotFound, forged.StatusCode, "unknown sessions are 404 so clients re-initialize")
 }
 
 func TestSSESmoke(t *testing.T) {

@@ -124,7 +124,7 @@ func TestOAuthCatalogDiscoveryAndToolCallAuth(t *testing.T) {
 		"name":      "get_identity",
 		"arguments": map[string]any{},
 	}), "Bearer "+tokenB, sid)
-	require.Equal(t, http.StatusUnauthorized, resp.status)
+	require.Equal(t, http.StatusNotFound, resp.status, "another user's session looks unknown")
 	require.NotContains(t, string(resp.body), userID)
 
 	resp = doMCP(t, client, http.MethodPost, ts.URL+"/mcp", initBody, "", "")

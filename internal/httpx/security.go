@@ -182,7 +182,7 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 						ClientID: principal.ClientID,
 					}
 					if sid := sessionIDFromRequest(r); !opts.Sessions.ClaimAnonymous(sid, fp) {
-						writeUnauthorized(w, opts)
+						writeSessionNotFound(w)
 						return
 					}
 				} else {
@@ -195,7 +195,7 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 					}
 					id = auth.Identity{Subject: fp, Source: "http-bearer"}
 					if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
-						writeUnauthorized(w, opts)
+						writeSessionNotFound(w)
 						return
 					}
 				}
@@ -470,6 +470,16 @@ func isProtectedResourcePath(path string) bool {
 		return true
 	}
 	return strings.HasPrefix(path, OAuthProtectedResourcePath+"/")
+}
+
+// writeSessionNotFound answers a valid caller whose session ID is unknown,
+// idle-expired, lost in a restart, or bound to another caller. The MCP spec
+// requires 404 here so the client starts a new session. A 401 would tell the
+// client its token is bad, and refreshing the token cannot bring the session
+// back, so OAuth clients give up and ask the user to reconnect. Unknown and
+// foreign sessions get the same answer, so this is not a session oracle.
+func writeSessionNotFound(w http.ResponseWriter) {
+	http.Error(w, "session not found", http.StatusNotFound)
 }
 
 func writeUnauthorized(w http.ResponseWriter, opts SecurityOptions) {
