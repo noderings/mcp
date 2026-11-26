@@ -316,7 +316,10 @@ func (f *Fake) CreateVirtualMachine(ctx context.Context, in CreateVirtualMachine
 		cp.SSHKeyIDs = append([]string(nil), in.SSHKeyIDs...)
 	}
 	f.LastCreateVM = &cp
-	f.VMs = append(f.VMs, VMSummary{ID: in.IdempotencyKey, Name: in.Hostname, Status: "PENDING"})
+	f.VMs = append(f.VMs, VMSummary{
+		ID: in.IdempotencyKey, Name: in.Hostname, Status: "PENDING",
+		Capabilities: []string{CapabilityGuestFirewall, CapabilitySnapshots, CapabilityOnDemandBackup},
+	})
 	return &WriteResult{Success: true}, nil
 }
 

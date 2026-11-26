@@ -46,14 +46,35 @@ func (s *Service) requireOrganization(ctx context.Context, id string) error {
 }
 
 func (s *Service) requireVM(ctx context.Context, id string) error {
+	_, err := s.lookupVM(ctx, id)
+	return err
+}
+
+// lookupVM returns the caller's VM summary, or not_found when the VM is not in
+// the caller's list.
+func (s *Service) lookupVM(ctx context.Context, id string) (backend.VMSummary, error) {
 	vms, err := s.client.ListVirtualMachines(s.withTimeout(ctx))
 	if err != nil {
-		return mapErr(err)
+		return backend.VMSummary{}, mapErr(err)
 	}
-	if !listed(vms, id, func(v backend.VMSummary) string { return v.ID }) {
-		return errNotFound()
+	id = strings.TrimSpace(id)
+	for _, v := range vms {
+		if v.ID == id {
+			return v, nil
+		}
 	}
-	return nil
+	return backend.VMSummary{}, errNotFound()
+}
+
+// requireCapability fails with failed_precondition when the VM's provider does
+// not support feature. The message never names the hypervisor.
+func requireCapability(vm backend.VMSummary, capability, feature string) error {
+	if vm.HasCapability(capability) {
+		return nil
+	}
+	return toolerr.New(toolerr.CodeFailedPrecondition,
+		feature+" are not supported for this virtual machine",
+		"its provider does not offer this feature; check capabilities in get_virtual_machine")
 }
 
 func (s *Service) requireFirewall(ctx context.Context, id string) error {

@@ -146,7 +146,11 @@ func (s *Service) CreateSnapshot(ctx context.Context, vmID, description string) 
 	if err := validateUUID("vm_id", vmID); err != nil {
 		return nil, err
 	}
-	if err := s.requireVM(ctx, vmID); err != nil {
+	vm, err := s.lookupVM(ctx, vmID)
+	if err != nil {
+		return nil, err
+	}
+	if err := requireCapability(vm, backend.CapabilitySnapshots, "Snapshots"); err != nil {
 		return nil, err
 	}
 	out, err := s.client.CreateSnapshot(s.withTimeout(ctx), strings.TrimSpace(vmID), strings.TrimSpace(description))

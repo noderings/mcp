@@ -206,17 +206,23 @@ func TestMapVMIncludesReachableAddresses(t *testing.T) {
 		RegionCountry: "United States",
 		Ipv4:          " 203.0.113.10 ",
 		Ipv6:          "2001:db8::1",
+		Capabilities:  []string{"guest_firewall", "snapshots"},
 	})
 	require.Equal(t, VMSummary{
-		ID:     "vm-1",
-		Name:   "web",
-		Status: protov1.OperationStatus_OPERATION_STATUS_UNSPECIFIED.String(),
-		Region: "Ashburn, United States",
-		IPv4:   "203.0.113.10",
-		IPv6:   "2001:db8::1",
+		ID:           "vm-1",
+		Name:         "web",
+		Status:       protov1.OperationStatus_OPERATION_STATUS_UNSPECIFIED.String(),
+		Region:       "Ashburn, United States",
+		IPv4:         "203.0.113.10",
+		IPv6:         "2001:db8::1",
+		Capabilities: []string{"guest_firewall", "snapshots"},
 	}, got)
+	require.True(t, got.HasCapability("snapshots"))
+	require.False(t, got.HasCapability("on_demand_backup"))
 
 	privateVM := mapVM(&protov1.VirtualMachine{Ipv4: "10.1.2.3", Ipv6: "fd00::1"})
+	require.NotNil(t, privateVM.Capabilities, "capabilities must encode as [] rather than null")
+	require.Empty(t, privateVM.Capabilities)
 	require.Equal(t, "10.1.2.3", privateVM.IPv4)
 	require.Equal(t, "fd00::1", privateVM.IPv6)
 

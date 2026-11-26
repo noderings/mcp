@@ -92,6 +92,19 @@ func TestMapFailedPreconditionDropsUnsafeMessage(t *testing.T) {
 	require.NotContains(t, e.Message, "eyJ")
 }
 
+func TestMapFailedPreconditionHidesHypervisorName(t *testing.T) {
+	for in, want := range map[string]string{
+		"Snapshots are not available on VirtFusion.":                             "Snapshots are not available on this provider.",
+		"Guest firewall rulesets are not available on SolusVM.":                  "Guest firewall rulesets are not available on this provider.",
+		"This plan requires dedicated cores, which virtfusion does not support.": "This plan requires dedicated cores, which this provider does not support.",
+		"Proxmox VE rejected the request.":                                       "this provider rejected the request.",
+	} {
+		e := Map(status.Error(codes.FailedPrecondition, in))
+		require.Equal(t, CodeFailedPrecondition, e.Code)
+		require.Equal(t, want, e.Message, in)
+	}
+}
+
 func TestResultJSON(t *testing.T) {
 	res := Result(New(CodeInvalid, "bad id", "use uuid"))
 	require.True(t, res.IsError)

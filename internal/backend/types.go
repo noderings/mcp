@@ -108,6 +108,27 @@ type VMSummary struct {
 	// Empty when the platform has not allocated one. Private and ULA addresses are included.
 	IPv4 string `json:"ipv4,omitempty"`
 	IPv6 string `json:"ipv6,omitempty"`
+	// Capabilities are the optional features this VM's provider supports, such as
+	// guest_firewall, snapshots, or on_demand_backup. Always present, possibly empty.
+	// Which hypervisor runs the VM is deliberately not exposed.
+	Capabilities []string `json:"capabilities"`
+}
+
+// Capability names a client may see in VMSummary.Capabilities.
+const (
+	CapabilityGuestFirewall  = "guest_firewall"
+	CapabilitySnapshots      = "snapshots"
+	CapabilityOnDemandBackup = "on_demand_backup"
+)
+
+// HasCapability reports whether the VM's provider supports c.
+func (v VMSummary) HasCapability(c string) bool {
+	for _, got := range v.Capabilities {
+		if got == c {
+			return true
+		}
+	}
+	return false
 }
 
 type SnapshotSummary struct {
