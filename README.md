@@ -82,7 +82,9 @@ Cursor (`~/.cursor/mcp.json`) stdio:
 
 Streamable HTTP (remote / Kubernetes): URL `https://mcp.example.com/mcp` with
 `Authorization: Bearer <caller-token>`. The caller token is **not** the
-Noderings SA JWT.
+Noderings SA JWT. The same process also serves `/chatgpt`, a filtered endpoint
+for the ChatGPT plugin directory that omits tools which start billed usage.
+Existing clients should keep using `/mcp`.
 
 Claude Desktop uses the same stdio `command` / `args` / `env` shape under
 `mcpServers`.

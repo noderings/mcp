@@ -549,7 +549,7 @@ func TestToolAnnotations(t *testing.T) {
 		require.NotNil(t, tool.Annotations.DestructiveHint, tool.Name)
 		require.NotNil(t, tool.Annotations.IdempotentHint, tool.Name)
 		require.NotNil(t, tool.Annotations.OpenWorldHint, tool.Name)
-		require.True(t, *tool.Annotations.OpenWorldHint, tool.Name)
+		require.False(t, *tool.Annotations.OpenWorldHint, tool.Name)
 		if w, ok := writes[tool.Name]; ok {
 			require.False(t, *tool.Annotations.ReadOnlyHint, tool.Name)
 			require.Equal(t, w.destructive, *tool.Annotations.DestructiveHint, tool.Name)

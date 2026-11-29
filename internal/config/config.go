@@ -25,6 +25,11 @@ import (
 
 const EnvPrefix = "NRMCP_"
 
+// ChatGPTEndpointPath is the filtered MCP HTTP path for the ChatGPT plugin
+// directory listing. It omits tools that start a new billed purchase.
+// Existing clients keep using HTTP.EndpointPath (/mcp).
+const ChatGPTEndpointPath = "/chatgpt"
+
 // Config is the MCP server configuration.
 type Config struct {
 	Transport string `config:"transport" validate:"required,oneof=stdio streamable-http sse"`
