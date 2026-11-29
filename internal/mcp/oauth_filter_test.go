@@ -87,3 +87,44 @@ func toolNames(tools []mcp.Tool) []string {
 	}
 	return out
 }
+
+func TestOmitPaidCreateFilter(t *testing.T) {
+	all := []mcp.Tool{
+		{Name: "get_identity"},
+		{Name: "list_virtual_machines"},
+		{Name: "create_virtual_machine"},
+	}
+	got := omitPaidCreate(all)
+	names := toolNames(got)
+	require.Equal(t, []string{"get_identity", "list_virtual_machines"}, names)
+}
+
+func TestChatGPTToolFilterStillAppliesOrgAndOmitsPaidCreate(t *testing.T) {
+	all := []mcp.Tool{
+		{Name: "get_identity"},
+		{Name: "list_virtual_machines"},
+		{Name: "create_virtual_machine"},
+		{Name: "list_nodes"},
+	}
+	filter := composeToolFilter(Options{OAuthToolFilter: true, OmitPaidCreate: true})
+	ctx := auth.WithIdentity(context.Background(), auth.Identity{
+		Subject: "fp", Source: "oauth", OrgType: "client", OrgID: "o1", UserID: "u1",
+	})
+	names := toolNames(filter(ctx, all))
+	require.Contains(t, names, "get_identity")
+	require.Contains(t, names, "list_virtual_machines")
+	require.NotContains(t, names, "create_virtual_machine")
+	require.NotContains(t, names, "list_nodes")
+}
+
+func TestPaidCreateCallGuardForbidden(t *testing.T) {
+	guard := paidCreateCallGuard(func(context.Context, mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		t.Fatal("handler must not run")
+		return nil, nil
+	})
+	res, err := guard(context.Background(), mcp.CallToolRequest{Params: mcp.CallToolParams{Name: "create_virtual_machine"}})
+	require.NoError(t, err)
+	require.True(t, res.IsError)
+	text := mcp.GetTextFromContent(res.Content[0])
+	require.Contains(t, text, string(toolerr.CodeForbidden))
+}

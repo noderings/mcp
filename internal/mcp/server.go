@@ -35,6 +35,9 @@ type Options struct {
 	// A request with no identity lists the full catalog. Any other identity
 	// is filtered as an unknown organization.
 	OAuthToolFilter bool
+	// OmitPaidCreate hides tools that start a new billed purchase, for the
+	// ChatGPT directory endpoint. /mcp is unchanged when this is false.
+	OmitPaidCreate bool
 }
 
 // NewServer builds an mcp-go server with recovery and tool metrics hooks.
@@ -132,11 +135,14 @@ func NewServer(opts Options) *server.MCPServer {
 		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(stdioIdentityMiddleware))
 	}
 	serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(requireIdentityMiddleware))
+	if opts.OAuthToolFilter || opts.OmitPaidCreate {
+		serverOpts = append(serverOpts, server.WithToolFilter(composeToolFilter(opts)))
+	}
 	if opts.OAuthToolFilter {
-		serverOpts = append(serverOpts,
-			server.WithToolFilter(oauthToolFilter),
-			server.WithToolHandlerMiddleware(oauthToolCallGuard),
-		)
+		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(oauthToolCallGuard))
+	}
+	if opts.OmitPaidCreate {
+		serverOpts = append(serverOpts, server.WithToolHandlerMiddleware(paidCreateCallGuard))
 	}
 
 	return server.NewMCPServer(opts.Name, opts.Version, serverOpts...)
@@ -152,6 +158,29 @@ func oauthOrgFromContext(ctx context.Context) backend.OrgType {
 		return backend.OrgTypeUnknown
 	}
 	return ot
+}
+
+func composeToolFilter(opts Options) func(context.Context, []mcp.Tool) []mcp.Tool {
+	return func(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
+		if opts.OAuthToolFilter {
+			toolsList = oauthToolFilter(ctx, toolsList)
+		}
+		if opts.OmitPaidCreate {
+			toolsList = omitPaidCreate(toolsList)
+		}
+		return toolsList
+	}
+}
+
+func omitPaidCreate(toolsList []mcp.Tool) []mcp.Tool {
+	out := make([]mcp.Tool, 0, len(toolsList))
+	for _, t := range toolsList {
+		if tools.IsPaidCreate(t.Name) {
+			continue
+		}
+		out = append(out, t)
+	}
+	return out
 }
 
 func oauthToolFilter(ctx context.Context, toolsList []mcp.Tool) []mcp.Tool {
@@ -182,6 +211,15 @@ func oauthToolCallGuard(next server.ToolHandlerFunc) server.ToolHandlerFunc {
 		aud, ok := tools.ToolAudience(req.Params.Name)
 		if !ok || !aud.Allows(org) {
 			return toolerr.Result(toolerr.New(toolerr.CodeForbidden, "tool not available for this organization", "")), nil
+		}
+		return next(ctx, req)
+	}
+}
+
+func paidCreateCallGuard(next server.ToolHandlerFunc) server.ToolHandlerFunc {
+	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+		if tools.IsPaidCreate(req.Params.Name) {
+			return toolerr.Result(toolerr.New(toolerr.CodeForbidden, "tool not available on this endpoint", "")), nil
 		}
 		return next(ctx, req)
 	}

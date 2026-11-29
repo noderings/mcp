@@ -10,6 +10,11 @@ Load order: defaults → YAML (`-c`) → env → CLI flags (`-t`, `--address`, `
 | `transport` | yaml/env/flag | `stdio` | yes | no |
 | `http.address` | yaml/env/flag | `localhost:8000` | HTTP | no |
 | `http.endpointPath` | yaml/env/flag | `/mcp` | HTTP | no |
+
+HTTP transports also serve `/chatgpt` (not configurable). That path exposes the
+same server and auth, but omits tools that start a new billed purchase
+(`create_virtual_machine` today). `/.well-known/mcp.json` still points at
+`http.endpointPath`. Production ingress must include the `/chatgpt` path.
 | `http.allowedHosts` | yaml/env | loopback variants | no | no |
 | `http.allowedOrigins` | yaml/env | empty (reject Origin) | no | no |
 | `http.authMode` | yaml/env | `shared-bearer` (`shared-bearer` \| `oauth`) | no | no |

@@ -69,6 +69,8 @@ ingress:
     #   paths:
     #     - path: /mcp
     #       pathType: Prefix
+    #     - path: /chatgpt
+    #       pathType: Prefix
     #     - path: /.well-known/oauth-protected-resource
     #       pathType: Prefix
     #     - path: /.well-known/mcp.json

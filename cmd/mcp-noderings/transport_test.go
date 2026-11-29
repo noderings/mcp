@@ -20,6 +20,8 @@ import (
 	"github.com/noderings/mcp/internal/config"
 	"github.com/noderings/mcp/internal/httpx"
 	mcpserver "github.com/noderings/mcp/internal/mcp"
+	"github.com/noderings/mcp/internal/service"
+	"github.com/noderings/mcp/tools"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
 )
@@ -255,7 +257,77 @@ func TestWellKnownOAuthProtectedResourceUnauthenticated404(t *testing.T) {
 	require.Empty(t, resp.Header.Get("WWW-Authenticate"))
 }
 
+func TestChatGPTHTTPOmitsPaidCreate(t *testing.T) {
+	const caller = "caller-secret-token-32-bytes-min!!"
+	cfg := httpTestConfig("0.0.0.0:8000", caller)
+	cfg.Tools.Enabled = []string{"all"}
+	cfg.Tools.DisableWrite = false
+
+	svc := service.New(&backend.Fake{})
+	mcpSrv := mcpserver.NewServer(mcpserver.Options{Name: "noderings-mcp", Version: "0.1.0", Logger: zerolog.Nop()})
+	tools.RegisterAll(mcpSrv, svc, cfg)
+	chatSrv := mcpserver.NewServer(mcpserver.Options{Name: "noderings-mcp", Version: "0.1.0", Logger: zerolog.Nop(), OmitPaidCreate: true})
+	tools.RegisterAll(chatSrv, svc, cfg)
+
+	h, err := newMCPHTTPHandlerWithSessions(cfg, mcpSrv, chatSrv, zerolog.Nop(), true, nil)
+	require.NoError(t, err)
+	ts := httptest.NewServer(h)
+	defer ts.Close()
+
+	mcpNames := listToolsOnPath(t, ts.URL+"/mcp", caller)
+	chatNames := listToolsOnPath(t, ts.URL+config.ChatGPTEndpointPath, caller)
+	require.Contains(t, mcpNames, "create_virtual_machine")
+	require.Contains(t, mcpNames, "list_virtual_machines")
+	require.NotContains(t, chatNames, "create_virtual_machine")
+	require.Contains(t, chatNames, "list_virtual_machines")
+	require.Contains(t, chatNames, "get_identity")
+}
+
+func listToolsOnPath(t *testing.T, url, caller string) []string {
+	t.Helper()
+	initBody, err := json.Marshal(initializeRPC())
+	require.NoError(t, err)
+	resp := postMCP(t, url, initBody, "Bearer "+caller)
+	defer closeHTTPBody(resp)
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+	sid := resp.Header.Get(server.HeaderKeySessionID)
+	require.NotEmpty(t, sid)
+
+	listBody, err := json.Marshal(map[string]any{
+		"jsonrpc": "2.0",
+		"id":      2,
+		"method":  "tools/list",
+	})
+	require.NoError(t, err)
+	req, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(listBody))
+	require.NoError(t, err)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+caller)
+	req.Header.Set(server.HeaderKeySessionID, sid)
+	listed, err := http.DefaultClient.Do(req)
+	require.NoError(t, err)
+	defer closeHTTPBody(listed)
+	require.Equal(t, http.StatusOK, listed.StatusCode)
+	raw, err := io.ReadAll(listed.Body)
+	require.NoError(t, err)
+	var msg map[string]any
+	require.NoError(t, json.Unmarshal(raw, &msg), string(raw))
+	result, ok := msg["result"].(map[string]any)
+	require.True(t, ok, string(raw))
+	toolsAny, ok := result["tools"].([]any)
+	require.True(t, ok, string(raw))
+	names := make([]string, 0, len(toolsAny))
+	for _, item := range toolsAny {
+		obj, ok := item.(map[string]any)
+		require.True(t, ok)
+		name, _ := obj["name"].(string)
+		names = append(names, name)
+	}
+	return names
+}
+
 func mustMCPHTTPHandler(t *testing.T, cfg *config.Config, streamable bool) http.Handler {
+
 	t.Helper()
 	h, err := newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), streamable)
 	require.NoError(t, err)

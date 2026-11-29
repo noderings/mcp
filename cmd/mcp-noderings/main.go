@@ -173,18 +173,15 @@ func run(cmd *cobra.Command, _ []string) error {
 		mcpOpts.Tracer = observability.ToolTracer(tp)
 	}
 	mcpSrv := mcpserver.NewServer(mcpOpts)
-	if oauthMode {
-		tools.RegisterAll(mcpSrv, svc, cfg)
-		log.Info().Msg("registered all enabled tools for oauth session filtering")
-	} else if skipped := tools.Register(mcpSrv, svc, cfg, org); len(skipped) > 0 {
-		level := zerolog.InfoLevel
-		if !org.Known() {
-			level = zerolog.WarnLevel
-		}
-		log.WithLevel(level).
-			Str("org_type", org.String()).
-			Strs("skipped_groups", skipped).
-			Msg("enabled tool groups not registered for this organization type")
+	registerMCPTools(mcpSrv, svc, cfg, org, oauthMode, log)
+
+	var chatSrv *server.MCPServer
+	if cfg.IsHTTPTransport() {
+		chatOpts := mcpOpts
+		chatOpts.OmitPaidCreate = true
+		chatSrv = mcpserver.NewServer(chatOpts)
+		registerMCPTools(chatSrv, svc, cfg, org, oauthMode, zerolog.Nop())
+		log.Info().Str("path", config.ChatGPTEndpointPath).Msg("registered ChatGPT endpoint without paid-create tools")
 	}
 
 	ready.Store(true)
@@ -198,9 +195,9 @@ func run(cmd *cobra.Command, _ []string) error {
 	case "stdio":
 		return serveStdio(ctx, mcpSrv)
 	case "streamable-http":
-		return serveHTTP(ctx, cfg, mcpSrv, log, true, &ready)
+		return serveHTTP(ctx, cfg, mcpSrv, chatSrv, log, true, &ready)
 	case "sse":
-		return serveHTTP(ctx, cfg, mcpSrv, log, false, &ready)
+		return serveHTTP(ctx, cfg, mcpSrv, chatSrv, log, false, &ready)
 	default:
 		return fmt.Errorf("unknown transport %q", cfg.Transport)
 	}
@@ -249,25 +246,51 @@ func isBenignStdioExit(err error) bool {
 	return strings.Contains(msg, "EOF") || strings.Contains(msg, "closed")
 }
 
-func newMCPHTTPHandler(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool) (http.Handler, error) {
-	return newMCPHTTPHandlerWithSessions(cfg, mcpSrv, log, streamable, nil)
+func registerMCPTools(mcpSrv *server.MCPServer, svc *service.Service, cfg *config.Config, org backend.OrgType, oauthMode bool, log zerolog.Logger) {
+	if oauthMode {
+		tools.RegisterAll(mcpSrv, svc, cfg)
+		log.Info().Msg("registered all enabled tools for oauth session filtering")
+		return
+	}
+	if skipped := tools.Register(mcpSrv, svc, cfg, org); len(skipped) > 0 {
+		level := zerolog.InfoLevel
+		if !org.Known() {
+			level = zerolog.WarnLevel
+		}
+		log.WithLevel(level).
+			Str("org_type", org.String()).
+			Strs("skipped_groups", skipped).
+			Msg("enabled tool groups not registered for this organization type")
+	}
 }
 
-func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool, sessions *httpx.SessionBinder) (http.Handler, error) {
-	var handler http.Handler
+func mcpTransportHandler(cfg *config.Config, mcpSrv *server.MCPServer, endpointPath string, streamable bool) http.Handler {
 	if streamable {
 		opts := []server.StreamableHTTPOption{
-			server.WithEndpointPath(cfg.HTTP.EndpointPath),
+			server.WithEndpointPath(endpointPath),
 		}
 		if cfg.Session.IdleTimeout > 0 {
 			opts = append(opts, server.WithSessionIdleTTL(cfg.Session.IdleTimeout))
 		}
-		handler = server.NewStreamableHTTPServer(mcpSrv, opts...)
-	} else {
-		handler = server.NewSSEServer(mcpSrv,
-			server.WithSSEEndpoint(cfg.HTTP.EndpointPath),
-			server.WithMessageEndpoint(cfg.HTTP.EndpointPath+"/message"),
-		)
+		return server.NewStreamableHTTPServer(mcpSrv, opts...)
+	}
+	return server.NewSSEServer(mcpSrv,
+		server.WithSSEEndpoint(endpointPath),
+		server.WithMessageEndpoint(endpointPath+"/message"),
+	)
+}
+
+func newMCPHTTPHandler(cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool) (http.Handler, error) {
+	return newMCPHTTPHandlerWithSessions(cfg, mcpSrv, nil, log, streamable, nil)
+}
+
+func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv, chatSrv *server.MCPServer, log zerolog.Logger, streamable bool, sessions *httpx.SessionBinder) (http.Handler, error) {
+	handler := mcpTransportHandler(cfg, mcpSrv, cfg.HTTP.EndpointPath, streamable)
+	if chatSrv != nil {
+		mux := http.NewServeMux()
+		mux.Handle(cfg.HTTP.EndpointPath, handler)
+		mux.Handle(config.ChatGPTEndpointPath, mcpTransportHandler(cfg, chatSrv, config.ChatGPTEndpointPath, streamable))
+		handler = mux
 	}
 
 	hosts := cfg.HTTP.AllowedHosts
@@ -318,10 +341,10 @@ func newMCPHTTPHandlerWithSessions(cfg *config.Config, mcpSrv *server.MCPServer,
 	return httpx.Wrap(handler, opts), nil
 }
 
-func serveHTTP(ctx context.Context, cfg *config.Config, mcpSrv *server.MCPServer, log zerolog.Logger, streamable bool, ready *atomic.Bool) error {
+func serveHTTP(ctx context.Context, cfg *config.Config, mcpSrv, chatSrv *server.MCPServer, log zerolog.Logger, streamable bool, ready *atomic.Bool) error {
 	sessions := httpx.NewSessionBinder(cfg.Session.IdleTimeout)
 	defer sessions.Close()
-	handler, err := newMCPHTTPHandlerWithSessions(cfg, mcpSrv, log, streamable, sessions)
+	handler, err := newMCPHTTPHandlerWithSessions(cfg, mcpSrv, chatSrv, log, streamable, sessions)
 	if err != nil {
 		return err
 	}
@@ -338,7 +361,7 @@ func serveHTTP(ctx context.Context, cfg *config.Config, mcpSrv *server.MCPServer
 
 	errCh := make(chan error, 1)
 	go func() {
-		log.Info().Str("address", cfg.HTTP.Address).Str("path", cfg.HTTP.EndpointPath).Msg("listening")
+		log.Info().Str("address", cfg.HTTP.Address).Str("path", cfg.HTTP.EndpointPath).Str("chatgpt_path", config.ChatGPTEndpointPath).Msg("listening")
 		var err error
 		if cfg.HTTP.TLSCertFile != "" && cfg.HTTP.TLSKeyFile != "" {
 			err = srv.ListenAndServeTLS(cfg.HTTP.TLSCertFile, cfg.HTTP.TLSKeyFile)
