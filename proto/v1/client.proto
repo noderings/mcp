@@ -326,6 +326,12 @@ enum DnsZoneState {
   DNS_ZONE_STATE_DELETING = 4;
 }
 
+enum DnsZoneDelegationIssue {
+  DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED = 0;
+
+  DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH = 1;
+}
+
 enum DnssecMode {
   DNSSEC_MODE_UNSPECIFIED = 0;
   DNSSEC_MODE_UNSIGNED = 1;
@@ -344,6 +350,9 @@ message DnsZone {
   bool geo_enabled = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
   string organization_id = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
   Timestamps timestamps = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  DnsZoneDelegationIssue delegation_issue = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  repeated uint32 stale_ds_key_tags = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 message DnsRecord {
@@ -353,5 +362,15 @@ message DnsRecord {
   uint32 ttl = 3;
   repeated string rdata = 4;
   bool system = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+message DnsGeoRecord {
+  string name = 1;
+  string type = 2;
+  uint32 ttl = 3;
+  string default_rdata = 4;
+  map<string, string> continents = 5;
+  map<string, string> countries = 6;
+  map<string, string> regions = 7;
 }
 

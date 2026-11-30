@@ -21,6 +21,9 @@ type Client interface {
 	ListDNSZones(ctx context.Context) ([]DNSZoneSummary, error)
 	GetDNSZone(ctx context.Context, id string) (*DNSZoneSummary, error)
 	ListDNSRecords(ctx context.Context, zoneID string) ([]DNSRecordSummary, error)
+	ListDNSGeoRecords(ctx context.Context, zoneID string) ([]DNSGeoRecord, error)
+	ListDNSGeoLocations(ctx context.Context, kind string) ([]DNSGeoLocation, error)
+	CheckDNSGeoRecord(ctx context.Context, in CheckDNSGeoRecordParams) (*DNSGeoCheckResult, error)
 
 	ListTickets(ctx context.Context) ([]TicketSummary, error)
 	GetTicket(ctx context.Context, id string) (*TicketSummary, error)
@@ -65,6 +68,8 @@ type Client interface {
 	CreateSnapshot(ctx context.Context, vmID, description string) (*WriteResult, error)
 	CreateDNSZone(ctx context.Context, name string) (*DNSZoneSummary, error)
 	CreateDNSRecord(ctx context.Context, in CreateDNSRecordParams) (*DNSRecordSummary, error)
+	UpsertDNSGeoRecord(ctx context.Context, in UpsertDNSGeoRecordParams) (*DNSGeoRecord, error)
+	DeleteDNSGeoRecord(ctx context.Context, zoneID, name, recordType string) (*WriteResult, error)
 	CreateTicket(ctx context.Context, title, message string) (*TicketSummary, error)
 
 	CreateNetwork(ctx context.Context, in CreateNetworkParams) (*WriteResult, error)

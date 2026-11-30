@@ -45,7 +45,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 	}
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
-		"create_dns_zone", "upsert_dns_record", "create_ticket",
+		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
 	}
 
 	t.Run("identity_and_vms", func(t *testing.T) {
@@ -97,6 +97,7 @@ var (
 		"list_snapshots", "list_backups",
 		"list_firewall_rulesets", "get_firewall_ruleset",
 		"list_dns_zones", "get_dns_zone", "list_dns_records",
+		"list_dns_geo_locations", "list_dns_geo_records", "check_dns_geo_record",
 		"list_ssh_keys",
 		"list_marketplace_offerings", "get_marketplace_plan",
 	}
@@ -216,7 +217,7 @@ func TestAudienceAllows(t *testing.T) {
 func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
-		"create_dns_zone", "upsert_dns_record", "create_ticket",
+		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
 	}
 
 	t.Run("enabled_when_disable_write_false", func(t *testing.T) {
@@ -368,6 +369,45 @@ func TestCallWriteTools(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.False(t, res.IsError)
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{
+		Params: mcp.CallToolParams{
+			Name: "upsert_dns_geo_record",
+			Arguments: map[string]any{
+				"zone_id":        zoneID,
+				"name":           "app",
+				"type":           "A",
+				"default_target": "203.0.113.1",
+				"continents":     map[string]any{"EU": "203.0.113.2"},
+				"countries":      map[string]any{"US": "203.0.113.3"},
+			},
+		},
+	})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Equal(t, 1, fake.UpsertDNSGeoRecordCalls)
+	require.Equal(t, map[string]string{"EU": "203.0.113.2"}, fake.LastUpsertDNSGeoRecord.Record.Continents)
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{
+		Params: mcp.CallToolParams{
+			Name:      "check_dns_geo_record",
+			Arguments: map[string]any{"zone_id": zoneID, "name": "app", "type": "A", "continent": "EU"},
+		},
+	})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Contains(t, res.Content[0].(mcp.TextContent).Text, "203.0.113.2")
+
+	res, err = c.CallTool(ctx, mcp.CallToolRequest{
+		Params: mcp.CallToolParams{
+			Name:      "delete_dns_geo_record",
+			Arguments: map[string]any{"zone_id": zoneID, "name": "app", "type": "A"},
+		},
+	})
+	require.NoError(t, err)
+	require.False(t, res.IsError)
+	require.Equal(t, 1, fake.DeleteDNSGeoRecordCalls)
+	require.Empty(t, fake.GeoRecords)
 
 	res, err = c.CallTool(ctx, mcp.CallToolRequest{
 		Params: mcp.CallToolParams{
@@ -530,6 +570,8 @@ func TestToolAnnotations(t *testing.T) {
 		"create_snapshot":              {false, false},
 		"create_dns_zone":              {false, false},
 		"upsert_dns_record":            {true, true},
+		"upsert_dns_geo_record":        {true, true},
+		"delete_dns_geo_record":        {true, true},
 		"create_ticket":                {false, false},
 		"create_network":               {false, false},
 		"create_prefix":                {false, false},
