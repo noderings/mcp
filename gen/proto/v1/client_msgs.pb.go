@@ -3164,6 +3164,538 @@ func (x *UpsertDnsRecordRequest) GetRecord() *DnsRecord {
 	return nil
 }
 
+type UpsertDnsGeoRecordRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ZoneId        string                 `protobuf:"bytes,1,opt,name=zone_id,json=zoneId,proto3" json:"zone_id,omitempty"`
+	Record        *DnsGeoRecord          `protobuf:"bytes,2,opt,name=record,proto3" json:"record,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpsertDnsGeoRecordRequest) Reset() {
+	*x = UpsertDnsGeoRecordRequest{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpsertDnsGeoRecordRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpsertDnsGeoRecordRequest) ProtoMessage() {}
+
+func (x *UpsertDnsGeoRecordRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpsertDnsGeoRecordRequest.ProtoReflect.Descriptor instead.
+func (*UpsertDnsGeoRecordRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *UpsertDnsGeoRecordRequest) GetZoneId() string {
+	if x != nil {
+		return x.ZoneId
+	}
+	return ""
+}
+
+func (x *UpsertDnsGeoRecordRequest) GetRecord() *DnsGeoRecord {
+	if x != nil {
+		return x.Record
+	}
+	return nil
+}
+
+type ListDnsGeoRecordsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ZoneId        string                 `protobuf:"bytes,1,opt,name=zone_id,json=zoneId,proto3" json:"zone_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDnsGeoRecordsRequest) Reset() {
+	*x = ListDnsGeoRecordsRequest{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDnsGeoRecordsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDnsGeoRecordsRequest) ProtoMessage() {}
+
+func (x *ListDnsGeoRecordsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDnsGeoRecordsRequest.ProtoReflect.Descriptor instead.
+func (*ListDnsGeoRecordsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ListDnsGeoRecordsRequest) GetZoneId() string {
+	if x != nil {
+		return x.ZoneId
+	}
+	return ""
+}
+
+type ListDnsGeoRecordsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Records       []*DnsGeoRecord        `protobuf:"bytes,1,rep,name=records,proto3" json:"records,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDnsGeoRecordsResponse) Reset() {
+	*x = ListDnsGeoRecordsResponse{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDnsGeoRecordsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDnsGeoRecordsResponse) ProtoMessage() {}
+
+func (x *ListDnsGeoRecordsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDnsGeoRecordsResponse.ProtoReflect.Descriptor instead.
+func (*ListDnsGeoRecordsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ListDnsGeoRecordsResponse) GetRecords() []*DnsGeoRecord {
+	if x != nil {
+		return x.Records
+	}
+	return nil
+}
+
+type DeleteDnsGeoRecordRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ZoneId        string                 `protobuf:"bytes,1,opt,name=zone_id,json=zoneId,proto3" json:"zone_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteDnsGeoRecordRequest) Reset() {
+	*x = DeleteDnsGeoRecordRequest{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDnsGeoRecordRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDnsGeoRecordRequest) ProtoMessage() {}
+
+func (x *DeleteDnsGeoRecordRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDnsGeoRecordRequest.ProtoReflect.Descriptor instead.
+func (*DeleteDnsGeoRecordRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *DeleteDnsGeoRecordRequest) GetZoneId() string {
+	if x != nil {
+		return x.ZoneId
+	}
+	return ""
+}
+
+func (x *DeleteDnsGeoRecordRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeleteDnsGeoRecordRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+type ListDnsGeoLocationsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDnsGeoLocationsRequest) Reset() {
+	*x = ListDnsGeoLocationsRequest{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDnsGeoLocationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDnsGeoLocationsRequest) ProtoMessage() {}
+
+func (x *ListDnsGeoLocationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDnsGeoLocationsRequest.ProtoReflect.Descriptor instead.
+func (*ListDnsGeoLocationsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ListDnsGeoLocationsRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+type DnsGeoLocation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Kind          string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	Parent        string                 `protobuf:"bytes,4,opt,name=parent,proto3" json:"parent,omitempty"`
+	Continent     string                 `protobuf:"bytes,5,opt,name=continent,proto3" json:"continent,omitempty"`
+	Latitude      float64                `protobuf:"fixed64,6,opt,name=latitude,proto3" json:"latitude,omitempty"`
+	Longitude     float64                `protobuf:"fixed64,7,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Members       []string               `protobuf:"bytes,8,rep,name=members,proto3" json:"members,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DnsGeoLocation) Reset() {
+	*x = DnsGeoLocation{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DnsGeoLocation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DnsGeoLocation) ProtoMessage() {}
+
+func (x *DnsGeoLocation) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DnsGeoLocation.ProtoReflect.Descriptor instead.
+func (*DnsGeoLocation) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *DnsGeoLocation) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *DnsGeoLocation) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DnsGeoLocation) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *DnsGeoLocation) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *DnsGeoLocation) GetContinent() string {
+	if x != nil {
+		return x.Continent
+	}
+	return ""
+}
+
+func (x *DnsGeoLocation) GetLatitude() float64 {
+	if x != nil {
+		return x.Latitude
+	}
+	return 0
+}
+
+func (x *DnsGeoLocation) GetLongitude() float64 {
+	if x != nil {
+		return x.Longitude
+	}
+	return 0
+}
+
+func (x *DnsGeoLocation) GetMembers() []string {
+	if x != nil {
+		return x.Members
+	}
+	return nil
+}
+
+type ListDnsGeoLocationsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Locations     []*DnsGeoLocation      `protobuf:"bytes,1,rep,name=locations,proto3" json:"locations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDnsGeoLocationsResponse) Reset() {
+	*x = ListDnsGeoLocationsResponse{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDnsGeoLocationsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDnsGeoLocationsResponse) ProtoMessage() {}
+
+func (x *ListDnsGeoLocationsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDnsGeoLocationsResponse.ProtoReflect.Descriptor instead.
+func (*ListDnsGeoLocationsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *ListDnsGeoLocationsResponse) GetLocations() []*DnsGeoLocation {
+	if x != nil {
+		return x.Locations
+	}
+	return nil
+}
+
+type CheckDnsGeoRecordRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ZoneId        string                 `protobuf:"bytes,1,opt,name=zone_id,json=zoneId,proto3" json:"zone_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	Continent     string                 `protobuf:"bytes,4,opt,name=continent,proto3" json:"continent,omitempty"`
+	Country       string                 `protobuf:"bytes,5,opt,name=country,proto3" json:"country,omitempty"`
+	Region        string                 `protobuf:"bytes,6,opt,name=region,proto3" json:"region,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDnsGeoRecordRequest) Reset() {
+	*x = CheckDnsGeoRecordRequest{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDnsGeoRecordRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDnsGeoRecordRequest) ProtoMessage() {}
+
+func (x *CheckDnsGeoRecordRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDnsGeoRecordRequest.ProtoReflect.Descriptor instead.
+func (*CheckDnsGeoRecordRequest) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *CheckDnsGeoRecordRequest) GetZoneId() string {
+	if x != nil {
+		return x.ZoneId
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordRequest) GetContinent() string {
+	if x != nil {
+		return x.Continent
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordRequest) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+type CheckDnsGeoRecordResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rdata         string                 `protobuf:"bytes,1,opt,name=rdata,proto3" json:"rdata,omitempty"`
+	MatchedBy     string                 `protobuf:"bytes,2,opt,name=matched_by,json=matchedBy,proto3" json:"matched_by,omitempty"`
+	MatchedCode   string                 `protobuf:"bytes,3,opt,name=matched_code,json=matchedCode,proto3" json:"matched_code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckDnsGeoRecordResponse) Reset() {
+	*x = CheckDnsGeoRecordResponse{}
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckDnsGeoRecordResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckDnsGeoRecordResponse) ProtoMessage() {}
+
+func (x *CheckDnsGeoRecordResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_msgs_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckDnsGeoRecordResponse.ProtoReflect.Descriptor instead.
+func (*CheckDnsGeoRecordResponse) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_msgs_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *CheckDnsGeoRecordResponse) GetRdata() string {
+	if x != nil {
+		return x.Rdata
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordResponse) GetMatchedBy() string {
+	if x != nil {
+		return x.MatchedBy
+	}
+	return ""
+}
+
+func (x *CheckDnsGeoRecordResponse) GetMatchedCode() string {
+	if x != nil {
+		return x.MatchedCode
+	}
+	return ""
+}
+
 var File_proto_v1_client_msgs_proto protoreflect.FileDescriptor
 
 const file_proto_v1_client_msgs_proto_rawDesc = "" +
@@ -3442,7 +3974,43 @@ const file_proto_v1_client_msgs_proto_rawDesc = "" +
 	"\x05types\x18\x05 \x03(\tR\x05types\"\xbf\x01\n" +
 	"\x16UpsertDnsRecordRequest\x12p\n" +
 	"\azone_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06zoneId\x123\n" +
-	"\x06record\x18\x02 \x01(\v2\x13.proto.v1.DnsRecordB\x06\xbaH\x03\xc8\x01\x01R\x06record*\xde\x02\n" +
+	"\x06record\x18\x02 \x01(\v2\x13.proto.v1.DnsRecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\"\xc5\x01\n" +
+	"\x19UpsertDnsGeoRecordRequest\x12p\n" +
+	"\azone_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06zoneId\x126\n" +
+	"\x06record\x18\x02 \x01(\v2\x16.proto.v1.DnsGeoRecordB\x06\xbaH\x03\xc8\x01\x01R\x06record\"\x8c\x01\n" +
+	"\x18ListDnsGeoRecordsRequest\x12p\n" +
+	"\azone_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06zoneId\"M\n" +
+	"\x19ListDnsGeoRecordsResponse\x120\n" +
+	"\arecords\x18\x01 \x03(\v2\x16.proto.v1.DnsGeoRecordR\arecords\"\xc5\x01\n" +
+	"\x19DeleteDnsGeoRecordRequest\x12p\n" +
+	"\azone_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06zoneId\x12\x1a\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x1a\n" +
+	"\x04type\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04type\"0\n" +
+	"\x1aListDnsGeoLocationsRequest\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\"\xd6\x01\n" +
+	"\x0eDnsGeoLocation\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x16\n" +
+	"\x06parent\x18\x04 \x01(\tR\x06parent\x12\x1c\n" +
+	"\tcontinent\x18\x05 \x01(\tR\tcontinent\x12\x1a\n" +
+	"\blatitude\x18\x06 \x01(\x01R\blatitude\x12\x1c\n" +
+	"\tlongitude\x18\a \x01(\x01R\tlongitude\x12\x18\n" +
+	"\amembers\x18\b \x03(\tR\amembers\"U\n" +
+	"\x1bListDnsGeoLocationsResponse\x126\n" +
+	"\tlocations\x18\x01 \x03(\v2\x18.proto.v1.DnsGeoLocationR\tlocations\"\x94\x02\n" +
+	"\x18CheckDnsGeoRecordRequest\x12p\n" +
+	"\azone_id\x18\x01 \x01(\tBW\xbaHT\xc8\x01\x01rO2M^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$R\x06zoneId\x12\x1a\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x1a\n" +
+	"\x04type\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04type\x12\x1c\n" +
+	"\tcontinent\x18\x04 \x01(\tR\tcontinent\x12\x18\n" +
+	"\acountry\x18\x05 \x01(\tR\acountry\x12\x16\n" +
+	"\x06region\x18\x06 \x01(\tR\x06region\"s\n" +
+	"\x19CheckDnsGeoRecordResponse\x12\x14\n" +
+	"\x05rdata\x18\x01 \x01(\tR\x05rdata\x12\x1d\n" +
+	"\n" +
+	"matched_by\x18\x02 \x01(\tR\tmatchedBy\x12!\n" +
+	"\fmatched_code\x18\x03 \x01(\tR\vmatchedCode*\xde\x02\n" +
 	"\vComputeType\x12\x1c\n" +
 	"\x18COMPUTE_TYPE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cCOMPUTE_TYPE_GENERAL_COMPUTE\x10\x01\x12\x1f\n" +
@@ -3477,7 +4045,7 @@ func file_proto_v1_client_msgs_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_v1_client_msgs_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_proto_v1_client_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
+var file_proto_v1_client_msgs_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
 var file_proto_v1_client_msgs_proto_goTypes = []any{
 	(ComputeType)(0),                          // 0: proto.v1.ComputeType
 	(ComputeCategory)(0),                      // 1: proto.v1.ComputeCategory
@@ -3525,97 +4093,110 @@ var file_proto_v1_client_msgs_proto_goTypes = []any{
 	(*ListDnsRecordsRequest)(nil),             // 43: proto.v1.ListDnsRecordsRequest
 	(*ListDnsRecordsResponse)(nil),            // 44: proto.v1.ListDnsRecordsResponse
 	(*UpsertDnsRecordRequest)(nil),            // 45: proto.v1.UpsertDnsRecordRequest
-	nil,                                       // 46: proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
-	nil,                                       // 47: proto.v1.CreateTicketRequest.TemplateVariablesEntry
-	nil,                                       // 48: proto.v1.GetTicketResponse.UserDetailsEntry
-	nil,                                       // 49: proto.v1.GetTicketResponse.OrganizationDetailsEntry
-	nil,                                       // 50: proto.v1.ListTicketsResponse.UserDetailsEntry
-	nil,                                       // 51: proto.v1.ListTicketsResponse.OrganizationDetailsEntry
-	(Distro)(0),                               // 52: proto.v1.Distro
-	(*CouponInput)(nil),                       // 53: proto.v1.CouponInput
-	(*VirtualMachine)(nil),                    // 54: proto.v1.VirtualMachine
-	(OperationStatus)(0),                      // 55: proto.v1.OperationStatus
-	(*Ticket)(nil),                            // 56: proto.v1.Ticket
-	(*Timestamps)(nil),                        // 57: proto.v1.Timestamps
-	(TicketStatus)(0),                         // 58: proto.v1.TicketStatus
-	(CaseType)(0),                             // 59: proto.v1.CaseType
-	(TicketPriority)(0),                       // 60: proto.v1.TicketPriority
-	(BillingType)(0),                          // 61: proto.v1.BillingType
-	(BillingPeriod)(0),                        // 62: proto.v1.BillingPeriod
-	(PricingModel)(0),                         // 63: proto.v1.PricingModel
-	(ProductType)(0),                          // 64: proto.v1.ProductType
-	(*structpb.Struct)(nil),                   // 65: google.protobuf.Struct
-	(*PlanPrice)(nil),                         // 66: proto.v1.PlanPrice
-	(BackupStatus)(0),                         // 67: proto.v1.BackupStatus
-	(*Backup)(nil),                            // 68: proto.v1.Backup
-	(SnapshotStatus)(0),                       // 69: proto.v1.SnapshotStatus
-	(*Snapshot)(nil),                          // 70: proto.v1.Snapshot
-	(*DnsRecord)(nil),                         // 71: proto.v1.DnsRecord
-	(*DnsZone)(nil),                           // 72: proto.v1.DnsZone
+	(*UpsertDnsGeoRecordRequest)(nil),         // 46: proto.v1.UpsertDnsGeoRecordRequest
+	(*ListDnsGeoRecordsRequest)(nil),          // 47: proto.v1.ListDnsGeoRecordsRequest
+	(*ListDnsGeoRecordsResponse)(nil),         // 48: proto.v1.ListDnsGeoRecordsResponse
+	(*DeleteDnsGeoRecordRequest)(nil),         // 49: proto.v1.DeleteDnsGeoRecordRequest
+	(*ListDnsGeoLocationsRequest)(nil),        // 50: proto.v1.ListDnsGeoLocationsRequest
+	(*DnsGeoLocation)(nil),                    // 51: proto.v1.DnsGeoLocation
+	(*ListDnsGeoLocationsResponse)(nil),       // 52: proto.v1.ListDnsGeoLocationsResponse
+	(*CheckDnsGeoRecordRequest)(nil),          // 53: proto.v1.CheckDnsGeoRecordRequest
+	(*CheckDnsGeoRecordResponse)(nil),         // 54: proto.v1.CheckDnsGeoRecordResponse
+	nil,                                       // 55: proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
+	nil,                                       // 56: proto.v1.CreateTicketRequest.TemplateVariablesEntry
+	nil,                                       // 57: proto.v1.GetTicketResponse.UserDetailsEntry
+	nil,                                       // 58: proto.v1.GetTicketResponse.OrganizationDetailsEntry
+	nil,                                       // 59: proto.v1.ListTicketsResponse.UserDetailsEntry
+	nil,                                       // 60: proto.v1.ListTicketsResponse.OrganizationDetailsEntry
+	(Distro)(0),                               // 61: proto.v1.Distro
+	(*CouponInput)(nil),                       // 62: proto.v1.CouponInput
+	(*VirtualMachine)(nil),                    // 63: proto.v1.VirtualMachine
+	(OperationStatus)(0),                      // 64: proto.v1.OperationStatus
+	(*Ticket)(nil),                            // 65: proto.v1.Ticket
+	(*Timestamps)(nil),                        // 66: proto.v1.Timestamps
+	(TicketStatus)(0),                         // 67: proto.v1.TicketStatus
+	(CaseType)(0),                             // 68: proto.v1.CaseType
+	(TicketPriority)(0),                       // 69: proto.v1.TicketPriority
+	(BillingType)(0),                          // 70: proto.v1.BillingType
+	(BillingPeriod)(0),                        // 71: proto.v1.BillingPeriod
+	(PricingModel)(0),                         // 72: proto.v1.PricingModel
+	(ProductType)(0),                          // 73: proto.v1.ProductType
+	(*structpb.Struct)(nil),                   // 74: google.protobuf.Struct
+	(*PlanPrice)(nil),                         // 75: proto.v1.PlanPrice
+	(BackupStatus)(0),                         // 76: proto.v1.BackupStatus
+	(*Backup)(nil),                            // 77: proto.v1.Backup
+	(SnapshotStatus)(0),                       // 78: proto.v1.SnapshotStatus
+	(*Snapshot)(nil),                          // 79: proto.v1.Snapshot
+	(*DnsRecord)(nil),                         // 80: proto.v1.DnsRecord
+	(*DnsZone)(nil),                           // 81: proto.v1.DnsZone
+	(*DnsGeoRecord)(nil),                      // 82: proto.v1.DnsGeoRecord
 }
 var file_proto_v1_client_msgs_proto_depIdxs = []int32{
-	52, // 0: proto.v1.CreateVirtualMachineRequest.distro:type_name -> proto.v1.Distro
-	53, // 1: proto.v1.CreateVirtualMachineRequest.coupon:type_name -> proto.v1.CouponInput
-	46, // 2: proto.v1.CreateVirtualMachineRequest.instant_app_variables:type_name -> proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
-	54, // 3: proto.v1.CreateVirtualMachineResponse.virtual_machine:type_name -> proto.v1.VirtualMachine
-	55, // 4: proto.v1.ListVirtualMachinesRequest.filter_operation_status:type_name -> proto.v1.OperationStatus
-	54, // 5: proto.v1.ListVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.VirtualMachine
-	56, // 6: proto.v1.CreateTicketRequest.ticket:type_name -> proto.v1.Ticket
-	47, // 7: proto.v1.CreateTicketRequest.template_variables:type_name -> proto.v1.CreateTicketRequest.TemplateVariablesEntry
-	56, // 8: proto.v1.CreateTicketResponse.ticket:type_name -> proto.v1.Ticket
-	57, // 9: proto.v1.TicketMessage.timestamps:type_name -> proto.v1.Timestamps
-	56, // 10: proto.v1.GetTicketResponse.ticket:type_name -> proto.v1.Ticket
+	61, // 0: proto.v1.CreateVirtualMachineRequest.distro:type_name -> proto.v1.Distro
+	62, // 1: proto.v1.CreateVirtualMachineRequest.coupon:type_name -> proto.v1.CouponInput
+	55, // 2: proto.v1.CreateVirtualMachineRequest.instant_app_variables:type_name -> proto.v1.CreateVirtualMachineRequest.InstantAppVariablesEntry
+	63, // 3: proto.v1.CreateVirtualMachineResponse.virtual_machine:type_name -> proto.v1.VirtualMachine
+	64, // 4: proto.v1.ListVirtualMachinesRequest.filter_operation_status:type_name -> proto.v1.OperationStatus
+	63, // 5: proto.v1.ListVirtualMachinesResponse.virtual_machines:type_name -> proto.v1.VirtualMachine
+	65, // 6: proto.v1.CreateTicketRequest.ticket:type_name -> proto.v1.Ticket
+	56, // 7: proto.v1.CreateTicketRequest.template_variables:type_name -> proto.v1.CreateTicketRequest.TemplateVariablesEntry
+	65, // 8: proto.v1.CreateTicketResponse.ticket:type_name -> proto.v1.Ticket
+	66, // 9: proto.v1.TicketMessage.timestamps:type_name -> proto.v1.Timestamps
+	65, // 10: proto.v1.GetTicketResponse.ticket:type_name -> proto.v1.Ticket
 	13, // 11: proto.v1.GetTicketResponse.thread:type_name -> proto.v1.TicketMessage
-	48, // 12: proto.v1.GetTicketResponse.user_details:type_name -> proto.v1.GetTicketResponse.UserDetailsEntry
-	49, // 13: proto.v1.GetTicketResponse.organization_details:type_name -> proto.v1.GetTicketResponse.OrganizationDetailsEntry
-	58, // 14: proto.v1.ListTicketsRequest.filter_ticket_status:type_name -> proto.v1.TicketStatus
-	59, // 15: proto.v1.ListTicketsRequest.filter_case_type:type_name -> proto.v1.CaseType
-	60, // 16: proto.v1.ListTicketsRequest.filter_priority:type_name -> proto.v1.TicketPriority
-	56, // 17: proto.v1.ListTicketsResponse.tickets:type_name -> proto.v1.Ticket
-	50, // 18: proto.v1.ListTicketsResponse.user_details:type_name -> proto.v1.ListTicketsResponse.UserDetailsEntry
-	51, // 19: proto.v1.ListTicketsResponse.organization_details:type_name -> proto.v1.ListTicketsResponse.OrganizationDetailsEntry
-	61, // 20: proto.v1.SearchMarketplaceRequest.filter_billing_type:type_name -> proto.v1.BillingType
-	61, // 21: proto.v1.MarketplaceSearchParsedQuery.filter_billing_type:type_name -> proto.v1.BillingType
+	57, // 12: proto.v1.GetTicketResponse.user_details:type_name -> proto.v1.GetTicketResponse.UserDetailsEntry
+	58, // 13: proto.v1.GetTicketResponse.organization_details:type_name -> proto.v1.GetTicketResponse.OrganizationDetailsEntry
+	67, // 14: proto.v1.ListTicketsRequest.filter_ticket_status:type_name -> proto.v1.TicketStatus
+	68, // 15: proto.v1.ListTicketsRequest.filter_case_type:type_name -> proto.v1.CaseType
+	69, // 16: proto.v1.ListTicketsRequest.filter_priority:type_name -> proto.v1.TicketPriority
+	65, // 17: proto.v1.ListTicketsResponse.tickets:type_name -> proto.v1.Ticket
+	59, // 18: proto.v1.ListTicketsResponse.user_details:type_name -> proto.v1.ListTicketsResponse.UserDetailsEntry
+	60, // 19: proto.v1.ListTicketsResponse.organization_details:type_name -> proto.v1.ListTicketsResponse.OrganizationDetailsEntry
+	70, // 20: proto.v1.SearchMarketplaceRequest.filter_billing_type:type_name -> proto.v1.BillingType
+	70, // 21: proto.v1.MarketplaceSearchParsedQuery.filter_billing_type:type_name -> proto.v1.BillingType
 	0,  // 22: proto.v1.MarketplaceSearchParsedQuery.filter_compute_type:type_name -> proto.v1.ComputeType
 	1,  // 23: proto.v1.MarketplaceSearchParsedQuery.filter_compute_category:type_name -> proto.v1.ComputeCategory
-	62, // 24: proto.v1.MarketplaceSearchPlanPriceSummary.billing_period:type_name -> proto.v1.BillingPeriod
-	63, // 25: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_model:type_name -> proto.v1.PricingModel
-	64, // 26: proto.v1.MarketplaceSearchPlanPriceSummary.product_type:type_name -> proto.v1.ProductType
-	65, // 27: proto.v1.MarketplaceSearchPlanPriceSummary.metadata:type_name -> google.protobuf.Struct
-	65, // 28: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_formula:type_name -> google.protobuf.Struct
-	61, // 29: proto.v1.MarketplaceSearchResult.billing_type:type_name -> proto.v1.BillingType
+	71, // 24: proto.v1.MarketplaceSearchPlanPriceSummary.billing_period:type_name -> proto.v1.BillingPeriod
+	72, // 25: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_model:type_name -> proto.v1.PricingModel
+	73, // 26: proto.v1.MarketplaceSearchPlanPriceSummary.product_type:type_name -> proto.v1.ProductType
+	74, // 27: proto.v1.MarketplaceSearchPlanPriceSummary.metadata:type_name -> google.protobuf.Struct
+	74, // 28: proto.v1.MarketplaceSearchPlanPriceSummary.pricing_formula:type_name -> google.protobuf.Struct
+	70, // 29: proto.v1.MarketplaceSearchResult.billing_type:type_name -> proto.v1.BillingType
 	22, // 30: proto.v1.MarketplaceSearchResult.plan_price:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
 	22, // 31: proto.v1.MarketplaceSearchResult.addon_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
 	22, // 32: proto.v1.MarketplaceSearchResult.bandwidth_prices:type_name -> proto.v1.MarketplaceSearchPlanPriceSummary
-	61, // 33: proto.v1.GetMarketplacePlanResponse.billing_type:type_name -> proto.v1.BillingType
-	66, // 34: proto.v1.GetMarketplacePlanResponse.plan_prices:type_name -> proto.v1.PlanPrice
+	70, // 33: proto.v1.GetMarketplacePlanResponse.billing_type:type_name -> proto.v1.BillingType
+	75, // 34: proto.v1.GetMarketplacePlanResponse.plan_prices:type_name -> proto.v1.PlanPrice
 	19, // 35: proto.v1.GetMarketplacePlanResponse.plan_regions:type_name -> proto.v1.PlanRegion
 	23, // 36: proto.v1.SearchMarketplaceResponse.results:type_name -> proto.v1.MarketplaceSearchResult
 	21, // 37: proto.v1.SearchMarketplaceResponse.parsed_query:type_name -> proto.v1.MarketplaceSearchParsedQuery
-	61, // 38: proto.v1.SearchMarketplaceResponse.applied_billing_type:type_name -> proto.v1.BillingType
-	57, // 39: proto.v1.FirewallRuleSet.timestamps:type_name -> proto.v1.Timestamps
+	70, // 38: proto.v1.SearchMarketplaceResponse.applied_billing_type:type_name -> proto.v1.BillingType
+	66, // 39: proto.v1.FirewallRuleSet.timestamps:type_name -> proto.v1.Timestamps
 	2,  // 40: proto.v1.ListFirewallRuleSetsRequest.filter_attachment:type_name -> proto.v1.FirewallRuleSetAttachmentFilter
 	27, // 41: proto.v1.ListFirewallRuleSetsResponse.rulesets:type_name -> proto.v1.FirewallRuleSet
-	67, // 42: proto.v1.ListBackupsRequest.status:type_name -> proto.v1.BackupStatus
-	68, // 43: proto.v1.ListBackupsResponse.backups:type_name -> proto.v1.Backup
-	69, // 44: proto.v1.ListSnapshotsRequest.status:type_name -> proto.v1.SnapshotStatus
-	70, // 45: proto.v1.ListSnapshotsResponse.snapshots:type_name -> proto.v1.Snapshot
-	70, // 46: proto.v1.CreateSnapshotResponse.snapshot:type_name -> proto.v1.Snapshot
-	71, // 47: proto.v1.CreateDnsZoneRequest.records:type_name -> proto.v1.DnsRecord
-	72, // 48: proto.v1.CreateDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
-	72, // 49: proto.v1.GetDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
-	72, // 50: proto.v1.ListDnsZonesResponse.zones:type_name -> proto.v1.DnsZone
-	71, // 51: proto.v1.ListDnsRecordsResponse.records:type_name -> proto.v1.DnsRecord
-	71, // 52: proto.v1.UpsertDnsRecordRequest.record:type_name -> proto.v1.DnsRecord
-	14, // 53: proto.v1.GetTicketResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
-	15, // 54: proto.v1.GetTicketResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
-	14, // 55: proto.v1.ListTicketsResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
-	15, // 56: proto.v1.ListTicketsResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
-	57, // [57:57] is the sub-list for method output_type
-	57, // [57:57] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	76, // 42: proto.v1.ListBackupsRequest.status:type_name -> proto.v1.BackupStatus
+	77, // 43: proto.v1.ListBackupsResponse.backups:type_name -> proto.v1.Backup
+	78, // 44: proto.v1.ListSnapshotsRequest.status:type_name -> proto.v1.SnapshotStatus
+	79, // 45: proto.v1.ListSnapshotsResponse.snapshots:type_name -> proto.v1.Snapshot
+	79, // 46: proto.v1.CreateSnapshotResponse.snapshot:type_name -> proto.v1.Snapshot
+	80, // 47: proto.v1.CreateDnsZoneRequest.records:type_name -> proto.v1.DnsRecord
+	81, // 48: proto.v1.CreateDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
+	81, // 49: proto.v1.GetDnsZoneResponse.zone:type_name -> proto.v1.DnsZone
+	81, // 50: proto.v1.ListDnsZonesResponse.zones:type_name -> proto.v1.DnsZone
+	80, // 51: proto.v1.ListDnsRecordsResponse.records:type_name -> proto.v1.DnsRecord
+	80, // 52: proto.v1.UpsertDnsRecordRequest.record:type_name -> proto.v1.DnsRecord
+	82, // 53: proto.v1.UpsertDnsGeoRecordRequest.record:type_name -> proto.v1.DnsGeoRecord
+	82, // 54: proto.v1.ListDnsGeoRecordsResponse.records:type_name -> proto.v1.DnsGeoRecord
+	51, // 55: proto.v1.ListDnsGeoLocationsResponse.locations:type_name -> proto.v1.DnsGeoLocation
+	14, // 56: proto.v1.GetTicketResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
+	15, // 57: proto.v1.GetTicketResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
+	14, // 58: proto.v1.ListTicketsResponse.UserDetailsEntry.value:type_name -> proto.v1.UserDetails
+	15, // 59: proto.v1.ListTicketsResponse.OrganizationDetailsEntry.value:type_name -> proto.v1.OrganizationDetails
+	60, // [60:60] is the sub-list for method output_type
+	60, // [60:60] is the sub-list for method input_type
+	60, // [60:60] is the sub-list for extension type_name
+	60, // [60:60] is the sub-list for extension extendee
+	0,  // [0:60] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_client_msgs_proto_init() }
@@ -3632,7 +4213,7 @@ func file_proto_v1_client_msgs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_client_msgs_proto_rawDesc), len(file_proto_v1_client_msgs_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   49,
+			NumMessages:   58,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

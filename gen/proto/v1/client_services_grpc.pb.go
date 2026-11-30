@@ -1227,8 +1227,13 @@ var DnsZoneService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	DnsRecordService_ListDnsRecords_FullMethodName  = "/proto.v1.DnsRecordService/ListDnsRecords"
-	DnsRecordService_UpsertDnsRecord_FullMethodName = "/proto.v1.DnsRecordService/UpsertDnsRecord"
+	DnsRecordService_ListDnsRecords_FullMethodName      = "/proto.v1.DnsRecordService/ListDnsRecords"
+	DnsRecordService_UpsertDnsRecord_FullMethodName     = "/proto.v1.DnsRecordService/UpsertDnsRecord"
+	DnsRecordService_ListDnsGeoRecords_FullMethodName   = "/proto.v1.DnsRecordService/ListDnsGeoRecords"
+	DnsRecordService_UpsertDnsGeoRecord_FullMethodName  = "/proto.v1.DnsRecordService/UpsertDnsGeoRecord"
+	DnsRecordService_DeleteDnsGeoRecord_FullMethodName  = "/proto.v1.DnsRecordService/DeleteDnsGeoRecord"
+	DnsRecordService_ListDnsGeoLocations_FullMethodName = "/proto.v1.DnsRecordService/ListDnsGeoLocations"
+	DnsRecordService_CheckDnsGeoRecord_FullMethodName   = "/proto.v1.DnsRecordService/CheckDnsGeoRecord"
 )
 
 // DnsRecordServiceClient is the client API for DnsRecordService service.
@@ -1237,6 +1242,11 @@ const (
 type DnsRecordServiceClient interface {
 	ListDnsRecords(ctx context.Context, in *ListDnsRecordsRequest, opts ...grpc.CallOption) (*ListDnsRecordsResponse, error)
 	UpsertDnsRecord(ctx context.Context, in *UpsertDnsRecordRequest, opts ...grpc.CallOption) (*DnsRecord, error)
+	ListDnsGeoRecords(ctx context.Context, in *ListDnsGeoRecordsRequest, opts ...grpc.CallOption) (*ListDnsGeoRecordsResponse, error)
+	UpsertDnsGeoRecord(ctx context.Context, in *UpsertDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error)
+	DeleteDnsGeoRecord(ctx context.Context, in *DeleteDnsGeoRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error)
+	ListDnsGeoLocations(ctx context.Context, in *ListDnsGeoLocationsRequest, opts ...grpc.CallOption) (*ListDnsGeoLocationsResponse, error)
+	CheckDnsGeoRecord(ctx context.Context, in *CheckDnsGeoRecordRequest, opts ...grpc.CallOption) (*CheckDnsGeoRecordResponse, error)
 }
 
 type dnsRecordServiceClient struct {
@@ -1267,12 +1277,67 @@ func (c *dnsRecordServiceClient) UpsertDnsRecord(ctx context.Context, in *Upsert
 	return out, nil
 }
 
+func (c *dnsRecordServiceClient) ListDnsGeoRecords(ctx context.Context, in *ListDnsGeoRecordsRequest, opts ...grpc.CallOption) (*ListDnsGeoRecordsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDnsGeoRecordsResponse)
+	err := c.cc.Invoke(ctx, DnsRecordService_ListDnsGeoRecords_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *dnsRecordServiceClient) UpsertDnsGeoRecord(ctx context.Context, in *UpsertDnsGeoRecordRequest, opts ...grpc.CallOption) (*DnsGeoRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DnsGeoRecord)
+	err := c.cc.Invoke(ctx, DnsRecordService_UpsertDnsGeoRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *dnsRecordServiceClient) DeleteDnsGeoRecord(ctx context.Context, in *DeleteDnsGeoRecordRequest, opts ...grpc.CallOption) (*SuccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuccessResponse)
+	err := c.cc.Invoke(ctx, DnsRecordService_DeleteDnsGeoRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *dnsRecordServiceClient) ListDnsGeoLocations(ctx context.Context, in *ListDnsGeoLocationsRequest, opts ...grpc.CallOption) (*ListDnsGeoLocationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDnsGeoLocationsResponse)
+	err := c.cc.Invoke(ctx, DnsRecordService_ListDnsGeoLocations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *dnsRecordServiceClient) CheckDnsGeoRecord(ctx context.Context, in *CheckDnsGeoRecordRequest, opts ...grpc.CallOption) (*CheckDnsGeoRecordResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckDnsGeoRecordResponse)
+	err := c.cc.Invoke(ctx, DnsRecordService_CheckDnsGeoRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DnsRecordServiceServer is the server API for DnsRecordService service.
 // All implementations must embed UnimplementedDnsRecordServiceServer
 // for forward compatibility.
 type DnsRecordServiceServer interface {
 	ListDnsRecords(context.Context, *ListDnsRecordsRequest) (*ListDnsRecordsResponse, error)
 	UpsertDnsRecord(context.Context, *UpsertDnsRecordRequest) (*DnsRecord, error)
+	ListDnsGeoRecords(context.Context, *ListDnsGeoRecordsRequest) (*ListDnsGeoRecordsResponse, error)
+	UpsertDnsGeoRecord(context.Context, *UpsertDnsGeoRecordRequest) (*DnsGeoRecord, error)
+	DeleteDnsGeoRecord(context.Context, *DeleteDnsGeoRecordRequest) (*SuccessResponse, error)
+	ListDnsGeoLocations(context.Context, *ListDnsGeoLocationsRequest) (*ListDnsGeoLocationsResponse, error)
+	CheckDnsGeoRecord(context.Context, *CheckDnsGeoRecordRequest) (*CheckDnsGeoRecordResponse, error)
 	mustEmbedUnimplementedDnsRecordServiceServer()
 }
 
@@ -1288,6 +1353,21 @@ func (UnimplementedDnsRecordServiceServer) ListDnsRecords(context.Context, *List
 }
 func (UnimplementedDnsRecordServiceServer) UpsertDnsRecord(context.Context, *UpsertDnsRecordRequest) (*DnsRecord, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertDnsRecord not implemented")
+}
+func (UnimplementedDnsRecordServiceServer) ListDnsGeoRecords(context.Context, *ListDnsGeoRecordsRequest) (*ListDnsGeoRecordsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDnsGeoRecords not implemented")
+}
+func (UnimplementedDnsRecordServiceServer) UpsertDnsGeoRecord(context.Context, *UpsertDnsGeoRecordRequest) (*DnsGeoRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertDnsGeoRecord not implemented")
+}
+func (UnimplementedDnsRecordServiceServer) DeleteDnsGeoRecord(context.Context, *DeleteDnsGeoRecordRequest) (*SuccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteDnsGeoRecord not implemented")
+}
+func (UnimplementedDnsRecordServiceServer) ListDnsGeoLocations(context.Context, *ListDnsGeoLocationsRequest) (*ListDnsGeoLocationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDnsGeoLocations not implemented")
+}
+func (UnimplementedDnsRecordServiceServer) CheckDnsGeoRecord(context.Context, *CheckDnsGeoRecordRequest) (*CheckDnsGeoRecordResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckDnsGeoRecord not implemented")
 }
 func (UnimplementedDnsRecordServiceServer) mustEmbedUnimplementedDnsRecordServiceServer() {}
 func (UnimplementedDnsRecordServiceServer) testEmbeddedByValue()                          {}
@@ -1346,6 +1426,96 @@ func _DnsRecordService_UpsertDnsRecord_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _DnsRecordService_ListDnsGeoRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDnsGeoRecordsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DnsRecordServiceServer).ListDnsGeoRecords(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DnsRecordService_ListDnsGeoRecords_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DnsRecordServiceServer).ListDnsGeoRecords(ctx, req.(*ListDnsGeoRecordsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DnsRecordService_UpsertDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpsertDnsGeoRecordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DnsRecordServiceServer).UpsertDnsGeoRecord(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DnsRecordService_UpsertDnsGeoRecord_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DnsRecordServiceServer).UpsertDnsGeoRecord(ctx, req.(*UpsertDnsGeoRecordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DnsRecordService_DeleteDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteDnsGeoRecordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DnsRecordServiceServer).DeleteDnsGeoRecord(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DnsRecordService_DeleteDnsGeoRecord_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DnsRecordServiceServer).DeleteDnsGeoRecord(ctx, req.(*DeleteDnsGeoRecordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DnsRecordService_ListDnsGeoLocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDnsGeoLocationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DnsRecordServiceServer).ListDnsGeoLocations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DnsRecordService_ListDnsGeoLocations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DnsRecordServiceServer).ListDnsGeoLocations(ctx, req.(*ListDnsGeoLocationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _DnsRecordService_CheckDnsGeoRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckDnsGeoRecordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DnsRecordServiceServer).CheckDnsGeoRecord(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: DnsRecordService_CheckDnsGeoRecord_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DnsRecordServiceServer).CheckDnsGeoRecord(ctx, req.(*CheckDnsGeoRecordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // DnsRecordService_ServiceDesc is the grpc.ServiceDesc for DnsRecordService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1360,6 +1530,26 @@ var DnsRecordService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertDnsRecord",
 			Handler:    _DnsRecordService_UpsertDnsRecord_Handler,
+		},
+		{
+			MethodName: "ListDnsGeoRecords",
+			Handler:    _DnsRecordService_ListDnsGeoRecords_Handler,
+		},
+		{
+			MethodName: "UpsertDnsGeoRecord",
+			Handler:    _DnsRecordService_UpsertDnsGeoRecord_Handler,
+		},
+		{
+			MethodName: "DeleteDnsGeoRecord",
+			Handler:    _DnsRecordService_DeleteDnsGeoRecord_Handler,
+		},
+		{
+			MethodName: "ListDnsGeoLocations",
+			Handler:    _DnsRecordService_ListDnsGeoLocations_Handler,
+		},
+		{
+			MethodName: "CheckDnsGeoRecord",
+			Handler:    _DnsRecordService_CheckDnsGeoRecord_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

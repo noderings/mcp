@@ -137,5 +137,27 @@ service DnsRecordService {
     };
   }
 
+  rpc ListDnsGeoRecords(ListDnsGeoRecordsRequest) returns (ListDnsGeoRecordsResponse) {
+    option (google.api.http) = {get: "/v1/dns/zones/{zone_id}/geo-records"};
+  }
+  rpc UpsertDnsGeoRecord(UpsertDnsGeoRecordRequest) returns (DnsGeoRecord) {
+    option (google.api.http) = {
+      put: "/v1/dns/zones/{zone_id}/geo-records"
+      body: "*"
+    };
+  }
+
+  rpc DeleteDnsGeoRecord(DeleteDnsGeoRecordRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/dns/zones/{zone_id}/geo-records"};
+  }
+  rpc ListDnsGeoLocations(ListDnsGeoLocationsRequest) returns (ListDnsGeoLocationsResponse) {
+    option (google.api.http) = {get: "/v1/dns/geo-locations"};
+  }
+  rpc CheckDnsGeoRecord(CheckDnsGeoRecordRequest) returns (CheckDnsGeoRecordResponse) {
+    option (google.api.http) = {
+      post: "/v1/dns/zones/{zone_id}/geo-records:check"
+      body: "*"
+    };
+  }
 }
 

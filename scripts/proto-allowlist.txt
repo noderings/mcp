@@ -9,7 +9,12 @@
 
 # Client
 BackupService.ListBackups
+DnsRecordService.CheckDnsGeoRecord
+DnsRecordService.DeleteDnsGeoRecord
+DnsRecordService.ListDnsGeoLocations
+DnsRecordService.ListDnsGeoRecords
 DnsRecordService.ListDnsRecords
+DnsRecordService.UpsertDnsGeoRecord
 DnsRecordService.UpsertDnsRecord
 DnsZoneService.CreateDnsZone
 DnsZoneService.GetDnsZone

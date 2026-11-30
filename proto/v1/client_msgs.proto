@@ -529,3 +529,77 @@ message UpsertDnsRecordRequest {
   DnsRecord record = 2 [(buf.validate.field).required = true];
 }
 
+message UpsertDnsGeoRecordRequest {
+  string zone_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  DnsGeoRecord record = 2 [(buf.validate.field).required = true];
+}
+
+message ListDnsGeoRecordsRequest {
+  string zone_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+}
+
+message ListDnsGeoRecordsResponse {
+  repeated DnsGeoRecord records = 1;
+}
+
+message DeleteDnsGeoRecordRequest {
+  string zone_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [(buf.validate.field).required = true];
+  string type = 3 [(buf.validate.field).required = true];
+}
+
+message ListDnsGeoLocationsRequest {
+
+  string kind = 1;
+}
+
+message DnsGeoLocation {
+  string code = 1;
+  string name = 2;
+  string kind = 3;
+  string parent = 4;
+  string continent = 5;
+  double latitude = 6;
+  double longitude = 7;
+  repeated string members = 8;
+}
+
+message ListDnsGeoLocationsResponse {
+  repeated DnsGeoLocation locations = 1;
+}
+
+message CheckDnsGeoRecordRequest {
+  string zone_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern =
+      "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-"
+      "F]{12}$"
+  ];
+  string name = 2 [(buf.validate.field).required = true];
+  string type = 3 [(buf.validate.field).required = true];
+  string continent = 4;
+  string country = 5;
+  string region = 6;
+}
+
+message CheckDnsGeoRecordResponse {
+  string rdata = 1;
+  string matched_by = 2;
+  string matched_code = 3;
+}
+

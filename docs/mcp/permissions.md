@@ -79,6 +79,9 @@ Both also include `capabilities`, the optional features the VM's provider suppor
 | `list_dns_zones` | `DnsZoneService.ListDnsZones` | `GET /v1/dns/zones` |
 | `get_dns_zone` | `DnsZoneService.GetDnsZone` | `GET /v1/dns/zones/{id}` |
 | `list_dns_records` | `DnsRecordService.ListDnsRecords` | `GET /v1/dns/zones/{id}/records` |
+| `list_dns_geo_locations` | `DnsRecordService.ListDnsGeoLocations` | `GET /v1/dns/geo-locations` |
+| `list_dns_geo_records` | `DnsRecordService.ListDnsGeoRecords` | `GET /v1/dns/zones/{id}/geo-records` |
+| `check_dns_geo_record` | `DnsRecordService.CheckDnsGeoRecord` | `POST /v1/dns/zones/{id}/geo-records:check` |
 
 ## dns (writes)
 
@@ -86,6 +89,8 @@ Both also include `capabilities`, the optional features the VM's provider suppor
 |------|------|------|
 | `create_dns_zone` | `DnsZoneService.CreateDnsZone` | `POST /v1/dns/zones` |
 | `upsert_dns_record` | `DnsRecordService.UpsertDnsRecord` | `PUT /v1/dns/zones/{id}/records` |
+| `upsert_dns_geo_record` | `DnsRecordService.UpsertDnsGeoRecord` | `PUT /v1/dns/zones/{id}/geo-records` |
+| `delete_dns_geo_record` | `DnsRecordService.DeleteDnsGeoRecord` | `DELETE /v1/dns/zones/{id}/geo-records` |
 
 ## tickets (read)
 

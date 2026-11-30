@@ -53,10 +53,15 @@ const file_proto_v1_client_services_proto_rawDesc = "" +
 	"\rCreateDnsZone\x12\x1e.proto.v1.CreateDnsZoneRequest\x1a\x1f.proto.v1.CreateDnsZoneResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/v1/dns/zones\x12c\n" +
 	"\n" +
 	"GetDnsZone\x12\x1b.proto.v1.GetDnsZoneRequest\x1a\x1c.proto.v1.GetDnsZoneResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1/dns/zones/{id}\x12d\n" +
-	"\fListDnsZones\x12\x1d.proto.v1.ListDnsZonesRequest\x1a\x1e.proto.v1.ListDnsZonesResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/dns/zones2\x86\x02\n" +
+	"\fListDnsZones\x12\x1d.proto.v1.ListDnsZonesRequest\x1a\x1e.proto.v1.ListDnsZonesResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/dns/zones2\xb3\a\n" +
 	"\x10DnsRecordService\x12|\n" +
 	"\x0eListDnsRecords\x12\x1f.proto.v1.ListDnsRecordsRequest\x1a .proto.v1.ListDnsRecordsResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/v1/dns/zones/{zone_id}/records\x12t\n" +
-	"\x0fUpsertDnsRecord\x12 .proto.v1.UpsertDnsRecordRequest\x1a\x13.proto.v1.DnsRecord\"*\x82\xd3\xe4\x93\x02$:\x01*\x1a\x1f/v1/dns/zones/{zone_id}/recordsB\x93\x01\n" +
+	"\x0fUpsertDnsRecord\x12 .proto.v1.UpsertDnsRecordRequest\x1a\x13.proto.v1.DnsRecord\"*\x82\xd3\xe4\x93\x02$:\x01*\x1a\x1f/v1/dns/zones/{zone_id}/records\x12\x89\x01\n" +
+	"\x11ListDnsGeoRecords\x12\".proto.v1.ListDnsGeoRecordsRequest\x1a#.proto.v1.ListDnsGeoRecordsResponse\"+\x82\xd3\xe4\x93\x02%\x12#/v1/dns/zones/{zone_id}/geo-records\x12\x81\x01\n" +
+	"\x12UpsertDnsGeoRecord\x12#.proto.v1.UpsertDnsGeoRecordRequest\x1a\x16.proto.v1.DnsGeoRecord\".\x82\xd3\xe4\x93\x02(:\x01*\x1a#/v1/dns/zones/{zone_id}/geo-records\x12\x81\x01\n" +
+	"\x12DeleteDnsGeoRecord\x12#.proto.v1.DeleteDnsGeoRecordRequest\x1a\x19.proto.v1.SuccessResponse\"+\x82\xd3\xe4\x93\x02%*#/v1/dns/zones/{zone_id}/geo-records\x12\x81\x01\n" +
+	"\x13ListDnsGeoLocations\x12$.proto.v1.ListDnsGeoLocationsRequest\x1a%.proto.v1.ListDnsGeoLocationsResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/dns/geo-locations\x12\x92\x01\n" +
+	"\x11CheckDnsGeoRecord\x12\".proto.v1.CheckDnsGeoRecordRequest\x1a#.proto.v1.CheckDnsGeoRecordResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/v1/dns/zones/{zone_id}/geo-records:checkB\x93\x01\n" +
 	"\fcom.proto.v1B\x13ClientServicesProtoP\x01Z-github.com/noderings/mcp/gen/proto/v1;protov1\xa2\x02\x03PXX\xaa\x02\bProto.V1\xca\x02\bProto\\V1\xe2\x02\x14Proto\\V1\\GPBMetadata\xea\x02\tProto::V1b\x06proto3"
 
 var file_proto_v1_client_services_proto_goTypes = []any{
@@ -80,25 +85,34 @@ var file_proto_v1_client_services_proto_goTypes = []any{
 	(*ListDnsZonesRequest)(nil),            // 17: proto.v1.ListDnsZonesRequest
 	(*ListDnsRecordsRequest)(nil),          // 18: proto.v1.ListDnsRecordsRequest
 	(*UpsertDnsRecordRequest)(nil),         // 19: proto.v1.UpsertDnsRecordRequest
-	(*CreateVirtualMachineResponse)(nil),   // 20: proto.v1.CreateVirtualMachineResponse
-	(*VirtualMachine)(nil),                 // 21: proto.v1.VirtualMachine
-	(*SuccessResponse)(nil),                // 22: proto.v1.SuccessResponse
-	(*ListVirtualMachinesResponse)(nil),    // 23: proto.v1.ListVirtualMachinesResponse
-	(*CreateTicketResponse)(nil),           // 24: proto.v1.CreateTicketResponse
-	(*GetTicketResponse)(nil),              // 25: proto.v1.GetTicketResponse
-	(*ListTicketsResponse)(nil),            // 26: proto.v1.ListTicketsResponse
-	(*GetMarketplacePlanResponse)(nil),     // 27: proto.v1.GetMarketplacePlanResponse
-	(*SearchMarketplaceResponse)(nil),      // 28: proto.v1.SearchMarketplaceResponse
-	(*FirewallRuleSet)(nil),                // 29: proto.v1.FirewallRuleSet
-	(*ListFirewallRuleSetsResponse)(nil),   // 30: proto.v1.ListFirewallRuleSetsResponse
-	(*ListBackupsResponse)(nil),            // 31: proto.v1.ListBackupsResponse
-	(*ListSnapshotsResponse)(nil),          // 32: proto.v1.ListSnapshotsResponse
-	(*CreateSnapshotResponse)(nil),         // 33: proto.v1.CreateSnapshotResponse
-	(*CreateDnsZoneResponse)(nil),          // 34: proto.v1.CreateDnsZoneResponse
-	(*GetDnsZoneResponse)(nil),             // 35: proto.v1.GetDnsZoneResponse
-	(*ListDnsZonesResponse)(nil),           // 36: proto.v1.ListDnsZonesResponse
-	(*ListDnsRecordsResponse)(nil),         // 37: proto.v1.ListDnsRecordsResponse
-	(*DnsRecord)(nil),                      // 38: proto.v1.DnsRecord
+	(*ListDnsGeoRecordsRequest)(nil),       // 20: proto.v1.ListDnsGeoRecordsRequest
+	(*UpsertDnsGeoRecordRequest)(nil),      // 21: proto.v1.UpsertDnsGeoRecordRequest
+	(*DeleteDnsGeoRecordRequest)(nil),      // 22: proto.v1.DeleteDnsGeoRecordRequest
+	(*ListDnsGeoLocationsRequest)(nil),     // 23: proto.v1.ListDnsGeoLocationsRequest
+	(*CheckDnsGeoRecordRequest)(nil),       // 24: proto.v1.CheckDnsGeoRecordRequest
+	(*CreateVirtualMachineResponse)(nil),   // 25: proto.v1.CreateVirtualMachineResponse
+	(*VirtualMachine)(nil),                 // 26: proto.v1.VirtualMachine
+	(*SuccessResponse)(nil),                // 27: proto.v1.SuccessResponse
+	(*ListVirtualMachinesResponse)(nil),    // 28: proto.v1.ListVirtualMachinesResponse
+	(*CreateTicketResponse)(nil),           // 29: proto.v1.CreateTicketResponse
+	(*GetTicketResponse)(nil),              // 30: proto.v1.GetTicketResponse
+	(*ListTicketsResponse)(nil),            // 31: proto.v1.ListTicketsResponse
+	(*GetMarketplacePlanResponse)(nil),     // 32: proto.v1.GetMarketplacePlanResponse
+	(*SearchMarketplaceResponse)(nil),      // 33: proto.v1.SearchMarketplaceResponse
+	(*FirewallRuleSet)(nil),                // 34: proto.v1.FirewallRuleSet
+	(*ListFirewallRuleSetsResponse)(nil),   // 35: proto.v1.ListFirewallRuleSetsResponse
+	(*ListBackupsResponse)(nil),            // 36: proto.v1.ListBackupsResponse
+	(*ListSnapshotsResponse)(nil),          // 37: proto.v1.ListSnapshotsResponse
+	(*CreateSnapshotResponse)(nil),         // 38: proto.v1.CreateSnapshotResponse
+	(*CreateDnsZoneResponse)(nil),          // 39: proto.v1.CreateDnsZoneResponse
+	(*GetDnsZoneResponse)(nil),             // 40: proto.v1.GetDnsZoneResponse
+	(*ListDnsZonesResponse)(nil),           // 41: proto.v1.ListDnsZonesResponse
+	(*ListDnsRecordsResponse)(nil),         // 42: proto.v1.ListDnsRecordsResponse
+	(*DnsRecord)(nil),                      // 43: proto.v1.DnsRecord
+	(*ListDnsGeoRecordsResponse)(nil),      // 44: proto.v1.ListDnsGeoRecordsResponse
+	(*DnsGeoRecord)(nil),                   // 45: proto.v1.DnsGeoRecord
+	(*ListDnsGeoLocationsResponse)(nil),    // 46: proto.v1.ListDnsGeoLocationsResponse
+	(*CheckDnsGeoRecordResponse)(nil),      // 47: proto.v1.CheckDnsGeoRecordResponse
 }
 var file_proto_v1_client_services_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.VirtualMachineService.CreateVirtualMachine:input_type -> proto.v1.CreateVirtualMachineRequest
@@ -123,30 +137,40 @@ var file_proto_v1_client_services_proto_depIdxs = []int32{
 	17, // 19: proto.v1.DnsZoneService.ListDnsZones:input_type -> proto.v1.ListDnsZonesRequest
 	18, // 20: proto.v1.DnsRecordService.ListDnsRecords:input_type -> proto.v1.ListDnsRecordsRequest
 	19, // 21: proto.v1.DnsRecordService.UpsertDnsRecord:input_type -> proto.v1.UpsertDnsRecordRequest
-	20, // 22: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.CreateVirtualMachineResponse
-	21, // 23: proto.v1.VirtualMachineService.GetVirtualMachine:output_type -> proto.v1.VirtualMachine
-	22, // 24: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
-	23, // 25: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
-	21, // 26: proto.v1.VirtualMachineService.StartVirtualMachine:output_type -> proto.v1.VirtualMachine
-	21, // 27: proto.v1.VirtualMachineService.RestartVirtualMachine:output_type -> proto.v1.VirtualMachine
-	21, // 28: proto.v1.VirtualMachineService.StopVirtualMachine:output_type -> proto.v1.VirtualMachine
-	24, // 29: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
-	25, // 30: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
-	26, // 31: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
-	27, // 32: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
-	28, // 33: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
-	29, // 34: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
-	30, // 35: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
-	31, // 36: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
-	32, // 37: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
-	33, // 38: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.CreateSnapshotResponse
-	34, // 39: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
-	35, // 40: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
-	36, // 41: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
-	37, // 42: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
-	38, // 43: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
-	22, // [22:44] is the sub-list for method output_type
-	0,  // [0:22] is the sub-list for method input_type
+	20, // 22: proto.v1.DnsRecordService.ListDnsGeoRecords:input_type -> proto.v1.ListDnsGeoRecordsRequest
+	21, // 23: proto.v1.DnsRecordService.UpsertDnsGeoRecord:input_type -> proto.v1.UpsertDnsGeoRecordRequest
+	22, // 24: proto.v1.DnsRecordService.DeleteDnsGeoRecord:input_type -> proto.v1.DeleteDnsGeoRecordRequest
+	23, // 25: proto.v1.DnsRecordService.ListDnsGeoLocations:input_type -> proto.v1.ListDnsGeoLocationsRequest
+	24, // 26: proto.v1.DnsRecordService.CheckDnsGeoRecord:input_type -> proto.v1.CheckDnsGeoRecordRequest
+	25, // 27: proto.v1.VirtualMachineService.CreateVirtualMachine:output_type -> proto.v1.CreateVirtualMachineResponse
+	26, // 28: proto.v1.VirtualMachineService.GetVirtualMachine:output_type -> proto.v1.VirtualMachine
+	27, // 29: proto.v1.VirtualMachineService.DeleteVirtualMachine:output_type -> proto.v1.SuccessResponse
+	28, // 30: proto.v1.VirtualMachineService.ListVirtualMachines:output_type -> proto.v1.ListVirtualMachinesResponse
+	26, // 31: proto.v1.VirtualMachineService.StartVirtualMachine:output_type -> proto.v1.VirtualMachine
+	26, // 32: proto.v1.VirtualMachineService.RestartVirtualMachine:output_type -> proto.v1.VirtualMachine
+	26, // 33: proto.v1.VirtualMachineService.StopVirtualMachine:output_type -> proto.v1.VirtualMachine
+	29, // 34: proto.v1.TicketService.CreateTicket:output_type -> proto.v1.CreateTicketResponse
+	30, // 35: proto.v1.TicketService.GetTicket:output_type -> proto.v1.GetTicketResponse
+	31, // 36: proto.v1.TicketService.ListTickets:output_type -> proto.v1.ListTicketsResponse
+	32, // 37: proto.v1.MarketplaceService.GetMarketplacePlan:output_type -> proto.v1.GetMarketplacePlanResponse
+	33, // 38: proto.v1.MarketplaceService.SearchMarketplace:output_type -> proto.v1.SearchMarketplaceResponse
+	34, // 39: proto.v1.FirewallService.GetFirewallRuleSet:output_type -> proto.v1.FirewallRuleSet
+	35, // 40: proto.v1.FirewallService.ListFirewallRuleSets:output_type -> proto.v1.ListFirewallRuleSetsResponse
+	36, // 41: proto.v1.BackupService.ListBackups:output_type -> proto.v1.ListBackupsResponse
+	37, // 42: proto.v1.SnapshotService.ListSnapshots:output_type -> proto.v1.ListSnapshotsResponse
+	38, // 43: proto.v1.SnapshotService.CreateSnapshot:output_type -> proto.v1.CreateSnapshotResponse
+	39, // 44: proto.v1.DnsZoneService.CreateDnsZone:output_type -> proto.v1.CreateDnsZoneResponse
+	40, // 45: proto.v1.DnsZoneService.GetDnsZone:output_type -> proto.v1.GetDnsZoneResponse
+	41, // 46: proto.v1.DnsZoneService.ListDnsZones:output_type -> proto.v1.ListDnsZonesResponse
+	42, // 47: proto.v1.DnsRecordService.ListDnsRecords:output_type -> proto.v1.ListDnsRecordsResponse
+	43, // 48: proto.v1.DnsRecordService.UpsertDnsRecord:output_type -> proto.v1.DnsRecord
+	44, // 49: proto.v1.DnsRecordService.ListDnsGeoRecords:output_type -> proto.v1.ListDnsGeoRecordsResponse
+	45, // 50: proto.v1.DnsRecordService.UpsertDnsGeoRecord:output_type -> proto.v1.DnsGeoRecord
+	27, // 51: proto.v1.DnsRecordService.DeleteDnsGeoRecord:output_type -> proto.v1.SuccessResponse
+	46, // 52: proto.v1.DnsRecordService.ListDnsGeoLocations:output_type -> proto.v1.ListDnsGeoLocationsResponse
+	47, // 53: proto.v1.DnsRecordService.CheckDnsGeoRecord:output_type -> proto.v1.CheckDnsGeoRecordResponse
+	27, // [27:54] is the sub-list for method output_type
+	0,  // [0:27] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -41,6 +41,11 @@ type Fake struct {
 	LastCreateVM              *CreateVirtualMachineParams
 	LastCreateDNSZone         string
 	DNSRecords                []DNSRecordSummary
+	GeoRecords                []DNSGeoRecord
+	GeoLocations              []DNSGeoLocation
+	LastUpsertDNSGeoRecord    *UpsertDNSGeoRecordParams
+	UpsertDNSGeoRecordCalls   int
+	DeleteDNSGeoRecordCalls   int
 	GetOrganizationCalls      int
 	GetVirtualMachineCalls    int
 	GetFirewallRuleSetCalls   int

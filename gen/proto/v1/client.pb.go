@@ -825,6 +825,52 @@ func (DnsZoneState) EnumDescriptor() ([]byte, []int) {
 	return file_proto_v1_client_proto_rawDescGZIP(), []int{13}
 }
 
+type DnsZoneDelegationIssue int32
+
+const (
+	DnsZoneDelegationIssue_DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED     DnsZoneDelegationIssue = 0
+	DnsZoneDelegationIssue_DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH DnsZoneDelegationIssue = 1
+)
+
+// Enum value maps for DnsZoneDelegationIssue.
+var (
+	DnsZoneDelegationIssue_name = map[int32]string{
+		0: "DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED",
+		1: "DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH",
+	}
+	DnsZoneDelegationIssue_value = map[string]int32{
+		"DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED":     0,
+		"DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH": 1,
+	}
+)
+
+func (x DnsZoneDelegationIssue) Enum() *DnsZoneDelegationIssue {
+	p := new(DnsZoneDelegationIssue)
+	*p = x
+	return p
+}
+
+func (x DnsZoneDelegationIssue) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DnsZoneDelegationIssue) Descriptor() protoreflect.EnumDescriptor {
+	return file_proto_v1_client_proto_enumTypes[14].Descriptor()
+}
+
+func (DnsZoneDelegationIssue) Type() protoreflect.EnumType {
+	return &file_proto_v1_client_proto_enumTypes[14]
+}
+
+func (x DnsZoneDelegationIssue) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DnsZoneDelegationIssue.Descriptor instead.
+func (DnsZoneDelegationIssue) EnumDescriptor() ([]byte, []int) {
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{14}
+}
+
 type DnssecMode int32
 
 const (
@@ -861,11 +907,11 @@ func (x DnssecMode) String() string {
 }
 
 func (DnssecMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_v1_client_proto_enumTypes[14].Descriptor()
+	return file_proto_v1_client_proto_enumTypes[15].Descriptor()
 }
 
 func (DnssecMode) Type() protoreflect.EnumType {
-	return &file_proto_v1_client_proto_enumTypes[14]
+	return &file_proto_v1_client_proto_enumTypes[15]
 }
 
 func (x DnssecMode) Number() protoreflect.EnumNumber {
@@ -874,7 +920,7 @@ func (x DnssecMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DnssecMode.Descriptor instead.
 func (DnssecMode) EnumDescriptor() ([]byte, []int) {
-	return file_proto_v1_client_proto_rawDescGZIP(), []int{14}
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{15}
 }
 
 type VirtualMachine struct {
@@ -2061,6 +2107,8 @@ type DnsZone struct {
 	GeoEnabled          bool                   `protobuf:"varint,8,opt,name=geo_enabled,json=geoEnabled,proto3" json:"geo_enabled,omitempty"`
 	OrganizationId      string                 `protobuf:"bytes,9,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
 	Timestamps          *Timestamps            `protobuf:"bytes,10,opt,name=timestamps,proto3" json:"timestamps,omitempty"`
+	DelegationIssue     DnsZoneDelegationIssue `protobuf:"varint,11,opt,name=delegation_issue,json=delegationIssue,proto3,enum=proto.v1.DnsZoneDelegationIssue" json:"delegation_issue,omitempty"`
+	StaleDsKeyTags      []uint32               `protobuf:"varint,12,rep,packed,name=stale_ds_key_tags,json=staleDsKeyTags,proto3" json:"stale_ds_key_tags,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -2165,6 +2213,20 @@ func (x *DnsZone) GetTimestamps() *Timestamps {
 	return nil
 }
 
+func (x *DnsZone) GetDelegationIssue() DnsZoneDelegationIssue {
+	if x != nil {
+		return x.DelegationIssue
+	}
+	return DnsZoneDelegationIssue_DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED
+}
+
+func (x *DnsZone) GetStaleDsKeyTags() []uint32 {
+	if x != nil {
+		return x.StaleDsKeyTags
+	}
+	return nil
+}
+
 type DnsRecord struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -2239,6 +2301,98 @@ func (x *DnsRecord) GetSystem() bool {
 		return x.System
 	}
 	return false
+}
+
+type DnsGeoRecord struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Ttl           uint32                 `protobuf:"varint,3,opt,name=ttl,proto3" json:"ttl,omitempty"`
+	DefaultRdata  string                 `protobuf:"bytes,4,opt,name=default_rdata,json=defaultRdata,proto3" json:"default_rdata,omitempty"`
+	Continents    map[string]string      `protobuf:"bytes,5,rep,name=continents,proto3" json:"continents,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Countries     map[string]string      `protobuf:"bytes,6,rep,name=countries,proto3" json:"countries,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Regions       map[string]string      `protobuf:"bytes,7,rep,name=regions,proto3" json:"regions,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DnsGeoRecord) Reset() {
+	*x = DnsGeoRecord{}
+	mi := &file_proto_v1_client_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DnsGeoRecord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DnsGeoRecord) ProtoMessage() {}
+
+func (x *DnsGeoRecord) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_v1_client_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DnsGeoRecord.ProtoReflect.Descriptor instead.
+func (*DnsGeoRecord) Descriptor() ([]byte, []int) {
+	return file_proto_v1_client_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DnsGeoRecord) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DnsGeoRecord) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *DnsGeoRecord) GetTtl() uint32 {
+	if x != nil {
+		return x.Ttl
+	}
+	return 0
+}
+
+func (x *DnsGeoRecord) GetDefaultRdata() string {
+	if x != nil {
+		return x.DefaultRdata
+	}
+	return ""
+}
+
+func (x *DnsGeoRecord) GetContinents() map[string]string {
+	if x != nil {
+		return x.Continents
+	}
+	return nil
+}
+
+func (x *DnsGeoRecord) GetCountries() map[string]string {
+	if x != nil {
+		return x.Countries
+	}
+	return nil
+}
+
+func (x *DnsGeoRecord) GetRegions() map[string]string {
+	if x != nil {
+		return x.Regions
+	}
+	return nil
 }
 
 var File_proto_v1_client_proto protoreflect.FileDescriptor
@@ -2397,7 +2551,7 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x06status\x18\x0e \x01(\x0e2\x10.proto.v1.StatusR\x06status\x124\n" +
 	"\n" +
 	"timestamps\x18\x0f \x01(\v2\x14.proto.v1.TimestampsR\n" +
-	"timestamps\"\xd1\x03\n" +
+	"timestamps\"\xd5\x04\n" +
 	"\aDnsZone\x12\x14\n" +
 	"\x02id\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
@@ -2413,13 +2567,34 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\n" +
 	"timestamps\x18\n" +
 	" \x01(\v2\x14.proto.v1.TimestampsB\x04\xe2A\x01\x03R\n" +
-	"timestamps\"y\n" +
+	"timestamps\x12Q\n" +
+	"\x10delegation_issue\x18\v \x01(\x0e2 .proto.v1.DnsZoneDelegationIssueB\x04\xe2A\x01\x03R\x0fdelegationIssue\x12/\n" +
+	"\x11stale_ds_key_tags\x18\f \x03(\rB\x04\xe2A\x01\x03R\x0estaleDsKeyTags\"y\n" +
 	"\tDnsRecord\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x10\n" +
 	"\x03ttl\x18\x03 \x01(\rR\x03ttl\x12\x14\n" +
 	"\x05rdata\x18\x04 \x03(\tR\x05rdata\x12\x1c\n" +
-	"\x06system\x18\x05 \x01(\bB\x04\xe2A\x01\x03R\x06system*\xee\x01\n" +
+	"\x06system\x18\x05 \x01(\bB\x04\xe2A\x01\x03R\x06system\"\xf2\x03\n" +
+	"\fDnsGeoRecord\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\x12\x10\n" +
+	"\x03ttl\x18\x03 \x01(\rR\x03ttl\x12#\n" +
+	"\rdefault_rdata\x18\x04 \x01(\tR\fdefaultRdata\x12F\n" +
+	"\n" +
+	"continents\x18\x05 \x03(\v2&.proto.v1.DnsGeoRecord.ContinentsEntryR\n" +
+	"continents\x12C\n" +
+	"\tcountries\x18\x06 \x03(\v2%.proto.v1.DnsGeoRecord.CountriesEntryR\tcountries\x12=\n" +
+	"\aregions\x18\a \x03(\v2#.proto.v1.DnsGeoRecord.RegionsEntryR\aregions\x1a=\n" +
+	"\x0fContinentsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
+	"\x0eCountriesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a:\n" +
+	"\fRegionsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01*\xee\x01\n" +
 	"\x0fOperationStatus\x12 \n" +
 	"\x1cOPERATION_STATUS_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18OPERATION_STATUS_CREATED\x10\x01\x12\x1c\n" +
@@ -2513,7 +2688,10 @@ const file_proto_v1_client_proto_rawDesc = "" +
 	"\x19DNS_ZONE_STATE_PENDING_NS\x10\x01\x12\x19\n" +
 	"\x15DNS_ZONE_STATE_ACTIVE\x10\x02\x12\x1b\n" +
 	"\x17DNS_ZONE_STATE_DISABLED\x10\x03\x12\x1b\n" +
-	"\x17DNS_ZONE_STATE_DELETING\x10\x04*\x85\x01\n" +
+	"\x17DNS_ZONE_STATE_DELETING\x10\x04*r\n" +
+	"\x16DnsZoneDelegationIssue\x12)\n" +
+	"%DNS_ZONE_DELEGATION_ISSUE_UNSPECIFIED\x10\x00\x12-\n" +
+	")DNS_ZONE_DELEGATION_ISSUE_DNSSEC_MISMATCH\x10\x01*\x85\x01\n" +
 	"\n" +
 	"DnssecMode\x12\x1b\n" +
 	"\x17DNSSEC_MODE_UNSPECIFIED\x10\x00\x12\x18\n" +
@@ -2534,8 +2712,8 @@ func file_proto_v1_client_proto_rawDescGZIP() []byte {
 	return file_proto_v1_client_proto_rawDescData
 }
 
-var file_proto_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 15)
-var file_proto_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_proto_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
+var file_proto_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_proto_v1_client_proto_goTypes = []any{
 	(OperationStatus)(0),                 // 0: proto.v1.OperationStatus
 	(ReinstallStatus)(0),                 // 1: proto.v1.ReinstallStatus
@@ -2551,80 +2729,89 @@ var file_proto_v1_client_proto_goTypes = []any{
 	(SnapshotOperationStatus)(0),         // 11: proto.v1.SnapshotOperationStatus
 	(BackupOperationStatus)(0),           // 12: proto.v1.BackupOperationStatus
 	(DnsZoneState)(0),                    // 13: proto.v1.DnsZoneState
-	(DnssecMode)(0),                      // 14: proto.v1.DnssecMode
-	(*VirtualMachine)(nil),               // 15: proto.v1.VirtualMachine
-	(*VirtualMachineBandwidthQuota)(nil), // 16: proto.v1.VirtualMachineBandwidthQuota
-	(*AdditionalIPAddress)(nil),          // 17: proto.v1.AdditionalIPAddress
-	(*Ticket)(nil),                       // 18: proto.v1.Ticket
-	(*Backup)(nil),                       // 19: proto.v1.Backup
-	(*LastRestore)(nil),                  // 20: proto.v1.LastRestore
-	(*Snapshot)(nil),                     // 21: proto.v1.Snapshot
-	(*DnsZone)(nil),                      // 22: proto.v1.DnsZone
-	(*DnsRecord)(nil),                    // 23: proto.v1.DnsRecord
-	(Distro)(0),                          // 24: proto.v1.Distro
-	(*timestamppb.Timestamp)(nil),        // 25: google.protobuf.Timestamp
-	(*AddonSubscription)(nil),            // 26: proto.v1.AddonSubscription
-	(BillingType)(0),                     // 27: proto.v1.BillingType
-	(PlatformDriver)(0),                  // 28: proto.v1.PlatformDriver
-	(*structpb.Struct)(nil),              // 29: google.protobuf.Struct
-	(Status)(0),                          // 30: proto.v1.Status
-	(*Timestamps)(nil),                   // 31: proto.v1.Timestamps
+	(DnsZoneDelegationIssue)(0),          // 14: proto.v1.DnsZoneDelegationIssue
+	(DnssecMode)(0),                      // 15: proto.v1.DnssecMode
+	(*VirtualMachine)(nil),               // 16: proto.v1.VirtualMachine
+	(*VirtualMachineBandwidthQuota)(nil), // 17: proto.v1.VirtualMachineBandwidthQuota
+	(*AdditionalIPAddress)(nil),          // 18: proto.v1.AdditionalIPAddress
+	(*Ticket)(nil),                       // 19: proto.v1.Ticket
+	(*Backup)(nil),                       // 20: proto.v1.Backup
+	(*LastRestore)(nil),                  // 21: proto.v1.LastRestore
+	(*Snapshot)(nil),                     // 22: proto.v1.Snapshot
+	(*DnsZone)(nil),                      // 23: proto.v1.DnsZone
+	(*DnsRecord)(nil),                    // 24: proto.v1.DnsRecord
+	(*DnsGeoRecord)(nil),                 // 25: proto.v1.DnsGeoRecord
+	nil,                                  // 26: proto.v1.DnsGeoRecord.ContinentsEntry
+	nil,                                  // 27: proto.v1.DnsGeoRecord.CountriesEntry
+	nil,                                  // 28: proto.v1.DnsGeoRecord.RegionsEntry
+	(Distro)(0),                          // 29: proto.v1.Distro
+	(*timestamppb.Timestamp)(nil),        // 30: google.protobuf.Timestamp
+	(*AddonSubscription)(nil),            // 31: proto.v1.AddonSubscription
+	(BillingType)(0),                     // 32: proto.v1.BillingType
+	(PlatformDriver)(0),                  // 33: proto.v1.PlatformDriver
+	(*structpb.Struct)(nil),              // 34: google.protobuf.Struct
+	(Status)(0),                          // 35: proto.v1.Status
+	(*Timestamps)(nil),                   // 36: proto.v1.Timestamps
 }
 var file_proto_v1_client_proto_depIdxs = []int32{
 	0,  // 0: proto.v1.VirtualMachine.operation_status:type_name -> proto.v1.OperationStatus
-	24, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
-	25, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
-	25, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
-	26, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
-	27, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
-	17, // 6: proto.v1.VirtualMachine.additional_ipv4:type_name -> proto.v1.AdditionalIPAddress
-	16, // 7: proto.v1.VirtualMachine.bandwidth_egress:type_name -> proto.v1.VirtualMachineBandwidthQuota
-	16, // 8: proto.v1.VirtualMachine.bandwidth_ingress:type_name -> proto.v1.VirtualMachineBandwidthQuota
+	29, // 1: proto.v1.VirtualMachine.distro:type_name -> proto.v1.Distro
+	30, // 2: proto.v1.VirtualMachine.create_time:type_name -> google.protobuf.Timestamp
+	30, // 3: proto.v1.VirtualMachine.update_time:type_name -> google.protobuf.Timestamp
+	31, // 4: proto.v1.VirtualMachine.addon_subscriptions:type_name -> proto.v1.AddonSubscription
+	32, // 5: proto.v1.VirtualMachine.plan_billing_type:type_name -> proto.v1.BillingType
+	18, // 6: proto.v1.VirtualMachine.additional_ipv4:type_name -> proto.v1.AdditionalIPAddress
+	17, // 7: proto.v1.VirtualMachine.bandwidth_egress:type_name -> proto.v1.VirtualMachineBandwidthQuota
+	17, // 8: proto.v1.VirtualMachine.bandwidth_ingress:type_name -> proto.v1.VirtualMachineBandwidthQuota
 	1,  // 9: proto.v1.VirtualMachine.reinstall_status:type_name -> proto.v1.ReinstallStatus
-	25, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
-	28, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
+	30, // 10: proto.v1.VirtualMachine.reinstalled_at:type_name -> google.protobuf.Timestamp
+	33, // 11: proto.v1.VirtualMachine.platform_driver:type_name -> proto.v1.PlatformDriver
 	3,  // 12: proto.v1.VirtualMachine.compliance_reason:type_name -> proto.v1.ComplianceReason
-	25, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
+	30, // 13: proto.v1.VirtualMachine.compliance_held_at:type_name -> google.protobuf.Timestamp
 	4,  // 14: proto.v1.VirtualMachine.compliance_actor:type_name -> proto.v1.ComplianceActor
 	2,  // 15: proto.v1.VirtualMachine.cr_status:type_name -> proto.v1.CRStatus
-	25, // 16: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
-	25, // 17: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
+	30, // 16: proto.v1.VirtualMachineBandwidthQuota.period_start:type_name -> google.protobuf.Timestamp
+	30, // 17: proto.v1.VirtualMachineBandwidthQuota.period_end:type_name -> google.protobuf.Timestamp
 	5,  // 18: proto.v1.Ticket.ticket_status:type_name -> proto.v1.TicketStatus
 	7,  // 19: proto.v1.Ticket.case_type:type_name -> proto.v1.CaseType
-	29, // 20: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
-	30, // 21: proto.v1.Ticket.status:type_name -> proto.v1.Status
-	31, // 22: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
+	34, // 20: proto.v1.Ticket.metadata:type_name -> google.protobuf.Struct
+	35, // 21: proto.v1.Ticket.status:type_name -> proto.v1.Status
+	36, // 22: proto.v1.Ticket.timestamps:type_name -> proto.v1.Timestamps
 	6,  // 23: proto.v1.Ticket.priority:type_name -> proto.v1.TicketPriority
-	25, // 24: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
-	25, // 25: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
-	25, // 26: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
-	25, // 27: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
-	25, // 28: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
+	30, // 24: proto.v1.Ticket.first_response_at:type_name -> google.protobuf.Timestamp
+	30, // 25: proto.v1.Ticket.resolved_at:type_name -> google.protobuf.Timestamp
+	30, // 26: proto.v1.Ticket.last_activity_at:type_name -> google.protobuf.Timestamp
+	30, // 27: proto.v1.Ticket.locked_at:type_name -> google.protobuf.Timestamp
+	30, // 28: proto.v1.Backup.created_at:type_name -> google.protobuf.Timestamp
 	8,  // 29: proto.v1.Backup.backup_status:type_name -> proto.v1.BackupStatus
 	9,  // 30: proto.v1.Backup.restore_status:type_name -> proto.v1.RestoreStatus
-	25, // 31: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
+	30, // 31: proto.v1.Backup.restored_at:type_name -> google.protobuf.Timestamp
 	12, // 32: proto.v1.Backup.operation_status:type_name -> proto.v1.BackupOperationStatus
-	29, // 33: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
-	30, // 34: proto.v1.Backup.status:type_name -> proto.v1.Status
-	31, // 35: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
-	25, // 36: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
-	25, // 37: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
+	34, // 33: proto.v1.Backup.metadata:type_name -> google.protobuf.Struct
+	35, // 34: proto.v1.Backup.status:type_name -> proto.v1.Status
+	36, // 35: proto.v1.Backup.timestamps:type_name -> proto.v1.Timestamps
+	30, // 36: proto.v1.LastRestore.restored_at:type_name -> google.protobuf.Timestamp
+	30, // 37: proto.v1.Snapshot.created_at:type_name -> google.protobuf.Timestamp
 	10, // 38: proto.v1.Snapshot.snapshot_status:type_name -> proto.v1.SnapshotStatus
 	9,  // 39: proto.v1.Snapshot.restore_status:type_name -> proto.v1.RestoreStatus
 	11, // 40: proto.v1.Snapshot.operation_status:type_name -> proto.v1.SnapshotOperationStatus
-	25, // 41: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
-	20, // 42: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
-	29, // 43: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
-	30, // 44: proto.v1.Snapshot.status:type_name -> proto.v1.Status
-	31, // 45: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
+	30, // 41: proto.v1.Snapshot.restored_at:type_name -> google.protobuf.Timestamp
+	21, // 42: proto.v1.Snapshot.last_restore:type_name -> proto.v1.LastRestore
+	34, // 43: proto.v1.Snapshot.metadata:type_name -> google.protobuf.Struct
+	35, // 44: proto.v1.Snapshot.status:type_name -> proto.v1.Status
+	36, // 45: proto.v1.Snapshot.timestamps:type_name -> proto.v1.Timestamps
 	13, // 46: proto.v1.DnsZone.state:type_name -> proto.v1.DnsZoneState
-	14, // 47: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
-	31, // 48: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	15, // 47: proto.v1.DnsZone.dnssec_mode:type_name -> proto.v1.DnssecMode
+	36, // 48: proto.v1.DnsZone.timestamps:type_name -> proto.v1.Timestamps
+	14, // 49: proto.v1.DnsZone.delegation_issue:type_name -> proto.v1.DnsZoneDelegationIssue
+	26, // 50: proto.v1.DnsGeoRecord.continents:type_name -> proto.v1.DnsGeoRecord.ContinentsEntry
+	27, // 51: proto.v1.DnsGeoRecord.countries:type_name -> proto.v1.DnsGeoRecord.CountriesEntry
+	28, // 52: proto.v1.DnsGeoRecord.regions:type_name -> proto.v1.DnsGeoRecord.RegionsEntry
+	53, // [53:53] is the sub-list for method output_type
+	53, // [53:53] is the sub-list for method input_type
+	53, // [53:53] is the sub-list for extension type_name
+	53, // [53:53] is the sub-list for extension extendee
+	0,  // [0:53] is the sub-list for field type_name
 }
 
 func init() { file_proto_v1_client_proto_init() }
@@ -2640,8 +2827,8 @@ func file_proto_v1_client_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_v1_client_proto_rawDesc), len(file_proto_v1_client_proto_rawDesc)),
-			NumEnums:      15,
-			NumMessages:   9,
+			NumEnums:      16,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
