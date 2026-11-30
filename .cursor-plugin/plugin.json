@@ -1,0 +1,21 @@
+{
+  "name": "noderings",
+  "version": "1.0.0",
+  "description": "Connect Cursor to NodeRings, a marketplace for VPS providers, to search live VPS plans and manage virtual machines, DNS, and support tickets.",
+  "author": {
+    "name": "NodeRings",
+    "email": "partners@noderings.com"
+  },
+  "homepage": "https://noderings.com/mcp",
+  "repository": "https://github.com/noderings/mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "vps",
+    "cursor-plugin"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json"
+}

@@ -61,6 +61,15 @@ types get identity, tickets and plans. The type is detected at startup
 See [configuration](docs/mcp/configuration.md) and
 [permissions](docs/mcp/permissions.md).
 
+## Use in Cursor
+
+This repository includes a Cursor plugin (`.cursor-plugin/plugin.json` and
+`mcp.json`) that connects to the hosted NodeRings MCP server at
+`https://mcp.noderings.com/mcp` over Streamable HTTP with OAuth. Sign in with
+your NodeRings account. After review, the plugin will be listed in the
+[Cursor Marketplace](https://cursor.com/marketplace). Until then, add that URL
+as a remote MCP server in Cursor, or use the local stdio config below.
+
 ## Client config
 
 Cursor (`~/.cursor/mcp.json`) stdio:
