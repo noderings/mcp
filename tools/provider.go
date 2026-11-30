@@ -10,7 +10,7 @@ import (
 )
 
 type listTemplatePlansArgs struct {
-	Code string `json:"code,omitempty" jsonschema:"description=Optional template code, for example SC-GC-1C-1G-20"`
+	Code string `json:"code,omitempty" jsonschema:"description=Optional template code\\, for example SC-GC-1C-1G-20"`
 }
 
 func RegisterProvider(s *server.MCPServer, svc *service.Service) {

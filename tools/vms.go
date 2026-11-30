@@ -61,13 +61,13 @@ type createVMArgs struct {
 	Hostname  string   `json:"hostname" jsonschema:"required,description=Virtual machine hostname"`
 	PlanID    string   `json:"plan_id" jsonschema:"required,description=Marketplace plan UUID from list_marketplace_offerings"`
 	RegionID  string   `json:"region_id" jsonschema:"required,description=Region UUID from list_marketplace_offerings or get_marketplace_plan"`
-	Distro    string   `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, e.g. DISTRO_UBUNTU_24_04"`
+	Distro    string   `json:"distro" jsonschema:"required,description=Distro enum name from list_distros\\, e.g. DISTRO_UBUNTU_24_04"`
 	SSHKeyIDs []string `json:"ssh_key_ids" jsonschema:"required,description=SSH key UUIDs from list_ssh_keys; passwords are not accepted"`
 }
 
 type updateVMPowerArgs struct {
 	ID     string `json:"id" jsonschema:"required,description=Virtual machine UUID"`
-	Action string `json:"action" jsonschema:"required,description=Power action: start, stop, or reboot"`
+	Action string `json:"action" jsonschema:"required,description=Power action: start\\, stop\\, or reboot"`
 }
 
 type deleteVMArgs struct {

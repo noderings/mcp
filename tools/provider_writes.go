@@ -10,20 +10,20 @@ import (
 )
 
 type createNetworkArgs struct {
-	Name             string   `json:"name,omitempty" jsonschema:"description=Network name, at most 255 characters"`
-	Description      string   `json:"description,omitempty" jsonschema:"description=Network description, at most 500 characters"`
+	Name             string   `json:"name,omitempty" jsonschema:"description=Network name\\, at most 255 characters"`
+	Description      string   `json:"description,omitempty" jsonschema:"description=Network description\\, at most 500 characters"`
 	DNSServers       []string `json:"dns_servers,omitempty" jsonschema:"description=DNS server IP addresses"`
-	MacAddressPrefix string   `json:"mac_address_prefix,omitempty" jsonschema:"description=First three MAC octets, XX:XX:XX"`
+	MacAddressPrefix string   `json:"mac_address_prefix,omitempty" jsonschema:"description=First three MAC octets\\, XX:XX:XX"`
 }
 
 type createPrefixArgs struct {
 	NetworkID                string   `json:"network_id" jsonschema:"required,description=Network UUID from list_networks"`
-	CIDR                     string   `json:"cidr" jsonschema:"required,description=Prefix in CIDR notation, for example 10.0.0.0/24"`
+	CIDR                     string   `json:"cidr" jsonschema:"required,description=Prefix in CIDR notation\\, for example 10.0.0.0/24"`
 	Gateway                  string   `json:"gateway,omitempty" jsonschema:"description=Gateway address inside the CIDR"`
 	ReservedIPs              []string `json:"reserved_ips,omitempty" jsonschema:"description=Addresses inside the CIDR to reserve"`
-	AllocationStrategy       string   `json:"allocation_strategy,omitempty" jsonschema:"description=ALLOCATION_STRATEGY_SEQUENTIAL, ALLOCATION_STRATEGY_RANDOM, ALLOCATION_STRATEGY_FIRST_AVAILABLE, or ALLOCATION_STRATEGY_LAST_AVAILABLE"`
-	Description              string   `json:"description,omitempty" jsonschema:"description=Prefix description, at most 500 characters"`
-	VMAssignmentPrefixLength int32    `json:"vm_assignment_prefix_length,omitempty" jsonschema:"description=Required for IPv6. Assignment prefix length, for example 64"`
+	AllocationStrategy       string   `json:"allocation_strategy,omitempty" jsonschema:"description=ALLOCATION_STRATEGY_SEQUENTIAL\\, ALLOCATION_STRATEGY_RANDOM\\, ALLOCATION_STRATEGY_FIRST_AVAILABLE\\, or ALLOCATION_STRATEGY_LAST_AVAILABLE"`
+	Description              string   `json:"description,omitempty" jsonschema:"description=Prefix description\\, at most 500 characters"`
+	VMAssignmentPrefixLength int32    `json:"vm_assignment_prefix_length,omitempty" jsonschema:"description=Required for IPv6. Assignment prefix length\\, for example 64"`
 }
 
 type reservedIPArgs struct {
@@ -33,24 +33,24 @@ type reservedIPArgs struct {
 
 type placementOverrideArgs struct {
 	RegionID string `json:"region_id" jsonschema:"required,description=Region UUID from list_regions"`
-	Strategy string `json:"strategy" jsonschema:"required,description=NODE_PLACEMENT_STRATEGY_FIRST_STABLE, NODE_PLACEMENT_STRATEGY_ROUND_ROBIN, NODE_PLACEMENT_STRATEGY_LEAST_ASSIGNED_VMS, or NODE_PLACEMENT_STRATEGY_RANDOM"`
+	Strategy string `json:"strategy" jsonschema:"required,description=NODE_PLACEMENT_STRATEGY_FIRST_STABLE\\, NODE_PLACEMENT_STRATEGY_ROUND_ROBIN\\, NODE_PLACEMENT_STRATEGY_LEAST_ASSIGNED_VMS\\, or NODE_PLACEMENT_STRATEGY_RANDOM"`
 }
 
 type updatePlacementArgs struct {
-	DefaultStrategy string                  `json:"default_strategy" jsonschema:"required,description=NODE_PLACEMENT_STRATEGY_FIRST_STABLE, NODE_PLACEMENT_STRATEGY_ROUND_ROBIN, NODE_PLACEMENT_STRATEGY_LEAST_ASSIGNED_VMS, or NODE_PLACEMENT_STRATEGY_RANDOM"`
+	DefaultStrategy string                  `json:"default_strategy" jsonschema:"required,description=NODE_PLACEMENT_STRATEGY_FIRST_STABLE\\, NODE_PLACEMENT_STRATEGY_ROUND_ROBIN\\, NODE_PLACEMENT_STRATEGY_LEAST_ASSIGNED_VMS\\, or NODE_PLACEMENT_STRATEGY_RANDOM"`
 	RegionOverrides []placementOverrideArgs `json:"region_overrides,omitempty" jsonschema:"description=Full replacement list. Omitting overrides clears them. Read get_node_placement_policy first."`
 }
 
 type createPlanArgs struct {
 	PlanID   string   `json:"plan_id" jsonschema:"required,description=Template plan UUID from list_template_plans"`
 	RegionID string   `json:"region_id" jsonschema:"required,description=Region UUID from list_regions"`
-	NodeIDs  []string `json:"node_ids" jsonschema:"required,description=Node UUIDs from list_nodes. At least one, at most 32"`
+	NodeIDs  []string `json:"node_ids" jsonschema:"required,description=Node UUIDs from list_nodes. At least one\\, at most 32"`
 	Currency string   `json:"currency" jsonschema:"required,description=ISO 4217 currency code. Must match the template currency from list_template_plans"`
 }
 
 type createVMTemplateArgs struct {
-	Name                string `json:"name" jsonschema:"required,description=Template name, 3 to 255 characters"`
-	Distro              string `json:"distro" jsonschema:"required,description=Distro enum name from list_distros, for example DISTRO_UBUNTU_24_04"`
+	Name                string `json:"name" jsonschema:"required,description=Template name\\, 3 to 255 characters"`
+	Distro              string `json:"distro" jsonschema:"required,description=Distro enum name from list_distros\\, for example DISTRO_UBUNTU_24_04"`
 	TemplateID          int32  `json:"template_id" jsonschema:"required,description=Hypervisor template id already present on the node. Proxmox ids start at 100"`
 	NodeID              string `json:"node_id" jsonschema:"required,description=Node UUID from list_nodes"`
 	CloudInitTemplateID string `json:"cloud_init_template_id" jsonschema:"required,description=UUID of a Cloud-Init template that already exists. This tool does not create Cloud-Init scripts"`
