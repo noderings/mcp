@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "noderings": {
+      "type": "streamable-http",
+      "url": "https://mcp.noderings.com/mcp"
+    }
+  }
+}
