@@ -150,18 +150,18 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 				// cannot run even if a method is misclassified.
 				fp = anonymousSessionFingerprint
 				if sid := sessionIDFromRequest(r); !opts.Sessions.CheckInbound(sid, fp) {
-					writeUnauthorized(w, opts)
+					writeUnauthorized(w, r, opts)
 					return
 				}
 			default:
 				if !hasBearer {
-					writeUnauthorized(w, opts)
+					writeUnauthorized(w, r, opts)
 					return
 				}
 				if opts.RejectTokens != nil {
 					_, rejected, err := opts.RejectTokens.Match(tok, 0)
 					if err != nil || rejected {
-						writeUnauthorized(w, opts)
+						writeUnauthorized(w, r, opts)
 						return
 					}
 				}
@@ -169,7 +169,7 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 				if opts.OAuthValidator != nil {
 					principal, err := opts.OAuthValidator.Validate(r.Context(), tok)
 					if err != nil {
-						writeUnauthorized(w, opts)
+						writeUnauthorized(w, r, opts)
 						return
 					}
 					fp = oauth.SessionFingerprint(principal)
@@ -190,7 +190,7 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 					var err error
 					fp, matched, err = opts.CallerToken.Match(tok, opts.MinTokenLen)
 					if err != nil || !matched {
-						writeUnauthorized(w, opts)
+						writeUnauthorized(w, r, opts)
 						return
 					}
 					id = auth.Identity{Subject: fp, Source: "http-bearer"}
@@ -482,14 +482,63 @@ func writeSessionNotFound(w http.ResponseWriter) {
 	http.Error(w, "session not found", http.StatusNotFound)
 }
 
-func writeUnauthorized(w http.ResponseWriter, opts SecurityOptions) {
+func writeUnauthorized(w http.ResponseWriter, r *http.Request, opts SecurityOptions) {
 	if opts.OAuthValidator != nil && opts.OAuthResource != "" {
 		w.Header().Set("WWW-Authenticate", fmt.Sprintf(
 			`Bearer resource_metadata=%q, scope="mcp:tools", error="invalid_token"`,
-			protectedResourceMetadataURL(opts.OAuthResource),
+			protectedResourceMetadataURLForRequest(opts.OAuthResource, r),
 		))
 	}
 	http.Error(w, "unauthorized", http.StatusUnauthorized)
+}
+
+// protectedResourceMetadataURLForRequest points a 401 on an alternate MCP
+// endpoint (such as /chatgpt) at that endpoint's own RFC 9728 document, so a
+// client that checks the advertised resource against the URL it connected to
+// finds a match. Requests on the configured resource path, or on the root,
+// keep the configured resource's metadata URL.
+func protectedResourceMetadataURLForRequest(resource string, r *http.Request) string {
+	base := protectedResourceMetadataURL(resource)
+	if r == nil {
+		return base
+	}
+	reqPath := resourcePathOnly(r.URL.Path)
+	if reqPath == "" || reqPath == resourcePathOnly(resourceURLPath(resource)) {
+		return base
+	}
+	origin := resourceOrigin(resource)
+	if origin == "" {
+		return base
+	}
+	return origin + OAuthProtectedResourcePath + reqPath
+}
+
+func resourceOrigin(resource string) string {
+	resource = strings.TrimSpace(resource)
+	i := strings.Index(resource, "://")
+	if i < 0 {
+		return ""
+	}
+	rest := resource[i+3:]
+	if slash := strings.Index(rest, "/"); slash >= 0 {
+		return resource[:i+3+slash]
+	}
+	return resource
+}
+
+func resourceURLPath(resource string) string {
+	origin := resourceOrigin(resource)
+	if origin == "" {
+		return ""
+	}
+	return strings.TrimPrefix(strings.TrimSpace(resource), origin)
+}
+
+func resourcePathOnly(path string) string {
+	if path == "" || path == "/" {
+		return ""
+	}
+	return strings.TrimRight(path, "/")
 }
 
 func protectedResourceMetadataURL(resource string) string {
@@ -515,13 +564,31 @@ func writeProtectedResource(w http.ResponseWriter, resource, issuer, requestPath
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")
 	doc := map[string]any{
-		"resource":                 resource,
+		"resource":                 protectedResourceForPath(resource, requestPath),
 		"authorization_servers":    []string{issuer},
 		"scopes_supported":         []string{"mcp:tools"},
 		"bearer_methods_supported": []string{"header"},
 	}
-	_ = requestPath
 	_ = json.NewEncoder(w).Encode(doc)
+}
+
+// protectedResourceForPath returns the resource identifier for the RFC 9728
+// document at requestPath. The configured resource (for example
+// https://mcp.example.com/mcp) is advertised at the base path and at its own
+// path suffix. Any other suffix names an alternate endpoint on the same host
+// (for example /chatgpt); MCP clients require the advertised resource to equal
+// the URL they connected to or its origin, so those documents advertise the
+// origin. The authorization server maps the origin onto the configured
+// resource, so tokens keep the same audience.
+func protectedResourceForPath(resource, requestPath string) string {
+	suffix := resourcePathOnly(strings.TrimPrefix(requestPath, OAuthProtectedResourcePath))
+	if suffix == "" || suffix == resourcePathOnly(resourceURLPath(resource)) {
+		return resource
+	}
+	if origin := resourceOrigin(resource); origin != "" {
+		return origin
+	}
+	return resource
 }
 
 // DefaultAllowedHosts builds host allowlist from listen address.
