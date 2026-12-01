@@ -1,6 +1,11 @@
 # mcp-noderings
 
+Official **MCP Server** for [NodeRings](https://noderings.com), a marketplace for VPS providers.
+
 [![NodeRings MCP server](https://glama.ai/mcp/connectors/com.noderings/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.noderings/mcp)
+[![noderings/mcp MCP server](https://glama.ai/mcp/servers/noderings/mcp/badges/score.svg)](https://glama.ai/mcp/servers/noderings/mcp)
+
+The hosted remote endpoint is [`https://mcp.noderings.com/mcp`](https://mcp.noderings.com/mcp) (Streamable HTTP + OAuth). For one-click or agent install (Cline and similar clients), see [llms-install.md](llms-install.md).
 
 Model Context Protocol server for [Noderings](https://noderings.com). Curated
 tools talk to the Noderings **gRPC** API using a service-account token. Write
