@@ -1,5 +1,7 @@
 # mcp-noderings
 
+[![NodeRings MCP server](https://glama.ai/mcp/connectors/com.noderings/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.noderings/mcp)
+
 Model Context Protocol server for [Noderings](https://noderings.com). Curated
 tools talk to the Noderings **gRPC** API using a service-account token. Write
 tools are **off by default** (`tools.disableWrite: true`). It does **not** import
