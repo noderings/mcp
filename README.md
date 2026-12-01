@@ -72,6 +72,19 @@ your NodeRings account. After review, the plugin will be listed in the
 [Cursor Marketplace](https://cursor.com/marketplace). Until then, add that URL
 as a remote MCP server in Cursor, or use the local stdio config below.
 
+## Use with Gemini CLI
+
+This repository is a Gemini CLI extension. It connects to the same hosted
+NodeRings MCP server at `https://mcp.noderings.com/mcp` over Streamable HTTP
+with OAuth. Sign in with your NodeRings account.
+
+```bash
+gemini extensions install https://github.com/noderings/mcp
+```
+
+After install, restart Gemini CLI. Use `/mcp auth` if you need to sign in
+again.
+
 ## Client config
 
 Cursor (`~/.cursor/mcp.json`) stdio:

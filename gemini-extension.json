@@ -1,0 +1,15 @@
+{
+  "name": "noderings",
+  "version": "1.0.3",
+  "description": "NodeRings MCP server: a marketplace for VPS providers",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "noderings": {
+      "url": "https://mcp.noderings.com/mcp",
+      "type": "http",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
