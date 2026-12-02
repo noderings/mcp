@@ -4,7 +4,6 @@ Official **MCP Server** for [NodeRings](https://noderings.com), a marketplace fo
 
 [![NodeRings MCP server](https://glama.ai/mcp/connectors/com.noderings/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.noderings/mcp)
 [![noderings/mcp MCP server](https://glama.ai/mcp/servers/noderings/mcp/badges/score.svg)](https://glama.ai/mcp/servers/noderings/mcp)
-[![Add to Replit](https://replit.com/badge?caption=Add%20to%20Replit)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6Ik5vZGVSaW5ncyIsImJhc2VVcmwiOiJodHRwczovL21jcC5ub2RlcmluZ3MuY29tL21jcCJ9)
 
 The hosted remote endpoint is [`https://mcp.noderings.com/mcp`](https://mcp.noderings.com/mcp) (Streamable HTTP + OAuth). For one-click or agent install (Cline and similar clients), see [llms-install.md](llms-install.md).
 
@@ -132,11 +131,7 @@ again.
 
 ## Use in Replit
 
-Replit Agent can add the hosted NodeRings MCP server with a one-click install, then sign in with your NodeRings account:
-
-[![Add to Replit](https://replit.com/badge?caption=Add%20to%20Replit)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6Ik5vZGVSaW5ncyIsImJhc2VVcmwiOiJodHRwczovL21jcC5ub2RlcmluZ3MuY29tL21jcCJ9)
-
-Or open Settings → Integrations → Add custom → Add personal MCP server, name it NodeRings, and paste `https://mcp.noderings.com/mcp`. Leave the client id empty.
+To add the hosted NodeRings MCP server to Replit Agent, open Settings → Integrations → Add custom → Add personal MCP server, name it NodeRings, and paste `https://mcp.noderings.com/mcp`. Leave the client id empty.
 
 
 ## Client config
