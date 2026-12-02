@@ -69,6 +69,45 @@ types get identity, tickets and plans. The type is detected at startup
 See [configuration](docs/mcp/configuration.md) and
 [permissions](docs/mcp/permissions.md).
 
+## Use in VS Code (GitHub Copilot)
+
+VS Code connects to the hosted NodeRings MCP server at
+`https://mcp.noderings.com/mcp` over Streamable HTTP with OAuth. No token or
+API key goes in the config. VS Code opens a browser so you can sign in with
+your NodeRings account the first time a tool is used.
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_NodeRings-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=noderings&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.noderings.com%2Fmcp%22%7D)
+
+Or add it to `.vscode/mcp.json` in your workspace (or to your user
+configuration with **MCP: Open User Configuration**):
+
+```json
+{
+  "servers": {
+    "noderings": {
+      "type": "http",
+      "url": "https://mcp.noderings.com/mcp"
+    }
+  }
+}
+```
+
+From a terminal:
+
+```bash
+code --add-mcp '{"name":"noderings","type":"http","url":"https://mcp.noderings.com/mcp"}'
+```
+
+Then open Copilot Chat, switch to **Agent** mode, and enable the NodeRings
+tools in the tools picker. Example prompts:
+
+- "Find the cheapest 4 GB VPS plans in Frankfurt."
+- "List my virtual machines and show their IP addresses."
+- "Create a DNS zone for example.com and add an A record for www."
+
+Tools that create, change or delete resources ask for confirmation in Copilot
+before they run.
+
 ## Use in Cursor
 
 This repository includes a Cursor plugin (`.cursor-plugin/plugin.json` and
