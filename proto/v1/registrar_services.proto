@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/registrar_msgs.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service DomainSearchService {
+
+  rpc SearchDomains(SearchDomainsRequest) returns (SearchDomainsResponse) {
+    option (google.api.http) = {
+      post: "/v1/registrar/search"
+      body: "*"
+    };
+  }
+
+  rpc CheckDomains(CheckDomainsRequest) returns (CheckDomainsResponse) {
+    option (google.api.http) = {
+      post: "/v1/registrar/check"
+      body: "*"
+    };
+  }
+
+  rpc ListTldPrices(ListTldPricesRequest) returns (ListTldPricesResponse) {
+    option (google.api.http) = {get: "/v1/registrar/tlds"};
+  }
+
+}
+
+service DomainOrderService {
+  rpc CreateDomainOrder(CreateDomainOrderRequest) returns (DomainOrder) {
+    option (google.api.http) = {
+      post: "/v1/registrar/orders"
+      body: "*"
+    };
+  }
+  rpc GetDomainOrder(GetDomainOrderRequest) returns (DomainOrder) {
+    option (google.api.http) = {get: "/v1/registrar/orders/{id}"};
+  }
+
+  rpc PriceDomainOrder(PriceDomainOrderRequest) returns (DomainOrderQuote) {
+    option (google.api.http) = {
+      post: "/v1/registrar/orders/{id}/price"
+      body: "*"
+    };
+  }
+
+}
+
+service RegisteredDomainService {
+  rpc ListRegisteredDomains(ListRegisteredDomainsRequest) returns (ListRegisteredDomainsResponse) {
+    option (google.api.http) = {get: "/v1/registrar/domains"};
+  }
+  rpc GetRegisteredDomain(GetRegisteredDomainRequest) returns (RegisteredDomain) {
+    option (google.api.http) = {get: "/v1/registrar/domains/{name}"};
+  }
+  rpc SetDomainNameservers(SetDomainNameserversRequest) returns (RegisteredDomain) {
+    option (google.api.http) = {
+      put: "/v1/registrar/domains/{name}/nameservers"
+      body: "*"
+    };
+  }
+  rpc SetDomainAutoRenew(SetDomainAutoRenewRequest) returns (RegisteredDomain) {
+    option (google.api.http) = {
+      put: "/v1/registrar/domains/{name}/auto-renew"
+      body: "*"
+    };
+  }
+
+  rpc SetDomainTransferLock(SetDomainTransferLockRequest) returns (RegisteredDomain) {
+    option (google.api.http) = {
+      put: "/v1/registrar/domains/{name}/lock"
+      body: "*"
+    };
+  }
+
+  rpc SetDomainDnssec(SetDomainDnssecRequest) returns (RegisteredDomain) {
+    option (google.api.http) = {
+      put: "/v1/registrar/domains/{name}/dnssec"
+      body: "*"
+    };
+  }
+
+  rpc RenewDomain(RenewDomainRequest) returns (DomainOrder) {
+    option (google.api.http) = {
+      post: "/v1/registrar/domains/{name}/renew"
+      body: "*"
+    };
+  }
+
+  rpc ListDomainEvents(ListDomainEventsRequest) returns (ListDomainEventsResponse) {
+    option (google.api.http) = {get: "/v1/registrar/domains/{name}/events"};
+  }
+
+}
+
+service DomainContactService {
+  rpc ListDomainContacts(ListDomainContactsRequest) returns (ListDomainContactsResponse) {
+    option (google.api.http) = {get: "/v1/registrar/contacts"};
+  }
+
+}
+

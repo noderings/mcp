@@ -81,6 +81,11 @@ type grpcClient struct {
 	onboarding    protov1.ProviderOnboardingServiceClient
 	nodePlacement protov1.NodePlacementServiceClient
 	providerPlans protov1.ProviderPlanServiceClient
+
+	domainSearch   protov1.DomainSearchServiceClient
+	domainOrders   protov1.DomainOrderServiceClient
+	domains        protov1.RegisteredDomainServiceClient
+	domainContacts protov1.DomainContactServiceClient
 }
 
 // Dial connects to Noderings. gRPC is used when Address is set; otherwise HTTPURL
@@ -147,6 +152,10 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 	c.onboarding = protov1.NewProviderOnboardingServiceClient(conn)
 	c.nodePlacement = protov1.NewNodePlacementServiceClient(conn)
 	c.providerPlans = protov1.NewProviderPlanServiceClient(conn)
+	c.domainSearch = protov1.NewDomainSearchServiceClient(conn)
+	c.domainOrders = protov1.NewDomainOrderServiceClient(conn)
+	c.domains = protov1.NewRegisteredDomainServiceClient(conn)
+	c.domainContacts = protov1.NewDomainContactServiceClient(conn)
 
 	_ = ctx
 	return c, nil

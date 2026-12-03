@@ -197,7 +197,7 @@ func Default() Config {
 		},
 		Tools: ToolsConfig{
 			Enabled: []string{
-				"identity", "vms", "dns", "tickets", "catalog",
+				"identity", "vms", "dns", "domains", "tickets", "catalog",
 			},
 			DisableWrite: true,
 			OrgType:      OrgTypeAuto,

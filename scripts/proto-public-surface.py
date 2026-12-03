@@ -130,6 +130,8 @@ DROP_FIELDS = {
     "payment_method_token",
     "kubeconfig",
     "login_session_id",
+    # Saved-card ids on domain orders. MCP never pays: checkout happens in the portal.
+    "payment_method_id",
     # Customer card details on provider customer records.
     "payment_method_brand",
     "payment_method_last4",

@@ -15,5 +15,9 @@ func TestPaidCreateTools(t *testing.T) {
 	require.False(t, IsPaidCreate("create_dns_zone"))
 	require.False(t, IsPaidCreate("create_ticket"))
 	require.False(t, IsPaidCreate("create_plan"))
+	require.True(t, IsPaidCreate("create_domain_order"))
+	require.True(t, IsPaidCreate("renew_domain"))
+	require.False(t, IsPaidCreate("search_domains"))
+	require.False(t, IsPaidCreate("set_domain_auto_renew"))
 	require.Contains(t, PaidCreateToolNames(), "create_virtual_machine")
 }

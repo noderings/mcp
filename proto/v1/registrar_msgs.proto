@@ -1,0 +1,894 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "buf/validate/validate.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "proto/v1/common.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+enum DomainAvailability {
+  DOMAIN_AVAILABILITY_UNSPECIFIED = 0;
+
+  DOMAIN_AVAILABILITY_AVAILABLE = 1;
+
+  DOMAIN_AVAILABILITY_TAKEN = 2;
+
+  DOMAIN_AVAILABILITY_PREMIUM = 3;
+
+  DOMAIN_AVAILABILITY_UNSUPPORTED = 4;
+
+  DOMAIN_AVAILABILITY_RESERVED = 5;
+
+  DOMAIN_AVAILABILITY_INVALID = 6;
+
+  DOMAIN_AVAILABILITY_BLOCKED = 7;
+
+  DOMAIN_AVAILABILITY_UNKNOWN = 8;
+}
+
+enum RegisteredDomainState {
+  REGISTERED_DOMAIN_STATE_UNSPECIFIED = 0;
+  REGISTERED_DOMAIN_STATE_REGISTERING = 1;
+  REGISTERED_DOMAIN_STATE_ACTIVE = 2;
+  REGISTERED_DOMAIN_STATE_TRANSFER_IN_PENDING = 3;
+  REGISTERED_DOMAIN_STATE_TRANSFER_OUT_PENDING = 4;
+  REGISTERED_DOMAIN_STATE_EXPIRING = 5;
+  REGISTERED_DOMAIN_STATE_EXPIRED = 6;
+  REGISTERED_DOMAIN_STATE_REDEMPTION = 7;
+  REGISTERED_DOMAIN_STATE_PENDING_DELETE = 8;
+  REGISTERED_DOMAIN_STATE_TRANSFERRED_OUT = 9;
+  REGISTERED_DOMAIN_STATE_DELETED = 10;
+  REGISTERED_DOMAIN_STATE_FAILED = 11;
+}
+
+enum DomainHold {
+  DOMAIN_HOLD_UNSPECIFIED = 0;
+  DOMAIN_HOLD_VERIFICATION = 1;
+  DOMAIN_HOLD_ABUSE = 2;
+  DOMAIN_HOLD_PAYMENT_DISPUTE = 3;
+  DOMAIN_HOLD_UNPAID = 4;
+  DOMAIN_HOLD_UDRP = 5;
+  DOMAIN_HOLD_ADMIN = 6;
+}
+
+enum DomainNsMode {
+  DOMAIN_NS_MODE_UNSPECIFIED = 0;
+
+  DOMAIN_NS_MODE_NODERINGS = 1;
+
+  DOMAIN_NS_MODE_CUSTOM = 2;
+}
+
+enum DomainDnssecMode {
+  DOMAIN_DNSSEC_MODE_UNSPECIFIED = 0;
+  DOMAIN_DNSSEC_MODE_OFF = 1;
+
+  DOMAIN_DNSSEC_MODE_MANAGED = 2;
+
+  DOMAIN_DNSSEC_MODE_CUSTOM = 3;
+}
+
+enum DomainDnssecStatus {
+  DOMAIN_DNSSEC_STATUS_UNSPECIFIED = 0;
+  DOMAIN_DNSSEC_STATUS_UNSIGNED = 1;
+
+  DOMAIN_DNSSEC_STATUS_PENDING = 2;
+  DOMAIN_DNSSEC_STATUS_ACTIVE = 3;
+
+  DOMAIN_DNSSEC_STATUS_MISMATCH = 4;
+
+  DOMAIN_DNSSEC_STATUS_DISABLING = 5;
+}
+
+enum DomainVerificationStatus {
+  DOMAIN_VERIFICATION_STATUS_UNSPECIFIED = 0;
+  DOMAIN_VERIFICATION_STATUS_VERIFIED = 1;
+  DOMAIN_VERIFICATION_STATUS_PENDING = 2;
+  DOMAIN_VERIFICATION_STATUS_FAILED = 3;
+}
+
+enum DomainTransferOutState {
+  DOMAIN_TRANSFER_OUT_STATE_UNSPECIFIED = 0;
+  DOMAIN_TRANSFER_OUT_STATE_NONE = 1;
+  DOMAIN_TRANSFER_OUT_STATE_PENDING = 2;
+  DOMAIN_TRANSFER_OUT_STATE_APPROVED = 3;
+  DOMAIN_TRANSFER_OUT_STATE_COMPLETED = 4;
+  DOMAIN_TRANSFER_OUT_STATE_REJECTED = 5;
+}
+
+enum DomainTransferInState {
+  DOMAIN_TRANSFER_IN_STATE_UNSPECIFIED = 0;
+  DOMAIN_TRANSFER_IN_STATE_NONE = 1;
+  DOMAIN_TRANSFER_IN_STATE_PENDING = 2;
+
+  DOMAIN_TRANSFER_IN_STATE_AUTH_CODE_REJECTED = 3;
+  DOMAIN_TRANSFER_IN_STATE_COMPLETED = 4;
+  DOMAIN_TRANSFER_IN_STATE_FAILED = 5;
+}
+
+enum DomainOrderState {
+  DOMAIN_ORDER_STATE_UNSPECIFIED = 0;
+  DOMAIN_ORDER_STATE_DRAFT = 1;
+  DOMAIN_ORDER_STATE_QUOTED = 2;
+  DOMAIN_ORDER_STATE_AWAITING_PAYMENT = 3;
+  DOMAIN_ORDER_STATE_AUTHORIZED = 4;
+  DOMAIN_ORDER_STATE_IN_REVIEW = 5;
+  DOMAIN_ORDER_STATE_PROCESSING = 6;
+  DOMAIN_ORDER_STATE_COMPLETED = 7;
+  DOMAIN_ORDER_STATE_PARTIALLY_COMPLETED = 8;
+  DOMAIN_ORDER_STATE_FAILED = 9;
+  DOMAIN_ORDER_STATE_CANCELED = 10;
+  DOMAIN_ORDER_STATE_EXPIRED = 11;
+}
+
+enum DomainOrderItemKind {
+  DOMAIN_ORDER_ITEM_KIND_UNSPECIFIED = 0;
+  DOMAIN_ORDER_ITEM_KIND_REGISTER = 1;
+  DOMAIN_ORDER_ITEM_KIND_TRANSFER_IN = 2;
+  DOMAIN_ORDER_ITEM_KIND_RENEW = 3;
+  DOMAIN_ORDER_ITEM_KIND_RESTORE = 4;
+
+  DOMAIN_ORDER_ITEM_KIND_PRIVACY = 5;
+}
+
+enum DomainOrderItemStage {
+  DOMAIN_ORDER_ITEM_STAGE_UNSPECIFIED = 0;
+
+  DOMAIN_ORDER_ITEM_STAGE_PENDING = 1;
+
+  DOMAIN_ORDER_ITEM_STAGE_REGISTERING = 2;
+
+  DOMAIN_ORDER_ITEM_STAGE_DNS = 3;
+
+  DOMAIN_ORDER_ITEM_STAGE_DNSSEC = 4;
+  DOMAIN_ORDER_ITEM_STAGE_DONE = 5;
+  DOMAIN_ORDER_ITEM_STAGE_FAILED = 6;
+}
+
+enum DomainOrderItemState {
+  DOMAIN_ORDER_ITEM_STATE_UNSPECIFIED = 0;
+  DOMAIN_ORDER_ITEM_STATE_PENDING = 1;
+
+  DOMAIN_ORDER_ITEM_STATE_SUBMITTED = 2;
+  DOMAIN_ORDER_ITEM_STATE_SUCCEEDED = 3;
+  DOMAIN_ORDER_ITEM_STATE_FAILED = 4;
+  DOMAIN_ORDER_ITEM_STATE_CANCELED = 5;
+}
+
+enum DomainContactKind {
+  DOMAIN_CONTACT_KIND_UNSPECIFIED = 0;
+  DOMAIN_CONTACT_KIND_INDIVIDUAL = 1;
+  DOMAIN_CONTACT_KIND_ORGANIZATION = 2;
+}
+
+enum DomainEventKind {
+  DOMAIN_EVENT_KIND_UNSPECIFIED = 0;
+  DOMAIN_EVENT_KIND_REGISTERED = 1;
+  DOMAIN_EVENT_KIND_REGISTRATION_FAILED = 2;
+  DOMAIN_EVENT_KIND_RENEWED = 3;
+  DOMAIN_EVENT_KIND_RENEWAL_FAILED = 4;
+  DOMAIN_EVENT_KIND_RESTORED = 5;
+  DOMAIN_EVENT_KIND_EXPIRED = 6;
+  DOMAIN_EVENT_KIND_DELETED = 7;
+  DOMAIN_EVENT_KIND_STATE_CHANGED = 8;
+  DOMAIN_EVENT_KIND_TRANSFER_IN_STARTED = 9;
+  DOMAIN_EVENT_KIND_TRANSFER_IN_COMPLETED = 10;
+  DOMAIN_EVENT_KIND_TRANSFER_IN_FAILED = 11;
+  DOMAIN_EVENT_KIND_NS_CHANGED = 12;
+  DOMAIN_EVENT_KIND_DNSSEC_CHANGED = 13;
+  DOMAIN_EVENT_KIND_GLUE_CHANGED = 14;
+  DOMAIN_EVENT_KIND_CONTACT_CHANGE_REQUESTED = 15;
+  DOMAIN_EVENT_KIND_CONTACT_CHANGED = 16;
+  DOMAIN_EVENT_KIND_LOCK_CHANGED = 17;
+  DOMAIN_EVENT_KIND_PRIVACY_CHANGED = 18;
+  DOMAIN_EVENT_KIND_AUTH_CODE_VIEWED = 19;
+  DOMAIN_EVENT_KIND_AUTH_CODE_RESET = 20;
+  DOMAIN_EVENT_KIND_TRANSFER_OUT_REQUESTED = 21;
+  DOMAIN_EVENT_KIND_TRANSFER_OUT_APPROVED = 22;
+  DOMAIN_EVENT_KIND_TRANSFER_OUT_COMPLETED = 23;
+  DOMAIN_EVENT_KIND_AUTO_RENEW_CHANGED = 24;
+  DOMAIN_EVENT_KIND_HOLD_ADDED = 25;
+  DOMAIN_EVENT_KIND_HOLD_REMOVED = 26;
+  DOMAIN_EVENT_KIND_VERIFICATION_SENT = 27;
+  DOMAIN_EVENT_KIND_VERIFICATION_COMPLETED = 28;
+  DOMAIN_EVENT_KIND_MOVED = 29;
+  DOMAIN_EVENT_KIND_SYNCED_DRIFT = 30;
+}
+
+enum DomainEventActorType {
+  DOMAIN_EVENT_ACTOR_TYPE_UNSPECIFIED = 0;
+  DOMAIN_EVENT_ACTOR_TYPE_USER = 1;
+  DOMAIN_EVENT_ACTOR_TYPE_SERVICE_ACCOUNT = 2;
+  DOMAIN_EVENT_ACTOR_TYPE_SYSTEM = 3;
+  DOMAIN_EVENT_ACTOR_TYPE_OPS = 4;
+}
+
+enum TldRiskTier {
+  TLD_RISK_TIER_UNSPECIFIED = 0;
+  TLD_RISK_TIER_NORMAL = 1;
+
+  TLD_RISK_TIER_HIGH = 2;
+}
+
+enum TldEligibility {
+  TLD_ELIGIBILITY_UNSPECIFIED = 0;
+  TLD_ELIGIBILITY_ANYONE = 1;
+
+  TLD_ELIGIBILITY_RESIDENTS_ONLY = 2;
+}
+
+enum TldCategory {
+  TLD_CATEGORY_UNSPECIFIED = 0;
+  TLD_CATEGORY_GENERIC = 1;
+  TLD_CATEGORY_COUNTRY = 2;
+  TLD_CATEGORY_TECH = 3;
+  TLD_CATEGORY_BUSINESS = 4;
+  TLD_CATEGORY_CREATIVE = 5;
+  TLD_CATEGORY_COMMUNITY = 6;
+  TLD_CATEGORY_GEOGRAPHIC = 7;
+  TLD_CATEGORY_LIFESTYLE = 8;
+  TLD_CATEGORY_SHOPPING = 9;
+  TLD_CATEGORY_OTHER = 10;
+}
+
+enum RegistrantChangeState {
+  REGISTRANT_CHANGE_STATE_UNSPECIFIED = 0;
+  REGISTRANT_CHANGE_STATE_PENDING = 1;
+  REGISTRANT_CHANGE_STATE_APPROVED = 2;
+  REGISTRANT_CHANGE_STATE_REJECTED = 3;
+  REGISTRANT_CHANGE_STATE_EXPIRED = 4;
+}
+
+message SearchDomainsRequest {
+
+  string query = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 253
+  ];
+
+  string turnstile_token = 2 [(buf.validate.field).string.max_len = 4096];
+
+  repeated string tlds = 3 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_len: 2
+        max_len: 63
+      }
+    }
+  }];
+
+  bool include_suggestions = 4;
+
+  bool exact_only = 5;
+
+  TldCategory category = 6;
+}
+
+message DomainSearchResult {
+  string name = 1;
+  string tld = 2;
+  DomainAvailability availability = 3;
+
+  string reason = 4;
+
+  bool exact_match = 5;
+
+  bool featured = 6;
+
+  bool suggestion = 7;
+  string currency = 8;
+
+  string first_year_price = 9;
+
+  string renewal_price = 10;
+  string transfer_price = 11;
+
+  string privacy_price = 12;
+  bool privacy_allowed = 13;
+  bool dnssec_allowed = 14;
+
+  bool is_promotion = 15;
+
+  bool price_gap_warning = 16;
+  TldEligibility eligibility = 17;
+  string eligibility_note = 18;
+  TldRiskTier risk_tier = 19;
+  string risk_note = 20;
+  int32 min_years = 21;
+  int32 max_years = 22;
+
+  bool requires_extension_data = 23;
+  TldCategory category = 24;
+
+  repeated string eligible_countries = 25;
+
+  bool owned_by_caller = 26;
+}
+
+message SearchDomainsResponse {
+  string query = 1;
+
+  string normalized_label = 2;
+
+  repeated DomainSearchResult results = 3;
+}
+
+message CheckDomainsRequest {
+  repeated string names = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 25
+    items: {
+      string: {
+        min_len: 3
+        max_len: 253
+      }
+    }
+  }];
+}
+
+message CheckDomainsResponse {
+  repeated DomainSearchResult results = 1;
+}
+
+message TldPrice {
+  string tld = 1;
+  string currency = 2;
+  string register_price = 3;
+  string renew_price = 4;
+  string transfer_price = 5;
+  string restore_price = 6;
+  string privacy_price = 7;
+  bool is_promotion = 8;
+  bool featured = 9;
+  int32 display_order = 10;
+  int32 min_years = 11;
+  int32 max_years = 12;
+  bool privacy_allowed = 13;
+  bool dnssec_allowed = 14;
+  bool transfer_supported = 15;
+  TldEligibility eligibility = 16;
+  string eligibility_note = 17;
+  TldRiskTier risk_tier = 18;
+  string risk_note = 19;
+  bool requires_extension_data = 20;
+  TldCategory category = 21;
+
+  repeated string eligible_countries = 22;
+}
+
+message ListTldPricesRequest {
+  bool featured_only = 1;
+
+  TldCategory category = 4;
+  int32 page = 2 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 3 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 1000
+  ];
+}
+
+message ListTldPricesResponse {
+  repeated TldPrice tlds = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message DomainStarterRecord {
+
+  string name = 1 [(buf.validate.field).string = {
+    in: [
+      "@",
+      "www"
+    ]
+  }];
+
+  string type = 2 [(buf.validate.field).string = {
+    in: [
+      "A",
+      "AAAA"
+    ]
+  }];
+  string value = 3 [(buf.validate.field).string.max_len = 64];
+
+  string virtual_machine_id = 4 [(buf.validate.field).string.max_len = 64];
+}
+
+message DomainOrderItemInput {
+  DomainOrderItemKind kind = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  string domain_name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 253
+  ];
+  int32 years = 3 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 10
+  ];
+  optional bool whois_privacy = 4;
+  optional bool auto_renew = 5;
+
+  string contact_id = 6 [(buf.validate.field).string.max_len = 64];
+  DomainNsMode ns_mode = 7;
+  repeated string nameservers = 8 [(buf.validate.field).repeated = {
+    max_items: 13
+    items: {
+      string: {max_len: 253}
+    }
+  }];
+  optional bool dnssec = 9;
+
+  string auth_code = 10 [
+    (buf.validate.field).string.max_len = 255,
+    debug_redact = true
+  ];
+
+  bool import_nameservers_from_registry = 11;
+
+  google.protobuf.Struct extension_data = 12;
+  repeated DomainStarterRecord starter_records = 13 [(buf.validate.field).repeated.max_items = 4];
+}
+
+message DomainOrderItem {
+  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  DomainOrderItemKind kind = 2;
+  string domain_name = 3;
+  string tld = 4;
+  int32 years = 5;
+  string currency = 6;
+
+  string sell_price = 7;
+
+  string privacy_price = 8;
+
+  string renewal_price = 9;
+  string tax_amount = 10;
+
+  string line_total = 11;
+  DomainAvailability availability = 12;
+  string unavailable_reason = 13;
+  DomainNsMode ns_mode = 14;
+  repeated string nameservers = 15;
+  bool dnssec = 16;
+  bool whois_privacy = 17;
+  bool auto_renew = 18;
+  string contact_id = 19;
+  DomainOrderItemState state = 20;
+  string failure_code = 21;
+
+  string failure_message = 22;
+  string registered_domain_id = 23;
+
+  bool zone_created = 24;
+
+  bool has_auth_code = 25;
+  int32 min_years = 26;
+  int32 max_years = 27;
+  bool privacy_allowed = 28;
+  bool dnssec_allowed = 29;
+  bool import_nameservers_from_registry = 30;
+  google.protobuf.Struct extension_data = 31;
+  repeated DomainStarterRecord starter_records = 32;
+  bool requires_extension_data = 33;
+
+  bool dnssec_published = 34;
+
+  DomainOrderItemStage stage = 35;
+}
+
+message DomainOrder {
+  reserved 12;
+  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string organization_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  DomainOrderState state = 3;
+  string currency = 5;
+  string subtotal = 6;
+  string tax_amount = 7;
+  string total = 8;
+  google.protobuf.Timestamp quote_expires_at = 9;
+  repeated DomainOrderItem items = 10;
+  string invoice_id = 11;
+
+  string failure_code = 13;
+  string failure_message = 14;
+
+  string terms_version = 15;
+  bool mit_consent = 16;
+  google.protobuf.Timestamp terms_accepted_at = 17;
+  google.protobuf.Timestamp completed_at = 18;
+  Timestamps timestamps = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string idempotency_key = 20;
+}
+
+message CreateDomainOrderRequest {
+  repeated DomainOrderItemInput items = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 10
+  }];
+
+  string idempotency_key = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 8,
+    (buf.validate.field).string.max_len = 128
+  ];
+
+  string contact_id = 3 [(buf.validate.field).string.max_len = 64];
+
+  DomainNsMode ns_mode = 4;
+  repeated string nameservers = 5 [(buf.validate.field).repeated = {
+    max_items: 13
+    items: {
+      string: {max_len: 253}
+    }
+  }];
+}
+
+message GetDomainOrderRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+}
+
+message PriceDomainOrderRequest {
+  reserved 3;
+  string id = 1 [(buf.validate.field).string.uuid = true];
+
+  bool confirm_billing_country = 4;
+
+  string evidence_country = 5 [(buf.validate.field).string.max_len = 2];
+}
+
+message DomainTaxLine {
+  string jurisdiction = 1;
+
+  string tax_type = 2;
+  string rate_percent = 3;
+  string amount = 4;
+  bool reverse_charge = 5;
+  string taxability_reason = 6;
+}
+
+message DomainOrderQuoteLine {
+  string item_id = 1;
+  string domain_name = 2;
+  DomainOrderItemKind kind = 3;
+  int32 years = 4;
+  string description = 5;
+  string sell_price = 6;
+  string privacy_price = 7;
+  string subtotal = 8;
+  string tax_amount = 9;
+  string total = 10;
+  string renewal_price = 11;
+  bool available = 12;
+  string unavailable_reason = 13;
+
+  bool price_changed = 14;
+}
+
+message DomainOrderQuote {
+  string order_id = 1;
+  string currency = 2;
+  repeated DomainOrderQuoteLine lines = 3;
+  string subtotal = 4;
+  string tax_amount = 5;
+  string total = 6;
+  repeated DomainTaxLine tax_breakdown = 7;
+  google.protobuf.Timestamp quote_expires_at = 8;
+
+  bool tax_requires_address = 9;
+
+  bool billing_country_confirmation_required = 10;
+
+  bool mit_consent_required = 13;
+  string terms_version = 14;
+  string mit_consent_text = 15;
+  DomainOrderState state = 16;
+
+  string terms_url = 17;
+}
+
+message DomainDsRecord {
+  uint32 key_tag = 1;
+  uint32 algorithm = 2;
+  uint32 digest_type = 3;
+  string digest = 4 [(buf.validate.field).string.max_len = 256];
+}
+
+message DomainDnskeyRecord {
+  uint32 flags = 1;
+  uint32 protocol = 2;
+  uint32 algorithm = 3;
+  string public_key = 4 [(buf.validate.field).string.max_len = 2048];
+}
+
+message DomainDnssec {
+  DomainDnssecMode mode = 1;
+  DomainDnssecStatus status = 2;
+
+  repeated DomainDsRecord ds_records = 3;
+  repeated DomainDnskeyRecord dnskeys = 4;
+  bool ds_at_parent = 5;
+
+  bool allowed = 6;
+
+  bool ds_data_supported = 7;
+
+  google.protobuf.Timestamp safe_to_disable_at = 8;
+}
+
+message DomainVerification {
+  DomainVerificationStatus status = 1;
+  string email = 2;
+
+  google.protobuf.Timestamp deadline = 3;
+  google.protobuf.Timestamp last_sent_at = 4;
+}
+
+message DomainRenewalInfo {
+  string currency = 1;
+
+  string renewal_price = 2;
+
+  string privacy_price = 3;
+
+  google.protobuf.Timestamp next_attempt_at = 4;
+
+  string restore_price = 5;
+
+  int32 max_extend_years = 6;
+}
+
+message DomainTransferOut {
+  DomainTransferOutState state = 1;
+  google.protobuf.Timestamp completes_at = 2;
+  string gaining_registrar = 3;
+}
+
+message DomainTransferIn {
+  DomainTransferInState state = 1;
+  string failure_reason = 2;
+  google.protobuf.Timestamp started_at = 3;
+  string order_id = 4;
+  string order_item_id = 5;
+}
+
+message RegistrantChange {
+  RegistrantChangeState state = 1;
+  string new_contact_id = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message RegisteredDomain {
+  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string name = 2;
+  string tld = 3;
+  string organization_id = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  RegisteredDomainState state = 5;
+  repeated DomainHold holds = 6;
+
+  string registrar_name = 7;
+  google.protobuf.Timestamp registered_at = 8;
+  google.protobuf.Timestamp expires_at = 9;
+
+  google.protobuf.Timestamp renew_by = 10;
+  bool auto_renew = 11;
+  string renewal_payment_method_id = 13;
+  DomainRenewalInfo renewal = 14;
+  bool transfer_lock = 15;
+  google.protobuf.Timestamp transfer_lock_until = 16;
+  bool whois_privacy = 17;
+  bool whois_privacy_auto_renew = 18;
+  google.protobuf.Timestamp whois_privacy_paid_until = 19;
+  bool privacy_allowed = 20;
+  DomainNsMode ns_mode = 21;
+  repeated string nameservers = 22;
+
+  string dns_zone_id = 23;
+  DomainDnssec dnssec = 24;
+  DomainContact registrant = 25;
+  DomainContact admin_contact = 26;
+  DomainContact tech_contact = 27;
+  DomainVerification verification = 28;
+  DomainTransferOut transfer_out = 29;
+  DomainTransferIn transfer_in = 30;
+  RegistrantChange registrant_change = 31;
+
+  bool operation_pending = 32;
+  google.protobuf.Timestamp last_synced_at = 33;
+  Timestamps timestamps = 34 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  string registrant_contact_id = 35 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string registrant_display_name = 36 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+message ListRegisteredDomainsRequest {
+  int32 page = 1 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 2 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  repeated RegisteredDomainState states = 3;
+
+  string search = 4 [(buf.validate.field).string.max_len = 253];
+
+  bool expiring_soon = 5;
+
+  bool needs_attention = 6;
+}
+
+message ListRegisteredDomainsResponse {
+  repeated RegisteredDomain domains = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetRegisteredDomainRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 3,
+    (buf.validate.field).string.max_len = 253
+  ];
+}
+
+message SetDomainNameserversRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  DomainNsMode ns_mode = 2 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+
+  repeated string nameservers = 3 [(buf.validate.field).repeated = {
+    max_items: 13
+    items: {
+      string: {max_len: 253}
+    }
+  }];
+}
+
+message SetDomainAutoRenewRequest {
+  reserved 4;
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  bool auto_renew = 2;
+
+  bool mit_consent = 5;
+  optional bool whois_privacy_auto_renew = 6;
+}
+
+message SetDomainTransferLockRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  bool locked = 2;
+
+  string reauth_token = 3 [
+    (buf.validate.field).string.max_len = 4096,
+    debug_redact = true
+  ];
+}
+
+message SetDomainDnssecRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  DomainDnssecMode mode = 2 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+
+  repeated DomainDnskeyRecord dnskeys = 3 [(buf.validate.field).repeated.max_items = 8];
+  repeated DomainDsRecord ds_records = 4 [(buf.validate.field).repeated.max_items = 8];
+}
+
+message RenewDomainRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  int32 years = 2 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 10
+  ];
+  string idempotency_key = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 8,
+    (buf.validate.field).string.max_len = 128
+  ];
+}
+
+message DomainEvent {
+  string id = 1;
+  DomainEventKind kind = 2;
+  DomainEventActorType actor_type = 3;
+  string actor_id = 4;
+
+  string actor_name = 5;
+  string ip = 6;
+
+  google.protobuf.Struct details = 7;
+
+  string summary = 8;
+  google.protobuf.Timestamp create_time = 9;
+}
+
+message ListDomainEventsRequest {
+  string name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.max_len = 253
+  ];
+  int32 page = 2 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 3 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  repeated DomainEventKind kinds = 4;
+}
+
+message ListDomainEventsResponse {
+  repeated DomainEvent events = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message DomainContact {
+  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string organization_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  DomainContactKind kind = 3;
+  string label = 4;
+  string first_name = 5;
+  string last_name = 6;
+  string organization = 7;
+  string email = 8;
+  string phone = 9;
+  string phone_ext = 10;
+  string fax = 11;
+  string street = 12;
+  string street2 = 13;
+  string city = 14;
+  string state = 15;
+  string postal_code = 16;
+  string country = 17;
+  string vat_id = 18;
+  google.protobuf.Struct extension_data = 19;
+  bool is_default = 20;
+  bool email_verified = 21;
+  google.protobuf.Timestamp email_verified_at = 22;
+  bool consent_publish = 23;
+
+  int32 domain_count = 24 [(google.api.field_behavior) = OUTPUT_ONLY];
+  Timestamps timestamps = 25 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+message ListDomainContactsRequest {
+  int32 page = 1 [(buf.validate.field).int32.gte = 0];
+  int32 page_size = 2 [
+    (buf.validate.field).int32.gte = -1,
+    (buf.validate.field).int32.lte = 100
+  ];
+  string search = 3 [(buf.validate.field).string.max_len = 255];
+}
+
+message ListDomainContactsResponse {
+  repeated DomainContact contacts = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+

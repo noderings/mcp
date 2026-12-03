@@ -29,7 +29,7 @@ matches:
 | Category / tools | Client org | Provider org | Unknown org |
 |------------------|:----------:|:------------:|:-----------:|
 | `identity`, `tickets`, `list_plans`, `list_distros` | yes | yes | yes |
-| `vms`, `dns`, `list_marketplace_offerings`, `get_marketplace_plan` | yes | no | no |
+| `vms`, `dns`, `domains`, `list_marketplace_offerings`, `get_marketplace_plan` | yes | no | no |
 | `provider` | no | yes | no |
 
 "Unknown" means detection failed or several organizations are visible without
@@ -91,6 +91,61 @@ Both also include `capabilities`, the optional features the VM's provider suppor
 | `upsert_dns_record` | `DnsRecordService.UpsertDnsRecord` | `PUT /v1/dns/zones/{id}/records` |
 | `upsert_dns_geo_record` | `DnsRecordService.UpsertDnsGeoRecord` | `PUT /v1/dns/zones/{id}/geo-records` |
 | `delete_dns_geo_record` | `DnsRecordService.DeleteDnsGeoRecord` | `DELETE /v1/dns/zones/{id}/geo-records` |
+
+## domains (read)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `search_domains` | `DomainSearchService.SearchDomains` (once per keyword) | `POST /v1/registrar/search` |
+| `check_domains` | `DomainSearchService.CheckDomains` | `POST /v1/registrar/check` |
+| `list_tld_prices` | `DomainSearchService.ListTldPrices` | `GET /v1/registrar/tlds` |
+| `list_domains` | `RegisteredDomainService.ListRegisteredDomains` | `GET /v1/registrar/domains` |
+| `get_domain` | `RegisteredDomainService.GetRegisteredDomain` | `GET /v1/registrar/domains/{name}` |
+| `list_domain_events` | `RegisteredDomainService.ListDomainEvents` | `GET /v1/registrar/domains/{name}/events` |
+| `list_domain_contacts` | `DomainContactService.ListDomainContacts` | `GET /v1/registrar/contacts` |
+| `get_domain_order` | `DomainOrderService.GetDomainOrder` | `GET /v1/registrar/orders/{id}` |
+
+`search_domains` takes 1-5 keywords. The MCP client's model extracts them from
+the user's sentence ("a domain for my evergreen coffee shop" becomes
+`evergreen coffee`); each keyword is one search, and rows are merged by name.
+Signed-in callers do not need a Turnstile token. Contacts are returned without
+phone, street or extension data, events without IP addresses, and domains
+without contact details. There is no auth-code tool: transfer auth codes are
+shown only in the portal.
+
+## domains (writes)
+
+| Tool | gRPC | HTTP |
+|------|------|------|
+| `create_domain_order` | `DomainOrderService.CreateDomainOrder`, then `PriceDomainOrder` | `POST /v1/registrar/orders`, `POST /v1/registrar/orders/{id}/price` |
+| `renew_domain` | `RegisteredDomainService.RenewDomain`, then `DomainOrderService.PriceDomainOrder` | `POST /v1/registrar/domains/{name}/renew`, `POST /v1/registrar/orders/{id}/price` |
+| `set_domain_nameservers` | `RegisteredDomainService.SetDomainNameservers` | `PUT /v1/registrar/domains/{name}/nameservers` |
+| `set_domain_auto_renew` | `RegisteredDomainService.SetDomainAutoRenew` | `PUT /v1/registrar/domains/{name}/auto-renew` |
+| `set_domain_transfer_lock` | `RegisteredDomainService.SetDomainTransferLock` (lock only) | `PUT /v1/registrar/domains/{name}/lock` |
+| `set_domain_dnssec` | `RegisteredDomainService.SetDomainDnssec` | `PUT /v1/registrar/domains/{name}/dnssec` |
+
+**Nothing here charges a card.** Domains are paid by card only, with the
+customer's acceptance of the current terms and consent to renewal charges, and
+3-D Secure cannot be completed by a non-interactive caller. So
+`create_domain_order` and `renew_domain` create and price the order (tax
+included when known) and return `checkout_url`; the user pays there.
+`DomainOrderService.CheckoutDomainOrder` is not vendored and the server never
+sends a payment method. Both tools mint the idempotency key themselves (like
+`create_virtual_machine`), so repeating a call returns the same order. Both are
+left out of the `/chatgpt` endpoint with the other paid-create tools.
+
+`set_domain_auto_renew` with `auto_renew: true` needs `mit_consent: true`
+(the user agreed to renewal charges on the saved card); without it the call is
+refused before the backend is contacted. `set_domain_transfer_lock` only
+locks: unlocking needs a fresh sign-in (`REAUTH_REQUIRED`) and is refused with
+a link to the domain's portal page. When the backend answers
+`REAUTH_REQUIRED`, the tool returns `failed_precondition` with that link as the
+hint; other registrar reasons keep the backend's message.
+
+The service account (or, in OAuth mode, the acting user) needs `read` on the
+read RPCs and `update` on the `Set*` RPCs. `RenewDomain` maps to the
+`purchase` action, which the built-in roles grant only to Owner, Admin and
+Billing.
 
 ## tickets (read)
 

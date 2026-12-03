@@ -72,6 +72,24 @@ type Client interface {
 	DeleteDNSGeoRecord(ctx context.Context, zoneID, name, recordType string) (*WriteResult, error)
 	CreateTicket(ctx context.Context, title, message string) (*TicketSummary, error)
 
+	// Domain registrar. Checkout (payment) is not part of this surface: orders
+	// are paid by a person in the portal.
+	SearchDomains(ctx context.Context, query string, tlds []string, suggestions bool) ([]DomainSearchResult, error)
+	CheckDomains(ctx context.Context, names []string) ([]DomainSearchResult, error)
+	ListTLDPrices(ctx context.Context, featuredOnly bool) ([]TLDPrice, error)
+	ListRegisteredDomains(ctx context.Context, in ListRegisteredDomainsParams) ([]RegisteredDomain, error)
+	GetRegisteredDomain(ctx context.Context, name string) (*RegisteredDomain, error)
+	ListDomainEvents(ctx context.Context, name string) ([]DomainEvent, error)
+	ListDomainContacts(ctx context.Context, search string) ([]DomainContact, error)
+	CreateDomainOrder(ctx context.Context, in CreateDomainOrderParams) (*DomainOrder, error)
+	GetDomainOrder(ctx context.Context, id string) (*DomainOrder, error)
+	PriceDomainOrder(ctx context.Context, id string) (*DomainQuote, error)
+	RenewDomain(ctx context.Context, in RenewDomainParams) (*DomainOrder, error)
+	SetDomainNameservers(ctx context.Context, name, mode string, nameservers []string) (*RegisteredDomain, error)
+	SetDomainAutoRenew(ctx context.Context, in SetDomainAutoRenewParams) (*RegisteredDomain, error)
+	SetDomainTransferLock(ctx context.Context, name string, locked bool) (*RegisteredDomain, error)
+	SetDomainDNSSEC(ctx context.Context, in SetDomainDNSSECParams) (*RegisteredDomain, error)
+
 	CreateNetwork(ctx context.Context, in CreateNetworkParams) (*WriteResult, error)
 	CreatePrefix(ctx context.Context, in CreatePrefixParams) (*WriteResult, error)
 	AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error)

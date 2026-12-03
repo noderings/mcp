@@ -46,6 +46,8 @@ func TestListToolsEnabledCategories(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
+		"create_domain_order", "renew_domain", "set_domain_nameservers", "set_domain_auto_renew",
+		"set_domain_transfer_lock", "set_domain_dnssec",
 	}
 
 	t.Run("identity_and_vms", func(t *testing.T) {
@@ -100,6 +102,8 @@ var (
 		"list_dns_geo_locations", "list_dns_geo_records", "check_dns_geo_record",
 		"list_ssh_keys",
 		"list_marketplace_offerings", "get_marketplace_plan",
+		"search_domains", "check_domains", "list_tld_prices", "list_domains", "get_domain",
+		"list_domain_events", "list_domain_contacts", "get_domain_order",
 	}
 	providerOnlyTools = []string{
 		"list_nodes", "get_node", "list_platforms", "get_platform", "list_regions", "get_region",
@@ -184,7 +188,7 @@ func TestRegisterReportsSkippedGroups(t *testing.T) {
 	svc := service.New(&backend.Fake{})
 
 	require.ElementsMatch(t,
-		[]string{"vms(client)", "dns(client)", "catalog(client)", "provider(provider)"},
+		[]string{"vms(client)", "dns(client)", "domains(client)", "catalog(client)", "provider(provider)"},
 		tools.Register(newServer(), svc, &cfg, backend.OrgTypeUnknown))
 	require.Equal(t, []string{"provider(provider)"},
 		tools.Register(newServer(), svc, &cfg, backend.OrgTypeClient))
@@ -218,6 +222,8 @@ func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
+		"create_domain_order", "renew_domain", "set_domain_nameservers", "set_domain_auto_renew",
+		"set_domain_transfer_lock", "set_domain_dnssec",
 	}
 
 	t.Run("enabled_when_disable_write_false", func(t *testing.T) {
@@ -573,6 +579,12 @@ func TestToolAnnotations(t *testing.T) {
 		"upsert_dns_geo_record":        {true, true},
 		"delete_dns_geo_record":        {true, true},
 		"create_ticket":                {false, false},
+		"create_domain_order":          {false, true},
+		"renew_domain":                 {false, true},
+		"set_domain_nameservers":       {true, true},
+		"set_domain_auto_renew":        {true, true},
+		"set_domain_transfer_lock":     {false, true},
+		"set_domain_dnssec":            {true, true},
 		"create_network":               {false, false},
 		"create_prefix":                {false, false},
 		"add_reserved_ip":              {false, false},

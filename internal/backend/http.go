@@ -16,6 +16,7 @@ import (
 
 	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
@@ -221,9 +222,38 @@ func mapHTTPError(httpStatus int, body []byte) error {
 		return nil
 	}
 	if code, msg, ok := parseGatewayStatus(body); ok {
-		return status.Error(code, msg)
+		st := status.New(code, msg)
+		if info := parseGatewayErrorInfo(body); info != nil {
+			if withInfo, err := st.WithDetails(info); err == nil {
+				st = withInfo
+			}
+		}
+		return st.Err()
 	}
 	return mapHTTPStatus(httpStatus)
+}
+
+// parseGatewayErrorInfo returns the first google.rpc.ErrorInfo in a
+// grpc-gateway error body, so HTTP callers see the same stable reasons
+// (for example REAUTH_REQUIRED) as gRPC callers.
+func parseGatewayErrorInfo(body []byte) *errdetails.ErrorInfo {
+	var payload struct {
+		Details []struct {
+			Type     string            `json:"@type"`
+			Reason   string            `json:"reason"`
+			Domain   string            `json:"domain"`
+			Metadata map[string]string `json:"metadata"`
+		} `json:"details"`
+	}
+	if err := json.Unmarshal(bytes.TrimSpace(body), &payload); err != nil {
+		return nil
+	}
+	for _, d := range payload.Details {
+		if strings.HasSuffix(d.Type, "google.rpc.ErrorInfo") && d.Reason != "" {
+			return &errdetails.ErrorInfo{Reason: d.Reason, Domain: d.Domain, Metadata: d.Metadata}
+		}
+	}
+	return nil
 }
 
 func parseGatewayStatus(body []byte) (codes.Code, string, bool) {

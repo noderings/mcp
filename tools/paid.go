@@ -7,11 +7,17 @@ import "sort"
 // digital-service checkout. Existing clients on /mcp are unchanged.
 //
 // Audited 2026-11-29: the MCP catalog has no one-click app install, plan
-// order, or top-up tools. Only create_virtual_machine starts a new charge.
+// order, or top-up tools. create_virtual_machine starts a new charge.
 // Power, delete, snapshots, DNS, tickets, and provider inventory writes
 // are not included here.
+//
+// 2026-12-03: create_domain_order and renew_domain create domain purchase
+// orders. They never charge (payment is in the portal), but they start a
+// paid purchase, so the directory endpoint leaves them out too.
 var paidCreateTools = map[string]struct{}{
 	"create_virtual_machine": {},
+	"create_domain_order":    {},
+	"renew_domain":           {},
 }
 
 // IsPaidCreate reports whether name starts a new billed purchase.

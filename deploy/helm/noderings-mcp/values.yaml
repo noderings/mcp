@@ -157,6 +157,7 @@ config:
       - identity
       - vms
       - dns
+      - domains
       - tickets
       - catalog
       # provider is off: enable only if the SA may list nodes/platforms/regions

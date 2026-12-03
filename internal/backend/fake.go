@@ -59,6 +59,22 @@ type Fake struct {
 	CreateSnapshotCalls       int
 	CreateDNSZoneCalls        int
 	CreateDNSRecordCalls      int
+	DomainResults             []DomainSearchResult
+	SearchDomainsQueries      []string
+	TLDPrices                 []TLDPrice
+	Domains                   []RegisteredDomain
+	DomainEvents              []DomainEvent
+	DomainContacts            []DomainContact
+	DomainOrders              map[string]*DomainOrder
+	domainOrderKeys           map[string]string
+	LastCreateDomainOrder     *CreateDomainOrderParams
+	CreateDomainOrderCalls    int
+	PriceDomainOrderCalls     int
+	LastRenewDomain           *RenewDomainParams
+	RenewDomainCalls          int
+	LastSetDomainDNSSEC       *SetDomainDNSSECParams
+	DomainWriteCalls          int
+	PriceErr                  error
 	Err                       error
 	HealthErr                 error
 }

@@ -59,7 +59,7 @@ commands.
 ## Client vs provider tools
 
 Only tools relevant to the service account's organization are registered: client
-orgs get VMs, DNS and marketplace search; provider orgs get nodes, platforms,
+orgs get VMs, DNS, domain registration and marketplace search; provider orgs get nodes, platforms,
 regions, agents, customers, guest VMs, IPAM, templates, and preflight. Provider
 writes (assign agent, create network or prefix, reserve an address, placement
 policy, create VM template) stay off unless `--disable-write=false`. Both org
@@ -103,6 +103,12 @@ tools in the tools picker. Example prompts:
 - "Find the cheapest 4 GB VPS plans in Frankfurt."
 - "List my virtual machines and show their IP addresses."
 - "Create a DNS zone for example.com and add an A record for www."
+- "Find a domain for my evergreen coffee shop and tell me the yearly price."
+
+Domain tools search names, prepare register and renew orders, and manage
+nameservers, auto-renew, the transfer lock and DNSSEC. They never charge a
+card: payment, unlocking a transfer and transfer auth codes are done by the
+user in the NodeRings portal, at the link the tool returns.
 
 Tools that create, change or delete resources ask for confirmation in Copilot
 before they run.

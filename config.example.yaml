@@ -51,6 +51,7 @@ tools:
     - identity
     - vms
     - dns
+    - domains
     - tickets
     - catalog
     # provider is off unless the SA is meant to list nodes/platforms/regions

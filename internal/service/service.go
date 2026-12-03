@@ -18,6 +18,10 @@ type Service struct {
 	client    backend.Client
 	orgID     string
 	createVMs createVMKeyCache
+	// Domain orders and renewals reuse the same per-intent key cache, so a
+	// repeated tool call returns the existing order instead of a second one.
+	domainOrders   createVMKeyCache
+	domainRenewals createVMKeyCache
 }
 
 func New(client backend.Client) *Service {

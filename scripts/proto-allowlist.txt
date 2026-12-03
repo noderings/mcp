@@ -9,6 +9,13 @@
 
 # Client
 BackupService.ListBackups
+DomainContactService.ListDomainContacts
+DomainOrderService.CreateDomainOrder
+DomainOrderService.GetDomainOrder
+DomainOrderService.PriceDomainOrder
+DomainSearchService.CheckDomains
+DomainSearchService.ListTldPrices
+DomainSearchService.SearchDomains
 DnsRecordService.CheckDnsGeoRecord
 DnsRecordService.DeleteDnsGeoRecord
 DnsRecordService.ListDnsGeoLocations
@@ -23,6 +30,14 @@ FirewallService.GetFirewallRuleSet
 FirewallService.ListFirewallRuleSets
 MarketplaceService.GetMarketplacePlan
 MarketplaceService.SearchMarketplace
+RegisteredDomainService.GetRegisteredDomain
+RegisteredDomainService.ListDomainEvents
+RegisteredDomainService.ListRegisteredDomains
+RegisteredDomainService.RenewDomain
+RegisteredDomainService.SetDomainAutoRenew
+RegisteredDomainService.SetDomainDnssec
+RegisteredDomainService.SetDomainNameservers
+RegisteredDomainService.SetDomainTransferLock
 SnapshotService.CreateSnapshot
 SnapshotService.ListSnapshots
 TicketService.CreateTicket
