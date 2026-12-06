@@ -133,6 +133,37 @@ again.
 
 To add the hosted NodeRings MCP server to Replit Agent, open Settings → Integrations → Add custom → Add personal MCP server, name it NodeRings, and paste `https://mcp.noderings.com/mcp`. Leave the client id empty.
 
+## Use with mcpfs
+
+[mcpfs](https://github.com/openai/mcpfs) mounts an MCP server as a read-only
+filesystem on Linux. Each NodeRings tool becomes an executable script, so shell
+tools and coding agents can list, read and run them like normal commands.
+mcpfs is an early developer demo; only use it on machines you trust.
+
+mcpfs has no browser sign-in, so run this server locally over stdio with a
+NodeRings API token:
+
+```bash
+mkdir -p /tmp/noderings
+TOKEN_FILE=/path/to/noderings-token \
+NRMCP_BACKEND_HTTPURL=https://api.noderings.com \
+  mcpfs-fusefs mount stdio:// /tmp/noderings -- mcp-noderings -t stdio
+```
+
+The mount runs in the foreground. In another terminal:
+
+```bash
+ls /tmp/noderings/tools
+/tmp/noderings/tools/list_virtual_machines --help
+/tmp/noderings/tools/list_virtual_machines --pretty
+/tmp/noderings/search dns
+fusermount3 -u -- /tmp/noderings
+```
+
+Write tools stay off unless you add `--disable-write=false` after
+`mcp-noderings`. mcpfs cancels a tool call after five seconds without a
+response, and the change may still go through, so check the result before
+retrying a write. Remount to pick up new tools.
 
 ## Client config
 
