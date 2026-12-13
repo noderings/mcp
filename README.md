@@ -1,17 +1,28 @@
-# mcp-noderings
+# NodeRings MCP server
 
-Official **MCP Server** for [NodeRings](https://noderings.com), a marketplace for VPS providers.
-
+[![CI](https://github.com/noderings/mcp/actions/workflows/ci.yaml/badge.svg)](https://github.com/noderings/mcp/actions/workflows/ci.yaml)
+[![Release](https://img.shields.io/github/v/release/noderings/mcp?sort=semver)](https://github.com/noderings/mcp/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/noderings/mcp/blob/main/LICENSE)
 [![NodeRings MCP server](https://glama.ai/mcp/connectors/com.noderings/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.noderings/mcp)
 [![noderings/mcp MCP server](https://glama.ai/mcp/servers/noderings/mcp/badges/score.svg)](https://glama.ai/mcp/servers/noderings/mcp)
 
-The hosted remote endpoint is [`https://mcp.noderings.com/mcp`](https://mcp.noderings.com/mcp) (Streamable HTTP + OAuth). For one-click or agent install (Cline and similar clients), see [llms-install.md](llms-install.md).
+The official MCP server and Cursor plugin for [NodeRings](https://noderings.com), a marketplace for VPS providers. An AI assistant can use it to search plans, order and manage virtual machines and edit DNS records.
 
-Model Context Protocol server for [Noderings](https://noderings.com). Curated
-tools talk to the Noderings **gRPC** API using a service-account token. Write
-tools are **off by default** (`tools.disableWrite: true`). It does **not** import
-the backend Go module and does **not** use the frontend OpenAPI TypeScript
-pipeline.
+The server talks to the NodeRings gRPC API with a service-account token. Write tools are **off by default** (`tools.disableWrite: true`). It does not import the backend Go module and does not use the frontend OpenAPI TypeScript pipeline.
+
+## Install
+
+The hosted server is at [`https://mcp.noderings.com/mcp`](https://mcp.noderings.com/mcp) (Streamable HTTP with OAuth). You sign in with your NodeRings account, so no token goes in the config. Setup for VS Code, Cursor, Gemini CLI and Replit is further down. For one-click or agent install (Cline and similar clients), see [llms-install.md](llms-install.md). To run the server yourself, see [Quick start (stdio)](#quick-start-stdio).
+
+## Quick example
+
+Add the hosted server to VS Code from a terminal:
+
+```bash
+code --add-mcp '{"name":"noderings","type":"http","url":"https://mcp.noderings.com/mcp"}'
+```
+
+Then ask your assistant something like "Find the cheapest 4 GB VPS plans in Frankfurt."
 
 ## Quick start (stdio)
 
@@ -247,6 +258,12 @@ refuses to render a production release without it.
 - [Generate](docs/mcp/generate.md)
 - [Threat model](docs/mcp/threat-model.md)
 - [Security review](docs/mcp/security-review.md)
+
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- MCP page: [noderings.com/mcp](https://noderings.com/mcp)
+- Docs: [docs.noderings.com/docs/client-guides/mcp](https://docs.noderings.com/docs/client-guides/mcp)
 
 ## License
 
