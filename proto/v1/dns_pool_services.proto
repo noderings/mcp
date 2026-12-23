@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/api/annotations.proto";
+import "proto/v1/common.proto";
+import "proto/v1/dns_pool_msgs.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+service DnsPoolService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "DNS Failover"
+    description: "Health-checked DNS records: pools, endpoints, manual controls and the event history."
+  };
+  rpc ListDnsPools(ListDnsPoolsRequest) returns (ListDnsPoolsResponse) {
+    option (google.api.http) = {get: "/v1/dns/pools"};
+  }
+  rpc CreateDnsPool(CreateDnsPoolRequest) returns (DnsPoolDetail) {
+    option (google.api.http) = {
+      post: "/v1/dns/pools"
+      body: "*"
+    };
+  }
+  rpc GetDnsPool(GetDnsPoolRequest) returns (DnsPoolDetail) {
+    option (google.api.http) = {get: "/v1/dns/pools/{id}"};
+  }
+  rpc UpdateDnsPool(UpdateDnsPoolRequest) returns (DnsPoolDetail) {
+    option (google.api.http) = {
+      put: "/v1/dns/pools/{id}"
+      body: "*"
+    };
+  }
+  rpc DeleteDnsPool(DeleteDnsPoolRequest) returns (SuccessResponse) {
+    option (google.api.http) = {delete: "/v1/dns/pools/{id}"};
+  }
+}

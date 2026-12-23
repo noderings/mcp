@@ -34,6 +34,7 @@ func RegisterDNS(s *server.MCPServer, svc *service.Service) {
 		readOnlyOpts("list_dns_records")).Register(s)
 
 	RegisterDNSGeo(s, svc)
+	RegisterDNSPools(s, svc)
 }
 
 type createDNSRecordArgs struct {
@@ -70,6 +71,7 @@ func RegisterDNSWrites(s *server.MCPServer, svc *service.Service) {
 		writeOpts("upsert_dns_record", true, true)).Register(s)
 
 	RegisterDNSGeoWrites(s, svc)
+	RegisterDNSPoolWrites(s, svc)
 }
 
 type listDNSGeoLocationsArgs struct {

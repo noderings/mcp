@@ -1,0 +1,151 @@
+syntax = "proto3";
+
+package proto.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/noderings/mcp/gen/proto/v1";
+
+message DnsPoolPlan {
+
+  string tier = 1;
+  int32 max_pools = 2;
+  int32 max_endpoints = 3;
+  uint32 min_ttl = 4;
+  uint32 max_ttl = 5;
+}
+
+message DnsPoolEndpoint {
+
+  string id = 1;
+  string address = 2;
+  string label = 3;
+
+  int32 priority = 4;
+
+  string monitor_id = 5;
+
+  bool drained = 6;
+
+  bool healthy = 7;
+  google.protobuf.Timestamp healthy_since = 8;
+
+  bool serving = 9;
+  string monitor_name = 10;
+
+  string monitor_state = 11;
+  string monitor_kind = 12;
+  string monitor_target = 13;
+
+  int32 weight = 14;
+
+  string region = 15;
+}
+
+message DnsPoolRegion {
+
+  string region = 1;
+  repeated string answers = 2;
+
+  string source = 3;
+}
+
+message DnsPoolEvent {
+  string id = 1;
+
+  string kind = 2;
+  repeated string from_answers = 3;
+  repeated string to_answers = 4;
+  string detail = 5;
+  google.protobuf.Timestamp create_time = 6;
+}
+
+message DnsPool {
+  string id = 1;
+  string zone_id = 2;
+  string zone_name = 3;
+
+  string name = 4;
+  string fqdn = 5;
+
+  string type = 6;
+  uint32 ttl = 7;
+
+  int32 hold_seconds = 8;
+  bool enabled = 9;
+
+  bool locked = 10;
+
+  string forced_endpoint_id = 11;
+  repeated string channel_ids = 12;
+
+  repeated string published = 13;
+  google.protobuf.Timestamp published_at = 14;
+
+  string status = 15;
+  string last_error = 16;
+  repeated DnsPoolEndpoint endpoints = 17;
+  google.protobuf.Timestamp create_time = 18;
+
+  string mode = 19;
+
+  string all_down = 20;
+  string fallback = 21;
+
+  repeated DnsPoolRegion regions = 22;
+}
+
+message ListDnsPoolsRequest {
+
+  string zone_id = 1;
+}
+
+message ListDnsPoolsResponse {
+
+  bool available = 1;
+  DnsPoolPlan plan = 2;
+  repeated DnsPool pools = 3;
+}
+
+message CreateDnsPoolRequest {
+  string zone_id = 1;
+  string name = 2;
+  string type = 3;
+  uint32 ttl = 4;
+  int32 hold_seconds = 5;
+  repeated DnsPoolEndpoint endpoints = 6;
+  repeated string channel_ids = 7;
+  string mode = 8;
+  string all_down = 9;
+  string fallback = 10;
+}
+
+message GetDnsPoolRequest {
+  string id = 1;
+}
+
+message DnsPoolDetail {
+  DnsPool pool = 1;
+  repeated DnsPoolEvent events = 2;
+  DnsPoolPlan plan = 3;
+}
+
+message UpdateDnsPoolRequest {
+  string id = 1;
+  uint32 ttl = 2;
+  int32 hold_seconds = 3;
+  bool enabled = 4;
+  bool locked = 5;
+  string forced_endpoint_id = 6;
+  repeated DnsPoolEndpoint endpoints = 7;
+  repeated string channel_ids = 8;
+  string mode = 9;
+  string all_down = 10;
+  string fallback = 11;
+}
+
+message DeleteDnsPoolRequest {
+  string id = 1;
+
+  bool delete_record = 2;
+}

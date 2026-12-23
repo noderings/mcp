@@ -46,6 +46,15 @@ type Fake struct {
 	LastUpsertDNSGeoRecord    *UpsertDNSGeoRecordParams
 	UpsertDNSGeoRecordCalls   int
 	DeleteDNSGeoRecordCalls   int
+	DNSPools                  []DNSPool
+	DNSPoolEvents             map[string][]DNSPoolEvent
+	DNSPoolsClosed            bool
+	LastCreateDNSPool         *CreateDNSPoolParams
+	LastUpdateDNSPool         *UpdateDNSPoolParams
+	LastDeleteDNSPoolRecord   bool
+	CreateDNSPoolCalls        int
+	UpdateDNSPoolCalls        int
+	DeleteDNSPoolCalls        int
 	GetOrganizationCalls      int
 	GetVirtualMachineCalls    int
 	GetFirewallRuleSetCalls   int
