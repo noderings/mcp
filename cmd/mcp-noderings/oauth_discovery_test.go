@@ -12,6 +12,9 @@ import (
 	"time"
 
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/rs/zerolog"
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/backend"
@@ -20,8 +23,6 @@ import (
 	mcpserver "github.com/noderings/mcp/internal/mcp"
 	"github.com/noderings/mcp/internal/service"
 	"github.com/noderings/mcp/tools"
-	"github.com/rs/zerolog"
-	"github.com/stretchr/testify/require"
 )
 
 func TestOAuthCatalogDiscoveryAndToolCallAuth(t *testing.T) {

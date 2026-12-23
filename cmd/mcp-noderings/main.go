@@ -14,6 +14,9 @@ import (
 	"time"
 
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/rs/zerolog"
+	"github.com/spf13/cobra"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/backend"
@@ -23,8 +26,6 @@ import (
 	"github.com/noderings/mcp/internal/observability"
 	"github.com/noderings/mcp/internal/service"
 	"github.com/noderings/mcp/tools"
-	"github.com/rs/zerolog"
-	"github.com/spf13/cobra"
 )
 
 var (
@@ -421,7 +422,7 @@ func startAuxServers(_ context.Context, cfg *config.Config, ready *atomic.Bool, 
 		}()
 	}
 
-	go func() {
+	go func() { //nolint:gosec // G118: shutdown runs after auxCtx is cancelled, so it needs a fresh context
 		<-auxCtx.Done()
 		for _, srv := range servers {
 			shutdownCtx, c := context.WithTimeout(context.Background(), 5*time.Second)

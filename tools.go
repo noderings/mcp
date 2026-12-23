@@ -12,6 +12,7 @@ import (
 	"github.com/invopop/jsonschema"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
@@ -91,11 +92,11 @@ func ConvertTool[T any, R any](
 
 	handler := func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		if _, err := auth.FromContext(ctx); err != nil {
-			return toolerr.Result(toolerr.New(toolerr.CodeUnauthenticated, "authentication required", "")), nil
+			return toolerr.Result(toolerr.New(toolerr.CodeUnauthenticated, "authentication required", "")), nil //nolint:nilerr // the failure goes back to the client as a tool result, not as a Go error
 		}
 		argBytes, err := json.Marshal(request.Params.Arguments)
 		if err != nil {
-			return toolerr.Result(toolerr.New(toolerr.CodeInvalid, "invalid arguments", "")), nil
+			return toolerr.Result(toolerr.New(toolerr.CodeInvalid, "invalid arguments", "")), nil //nolint:nilerr // the failure goes back to the client as a tool result, not as a Go error
 		}
 		if len(argBytes) == 0 || string(argBytes) == "null" {
 			argBytes = []byte("{}")
@@ -105,7 +106,7 @@ func ConvertTool[T any, R any](
 		dec := json.NewDecoder(bytes.NewReader(argBytes))
 		dec.DisallowUnknownFields()
 		if err := dec.Decode(unmarshaledArgs); err != nil {
-			return toolerr.Result(toolerr.New(toolerr.CodeInvalid, "invalid arguments", "check JSON types, required fields, and extra keys")), nil
+			return toolerr.Result(toolerr.New(toolerr.CodeInvalid, "invalid arguments", "check JSON types, required fields, and extra keys")), nil //nolint:nilerr // the failure goes back to the client as a tool result, not as a Go error
 		}
 
 		of := reflect.ValueOf(unmarshaledArgs)

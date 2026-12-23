@@ -11,12 +11,13 @@ import (
 	"testing"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 func TestDialRequiresAddressOrHTTPURL(t *testing.T) {

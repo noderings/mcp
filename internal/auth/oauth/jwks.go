@@ -80,7 +80,7 @@ func newJWKSClient(jwksURL string, insecureSkipVerify bool) (*jwksClient, error)
 		} else {
 			transport.TLSClientConfig = transport.TLSClientConfig.Clone()
 		}
-		transport.TLSClientConfig.InsecureSkipVerify = true
+		transport.TLSClientConfig.InsecureSkipVerify = true //nolint:gosec // G402: explicit operator opt-in for development issuers
 	}
 
 	return &jwksClient{

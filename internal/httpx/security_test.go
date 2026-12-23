@@ -14,10 +14,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/noderings/mcp/internal/auth"
-	"github.com/noderings/mcp/internal/observability"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
+
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/observability"
 )
 
 func TestWrapWellKnownOAuthProtectedResourceIs404(t *testing.T) {

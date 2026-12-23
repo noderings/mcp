@@ -19,6 +19,7 @@ import (
 	"github.com/knadh/koanf/providers/file"
 	"github.com/knadh/koanf/providers/structs"
 	"github.com/knadh/koanf/v2"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/auth/oauth"
 )
@@ -252,9 +253,7 @@ func Load(path string) (*Config, error) {
 			WeaklyTypedInput: true,
 			Result:           &cfg,
 			DecodeHook:       stringToStringSliceHook(),
-			MatchName: func(mapKey, fieldName string) bool {
-				return strings.EqualFold(mapKey, fieldName)
-			},
+			MatchName:        strings.EqualFold,
 		},
 	}); err != nil {
 		return nil, fmt.Errorf("unmarshal config: %w", err)
@@ -466,7 +465,7 @@ func rejectWorldAccessibleSecretFile(path string) error {
 	}
 	fi, err := os.Stat(path)
 	if err != nil {
-		return nil // missing file is handled by TokenSource
+		return nil //nolint:nilerr // a stat failure is not a config error; missing file is handled by TokenSource
 	}
 	if fi.Mode().Perm()&0o007 != 0 {
 		return fmt.Errorf("token file %s must not be world-accessible (mode %04o)", filepath.Base(path), fi.Mode().Perm())

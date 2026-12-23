@@ -5,12 +5,13 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/noderings/mcp/internal/backend"
-	"github.com/noderings/mcp/internal/config"
-	"github.com/noderings/mcp/internal/observability"
 	"github.com/rs/zerolog"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/config"
+	"github.com/noderings/mcp/internal/observability"
 )
 
 const (

@@ -10,10 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/noderings/mcp/internal/auth"
-	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
+
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/auth/oauth"
 )
 
 type stubValidator struct {

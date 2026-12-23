@@ -7,9 +7,10 @@ import (
 	"net/url"
 	"strings"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
 )
 
 const (

@@ -6,9 +6,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/noderings/mcp/internal/auth"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
+
+	"github.com/noderings/mcp/internal/auth"
 )
 
 func TestWrapMCPDiscoveryUnauthenticated(t *testing.T) {

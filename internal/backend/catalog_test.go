@@ -8,8 +8,9 @@ import (
 	"testing"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"github.com/stretchr/testify/require"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
 )
 
 func TestGRPCListDistrosMapsEnumNames(t *testing.T) {

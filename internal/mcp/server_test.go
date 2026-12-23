@@ -11,14 +11,6 @@ import (
 
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
-	noderingsmcp "github.com/noderings/mcp"
-	"github.com/noderings/mcp/internal/backend"
-	"github.com/noderings/mcp/internal/config"
-	mcpserver "github.com/noderings/mcp/internal/mcp"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
-	"github.com/noderings/mcp/internal/observability"
-	"github.com/noderings/mcp/internal/service"
-	"github.com/noderings/mcp/tools"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
@@ -27,6 +19,15 @@ import (
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	noderingsmcp "github.com/noderings/mcp"
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/config"
+	mcpserver "github.com/noderings/mcp/internal/mcp"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
+	"github.com/noderings/mcp/internal/observability"
+	"github.com/noderings/mcp/internal/service"
+	"github.com/noderings/mcp/tools"
 )
 
 func TestInitialize(t *testing.T) {

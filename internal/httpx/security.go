@@ -16,11 +16,12 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/rs/zerolog"
+	"golang.org/x/time/rate"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/auth/oauth"
 	"github.com/noderings/mcp/internal/observability"
-	"github.com/rs/zerolog"
-	"golang.org/x/time/rate"
 )
 
 // OAuthProtectedResourcePath is RFC 9728.
@@ -222,7 +223,7 @@ func Wrap(next http.Handler, opts SecurityOptions) http.Handler {
 		r2.Header.Del("Authorization")
 		r2.Body = io.NopCloser(bytes.NewReader(body))
 		r2.ContentLength = int64(len(body))
-		cap := &sessionCapture{ResponseWriter: w, binder: opts.Sessions, fp: fp}
+		cap := &sessionCapture{ResponseWriter: w, binder: opts.Sessions, fp: fp} //nolint:revive // redefines-builtin-id: cap is short for capture; the builtin is not used here
 		next.ServeHTTP(cap, r2)
 		if fp != "" {
 			opts.Sessions.BindIssued(issuedSessionID(w, cap), fp)

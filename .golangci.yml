@@ -1,37 +1,79 @@
-# golangci-lint for mcp-noderings
+# Shared NodeRings Go lint baseline (golangci-lint v2.16.0, pinned in the Makefile and CI).
+# The same file is used in every Go service repo. Only the lines marked REPO-SPECIFIC
+# differ between repos: the goimports local-prefix (the module path), generated-code
+# paths and exclusions that have a stated reason. Keep the rest identical everywhere.
+# Run it with `make lint`; the full gate is `make check`.
 version: "2"
 
 run:
-  timeout: 5m
-  go: "1.26"
+  timeout: 10m
+  tests: true
+  go: "1.26" # REPO-SPECIFIC
 
 linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
   enable:
-    - errcheck
-    - govet
-    - ineffassign
-    - staticcheck
-    - unused
-    - misspell
-    - unconvert
+    - bodyclose
+    - copyloopvar
     - durationcheck
     - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - noctx
+    - nolintlint
+    - revive
+    - unconvert
+    - usestdlibvars
+  settings:
+    gosec:
+      excludes:
+        # Integer-width conversions in wire-protocol code (sizes, ports, ids).
+        # Off in the shared baseline: the hits are bounded by the protocol.
+        - G115
+    nolintlint:
+      # A suppression must name the linter and say why, and must still be needed.
+      require-explanation: true
+      require-specific: true
+      allow-unused: false
   exclusions:
     generated: lax
+    presets:
+      - comments
+      # REPO-SPECIFIC: no std-error-handling preset; unchecked Close errors are reported here.
+    rules:
+      # Tests may use weak or fixed inputs.
+      # REPO-SPECIFIC: errcheck stays on for tests here.
+      - path: _test\.go
+        linters:
+          - gosec
+          - noctx
+      # Callback signatures (cobra commands, HTTP handlers, test fakes) leave
+      # parameters unused by design.
+      - linters:
+          - revive
+        text: unused-parameter
+    # REPO-SPECIFIC: generated protobuf code (see `make generate`).
     paths:
       - gen/
       - .*\.pb\.go$
 
 issues:
+  # Show every finding in one run.
   max-issues-per-linter: 0
   max-same-issues: 0
 
 formatters:
   enable:
-    - gofmt
+    - gofumpt
     - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/noderings/mcp # REPO-SPECIFIC: the module path from go.mod
   exclusions:
     generated: lax
-    paths:
+    paths: # REPO-SPECIFIC
       - gen/
       - .*\.pb\.go$

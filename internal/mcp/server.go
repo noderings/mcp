@@ -9,14 +9,15 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/rs/zerolog"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/trace"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/noderings/mcp/internal/observability"
 	"github.com/noderings/mcp/tools"
-	"github.com/rs/zerolog"
-	"go.opentelemetry.io/otel/codes"
-	"go.opentelemetry.io/otel/trace"
 )
 
 // Options configure the MCP protocol server.
@@ -296,7 +297,7 @@ func stdioIdentityMiddleware(next server.ToolHandlerFunc) server.ToolHandlerFunc
 func requireIdentityMiddleware(next server.ToolHandlerFunc) server.ToolHandlerFunc {
 	return func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		if _, err := auth.FromContext(ctx); err != nil {
-			return toolerr.Result(toolerr.New(toolerr.CodeUnauthenticated, "authentication required", "")), nil
+			return toolerr.Result(toolerr.New(toolerr.CodeUnauthenticated, "authentication required", "")), nil //nolint:nilerr // the failure goes back to the client as a tool result, not as a Go error
 		}
 		return next(ctx, req)
 	}
