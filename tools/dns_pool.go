@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/mark3labs/mcp-go/server"
+
 	noderingsmcp "github.com/noderings/mcp"
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/service"
@@ -68,8 +69,10 @@ type deleteDNSPoolArgs struct {
 func dnsPoolEndpoints(in []dnsPoolEndpointArgs) []backend.DNSPoolEndpointInput {
 	out := make([]backend.DNSPoolEndpointInput, 0, len(in))
 	for _, e := range in {
-		out = append(out, backend.DNSPoolEndpointInput{ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority,
-			MonitorID: e.MonitorID, Drained: e.Drained, Weight: e.Weight, Region: e.Region})
+		out = append(out, backend.DNSPoolEndpointInput{
+			ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority,
+			MonitorID: e.MonitorID, Drained: e.Drained, Weight: e.Weight, Region: e.Region,
+		})
 	}
 	return out
 }

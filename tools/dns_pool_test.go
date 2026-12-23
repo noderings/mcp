@@ -8,13 +8,14 @@ import (
 
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/rs/zerolog"
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
 	mcpserver "github.com/noderings/mcp/internal/mcp"
 	"github.com/noderings/mcp/internal/service"
 	"github.com/noderings/mcp/tools"
-	"github.com/rs/zerolog"
-	"github.com/stretchr/testify/require"
 )
 
 func poolToolClient(t *testing.T, fake *backend.Fake) *client.Client {

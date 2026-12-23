@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
@@ -310,8 +311,10 @@ func mapPoolErr(err error) error {
 func currentEndpoints(p backend.DNSPool) []backend.DNSPoolEndpointInput {
 	out := make([]backend.DNSPoolEndpointInput, 0, len(p.Endpoints))
 	for _, e := range p.Endpoints {
-		out = append(out, backend.DNSPoolEndpointInput{ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority,
-			MonitorID: e.MonitorID, Drained: e.Drained, Weight: e.Weight, Region: e.Region})
+		out = append(out, backend.DNSPoolEndpointInput{
+			ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority,
+			MonitorID: e.MonitorID, Drained: e.Drained, Weight: e.Weight, Region: e.Region,
+		})
 	}
 	return out
 }

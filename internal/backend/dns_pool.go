@@ -9,10 +9,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
 )
 
 const pathDNSPools = "/v1/dns/pools"
@@ -158,8 +159,10 @@ func mapDNSPoolPlan(p *protov1.DnsPoolPlan) *DNSPoolPlan {
 	if p == nil {
 		return nil
 	}
-	return &DNSPoolPlan{Tier: p.GetTier(), MaxPools: int(p.GetMaxPools()), MaxEndpoints: int(p.GetMaxEndpoints()),
-		MinTTL: int64(p.GetMinTtl()), MaxTTL: int64(p.GetMaxTtl())}
+	return &DNSPoolPlan{
+		Tier: p.GetTier(), MaxPools: int(p.GetMaxPools()), MaxEndpoints: int(p.GetMaxEndpoints()),
+		MinTTL: int64(p.GetMinTtl()), MaxTTL: int64(p.GetMaxTtl()),
+	}
 }
 
 func strs(in []string) []string {
@@ -214,8 +217,10 @@ func mapDNSPoolDetail(d *protov1.DnsPoolDetail) (*DNSPoolDetail, error) {
 	out := &DNSPoolDetail{Pool: mapDNSPool(d.GetPool()), Plan: mapDNSPoolPlan(d.GetPlan()), Events: make([]DNSPoolEvent, 0, len(d.GetEvents()))}
 	for _, e := range d.GetEvents() {
 		if e != nil {
-			out.Events = append(out.Events, DNSPoolEvent{ID: e.GetId(), Kind: e.GetKind(), FromAnswers: strs(e.GetFromAnswers()),
-				ToAnswers: strs(e.GetToAnswers()), Detail: e.GetDetail(), CreatedAt: poolTime(e.GetCreateTime())})
+			out.Events = append(out.Events, DNSPoolEvent{
+				ID: e.GetId(), Kind: e.GetKind(), FromAnswers: strs(e.GetFromAnswers()),
+				ToAnswers: strs(e.GetToAnswers()), Detail: e.GetDetail(), CreatedAt: poolTime(e.GetCreateTime()),
+			})
 		}
 	}
 	return out, nil
@@ -225,8 +230,8 @@ func dnsPoolEndpointsProto(in []DNSPoolEndpointInput) []*protov1.DnsPoolEndpoint
 	out := make([]*protov1.DnsPoolEndpoint, 0, len(in))
 	for _, e := range in {
 		out = append(out, &protov1.DnsPoolEndpoint{
-			Id: e.ID, Address: e.Address, Label: e.Label, Priority: int32(e.Priority), //nolint:gosec // G115: the service layer bounds it
-			MonitorId: e.MonitorID, Drained: e.Drained, Weight: int32(e.Weight), Region: e.Region, //nolint:gosec // G115: the service layer bounds it
+			Id: e.ID, Address: e.Address, Label: e.Label, Priority: int32(e.Priority),
+			MonitorId: e.MonitorID, Drained: e.Drained, Weight: int32(e.Weight), Region: e.Region,
 		})
 	}
 	return out
@@ -235,7 +240,7 @@ func dnsPoolEndpointsProto(in []DNSPoolEndpointInput) []*protov1.DnsPoolEndpoint
 func createDNSPoolProto(in CreateDNSPoolParams) *protov1.CreateDnsPoolRequest {
 	return &protov1.CreateDnsPoolRequest{
 		ZoneId: in.ZoneID, Name: in.Name, Type: in.Type,
-		Ttl: uint32(in.TTL), HoldSeconds: int32(in.HoldSeconds), //nolint:gosec // G115: the service layer bounds both
+		Ttl: uint32(in.TTL), HoldSeconds: int32(in.HoldSeconds),
 		Endpoints: dnsPoolEndpointsProto(in.Endpoints), ChannelIds: in.ChannelIDs,
 		Mode: in.Mode, AllDown: in.AllDown, Fallback: in.Fallback,
 	}
@@ -244,7 +249,7 @@ func createDNSPoolProto(in CreateDNSPoolParams) *protov1.CreateDnsPoolRequest {
 func updateDNSPoolProto(in UpdateDNSPoolParams) *protov1.UpdateDnsPoolRequest {
 	return &protov1.UpdateDnsPoolRequest{
 		Id:  in.ID,
-		Ttl: uint32(in.TTL), HoldSeconds: int32(in.HoldSeconds), //nolint:gosec // G115: the service layer bounds both
+		Ttl: uint32(in.TTL), HoldSeconds: int32(in.HoldSeconds),
 		Enabled: in.Enabled, Locked: in.Locked, ForcedEndpointId: in.ForcedEndpointID,
 		Endpoints: dnsPoolEndpointsProto(in.Endpoints), ChannelIds: in.ChannelIDs,
 		Mode: in.Mode, AllDown: in.AllDown, Fallback: in.Fallback,
@@ -439,8 +444,10 @@ func fakePoolEndpoints(in []DNSPoolEndpointInput, old []DNSPoolEndpoint) ([]DNSP
 	}
 	out := make([]DNSPoolEndpoint, 0, len(in))
 	for _, e := range in {
-		x := DNSPoolEndpoint{ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority, MonitorID: e.MonitorID,
-			Drained: e.Drained, Weight: e.Weight, Region: e.Region, Healthy: true}
+		x := DNSPoolEndpoint{
+			ID: e.ID, Address: e.Address, Label: e.Label, Priority: e.Priority, MonitorID: e.MonitorID,
+			Drained: e.Drained, Weight: e.Weight, Region: e.Region, Healthy: true,
+		}
 		if x.Priority == 0 {
 			x.Priority = 1
 		}
@@ -538,9 +545,11 @@ func (f *Fake) CreateDNSPool(ctx context.Context, in CreateDNSPoolParams) (*DNSP
 	if err != nil {
 		return nil, err
 	}
-	p := DNSPool{ID: uuid.NewString(), ZoneID: in.ZoneID, ZoneName: zoneName, Name: in.Name, FQDN: in.Name + "." + zoneName, Type: in.Type,
+	p := DNSPool{
+		ID: uuid.NewString(), ZoneID: in.ZoneID, ZoneName: zoneName, Name: in.Name, FQDN: in.Name + "." + zoneName, Type: in.Type,
 		TTL: in.TTL, HoldSeconds: in.HoldSeconds, Enabled: true, ChannelIDs: in.ChannelIDs, Mode: in.Mode, AllDown: in.AllDown,
-		Fallback: in.Fallback, Endpoints: eps}
+		Fallback: in.Fallback, Endpoints: eps,
+	}
 	if p.TTL == 0 {
 		p.TTL = 60
 	}

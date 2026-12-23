@@ -3,9 +3,10 @@ package service
 import (
 	"testing"
 
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
-	"github.com/stretchr/testify/require"
 )
 
 const (

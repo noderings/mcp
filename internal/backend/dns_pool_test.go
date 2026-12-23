@@ -8,13 +8,14 @@ import (
 	"testing"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 // stubDNSPools embeds the generated client and records what each call sent.
@@ -29,26 +30,26 @@ type stubDNSPools struct {
 	err       error
 }
 
-func (s *stubDNSPools) ListDnsPools(_ context.Context, in *protov1.ListDnsPoolsRequest, _ ...grpc.CallOption) (*protov1.ListDnsPoolsResponse, error) {
+func (s *stubDNSPools) ListDnsPools(_ context.Context, in *protov1.ListDnsPoolsRequest, _ ...grpc.CallOption) (*protov1.ListDnsPoolsResponse, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	s.gotList = in
 	return s.list, s.err
 }
 
-func (s *stubDNSPools) GetDnsPool(_ context.Context, _ *protov1.GetDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) {
+func (s *stubDNSPools) GetDnsPool(_ context.Context, _ *protov1.GetDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	return s.detail, s.err
 }
 
-func (s *stubDNSPools) CreateDnsPool(_ context.Context, in *protov1.CreateDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) {
+func (s *stubDNSPools) CreateDnsPool(_ context.Context, in *protov1.CreateDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	s.gotCreate = in
 	return s.detail, s.err
 }
 
-func (s *stubDNSPools) UpdateDnsPool(_ context.Context, in *protov1.UpdateDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) {
+func (s *stubDNSPools) UpdateDnsPool(_ context.Context, in *protov1.UpdateDnsPoolRequest, _ ...grpc.CallOption) (*protov1.DnsPoolDetail, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	s.gotUpdate = in
 	return s.detail, s.err
 }
 
-func (s *stubDNSPools) DeleteDnsPool(_ context.Context, in *protov1.DeleteDnsPoolRequest, _ ...grpc.CallOption) (*protov1.SuccessResponse, error) {
+func (s *stubDNSPools) DeleteDnsPool(_ context.Context, in *protov1.DeleteDnsPoolRequest, _ ...grpc.CallOption) (*protov1.SuccessResponse, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	s.gotDelete = in
 	if s.err != nil {
 		return nil, s.err
@@ -104,8 +105,10 @@ func TestGRPCDNSPools(t *testing.T) {
 		require.Equal(t, "failover", got.Pool.Status)
 		require.Equal(t, []string{"203.0.113.11"}, got.Pool.Published)
 		require.Equal(t, "2026-12-23T01:02:03Z", got.Pool.PublishedAt)
-		require.Equal(t, DNSPoolEndpoint{ID: "ep-1", Address: "203.0.113.10", Label: "primary", Priority: 1, Weight: 1,
-			MonitorID: "mon-1", MonitorName: "web", MonitorState: "down", MonitorKind: "http"}, got.Pool.Endpoints[0])
+		require.Equal(t, DNSPoolEndpoint{
+			ID: "ep-1", Address: "203.0.113.10", Label: "primary", Priority: 1, Weight: 1,
+			MonitorID: "mon-1", MonitorName: "web", MonitorState: "down", MonitorKind: "http",
+		}, got.Pool.Endpoints[0])
 		require.True(t, got.Pool.Endpoints[1].Serving)
 		require.Equal(t, "2026-12-23T01:02:03Z", got.Pool.Endpoints[1].HealthySince)
 		require.Equal(t, []DNSPoolEvent{{ID: "ev-1", Kind: "failover", FromAnswers: []string{"203.0.113.10"}, ToAnswers: []string{"203.0.113.11"}, CreatedAt: "2026-12-23T01:02:03Z"}}, got.Events)
@@ -120,8 +123,10 @@ func TestGRPCDNSPools(t *testing.T) {
 	t.Run("create_and_update_send_every_setting", func(t *testing.T) {
 		stub := &stubDNSPools{detail: protoPoolDetail()}
 		c := &grpcClient{timeout: time.Second, dnsPools: stub}
-		set := DNSPoolSettings{TTL: 120, HoldSeconds: 60, Mode: "geo", AllDown: "fallback", Fallback: "203.0.113.99", ChannelIDs: []string{"ch-1"},
-			Endpoints: []DNSPoolEndpointInput{{ID: "ep-1", Address: "203.0.113.10", Label: "primary", Priority: 2, MonitorID: "mon-1", Drained: true, Weight: 10, Region: "EU"}}}
+		set := DNSPoolSettings{
+			TTL: 120, HoldSeconds: 60, Mode: "geo", AllDown: "fallback", Fallback: "203.0.113.99", ChannelIDs: []string{"ch-1"},
+			Endpoints: []DNSPoolEndpointInput{{ID: "ep-1", Address: "203.0.113.10", Label: "primary", Priority: 2, MonitorID: "mon-1", Drained: true, Weight: 10, Region: "EU"}},
+		}
 
 		_, err := c.CreateDNSPool(ctx, CreateDNSPoolParams{ZoneID: "zone-1", Name: "app", Type: "A", DNSPoolSettings: set})
 		require.NoError(t, err)
@@ -219,8 +224,10 @@ func TestHTTPDNSPools(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			_, _ = io.WriteString(w, detail)
 		})
-		got, err := c.CreateDNSPool(ctx, CreateDNSPoolParams{ZoneID: "zone-1", Name: "app", Type: "A",
-			DNSPoolSettings: DNSPoolSettings{Endpoints: []DNSPoolEndpointInput{{Address: "203.0.113.10", Priority: 1, Weight: 1}}}})
+		got, err := c.CreateDNSPool(ctx, CreateDNSPoolParams{
+			ZoneID: "zone-1", Name: "app", Type: "A",
+			DNSPoolSettings: DNSPoolSettings{Endpoints: []DNSPoolEndpointInput{{Address: "203.0.113.10", Priority: 1, Weight: 1}}},
+		})
 		require.NoError(t, err)
 		require.Equal(t, "pool-1", got.Pool.ID)
 	})
@@ -237,8 +244,10 @@ func TestHTTPDNSPools(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			_, _ = io.WriteString(w, detail)
 		})
-		_, err := c.UpdateDNSPool(ctx, UpdateDNSPoolParams{ID: "pool-1", Enabled: true, ForcedEndpointID: "ep-1",
-			DNSPoolSettings: DNSPoolSettings{TTL: 60, Endpoints: []DNSPoolEndpointInput{{ID: "ep-1", Address: "203.0.113.10", Drained: true}}}})
+		_, err := c.UpdateDNSPool(ctx, UpdateDNSPoolParams{
+			ID: "pool-1", Enabled: true, ForcedEndpointID: "ep-1",
+			DNSPoolSettings: DNSPoolSettings{TTL: 60, Endpoints: []DNSPoolEndpointInput{{ID: "ep-1", Address: "203.0.113.10", Drained: true}}},
+		})
 		require.NoError(t, err)
 	})
 
