@@ -5,8 +5,9 @@ import (
 	"strconv"
 	"strings"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
 	"golang.org/x/net/idna"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
 )
 
 // CanonicalDistro returns the proto Distro enum name, or false if unknown/unspecified.

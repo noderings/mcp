@@ -5,9 +5,10 @@ import (
 	"testing"
 
 	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/mcp/toolerr"
-	"github.com/stretchr/testify/require"
 )
 
 func TestOAuthToolFilterByOrgType(t *testing.T) {

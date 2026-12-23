@@ -10,13 +10,14 @@ import (
 	"strings"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/auth"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/emptypb"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/auth"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 const defaultListPageSize int32 = 100
@@ -103,7 +104,6 @@ func Dial(ctx context.Context, opts DialOptions) (Client, error) {
 }
 
 func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Client, error) {
-
 	creds, err := transportCredentials(opts)
 	if err != nil {
 		return nil, err
@@ -155,7 +155,7 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 func transportCredentials(opts DialOptions) (credentials.TransportCredentials, error) {
 	tlsCfg := &tls.Config{
 		MinVersion:         tls.VersionTLS12,
-		InsecureSkipVerify: opts.TLSInsecure,
+		InsecureSkipVerify: opts.TLSInsecure, //nolint:gosec // G402: explicit operator opt-in (TLSInsecure) for local development
 	}
 	if opts.TLSServerName != "" {
 		tlsCfg.ServerName = opts.TLSServerName

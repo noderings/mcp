@@ -16,14 +16,15 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/rs/zerolog"
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
 	"github.com/noderings/mcp/internal/httpx"
 	mcpserver "github.com/noderings/mcp/internal/mcp"
 	"github.com/noderings/mcp/internal/service"
 	"github.com/noderings/mcp/tools"
-	"github.com/rs/zerolog"
-	"github.com/stretchr/testify/require"
 )
 
 func TestLogOutputStdioIsStderr(t *testing.T) {
@@ -327,7 +328,6 @@ func listToolsOnPath(t *testing.T, url, caller string) []string {
 }
 
 func mustMCPHTTPHandler(t *testing.T, cfg *config.Config, streamable bool) http.Handler {
-
 	t.Helper()
 	h, err := newMCPHTTPHandler(cfg, testMCPServer(), zerolog.Nop(), streamable)
 	require.NoError(t, err)

@@ -50,12 +50,16 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+      # Same version as the Makefile. The run also fails on gofumpt/goimports differences.
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.15.0
+          version: v2.16.0
           install-mode: binary
           args: --config .golangci.yml --timeout=10m
+      - name: buf lint
+        # Pinned. Do not use @latest.
+        run: go run github.com/bufbuild/buf/cmd/buf@v1.61.0 lint
 
   govulncheck:
     runs-on: ubuntu-latest

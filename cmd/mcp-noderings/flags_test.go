@@ -3,8 +3,9 @@ package main
 import (
 	"testing"
 
-	"github.com/noderings/mcp/internal/config"
 	"github.com/stretchr/testify/require"
+
+	"github.com/noderings/mcp/internal/config"
 )
 
 func resetCLIFlags() {

@@ -2,6 +2,7 @@ package tools
 
 import (
 	"github.com/mark3labs/mcp-go/server"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
 	"github.com/noderings/mcp/internal/service"

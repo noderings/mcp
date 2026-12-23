@@ -6,11 +6,12 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/noderings/mcp/internal/backend"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 func validCreateVM(t *testing.T) backend.CreateVirtualMachineParams {

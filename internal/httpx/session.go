@@ -213,7 +213,7 @@ func extractSessionID(s string) string {
 	return strings.TrimSpace(decoded)
 }
 
-func issuedSessionID(w http.ResponseWriter, cap *sessionCapture) string {
+func issuedSessionID(w http.ResponseWriter, cap *sessionCapture) string { //nolint:revive // redefines-builtin-id: cap is short for capture; the builtin is not used here
 	if cap != nil && cap.id != "" {
 		return cap.id
 	}

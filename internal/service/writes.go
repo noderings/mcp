@@ -25,7 +25,7 @@ func validateRequired(name, value string) error {
 	return nil
 }
 
-func validateRuneRange(name, value string, min, max int) error {
+func validateRuneRange(name, value string, min, max int) error { //nolint:revive // redefines-builtin-id: min and max are the parameters' natural names; the builtins are not used here
 	value = strings.TrimSpace(value)
 	n := utf8.RuneCountInString(value)
 	if n < min || n > max {

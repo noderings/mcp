@@ -8,12 +8,13 @@ import (
 	"testing"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 // stubDNSZones embeds the generated client so only CreateDnsZone needs a body.
@@ -24,7 +25,7 @@ type stubDNSZones struct {
 	err     error
 }
 
-func (s *stubDNSZones) CreateDnsZone(_ context.Context, in *protov1.CreateDnsZoneRequest, _ ...grpc.CallOption) (*protov1.CreateDnsZoneResponse, error) {
+func (s *stubDNSZones) CreateDnsZone(_ context.Context, in *protov1.CreateDnsZoneRequest, _ ...grpc.CallOption) (*protov1.CreateDnsZoneResponse, error) { //nolint:revive // var-naming: the name comes from the generated gRPC client interface
 	s.gotName = in.GetName()
 	if s.err != nil {
 		return nil, s.err

@@ -7,10 +7,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/auth"
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
-	"github.com/stretchr/testify/require"
 )
 
 func itEnabled() bool {

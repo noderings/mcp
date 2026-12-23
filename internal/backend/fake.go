@@ -126,15 +126,18 @@ func (f *Fake) GetVirtualMachine(ctx context.Context, id string) (*VMSummary, er
 func (f *Fake) ListSnapshots(ctx context.Context, vmID string) ([]SnapshotSummary, error) {
 	return nil, f.fail()
 }
+
 func (f *Fake) ListBackups(ctx context.Context, vmID string) ([]BackupSummary, error) {
 	return nil, f.fail()
 }
+
 func (f *Fake) ListFirewallRuleSets(ctx context.Context) ([]FirewallRuleSetSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Firewalls, nil
 }
+
 func (f *Fake) GetFirewallRuleSet(ctx context.Context, id string) (*FirewallRuleSetSummary, error) {
 	f.mu.Lock()
 	f.GetFirewallRuleSetCalls++
@@ -149,12 +152,14 @@ func (f *Fake) GetFirewallRuleSet(ctx context.Context, id string) (*FirewallRule
 	}
 	return nil, errNotFound("firewall_ruleset")
 }
+
 func (f *Fake) ListDNSZones(ctx context.Context) ([]DNSZoneSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Zones, nil
 }
+
 func (f *Fake) GetDNSZone(ctx context.Context, id string) (*DNSZoneSummary, error) {
 	f.mu.Lock()
 	f.GetDNSZoneCalls++
@@ -169,6 +174,7 @@ func (f *Fake) GetDNSZone(ctx context.Context, id string) (*DNSZoneSummary, erro
 	}
 	return nil, errNotFound("dns_zone")
 }
+
 func (f *Fake) ListDNSRecords(ctx context.Context, zoneID string) ([]DNSRecordSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -180,12 +186,14 @@ func (f *Fake) ListDNSRecords(ctx context.Context, zoneID string) ([]DNSRecordSu
 	copy(out, f.DNSRecords)
 	return out, nil
 }
+
 func (f *Fake) ListTickets(ctx context.Context) ([]TicketSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Tickets, nil
 }
+
 func (f *Fake) GetTicket(ctx context.Context, id string) (*TicketSummary, error) {
 	f.mu.Lock()
 	f.GetTicketCalls++
@@ -200,18 +208,21 @@ func (f *Fake) GetTicket(ctx context.Context, id string) (*TicketSummary, error)
 	}
 	return nil, errNotFound("ticket")
 }
+
 func (f *Fake) ListPlans(ctx context.Context) ([]PlanSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Plans, nil
 }
+
 func (f *Fake) ListTemplatePlans(ctx context.Context) ([]TemplatePlanSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.TemplatePlans, nil
 }
+
 func (f *Fake) CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -223,12 +234,14 @@ func (f *Fake) CreatePlan(ctx context.Context, in CreatePlanParams) (*WriteResul
 	f.LastCreatePlan = &copied
 	return &WriteResult{Success: true}, nil
 }
+
 func (f *Fake) ListMarketplaceOfferings(ctx context.Context, query string) ([]MarketplaceOfferingSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Offerings, nil
 }
+
 func (f *Fake) GetMarketplacePlan(ctx context.Context, planID string) (*MarketplacePlanSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -240,24 +253,28 @@ func (f *Fake) GetMarketplacePlan(ctx context.Context, planID string) (*Marketpl
 	}
 	return nil, errNotFound("marketplace_plan")
 }
+
 func (f *Fake) ListDistros(ctx context.Context) ([]DistroSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Distros, nil
 }
+
 func (f *Fake) ListSSHKeys(ctx context.Context) ([]SSHKeySummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.SSHKeys, nil
 }
+
 func (f *Fake) ListNodes(ctx context.Context) ([]NodeSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Nodes, nil
 }
+
 func (f *Fake) GetNode(ctx context.Context, id string) (*NodeSummary, error) {
 	f.mu.Lock()
 	f.GetNodeCalls++
@@ -272,12 +289,14 @@ func (f *Fake) GetNode(ctx context.Context, id string) (*NodeSummary, error) {
 	}
 	return nil, errNotFound("node")
 }
+
 func (f *Fake) ListPlatforms(ctx context.Context) ([]PlatformSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Platforms, nil
 }
+
 func (f *Fake) GetPlatform(ctx context.Context, id string) (*PlatformSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -289,12 +308,14 @@ func (f *Fake) GetPlatform(ctx context.Context, id string) (*PlatformSummary, er
 	}
 	return nil, errNotFound("platform")
 }
+
 func (f *Fake) ListRegions(ctx context.Context) ([]RegionSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Regions, nil
 }
+
 func (f *Fake) GetRegion(ctx context.Context, id string) (*RegionSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -426,6 +447,7 @@ func (f *Fake) ListAgents(ctx context.Context) ([]AgentSummary, error) {
 	}
 	return f.Agents, nil
 }
+
 func (f *Fake) GetAgent(ctx context.Context, id string) (*AgentSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -437,6 +459,7 @@ func (f *Fake) GetAgent(ctx context.Context, id string) (*AgentSummary, error) {
 	}
 	return nil, errNotFound("agent")
 }
+
 func (f *Fake) GetDashboardSummary(ctx context.Context) (*DashboardSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -446,6 +469,7 @@ func (f *Fake) GetDashboardSummary(ctx context.Context) (*DashboardSummary, erro
 	}
 	return f.Dashboard, nil
 }
+
 func (f *Fake) ListProviderVirtualMachines(ctx context.Context, in ListProviderVMsParams) ([]ProviderVMSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -453,12 +477,14 @@ func (f *Fake) ListProviderVirtualMachines(ctx context.Context, in ListProviderV
 	_ = in
 	return f.ProviderVMs, nil
 }
+
 func (f *Fake) ListProviderCustomers(ctx context.Context) ([]ProviderCustomerSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.ProviderCustomers, nil
 }
+
 func (f *Fake) GetProviderCustomer(ctx context.Context, clientOrganizationID string) (*ProviderCustomerSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -470,12 +496,14 @@ func (f *Fake) GetProviderCustomer(ctx context.Context, clientOrganizationID str
 	}
 	return nil, errNotFound("provider_customer")
 }
+
 func (f *Fake) ListNetworks(ctx context.Context) ([]NetworkSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.Networks, nil
 }
+
 func (f *Fake) ListPrefixes(ctx context.Context, networkID string) ([]PrefixSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -488,6 +516,7 @@ func (f *Fake) ListPrefixes(ctx context.Context, networkID string) ([]PrefixSumm
 	}
 	return out, nil
 }
+
 func (f *Fake) GetPrefix(ctx context.Context, id string) (*PrefixSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -499,6 +528,7 @@ func (f *Fake) GetPrefix(ctx context.Context, id string) (*PrefixSummary, error)
 	}
 	return nil, errNotFound("prefix")
 }
+
 func (f *Fake) GetPrefixUtilization(ctx context.Context, prefixID string) (*PrefixUtilization, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -510,18 +540,21 @@ func (f *Fake) GetPrefixUtilization(ctx context.Context, prefixID string) (*Pref
 	}
 	return nil, errNotFound("prefix")
 }
+
 func (f *Fake) ListVMTemplates(ctx context.Context) ([]VMTemplateSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.VMTemplates, nil
 }
+
 func (f *Fake) ListPreflightChecks(ctx context.Context) ([]PreflightPlanSummary, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
 	}
 	return f.PreflightPlans, nil
 }
+
 func (f *Fake) GetProviderOnboardingChecklist(ctx context.Context) (*OnboardingChecklist, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -531,6 +564,7 @@ func (f *Fake) GetProviderOnboardingChecklist(ctx context.Context) (*OnboardingC
 	}
 	return f.Onboarding, nil
 }
+
 func (f *Fake) GetNodePlacementPolicy(ctx context.Context) (*NodePlacementPolicy, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -540,6 +574,7 @@ func (f *Fake) GetNodePlacementPolicy(ctx context.Context) (*NodePlacementPolicy
 	}
 	return f.NodePlacement, nil
 }
+
 func (f *Fake) CreateNetwork(ctx context.Context, in CreateNetworkParams) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -549,6 +584,7 @@ func (f *Fake) CreateNetwork(ctx context.Context, in CreateNetworkParams) (*Writ
 	f.Networks = append(f.Networks, NetworkSummary{ID: uuid.NewString(), Name: in.Name, DNSServers: append([]string(nil), in.DNSServers...), MacAddressPrefix: in.MacAddressPrefix})
 	return &WriteResult{Success: true}, nil
 }
+
 func (f *Fake) CreatePrefix(ctx context.Context, in CreatePrefixParams) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -561,6 +597,7 @@ func (f *Fake) CreatePrefix(ctx context.Context, in CreatePrefixParams) (*WriteR
 	})
 	return &WriteResult{Success: true}, nil
 }
+
 func (f *Fake) AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -576,6 +613,7 @@ func (f *Fake) AddReservedIP(ctx context.Context, prefixID, ipAddress string) (*
 	}
 	return nil, errNotFound("prefix")
 }
+
 func (f *Fake) RemoveReservedIP(ctx context.Context, prefixID, ipAddress string) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -598,6 +636,7 @@ func (f *Fake) RemoveReservedIP(ctx context.Context, prefixID, ipAddress string)
 	}
 	return nil, errNotFound("prefix")
 }
+
 func (f *Fake) UpdateNodePlacementPolicy(ctx context.Context, in UpdateNodePlacementPolicyParams) (*NodePlacementPolicy, error) {
 	if err := f.fail(); err != nil {
 		return nil, err
@@ -611,6 +650,7 @@ func (f *Fake) UpdateNodePlacementPolicy(ctx context.Context, in UpdateNodePlace
 	f.mu.Unlock()
 	return &out, nil
 }
+
 func (f *Fake) CreateVMTemplate(ctx context.Context, in CreateVMTemplateParams) (*WriteResult, error) {
 	if err := f.fail(); err != nil {
 		return nil, err

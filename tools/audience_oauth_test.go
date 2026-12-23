@@ -7,10 +7,11 @@ import (
 	"github.com/mark3labs/mcp-go/client"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/stretchr/testify/require"
+
 	"github.com/noderings/mcp/internal/backend"
 	"github.com/noderings/mcp/internal/config"
 	"github.com/noderings/mcp/internal/service"
-	"github.com/stretchr/testify/require"
 )
 
 func TestToolAudienceTableCoversClientAndProvider(t *testing.T) {

@@ -7,12 +7,13 @@ import (
 	"testing"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 const testVMID = "11111111-1111-1111-1111-111111111111"

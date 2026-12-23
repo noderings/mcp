@@ -14,13 +14,14 @@ import (
 	"strings"
 	"time"
 
-	protov1 "github.com/noderings/mcp/gen/proto/v1"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
+
+	protov1 "github.com/noderings/mcp/gen/proto/v1"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 // Paths match backend proto google.api.http annotations (same source as proto.swagger.json).
@@ -118,7 +119,7 @@ func httpTransport(opts DialOptions) (*http.Transport, error) {
 	t := http.DefaultTransport.(*http.Transport).Clone()
 	tlsCfg := &tls.Config{
 		MinVersion:         tls.VersionTLS12,
-		InsecureSkipVerify: opts.TLSInsecure,
+		InsecureSkipVerify: opts.TLSInsecure, //nolint:gosec // G402: explicit operator opt-in (TLSInsecure) for local development
 	}
 	if opts.TLSServerName != "" {
 		tlsCfg.ServerName = opts.TLSServerName

@@ -1,5 +1,5 @@
 # mcp-noderings
-.PHONY: all build test test-race test-it lint vuln fmt generate proto-sync helm-template helm-kubeconform run-stdio run-streamable-http run-streamable-http-oauth oauth-pkce run-sse clean
+.PHONY: all build test test-race test-it check lint buf-lint fmt-check tidy-check vet hooks golangci-version vuln fmt generate proto-sync helm-template helm-kubeconform run-stdio run-streamable-http run-streamable-http-oauth oauth-pkce run-sse clean
 
 BACKEND_DIR ?= ../backend
 GO ?= go
@@ -8,6 +8,8 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.1.
 LDFLAGS ?= -s -w -X main.version=$(VERSION)
 GOVULNCHECK_VERSION ?= v1.1.4
 KUBECONFORM_VERSION ?= v0.6.7
+GOLANGCI_LINT ?= golangci-lint
+GOLANGCI_LINT_VERSION := 2.16.0
 
 all: fmt test build
 
@@ -25,15 +27,43 @@ test-race:
 test-it:
 	NRMCP_IT=1 $(GO) test ./internal/service -run TestLiveIdentityAndListOrganizations -count=1
 
-lint:
-	golangci-lint run ./...
+# Full local gate. Changes no files; fails on any finding.
+check: fmt-check tidy-check lint buf-lint vet test-race
+
+# CI pins the same version; another version reports different findings.
+golangci-version:
+	@v="$$($(GOLANGCI_LINT) version --short 2>/dev/null)"; \
+	if [ "$$v" != "$(GOLANGCI_LINT_VERSION)" ]; then \
+		echo "error: golangci-lint $(GOLANGCI_LINT_VERSION) is required (CI pins it), found '$${v:-none}'." >&2; \
+		echo "       Install v$(GOLANGCI_LINT_VERSION): https://golangci-lint.run/docs/welcome/install/" >&2; \
+		exit 1; \
+	fi
+
+lint: golangci-version
+	$(GOLANGCI_LINT) run ./...
+
+buf-lint:
+	$(BUF) lint
+
+fmt-check: golangci-version
+	$(GOLANGCI_LINT) fmt --diff
+
+tidy-check:
+	$(GO) mod tidy -diff
+
+vet:
+	$(GO) vet ./...
+
+# Turn on the tracked pre-push hook for this clone.
+hooks:
+	git config core.hooksPath .githooks
 
 vuln:
 	$(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
-fmt:
-	gofmt -w $$(find . -name '*.go' -not -path './gen/*')
-	$(GO) run golang.org/x/tools/cmd/goimports@latest -w $$(find . -name '*.go' -not -path './gen/*')
+# gofumpt + goimports as set in .golangci.yml (gen/ is skipped).
+fmt: golangci-version
+	$(GOLANGCI_LINT) fmt
 
 proto-sync:
 	@./scripts/proto-sync.sh "$(BACKEND_DIR)"

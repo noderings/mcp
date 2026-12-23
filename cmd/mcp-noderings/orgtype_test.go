@@ -6,12 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/noderings/mcp/internal/backend"
-	"github.com/noderings/mcp/internal/config"
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/config"
 )
 
 // scriptedIdentity returns the queued results in order, then repeats the last one.

@@ -6,8 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/noderings/mcp/internal/backend"
 	"github.com/stretchr/testify/require"
+
+	"github.com/noderings/mcp/internal/backend"
 )
 
 func TestDefaultValidateFailsWithoutBackend(t *testing.T) {

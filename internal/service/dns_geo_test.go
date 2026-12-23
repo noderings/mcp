@@ -4,11 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/noderings/mcp/internal/backend"
-	"github.com/noderings/mcp/internal/mcp/toolerr"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"github.com/noderings/mcp/internal/backend"
+	"github.com/noderings/mcp/internal/mcp/toolerr"
 )
 
 const geoZoneID = "55555555-5555-5555-5555-555555555555"

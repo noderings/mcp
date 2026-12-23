@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the lint part of `make check` before a push. Turn on with `make hooks`.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+make fmt-check lint
