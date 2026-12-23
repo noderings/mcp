@@ -47,6 +47,7 @@ func TestListToolsEnabledCategories(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
+		"create_dns_pool", "update_dns_pool", "update_dns_pool_steering", "delete_dns_pool",
 	}
 
 	t.Run("identity_and_vms", func(t *testing.T) {
@@ -99,6 +100,7 @@ var (
 		"list_firewall_rulesets", "get_firewall_ruleset",
 		"list_dns_zones", "get_dns_zone", "list_dns_records",
 		"list_dns_geo_locations", "list_dns_geo_records", "check_dns_geo_record",
+		"list_dns_pools", "get_dns_pool",
 		"list_ssh_keys",
 		"list_marketplace_offerings", "get_marketplace_plan",
 	}
@@ -219,6 +221,7 @@ func TestWriteToolsGatedByDisableWrite(t *testing.T) {
 	writes := []string{
 		"create_virtual_machine", "update_virtual_machine_power", "delete_virtual_machine", "create_snapshot",
 		"create_dns_zone", "upsert_dns_record", "upsert_dns_geo_record", "delete_dns_geo_record", "create_ticket",
+		"create_dns_pool", "update_dns_pool", "update_dns_pool_steering", "delete_dns_pool",
 	}
 
 	t.Run("enabled_when_disable_write_false", func(t *testing.T) {
@@ -573,6 +576,10 @@ func TestToolAnnotations(t *testing.T) {
 		"upsert_dns_record":            {true, true},
 		"upsert_dns_geo_record":        {true, true},
 		"delete_dns_geo_record":        {true, true},
+		"create_dns_pool":              {true, false},
+		"update_dns_pool":              {true, true},
+		"update_dns_pool_steering":     {true, true},
+		"delete_dns_pool":              {true, true},
 		"create_ticket":                {false, false},
 		"create_network":               {false, false},
 		"create_prefix":                {false, false},

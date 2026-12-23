@@ -64,6 +64,7 @@ type grpcClient struct {
 	firewalls   protov1.FirewallServiceClient
 	dnsZones    protov1.DnsZoneServiceClient
 	dnsRecords  protov1.DnsRecordServiceClient
+	dnsPools    protov1.DnsPoolServiceClient
 	tickets     protov1.TicketServiceClient
 	plans       protov1.PlanServiceClient
 	marketplace protov1.MarketplaceServiceClient
@@ -130,6 +131,7 @@ func dialGRPC(ctx context.Context, opts DialOptions, timeout time.Duration) (Cli
 	c.firewalls = protov1.NewFirewallServiceClient(conn)
 	c.dnsZones = protov1.NewDnsZoneServiceClient(conn)
 	c.dnsRecords = protov1.NewDnsRecordServiceClient(conn)
+	c.dnsPools = protov1.NewDnsPoolServiceClient(conn)
 	c.tickets = protov1.NewTicketServiceClient(conn)
 	c.plans = protov1.NewPlanServiceClient(conn)
 	c.marketplace = protov1.NewMarketplaceServiceClient(conn)

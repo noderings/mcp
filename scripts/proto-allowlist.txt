@@ -9,6 +9,11 @@
 
 # Client
 BackupService.ListBackups
+DnsPoolService.CreateDnsPool
+DnsPoolService.DeleteDnsPool
+DnsPoolService.GetDnsPool
+DnsPoolService.ListDnsPools
+DnsPoolService.UpdateDnsPool
 DnsRecordService.CheckDnsGeoRecord
 DnsRecordService.DeleteDnsGeoRecord
 DnsRecordService.ListDnsGeoLocations

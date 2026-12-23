@@ -82,6 +82,8 @@ Both also include `capabilities`, the optional features the VM's provider suppor
 | `list_dns_geo_locations` | `DnsRecordService.ListDnsGeoLocations` | `GET /v1/dns/geo-locations` |
 | `list_dns_geo_records` | `DnsRecordService.ListDnsGeoRecords` | `GET /v1/dns/zones/{id}/geo-records` |
 | `check_dns_geo_record` | `DnsRecordService.CheckDnsGeoRecord` | `POST /v1/dns/zones/{id}/geo-records:check` |
+| `list_dns_pools` | `DnsPoolService.ListDnsPools` | `GET /v1/dns/pools` |
+| `get_dns_pool` | `DnsPoolService.ListDnsPools`, `DnsPoolService.GetDnsPool` | `GET /v1/dns/pools`, `GET /v1/dns/pools/{id}` |
 
 ## dns (writes)
 
@@ -91,6 +93,15 @@ Both also include `capabilities`, the optional features the VM's provider suppor
 | `upsert_dns_record` | `DnsRecordService.UpsertDnsRecord` | `PUT /v1/dns/zones/{id}/records` |
 | `upsert_dns_geo_record` | `DnsRecordService.UpsertDnsGeoRecord` | `PUT /v1/dns/zones/{id}/geo-records` |
 | `delete_dns_geo_record` | `DnsRecordService.DeleteDnsGeoRecord` | `DELETE /v1/dns/zones/{id}/geo-records` |
+| `create_dns_pool` | `DnsPoolService.CreateDnsPool` | `POST /v1/dns/pools` |
+| `update_dns_pool` | `DnsPoolService.ListDnsPools`, `GetDnsPool`, `UpdateDnsPool` | `GET /v1/dns/pools`, `GET` and `PUT /v1/dns/pools/{id}` |
+| `update_dns_pool_steering` | `DnsPoolService.ListDnsPools`, `GetDnsPool`, `UpdateDnsPool` | `GET /v1/dns/pools`, `GET` and `PUT /v1/dns/pools/{id}` |
+| `delete_dns_pool` | `DnsPoolService.ListDnsPools`, `DnsPoolService.DeleteDnsPool` | `GET /v1/dns/pools`, `DELETE /v1/dns/pools/{id}` |
+
+The pool tools manage DNS Failover: health-checked A, AAAA and CNAME records. The feature is in early
+access, so `list_dns_pools` returns `available: false` and the other pool tools return `forbidden` for an
+organization that does not have it yet. `create_dns_pool` also calls `DnsZoneService.ListDnsZones` to
+confirm the zone.
 
 ## tickets (read)
 

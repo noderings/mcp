@@ -80,6 +80,13 @@ var toolTitles = map[string]string{
 	"check_dns_geo_record":   "Check GeoDNS answer by location",
 	"upsert_dns_geo_record":  "Create or update GeoDNS record",
 	"delete_dns_geo_record":  "Delete GeoDNS record",
+	// dns failover
+	"list_dns_pools":           "List DNS Failover pools",
+	"get_dns_pool":             "Get DNS Failover pool",
+	"create_dns_pool":          "Create DNS Failover pool",
+	"update_dns_pool":          "Update DNS Failover pool",
+	"update_dns_pool_steering": "Drain or force a DNS Failover endpoint",
+	"delete_dns_pool":          "Delete DNS Failover pool",
 	// provider
 	"list_nodes":                        "List nodes",
 	"get_node":                          "Get node",

@@ -49,13 +49,17 @@ Service DNS plus Ingress hosts (the chart injects those).
 When `tools.disableWrite` is `true` (the default), mutating tools are not registered:
 `create_virtual_machine`, `update_virtual_machine_power`, `delete_virtual_machine`, `create_snapshot`,
 `create_dns_zone`, `upsert_dns_record`, `upsert_dns_geo_record`, `delete_dns_geo_record`,
+`create_dns_pool`, `update_dns_pool`, `update_dns_pool_steering`, `delete_dns_pool`,
 `create_ticket`. Set it to `false` to
 expose those tools for enabled categories. VM create accepts SSH key UUIDs only
 (no password / user_data). `create_dns_zone` creates a blank apex zone.
 `upsert_dns_record` maps to backend `UpsertDnsRecord` and refuses overwrite
 unless `allow_overwrite` is true. `upsert_dns_geo_record` does the same for
-GeoDNS records (A, AAAA, CNAME, SRV, NAPTR; TTL 30-60 s). An empty `tools.enabled` list registers no
-categories.
+GeoDNS records (A, AAAA, CNAME, SRV, NAPTR; TTL 30-60 s). The `*_dns_pool` tools manage DNS Failover
+pools (health-checked A, AAAA and CNAME records; early access, so they return `forbidden` for an
+organization that does not have the feature yet). DNS Failover steers visitors with DNS answers and is
+not a proxy: a change reaches most visitors within one to two minutes, never instantly. An empty
+`tools.enabled` list registers no categories.
 
 **Organization type.** Tools are filtered to the organization type of the service
 account, because the backend refuses client-scoped RPCs for provider orgs and
